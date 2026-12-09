@@ -22,7 +22,7 @@ jobs:
       - run: pip install -e ".[dev]"
       # The lexicon copies the licensed frequency list and is not in git, so tests that
       # need it skip here; run `make test check-lessons` locally before pushing lessons.
-      - name: Tests (web data: 5,062 IDs, no list fields; text rules; lesson schema)
+      - name: "Tests: web data (5,062 IDs, no list fields), text rules, lesson schema"
         run: python -m pytest -q
 
   web:
