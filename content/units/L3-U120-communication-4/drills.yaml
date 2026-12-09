@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: There was a small opening in the fence.
+  target_ids:
+  - opening|n
+  answer: There was a small opening in the fence.
+- type: shadowing
+  prompt: She shared some secret inside information with me.
+  target_ids:
+  - inside|j
+  answer: She shared some secret inside information with me.
+- type: shadowing
+  prompt: The astronaut floated inside the quiet cabin.
+  target_ids:
+  - astronaut|n
+  answer: The astronaut floated inside the quiet cabin.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'agency' (Tác dụng, lực; Sự môi giới, sự trung
+    gian).
+  target_ids:
+  - agency|n
+  accept:
+  - agency
+  - agency
+  - agencies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'admire' (Ngắm nhìn một cách vui thích; Khâm
+    phục, ((thông tục)) thán phục, cảm phục; hâm mộ, ngưỡng mộ; khen ngợi, ca tụng).
+  target_ids:
+  - admire|v
+  accept:
+  - admire
+  - admire
+  - admired
+  - admires
+  - admiring
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ballet' (Ba lê, kịch múa).
+  target_ids:
+  - ballet|n
+  accept:
+  - ballet
+  - ballet
+  - ballets
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''intimidate''
+    (Hăm doạ, đe doạ, doạ dẫm).'
+  target_ids:
+  - intimidate|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'coward' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'coward'.
+  target_ids:
+  - coward|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (4)'' (dùng các từ: opening, inside,
+    astronaut, agency, admire) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - opening|n
+  - inside|j
+  - astronaut|n
+  - agency|n
+  - admire|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (4)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - opening|n
+  - inside|j
+  - astronaut|n
+  time_limit_s: 60

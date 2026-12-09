@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: This box can contain many small items.
+  target_ids:
+  - contain|v
+  answer: This box can contain many small items.
+- type: shadowing
+  prompt: The bottle held a dark liquor.
+  target_ids:
+  - liquor|n
+  answer: The bottle held a dark liquor.
+- type: shadowing
+  prompt: A small flame danced on the candle.
+  target_ids:
+  - flame|n
+  answer: A small flame danced on the candle.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'barn' (Kho thóc; Ngôi nhà thô sơ).
+  target_ids:
+  - barn|n
+  accept:
+  - barn
+  - barn
+  - barns
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'medication' (Sự bốc thuốc, sự cho thuốc;
+    Sự tẩm thuốc, sự ngâm thuốc).
+  target_ids:
+  - medication|n
+  accept:
+  - medication
+  - medication
+  - medications
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bladder' (Bong bóng; Ruột (bóng đá)).
+  target_ids:
+  - bladder|n
+  accept:
+  - bladder
+  - bladder
+  - bladders
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''power''
+    (Cung cấp lực (cho máy...)).'
+  target_ids:
+  - power|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'guinea' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'guinea'.
+  target_ids:
+  - guinea|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (1)'' (dùng các từ: contain, liquor,
+    flame, barn, medication) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - contain|v
+  - liquor|n
+  - flame|n
+  - barn|n
+  - medication|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - contain|v
+  - liquor|n
+  - flame|n
+  time_limit_s: 60

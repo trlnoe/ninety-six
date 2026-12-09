@@ -1,0 +1,214 @@
+unit: L1-U008-travel
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-07 — needs teacher review"
+title_vi: "Cuối tuần ở New York"
+title_en: "A Weekend in New York"
+intro_vi: "Tập 8: Ba người bạn lên kế hoạch đi New York — bay hay đi tàu 20 tiếng? Đến nơi, điện thoại hết pin, họ phải hỏi đường để kịp giờ xem nhạc kịch. Học cách lên kế hoạch đi chơi và hỏi – chỉ đường."
+cast: [Boy, Jake, Chloe]
+names: [New York, Broadway, Times Square, Boston]
+extra_vocab:
+  parade: "cuộc diễu hành"
+  block: "dãy nhà (khoảng cách giữa 2 ngã tư)"
+  blocks: "dãy nhà"
+  cafe: "quán cà phê"
+words:
+  go|v:
+    gloss_vi: "đi"
+    chunks: ["go home", "go out", "let's go", "how's it going?"]
+    example: "Do you want to go out tonight?"
+    example_vi: "Tối nay bạn muốn đi chơi không?"
+  come|v:
+    gloss_vi: "đến, tới"
+    chunks: ["come with me", "come on!", "come back", "come over"]
+    example: "Do you want to come over for dinner?"
+    example_vi: "Bạn qua nhà mình ăn tối không?"
+  may|v:
+    gloss_vi: "có thể, có lẽ; (xin phép lịch sự)"
+    chunks: ["may I…?", "it may rain", "you may be right"]
+    example: "It may rain later, so bring a jacket."
+    example_vi: "Lát nữa có thể mưa, mang áo khoác theo nhé."
+  run|v:
+    gloss_vi: "chạy; điều hành"
+    chunks: ["run late", "run out of", "run a business"]
+    example: "Sorry, I'm running a little late."
+    example_vi: "Xin lỗi, mình đến trễ một chút."
+  turn|v:
+    gloss_vi: "rẽ, quay; bật/tắt (turn on/off)"
+    chunks: ["turn left", "turn right", "turn on", "turn off"]
+    example: "Turn left at the next street."
+    example_vi: "Rẽ trái ở phố kế tiếp."
+  walk|v:
+    gloss_vi: "đi bộ"
+    chunks: ["walk to school", "walk the dog", "go for a walk"]
+    example: "It's a nice day. Let's walk."
+    example_vi: "Hôm nay đẹp trời. Đi bộ đi."
+  last|m:
+    gloss_vi: "cuối cùng; vừa qua (last week)"
+    chunks: ["last night", "last week", "the last one", "last time"]
+    example: "What did you do last weekend?"
+    example_vi: "Cuối tuần trước bạn làm gì?"
+  drive|v:
+    gloss_vi: "lái xe; chở ai (drive someone)"
+    chunks: ["drive to work", "drive me home", "learn to drive"]
+    example: "Can you drive me to the airport?"
+    example_vi: "Bạn chở mình ra sân bay được không?"
+  dead|j:
+    gloss_vi: "chết; (pin) hết sạch"
+    note_vi: "Văn nói: 'My phone is dead' = 'Điện thoại mình hết pin'. 'I'm dead tired' = 'Mệt chết đi được'."
+    chunks: ["my phone is dead", "dead tired", "dead battery"]
+    example: "My phone is dead. Can I use yours?"
+    example_vi: "Điện thoại mình hết pin. Cho mình dùng nhờ của bạn nhé?"
+  side|n:
+    gloss_vi: "bên, phía, cạnh"
+    chunks: ["on the left side", "on my side", "side by side"]
+    example: "The bank is on the other side of the street."
+    example_vi: "Ngân hàng ở phía bên kia đường."
+  look|n:
+    gloss_vi: "cái nhìn; vẻ ngoài"
+    chunks: ["take a look", "have a look", "I like your look"]
+    example: "Can I have a look at the menu?"
+    example_vi: "Cho mình xem thực đơn được không?"
+  show|n:
+    gloss_vi: "buổi biểu diễn; chương trình (TV)"
+    chunks: ["TV show", "a Broadway show", "the show starts at"]
+    example: "What's your favorite TV show?"
+    example_vi: "Chương trình TV yêu thích của bạn là gì?"
+  ticket|n:
+    gloss_vi: "vé"
+    chunks: ["buy a ticket", "train ticket", "a ticket for two"]
+    example: "How much is a ticket to Boston?"
+    example_vi: "Vé đi Boston bao nhiêu tiền?"
+  street|n:
+    gloss_vi: "đường phố"
+    chunks: ["across the street", "down the street", "on Main Street"]
+    example: "There's a good cafe across the street."
+    example_vi: "Bên kia đường có một quán cà phê ngon."
+  fly|v:
+    gloss_vi: "bay; đi máy bay"
+    chunks: ["fly to", "fly home", "time flies"]
+    example: "We're flying to Hanoi next month."
+    example_vi: "Tháng sau tụi mình bay về Hà Nội."
+  far|r:
+    gloss_vi: "xa"
+    chunks: ["how far is…?", "not far", "far from"]
+    example: "How far is the station from here?"
+    example_vi: "Từ đây đến nhà ga bao xa?"
+  while|n:
+    gloss_vi: "một lúc, một khoảng thời gian"
+    chunks: ["for a while", "in a while", "once in a while", "it's been a while"]
+    example: "Hi! It's been a while!"
+    example_vi: "Chào! Lâu rồi không gặp!"
+  trip|n:
+    gloss_vi: "chuyến đi"
+    chunks: ["take a trip", "road trip", "business trip", "have a good trip!"]
+    example: "Have a good trip!"
+    example_vi: "Chúc chuyến đi vui vẻ!"
+  somewhere|r:
+    gloss_vi: "ở đâu đó"
+    chunks: ["somewhere else", "somewhere near", "go somewhere"]
+    example: "Let's go somewhere quiet."
+    example_vi: "Đi chỗ nào yên tĩnh đi."
+  bus|n:
+    gloss_vi: "xe buýt"
+    chunks: ["take the bus", "miss the bus", "bus stop"]
+    example: "I usually take the bus to school."
+    example_vi: "Mình thường đi xe buýt đến trường."
+  road|n:
+    gloss_vi: "con đường"
+    chunks: ["on the road", "road trip", "across the road"]
+    example: "The road is closed because of the snow."
+    example_vi: "Đường bị đóng vì tuyết."
+  reach|v:
+    gloss_vi: "đến nơi; với tới; liên lạc được"
+    chunks: ["reach the top", "can't reach", "reach me at"]
+    example: "You can reach me at this number."
+    example_vi: "Bạn có thể liên lạc với mình qua số này."
+  certainly|r:
+    gloss_vi: "chắc chắn; tất nhiên rồi (lịch sự)"
+    note_vi: "Nhân viên phục vụ hay nói 'Certainly!' = 'Vâng, tất nhiên ạ!'"
+    chunks: ["certainly!", "certainly not"]
+    example: "Can I pay by card? — Certainly!"
+    example_vi: "Tôi trả bằng thẻ được không? — Tất nhiên rồi ạ!"
+  train|n:
+    gloss_vi: "tàu hoả"
+    chunks: ["take the train", "train station", "on the train"]
+    example: "The train leaves at seven."
+    example_vi: "Tàu chạy lúc bảy giờ."
+  serve|v:
+    gloss_vi: "phục vụ; dọn (món ăn)"
+    chunks: ["serve dinner", "serve food", "first come, first served"]
+    example: "They serve breakfast until eleven."
+    example_vi: "Họ phục vụ bữa sáng đến 11 giờ."
+  car|n:
+    gloss_vi: "xe hơi"
+    chunks: ["by car", "get in the car", "rent a car"]
+    example: "Get in the car, we're late!"
+    example_vi: "Lên xe đi, mình trễ rồi!"
+  hotel|n:
+    gloss_vi: "khách sạn"
+    chunks: ["book a hotel", "hotel room", "stay at a hotel"]
+    example: "Our hotel is close to the beach."
+    example_vi: "Khách sạn của tụi mình gần biển."
+dialogues:
+  - title_vi: "Lên kế hoạch đi New York"
+    title_en: "Planning the trip"
+    situation_vi: "Bữa tối ở nhà. Jake và Chloe rủ Boy đi chơi cuối tuần."
+    lines:
+      - {speaker: Jake, en: "Boy, are you free next weekend? We're taking a trip to New York.", vi: "Boy, cuối tuần sau bạn rảnh không? Tụi mình đi New York chơi."}
+      - {speaker: Boy, en: "Really? I'd love to come! How do we get there?", vi: "Thật hả? Mình muốn đi lắm! Đi bằng gì?"}
+      - {speaker: Chloe, en: "We could drive, but it's really far.", vi: "Có thể lái xe, nhưng xa lắm."}
+      - {speaker: Jake, en: "We may fly. Or we can take the train. It's cheaper.", vi: "Có thể bay. Hoặc đi tàu. Rẻ hơn."}
+      - {speaker: Boy, en: "How long is the train?", vi: "Đi tàu mất bao lâu?"}
+      - {speaker: Chloe, en: "About twenty hours.", vi: "Khoảng hai mươi tiếng."}
+      - {speaker: Boy, en: "Twenty hours? Let's fly!", vi: "Hai mươi tiếng á? Bay đi!"}
+      - {speaker: Jake, en: "Ha, okay. I'll look for cheap tickets and a hotel.", vi: "Ha, được. Mình sẽ tìm vé rẻ và khách sạn."}
+      - {speaker: Chloe, en: "Find somewhere close to Times Square, so we can go out at night.", vi: "Tìm chỗ nào gần Quảng trường Thời Đại nhé, để tối còn đi chơi."}
+      - {speaker: Boy, en: "Can we see a Broadway show? It's been on my list for a while.", vi: "Mình đi xem nhạc kịch Broadway được không? Mình muốn xem lâu lắm rồi."}
+  - title_vi: "Lạc đường ở Manhattan"
+    title_en: "Asking for directions"
+    situation_vi: "Thứ Bảy, 7 giờ 40 tối. Vở nhạc kịch bắt đầu lúc 8 giờ. Điện thoại Boy hết pin."
+    lines:
+      - {speaker: Boy, en: "I think we're lost. And my phone is dead.", vi: "Hình như mình lạc rồi. Mà điện thoại mình hết pin."}
+      - {speaker: Jake, en: "Let me have a look at the map.", vi: "Để mình xem bản đồ."}
+      - {speaker: Chloe, en: "Excuse me, sir. How do we get to Broadway?", vi: "Xin lỗi chú. Đến Broadway đi đường nào ạ?"}
+      - {speaker: Man, en: "Walk down this street for two blocks, then turn left.", vi: "Đi thẳng phố này hai dãy nhà, rồi rẽ trái."}
+      - {speaker: Man, en: "The theater is on the right side. You can't miss it.", vi: "Nhà hát ở phía bên phải. Không thể lạc được đâu."}
+      - {speaker: Chloe, en: "Thanks! Should we take a bus or a car?", vi: "Cảm ơn chú! Tụi cháu nên đi xe buýt hay taxi?"}
+      - {speaker: Man, en: "Walking is faster. The road is closed for a parade.", vi: "Đi bộ nhanh hơn. Đường đang đóng vì có diễu hành."}
+      - {speaker: Boy, en: "The show starts at eight. Let's run!", vi: "Tám giờ là bắt đầu rồi. Chạy thôi!"}
+      - {speaker: Jake, en: "We made it! We reached the theater just in time.", vi: "Kịp rồi! Tụi mình đến nhà hát vừa kịp giờ."}
+      - {speaker: Boy, en: "Is this the last show tonight?", vi: "Đây là suất diễn cuối của tối nay ạ?"}
+      - {speaker: Woman, en: "It certainly is. Enjoy the show!", vi: "Đúng vậy. Chúc các bạn xem vui!"}
+      - {speaker: Chloe, en: "After this, let's find a place that serves food. I'm so hungry.", vi: "Xem xong tìm quán nào còn bán đồ ăn nhé. Mình đói quá."}
+missions:
+  - prompt_vi: "Rủ bạn đi du lịch cuối tuần: đi đâu, đi bằng gì (car, bus, train, fly), ở đâu?"
+    prompt_en: "Plan a weekend trip with a friend. Where, how, and where will you stay?"
+    targets: [trip|n, go|v, drive|v, fly|v, train|n, hotel|n, far|r]
+    sample: "Let's take a trip to Da Lat! It's not too far. We can take the bus or fly. I'll find a cheap hotel near the lake."
+  - prompt_vi: "Chỉ đường từ nhà bạn đến quán cà phê/trường gần nhất (walk, turn, street, side)."
+    prompt_en: "Give directions from your home to the nearest cafe or school."
+    targets: [walk|v, turn|v, street|n, side|n, road|n]
+    sample: "Walk down my street for two minutes. Turn right at the big road. The cafe is on the left side."
+  - prompt_vi: "Kể về chuyến đi gần nhất của bạn. Có chuyện gì trục trặc không (lạc đường, hết pin, trễ giờ)?"
+    prompt_en: "Tell me about your last trip. Did anything go wrong?"
+    targets: [last|m, dead|j, run|v, reach|v, come|v]
+    sample: "On my last trip, my phone was dead and I was running late for the bus. But I reached the station just in time!"
+resources:
+  - title: "Nghe người Mỹ nói “turn left”, “on the right side”"
+    url: "https://youglish.com/pronounce/turn%20left/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Âm /t/ ở cuối 'left' thường rất nhẹ. Tự chỉ đường từ phòng bạn ra cửa chính bằng tiếng Anh."
+    targets: [turn|v]
+  - title: "Video: Asking for directions in English"
+    url: "https://www.youtube.com/results?search_query=asking+for+directions+in+english+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Dừng sau mỗi lời chỉ đường và vẽ lại đường đi ra giấy. Sau đó tự đóng vai người hỏi đường."
+    targets: [walk|v, turn|v, street|n]
+  - title: "New York City — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/New_York_City"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. Chọn 2 thông tin và nói: 'I want to go to New York because…'"
+    targets: [go|v, trip|n]

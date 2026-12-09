@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: My old-fashioned clock still works well.
+  target_ids:
+  - old-fashioned|j
+  answer: My old-fashioned clock still works well.
+- type: shadowing
+  prompt: My grandfather is almost seventy years old today.
+  target_ids:
+  - seventy|m
+  answer: My grandfather is almost seventy years old today.
+- type: shadowing
+  prompt: She is nineteen years old.
+  target_ids:
+  - nineteen|m
+  answer: She is nineteen years old.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'erase' (Xoá, xoá bỏ).
+  target_ids:
+  - erase|v
+  accept:
+  - erase
+  - erase
+  - erased
+  - erases
+  - erasing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'destruction' (Sự phá hoại, sự phá huỷ, sự
+    tiêu diệt, sự diệt tận; tình trạng bị tàn phá, tình trạng bị tiêu diệt).
+  target_ids:
+  - destruction|n
+  accept:
+  - destruction
+  - destruction
+  - destructions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'tower' (Tháp; Đồn luỹ, pháo đài).
+  target_ids:
+  - tower|n
+  accept:
+  - tower
+  - tower
+  - towers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''dungeon''
+    (Donjon; Ngục tối, hầm tù).'
+  target_ids:
+  - dungeon|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'exhibit' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'exhibit'.
+  target_ids:
+  - exhibit|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (22)'' (dùng các từ: old-fashioned, seventy,
+    nineteen, erase, destruction) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - old-fashioned|j
+  - seventy|m
+  - nineteen|m
+  - erase|v
+  - destruction|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (22)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - old-fashioned|j
+  - seventy|m
+  - nineteen|m
+  time_limit_s: 60

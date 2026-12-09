@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: We celebrate her birthday every summer.
+  target_ids:
+  - celebrate|v
+  answer: We celebrate her birthday every summer.
+- type: shadowing
+  prompt: Add two cups of flour to the bowl.
+  target_ids:
+  - add|v
+  answer: Add two cups of flour to the bowl.
+- type: shadowing
+  prompt: Nah, I do not want to go out tonight.
+  target_ids:
+  - nah|u
+  answer: Nah, I do not want to go out tonight.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pocket' (Túi (quần áo); Bao (75 kg)).
+  target_ids:
+  - pocket|n
+  accept:
+  - pocket
+  - pocket
+  - pockets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gross' (To béo, phì nộm, béo phị (người);
+    Thô và béo ngậy (thức ăn)).
+  target_ids:
+  - gross|j
+  accept:
+  - gross
+  - gross
+  - grosser
+  - grossest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dream' (Mơ, nằm mơ thấy; Mơ màng, mơ mộng,
+    vẩn vơ).
+  target_ids:
+  - dream|v
+  accept:
+  - dream
+  - dream
+  - dreams
+  - dreaming
+  - dreamed
+  - dreamt
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''move''
+    (Sự chuyển động, sự di chuyển, sự xê dịch; Nước).'
+  target_ids:
+  - move|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'breath' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'breath'.
+  target_ids:
+  - breath|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (6)'' (dùng các từ: celebrate, add, nah,
+    pocket, gross) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - celebrate|v
+  - add|v
+  - nah|u
+  - pocket|n
+  - gross|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - celebrate|v
+  - add|v
+  - nah|u
+  time_limit_s: 60

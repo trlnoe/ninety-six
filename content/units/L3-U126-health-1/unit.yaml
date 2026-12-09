@@ -1,0 +1,62 @@
+id: L3-U126-health-1
+level: L3
+theme: health
+title_en: Health & Body (1)
+title_vi: Sức khoẻ & Cơ thể (1)
+words:
+- complaint|n
+- organ|n
+- cabinet|n
+- knock|u
+- relieve|v
+- deaf|j
+- physical|n
+- nerve|n
+- extend|v
+- hormone|n
+- pharmacy|n
+- rehab|n
+- crank|v
+- helpless|j
+- lying|n
+- inject|v
+- nurse|v
+- exercise|v
+authored: false
+chunks:
+- a good complaint
+- about this complaint
+- a good organ
+- about this organ
+- a good cabinet
+- about this cabinet
+- really deaf
+- feel deaf
+- a good physical
+- about this physical
+- a good nerve
+- about this nerve
+model_sentences:
+- There is no cause of complaint regarding this service.
+- The heart is a vital organ in humans.
+- Please put the medicine in the cabinet.
+- He received a hard knock on the head today.
+- Good news will always relieve your heavy heart.
+- He is deaf in his left ear.
+- Regular physical activity is good for your health.
+- The injury damaged a nerve in his leg.
+- Please extend the arm to reach that book.
+- This hormone helps the body grow.
+- She enjoys studying pharmacy and medicine.
+- Her rehab helped her walk without pain again.
+- Please crank the old engine by hand.
+- The helpless kitten needed a warm place to sleep.
+- His lying hurt trust between the two friends.
+- The nurse will inject the medicine gently.
+- She stayed home to nurse her sick child.
+- I exercise before breakfast every weekday.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (1)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

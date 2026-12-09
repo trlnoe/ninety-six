@@ -1,0 +1,174 @@
+unit: L1-U015-work-1
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Phỏng vấn làm thêm ở quán cà phê"
+title_en: "A Job at the Coffee Shop"
+intro_vi: "Tập 15: Boy muốn kiếm thêm tiền nên đi phỏng vấn ở quán cà phê trong trường. Bài này toàn trạng từ nhỏ mà người Mỹ dùng liên tục: just, actually, pretty, apparently… Nói được chúng, câu của bạn sẽ tự nhiên hẳn."
+cast: [Boy, Jake, Linda]
+names: []
+extra_vocab: {}
+words:
+  just|r:
+    gloss_vi: "vừa mới; chỉ; cứ"
+    note_vi: "3 nghĩa hay gặp: 'I just ate' (vừa mới ăn), 'just a minute' (chỉ một phút), 'just do it' (cứ làm đi)."
+    chunks: ["just a minute", "I just…", "just kidding", "just in case"]
+    example: "I just got here. Give me a minute."
+    example_vi: "Mình vừa mới tới. Chờ mình một phút."
+  well|r:
+    gloss_vi: "tốt, giỏi; (Well,…) à thì, ừm"
+    chunks: ["very well", "do well", "well, …", "as well"]
+    example: "Well, I'm not sure, but I'll try."
+    example_vi: "À thì, mình không chắc, nhưng mình sẽ thử."
+  out|r:
+    gloss_vi: "ra ngoài; hết"
+    chunks: ["go out", "find out", "work out", "we're out of…"]
+    example: "We're out of milk again."
+    example_vi: "Nhà lại hết sữa rồi."
+  why|r:
+    gloss_vi: "tại sao"
+    chunks: ["why not?", "that's why", "why don't you…?"]
+    example: "Why don't you try it?"
+    example_vi: "Sao bạn không thử đi?"
+  yes|r:
+    gloss_vi: "vâng, có, đúng"
+    chunks: ["yes, please", "oh yes", "say yes"]
+    example: "Yes, please. I'd love some coffee."
+    example_vi: "Vâng, cho mình xin. Mình muốn uống chút cà phê."
+  then|r:
+    gloss_vi: "rồi, sau đó; vậy thì"
+    chunks: ["and then", "see you then", "okay then", "back then"]
+    example: "First we eat, and then we study."
+    example_vi: "Ăn trước, rồi học sau."
+  too|r:
+    gloss_vi: "cũng; quá"
+    chunks: ["me too", "too much", "too late", "you too"]
+    example: "This coffee is too hot to drink."
+    example_vi: "Cà phê này nóng quá không uống được."
+  very|r:
+    gloss_vi: "rất"
+    chunks: ["very good", "thank you very much", "not very…"]
+    example: "Thank you very much for your help."
+    example_vi: "Cảm ơn bạn rất nhiều vì đã giúp đỡ."
+  still|r:
+    gloss_vi: "vẫn (còn)"
+    chunks: ["still here", "still not", "I'm still…"]
+    example: "Are you still at work?"
+    example_vi: "Bạn vẫn còn ở chỗ làm à?"
+  actually|r:
+    gloss_vi: "thật ra"
+    note_vi: "Dùng để sửa ý hoặc nói điều bất ngờ: 'Actually, I'm from Vietnam.' Không có nghĩa 'hiện nay'."
+    chunks: ["actually, …", "I actually…", "not actually"]
+    example: "Actually, I've never done this before."
+    example_vi: "Thật ra mình chưa làm việc này bao giờ."
+  together|r:
+    gloss_vi: "cùng nhau"
+    chunks: ["work together", "get together", "all together"]
+    example: "Let's work on it together."
+    example_vi: "Mình cùng làm việc này nhé."
+  hard|j:
+    gloss_vi: "khó; chăm chỉ; cứng"
+    chunks: ["hard work", "work hard", "it's hard to…", "a hard day"]
+    example: "It's hard to find a job near school."
+    example_vi: "Khó tìm việc gần trường lắm."
+  once|r:
+    gloss_vi: "một lần; đã từng"
+    chunks: ["once a week", "at once", "once upon a time", "just once"]
+    example: "I work there once a week."
+    example_vi: "Mình làm ở đó mỗi tuần một lần."
+  exactly|r:
+    gloss_vi: "chính xác; (Exactly!) Đúng thế!"
+    chunks: ["exactly!", "not exactly", "exactly what I…"]
+    example: "That's exactly what I wanted to say."
+    example_vi: "Đó chính xác là điều mình muốn nói."
+  almost|r:
+    gloss_vi: "gần như, suýt"
+    chunks: ["almost done", "almost there", "I almost…"]
+    example: "I'm almost done. Two more minutes."
+    example_vi: "Mình sắp xong rồi. Hai phút nữa thôi."
+  instead|r:
+    gloss_vi: "thay vào đó"
+    chunks: ["instead of…", "… instead"]
+    example: "Let's have tea instead of coffee."
+    example_vi: "Uống trà thay cà phê đi."
+  pretty|r:
+    gloss_vi: "khá (văn nói)"
+    note_vi: "Trạng từ 'pretty' = 'khá', không phải 'xinh': 'pretty good' = khá ổn. Người Mỹ dùng cực nhiều."
+    chunks: ["pretty good", "pretty sure", "pretty much"]
+    example: "I'm pretty sure the store is still open."
+    example_vi: "Mình khá chắc là cửa hàng vẫn còn mở."
+  job|n:
+    gloss_vi: "công việc"
+    chunks: ["a part-time job", "get a job", "good job!", "do a good job"]
+    example: "I'm looking for a part-time job."
+    example_vi: "Mình đang tìm việc làm thêm."
+  team|n:
+    gloss_vi: "đội, nhóm"
+    chunks: ["team player", "on the team", "the whole team"]
+    example: "Welcome to the team!"
+    example_vi: "Chào mừng đến với đội!"
+  apparently|r:
+    gloss_vi: "hình như, nghe nói (là)"
+    note_vi: "Dùng khi kể lại điều mình nghe được: 'Apparently, he quit.' = 'Nghe nói anh ấy nghỉ việc rồi.'"
+    chunks: ["apparently, …", "apparently not"]
+    example: "Apparently, the new manager is really nice."
+    example_vi: "Nghe nói quản lý mới tốt lắm."
+dialogues:
+  - title_vi: "Đang tìm việc"
+    title_en: "Looking for a job"
+    situation_vi: "Ở bếp căn hộ. Boy đang lướt điện thoại tìm việc làm thêm, Jake pha cà phê."
+    lines:
+      - {speaker: Jake, en: "You look worried. What's up?", vi: "Trông bạn lo lắng thế. Sao vậy?"}
+      - {speaker: Boy, en: "I'm looking for a part-time job. It's pretty hard to find one near school.", vi: "Mình đang tìm việc làm thêm. Khá khó tìm việc gần trường."}
+      - {speaker: Jake, en: "Why don't you try the coffee shop at school? Apparently, they need people.", vi: "Sao bạn không thử quán cà phê trong trường? Nghe nói họ đang cần người."}
+      - {speaker: Boy, en: "Really? But I've never made coffee. Well, only once, for my dad.", vi: "Thật à? Nhưng mình chưa pha cà phê bao giờ. À, có một lần, pha cho bố."}
+      - {speaker: Jake, en: "That's fine. They teach you. My friend worked there, and she was very slow at first.", vi: "Không sao. Họ dạy mà. Bạn mình từng làm ở đó, mà lúc đầu bạn ấy chậm lắm."}
+      - {speaker: Boy, en: "Ha! Okay, I'll go this afternoon. Then I'll tell you how it goes.", vi: "Ha! Được, chiều nay mình đi. Rồi mình kể bạn nghe nhé."}
+      - {speaker: Jake, en: "Want some coffee? Just to practice.", vi: "Uống tí cà phê không? Để luyện tập ấy."}
+      - {speaker: Boy, en: "Actually, I'll have tea instead. I'm nervous enough already!", vi: "Thật ra mình uống trà thôi. Mình đang hồi hộp đủ rồi!"}
+  - title_vi: "Buổi phỏng vấn"
+    title_en: "The interview"
+    situation_vi: "Chiều hôm đó ở quán cà phê. Chị Linda, quản lý quán, phỏng vấn Boy ở một bàn trong góc."
+    lines:
+      - {speaker: Linda, en: "Hi, Boy. Sorry, I just got out of a meeting. Thanks for waiting.", vi: "Chào Boy. Xin lỗi, chị vừa họp xong. Cảm ơn em đã chờ."}
+      - {speaker: Boy, en: "No problem. Thank you very much for seeing me.", vi: "Không sao ạ. Cảm ơn chị rất nhiều đã gặp em."}
+      - {speaker: Linda, en: "So, why do you want this job?", vi: "Vậy, sao em muốn làm công việc này?"}
+      - {speaker: Boy, en: "I want to meet people and practice my English. And I need the money, too.", vi: "Em muốn gặp gỡ mọi người và luyện tiếng Anh. Và em cũng cần tiền nữa ạ."}
+      - {speaker: Linda, en: "Ha, honest answer! It's hard work. Mornings are crazy.", vi: "Ha, trả lời thật lòng đấy! Việc vất vả lắm. Buổi sáng đông kinh khủng."}
+      - {speaker: Boy, en: "That's okay. I'm still a student, but I work hard.", vi: "Không sao ạ. Em vẫn còn là sinh viên, nhưng em làm việc chăm chỉ."}
+      - {speaker: Linda, en: "Can you work with others? We do everything together here.", vi: "Em làm việc nhóm được không? Ở đây mọi người làm gì cũng cùng nhau."}
+      - {speaker: Boy, en: "Yes! I love working in a team.", vi: "Dạ được! Em rất thích làm việc nhóm."}
+      - {speaker: Linda, en: "Exactly what I want to hear. Can you start Monday?", vi: "Đúng điều chị muốn nghe. Thứ Hai em bắt đầu được không?"}
+      - {speaker: Boy, en: "Really? I almost can't believe it. Yes, of course!", vi: "Thật ạ? Em gần như không tin nổi. Dạ được, tất nhiên rồi!"}
+      - {speaker: Linda, en: "Great. Welcome to the team, Boy!", vi: "Tốt quá. Chào mừng em vào đội, Boy!"}
+missions:
+  - prompt_vi: "Trả lời câu hỏi phỏng vấn: 'Why do you want this job?' — nói ít nhất 3 câu."
+    prompt_en: "Answer the interview question: Why do you want this job?"
+    targets: [job|n, why|r, hard|j, team|n, well|r]
+    sample: "Well, I want this job because I love meeting people. I work hard, and I like working in a team. I also want to learn new things."
+  - prompt_vi: "Kể lại một tin bạn nghe được gần đây, bắt đầu bằng 'Apparently, …', rồi nói bạn thật sự nghĩ gì ('Actually, I think…')."
+    prompt_en: "Share some news you heard (Apparently…), then say what you actually think."
+    targets: [apparently|r, actually|r, pretty|r, exactly|r]
+    sample: "Apparently, our school will have a new coffee shop. Actually, I think that's pretty cool. That's exactly what we need!"
+  - prompt_vi: "Kể lịch một ngày của bạn bằng 'first… then… almost… still…'."
+    prompt_en: "Describe your day with first, then, almost, still."
+    targets: [then|r, almost|r, still|r, just|r, once|r]
+    sample: "First I go to class, and then I eat lunch. I'm almost always tired by four. I still go to the gym once a week. I just love it."
+resources:
+  - title: "Nghe người Mỹ nói “actually”"
+    url: "https://youglish.com/pronounce/actually/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Người Mỹ hay đọc nhanh thành /ˈæktʃəli/. Để ý họ dùng 'actually' để sửa ý hay để nói điều bất ngờ."
+    targets: [actually|r]
+  - title: "Nghe người Mỹ nói “pretty good”"
+    url: "https://youglish.com/pronounce/pretty%20good/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Chữ 't' trong 'pretty' đọc gần như 'đ' nhẹ: /ˈprɪdi/. Trả lời 'How are you?' bằng 'Pretty good!' cả tuần này."
+    targets: [pretty|r]
+  - title: "Video: Job interview in English — common questions"
+    url: "https://www.youtube.com/results?search_query=part+time+job+interview+english+common+questions"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Chọn 3 câu hỏi phỏng vấn, ghi âm câu trả lời của bạn (mỗi câu 20 giây)."
+    targets: [job|n, team|n, hard|j]

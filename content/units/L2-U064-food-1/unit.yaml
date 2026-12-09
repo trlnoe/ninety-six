@@ -1,0 +1,66 @@
+id: L2-U064-food-1
+level: L2
+theme: food
+title_en: Food & Eating (1)
+title_vi: Ăn uống (1)
+words:
+- tea|n
+- dare|v
+- taste|v
+- plate|n
+- toast|n
+- fruit|n
+- soda|n
+- prefer|v
+- doughnut|n
+- starve|v
+- creature|n
+- pancake|n
+- choke|v
+- gut|n
+- heck|n
+- fish|v
+- bucket|n
+- roll|n
+- brand|n
+- fork|n
+authored: false
+chunks:
+- a good tea
+- about this tea
+- a good plate
+- about this plate
+- a good toast
+- about this toast
+- a good fruit
+- about this fruit
+- a good soda
+- about this soda
+- a good doughnut
+- about this doughnut
+model_sentences:
+- Tea grows well in warm, wet places.
+- She did not dare to enter the dark room.
+- Please taste the sugar before adding it.
+- Please check the battery plate for more information.
+- I ate toast with butter for breakfast.
+- The fruit is ripe and sweet.
+- Add soda to the mixture carefully.
+- I prefer coffee over tea in the morning.
+- He ate a doughnut with his coffee.
+- Without food, the animals may starve.
+- Every creature needs food and water.
+- The children enjoyed eating a warm pancake for breakfast.
+- He started to choke on a piece of bread.
+- The fish has a very small gut.
+- Fish were trapped in the heck.
+- They like to fish in the lake.
+- Fill the bucket with water.
+- I bought a fresh roll of bread.
+- This brand sells very durable shoes.
+- I need a fork to eat my salad.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (1)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

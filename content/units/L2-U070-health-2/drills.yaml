@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: The old dog is lame in its front leg.
+  target_ids:
+  - lame|j
+  answer: The old dog is lame in its front leg.
+- type: shadowing
+  prompt: I need three young, healthy people to help me.
+  target_ids:
+  - healthy|j
+  answer: I need three young, healthy people to help me.
+- type: shadowing
+  prompt: My tongue hurt after I bit it.
+  target_ids:
+  - tongue|n
+  answer: My tongue hurt after I bit it.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rest' (Nghỉ, nghỉ ngơi; ngủ; Yên nghỉ, chết).
+  target_ids:
+  - rest|v
+  accept:
+  - rest
+  - rest
+  - rests
+  - resting
+  - rested
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'strike' (Đánh, đập; Đánh, điểm).
+  target_ids:
+  - strike|n
+  accept:
+  - strike
+  - strike
+  - strikes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'strike' (Đánh, đập; Đánh, điểm).
+  target_ids:
+  - strike|v
+  accept:
+  - strike
+  - strike
+  - stricken
+  - strikes
+  - striking
+  - struck
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hip''
+    (Hông; Mép bờ (mái nhà)).'
+  target_ids:
+  - hip|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mental' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'mental'.
+  target_ids:
+  - mental|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Health & Body (2)'' (dùng các từ: lame, healthy, tongue,
+    rest, strike) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - lame|j
+  - healthy|j
+  - tongue|n
+  - rest|v
+  - strike|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Health & Body (2)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - lame|j
+  - healthy|j
+  - tongue|n
+  time_limit_s: 60

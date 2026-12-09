@@ -1,0 +1,280 @@
+unit: L1-U035-family
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Đám cưới của Chloe"
+title_en: "Chloe's Wedding"
+intro_vi: "Tập 35: Ngày cưới của Chloe và Dan! Boy làm phù dâu, Jake phát biểu, cả đại gia đình có mặt. Rồi Boy gọi video về nhà và nghe tin vui: chị gái cô có em bé! Bài này dạy các từ về gia đình và rất nhiều tính từ khen – chê."
+cast: [Boy, Jake, Chloe, Dan, Mom, Dad, Aunt Linda, Uncle Mike, Lan, Minh]
+names: [Linda]
+extra_vocab: {}
+words:
+  dad|n:
+    gloss_vi: "bố, ba (thân mật)"
+    chunks: ["my dad", "hi, Dad", "dad jokes"]
+    example: "My dad always tells bad jokes."
+    example_vi: "Bố mình lúc nào cũng kể chuyện cười dở."
+  friend|n:
+    gloss_vi: "bạn"
+    chunks: ["best friend", "an old friend", "make friends"]
+    example: "She's my best friend."
+    example_vi: "Cô ấy là bạn thân nhất của mình."
+  mom|n:
+    gloss_vi: "mẹ (thân mật)"
+    chunks: ["my mom", "hi, Mom", "mom and dad"]
+    example: "Mom, I'm home! What's for dinner?"
+    example_vi: "Mẹ ơi, con về rồi! Tối nay ăn gì ạ?"
+  baby|n:
+    gloss_vi: "em bé; (cách gọi) cưng"
+    chunks: ["have a baby", "baby boy", "baby girl"]
+    example: "They're having a baby in June."
+    example_vi: "Họ sắp có em bé vào tháng Sáu."
+  family|n:
+    gloss_vi: "gia đình"
+    chunks: ["my family", "family dinner", "start a family", "big family"]
+    example: "I come from a big family."
+    example_vi: "Mình đến từ một gia đình đông người."
+  son|n:
+    gloss_vi: "con trai"
+    chunks: ["my son", "only son", "father and son"]
+    example: "Their son is twelve."
+    example_vi: "Con trai họ mười hai tuổi."
+  child|n:
+    gloss_vi: "đứa trẻ, con (số nhiều: children)"
+    chunks: ["only child", "as a child", "children"]
+    example: "As a child, I lived by the sea."
+    example_vi: "Hồi nhỏ mình sống gần biển."
+  marry|v:
+    gloss_vi: "cưới, kết hôn"
+    note_vi: "'Marry someone' (không có 'with'). Hay dùng: 'get married' (cưới), 'Will you marry me?'"
+    chunks: ["marry someone", "get married", "will you marry me?"]
+    example: "They got married last summer."
+    example_vi: "Họ cưới nhau mùa hè năm ngoái."
+  mother|n:
+    gloss_vi: "mẹ"
+    chunks: ["my mother", "mother and daughter", "Mother's Day"]
+    example: "My mother was a teacher."
+    example_vi: "Mẹ mình từng là giáo viên."
+  father|n:
+    gloss_vi: "bố, cha"
+    chunks: ["my father", "father of the bride", "Father's Day"]
+    example: "The father of the bride gave a speech."
+    example_vi: "Bố cô dâu phát biểu."
+  wife|n:
+    gloss_vi: "vợ"
+    chunks: ["my wife", "husband and wife", "his wife"]
+    example: "This is my wife, Linda."
+    example_vi: "Đây là vợ tôi, Linda."
+  parent|n:
+    gloss_vi: "bố hoặc mẹ (parents: bố mẹ)"
+    chunks: ["my parents", "new parents", "parents' house"]
+    example: "My parents live in a small town."
+    example_vi: "Bố mẹ mình sống ở một thị trấn nhỏ."
+  brother|n:
+    gloss_vi: "anh/em trai"
+    chunks: ["little brother", "big brother", "brothers and sisters"]
+    example: "My little brother is twelve."
+    example_vi: "Em trai mình mười hai tuổi."
+  wedding|n:
+    gloss_vi: "đám cưới"
+    chunks: ["wedding day", "wedding dress", "go to a wedding"]
+    example: "Today is their wedding day!"
+    example_vi: "Hôm nay là ngày cưới của họ!"
+  sister|n:
+    gloss_vi: "chị/em gái"
+    chunks: ["big sister", "little sister", "my sister"]
+    example: "My big sister lives in Hanoi."
+    example_vi: "Chị gái mình sống ở Hà Nội."
+  husband|n:
+    gloss_vi: "chồng"
+    chunks: ["my husband", "her husband", "husband and wife"]
+    example: "Her husband is a doctor."
+    example_vi: "Chồng chị ấy là bác sĩ."
+  daughter|n:
+    gloss_vi: "con gái"
+    chunks: ["my daughter", "only daughter", "mother and daughter"]
+    example: "They have two daughters."
+    example_vi: "Họ có hai cô con gái."
+  tooth|n:
+    gloss_vi: "cái răng (số nhiều: teeth)"
+    chunks: ["lose a tooth", "brush your teeth", "sweet tooth"]
+    example: "My brother lost a tooth today."
+    example_vi: "Hôm nay em trai mình rụng một cái răng."
+  uncle|n:
+    gloss_vi: "chú, bác, cậu"
+    chunks: ["my uncle", "Uncle Mike"]
+    example: "My uncle lives in New York."
+    example_vi: "Chú mình sống ở New York."
+  pregnant|j:
+    gloss_vi: "có thai, mang bầu"
+    chunks: ["get pregnant", "she's pregnant", "five months pregnant"]
+    example: "My sister is pregnant!"
+    example_vi: "Chị mình có bầu rồi!"
+  twelve|m:
+    gloss_vi: "mười hai"
+    chunks: ["twelve years old", "at twelve", "twelve o'clock"]
+    example: "He's only twelve, but he's so tall."
+    example_vi: "Nó mới mười hai tuổi mà cao quá."
+  yell|v:
+    gloss_vi: "la hét, quát"
+    chunks: ["yell at…", "don't yell", "yell for help"]
+    example: "Please don't yell at me."
+    example_vi: "Làm ơn đừng quát mình."
+  settle|v:
+    gloss_vi: "ổn định; giải quyết; (settle down) yên bề gia thất, bình tĩnh lại"
+    chunks: ["settle down", "settle in", "settle it"]
+    example: "Okay, everyone, settle down, please."
+    example_vi: "Rồi, mọi người trật tự nào."
+  aunt|n:
+    gloss_vi: "cô, dì, bác gái"
+    note_vi: "Người Mỹ đọc /ænt/ (như 'ant' – con kiến) hoặc /ɑːnt/."
+    chunks: ["my aunt", "Aunt Linda"]
+    example: "My aunt makes the best cake."
+    example_vi: "Dì mình làm bánh ngon nhất."
+  own|j:
+    gloss_vi: "của riêng (mình)"
+    chunks: ["my own…", "on your own", "her own room"]
+    example: "I want my own room."
+    example_vi: "Mình muốn có phòng riêng."
+  ready|j:
+    gloss_vi: "sẵn sàng"
+    chunks: ["are you ready?", "get ready", "ready to go"]
+    example: "Are you ready? We're late!"
+    example_vi: "Xong chưa? Mình muộn rồi!"
+  beautiful|j:
+    gloss_vi: "đẹp"
+    chunks: ["you look beautiful", "a beautiful day", "beautiful place"]
+    example: "You look beautiful in that dress."
+    example_vi: "Bạn mặc váy đó đẹp lắm."
+  fat|j:
+    gloss_vi: "béo, mập"
+    note_vi: "Nói ai đó 'fat' là bất lịch sự ở Mỹ — kể cả khi đùa. Thay bằng 'big' hoặc đừng nhận xét cân nặng."
+    chunks: ["get fat", "a fat cat"]
+    example: "In America, calling someone fat is rude."
+    example_vi: "Ở Mỹ, nói ai đó béo là bất lịch sự."
+  cute|j:
+    gloss_vi: "dễ thương"
+    chunks: ["so cute", "a cute baby", "cute couple"]
+    example: "Look at the baby! So cute!"
+    example_vi: "Nhìn em bé kìa! Dễ thương quá!"
+  terrible|j:
+    gloss_vi: "tệ, kinh khủng"
+    chunks: ["terrible weather", "I feel terrible", "a terrible idea"]
+    example: "I'm terrible at dancing."
+    example_vi: "Mình nhảy dở tệ."
+  wonderful|j:
+    gloss_vi: "tuyệt vời"
+    chunks: ["wonderful news", "a wonderful time", "that's wonderful"]
+    example: "You're getting married? That's wonderful news!"
+    example_vi: "Bạn sắp cưới à? Tin tuyệt vời quá!"
+  entire|j:
+    gloss_vi: "toàn bộ"
+    chunks: ["the entire family", "my entire life", "the entire day"]
+    example: "The entire family came to the wedding."
+    example_vi: "Cả đại gia đình đến dự đám cưới."
+  horrible|j:
+    gloss_vi: "kinh khủng, kinh tởm"
+    chunks: ["a horrible day", "horrible food", "that's horrible"]
+    example: "The traffic was horrible this morning."
+    example_vi: "Sáng nay kẹt xe kinh khủng."
+  interested|j:
+    gloss_vi: "quan tâm, hứng thú"
+    chunks: ["interested in…", "not interested", "are you interested?"]
+    example: "Are you interested in art?"
+    example_vi: "Bạn có quan tâm đến nghệ thuật không?"
+  fantastic|j:
+    gloss_vi: "tuyệt vời, xuất sắc"
+    chunks: ["fantastic!", "a fantastic job", "you look fantastic"]
+    example: "The food was fantastic."
+    example_vi: "Đồ ăn tuyệt hảo."
+  ugly|j:
+    gloss_vi: "xấu xí"
+    chunks: ["ugly sweater", "an ugly fight"]
+    example: "I wore an ugly sweater to the party."
+    example_vi: "Mình mặc một cái áo len xấu xí đến bữa tiệc."
+  careful|j:
+    gloss_vi: "cẩn thận"
+    chunks: ["be careful", "careful with…", "drive careful(ly)"]
+    example: "Be careful! The floor is wet."
+    example_vi: "Cẩn thận! Sàn ướt đấy."
+dialogues:
+  - title_vi: "Trước giờ cưới"
+    title_en: "Before the wedding"
+    situation_vi: "Phòng chuẩn bị của cô dâu. Chloe mặc váy cưới, mẹ của Chloe và Boy đang giúp cô."
+    lines:
+      - {speaker: Boy, en: "Chloe, you look beautiful. That dress is fantastic.", vi: "Chị Chloe, chị đẹp quá. Váy cưới tuyệt vời luôn."}
+      - {speaker: Chloe, en: "Thanks. But I'm so nervous. Am I ready to be a wife?", vi: "Cảm ơn em. Nhưng chị hồi hộp lắm. Chị đã sẵn sàng làm vợ chưa nhỉ?"}
+      - {speaker: Mom, en: "Of course you are, honey. I was the same on my wedding day.", vi: "Tất nhiên rồi con yêu. Ngày cưới của mẹ cũng vậy."}
+      - {speaker: Chloe, en: "Mom, you're going to make me cry. Be careful with my hair!", vi: "Mẹ, mẹ sắp làm con khóc đấy. Cẩn thận tóc con!"}
+      - {speaker: Mom, en: "My only daughter is getting married. I can cry if I want!", vi: "Con gái duy nhất của mẹ sắp lấy chồng. Mẹ muốn khóc thì khóc!"}
+      - {speaker: Dad, en: "(knocks) Is the bride ready? The entire family is waiting.", vi: "(gõ cửa) Cô dâu xong chưa? Cả đại gia đình đang chờ."}
+      - {speaker: Chloe, en: "Dad! Come in. How do I look?", vi: "Bố! Vào đi. Con trông thế nào?"}
+      - {speaker: Dad, en: "Wonderful. Like your mother, thirty years ago. I'm a lucky father.", vi: "Tuyệt vời. Giống mẹ con ba mươi năm trước. Bố là người cha may mắn."}
+      - {speaker: Chloe, en: "Is Dan okay? He's not running away, right?", vi: "Dan ổn không bố? Anh ấy không bỏ trốn chứ?"}
+      - {speaker: Dad, en: "Ha! He's terrible at hiding it, but he's even more nervous than you.", vi: "Ha! Nó giấu dở lắm, nhưng nó còn hồi hộp hơn con."}
+  - title_vi: "Bài phát biểu của Jake"
+    title_en: "Jake's speech"
+    situation_vi: "Tiệc cưới. Jake gõ vào ly, đứng lên cầm micro."
+    lines:
+      - {speaker: Jake, en: "Okay, everyone, settle down, please. I'm Jake, the bride's little brother.", vi: "Rồi, mọi người trật tự giúp em. Em là Jake, em trai cô dâu."}
+      - {speaker: Jake, en: "When I was a child, Chloe was a horrible big sister.", vi: "Hồi em còn nhỏ, Chloe là một bà chị kinh khủng."}
+      - {speaker: Jake, en: "She yelled at me every day and called my hair ugly.", vi: "Ngày nào chị ấy cũng quát em và chê tóc em xấu."}
+      - {speaker: Uncle Mike, en: "Ha! That's true! I'm their uncle, I was there!", vi: "Ha! Đúng đấy! Chú là chú của tụi nó, chú chứng kiến mà!"}
+      - {speaker: Jake, en: "But she grew up to be my best friend. And today she married a great guy.", vi: "Nhưng chị ấy lớn lên và thành bạn thân nhất của em. Và hôm nay chị ấy lấy một chàng trai tuyệt vời."}
+      - {speaker: Jake, en: "Dan, you're not just her husband now. You're my brother.", vi: "Anh Dan, từ giờ anh không chỉ là chồng chị ấy. Anh là anh trai em."}
+      - {speaker: Dan, en: "Thanks, buddy. That means a lot.", vi: "Cảm ơn em. Điều đó rất ý nghĩa."}
+      - {speaker: Aunt Linda, en: "Your parents must be so proud, Jake.", vi: "Bố mẹ cháu chắc tự hào lắm, Jake."}
+      - {speaker: Jake, en: "Thanks, Aunt Linda. Everyone, to Chloe and Dan!", vi: "Cảm ơn dì Linda. Mọi người ơi, nâng ly vì Chloe và Dan!"}
+      - {speaker: Uncle Mike, en: "And to their future baby! I'm ready to be a great-uncle.", vi: "Và vì em bé tương lai của tụi nó! Chú sẵn sàng làm ông chú rồi."}
+  - title_vi: "Tin vui từ Việt Nam"
+    title_en: "News from home"
+    situation_vi: "Tối khuya sau đám cưới, Boy gọi video về nhà. Cả nhà đang ăn sáng."
+    lines:
+      - {speaker: Boy, en: "Hi, Mom! Hi, Dad! The wedding was fantastic. I'll send you photos.", vi: "Con chào mẹ! Con chào bố! Đám cưới tuyệt lắm. Con sẽ gửi ảnh."}
+      - {speaker: Dad, en: "Wonderful! We have news too. Your sister Lan wants to tell you.", vi: "Tuyệt! Nhà mình cũng có tin. Chị Lan muốn nói với con."}
+      - {speaker: Lan, en: "Boy… I'm pregnant! You're going to be an aunt!", vi: "Boy… chị có bầu rồi! Em sắp làm dì rồi đấy!"}
+      - {speaker: Boy, en: "What? That's wonderful! Is it a boy or a girl?", vi: "Hả? Tuyệt vời quá! Con trai hay con gái hả chị?"}
+      - {speaker: Lan, en: "We don't know yet. My husband wants a son, but I want a daughter.", vi: "Chưa biết. Anh rể em muốn con trai, còn chị muốn con gái."}
+      - {speaker: Minh, en: "Boy! Look! I lost a tooth!", vi: "Chị Boy! Nhìn này! Em rụng răng rồi!"}
+      - {speaker: Boy, en: "Minh, you're twelve! Aren't you too old to lose teeth?", vi: "Minh, em mười hai tuổi rồi! Không phải quá tuổi rụng răng rồi sao?"}
+      - {speaker: Mom, en: "The last baby tooth. Our little boy is growing up.", vi: "Cái răng sữa cuối cùng. Thằng út nhà mình đang lớn rồi."}
+      - {speaker: Minh, en: "I'm not little! Soon I'll have my own room, and my own phone!", vi: "Em không có nhỏ! Sắp tới em sẽ có phòng riêng, và điện thoại riêng!"}
+      - {speaker: Dad, en: "We'll see. Boy, are you interested in coming home for the baby? It's in June.", vi: "Để xem đã. Boy, con có muốn về nhà khi em bé ra đời không? Vào tháng Sáu."}
+      - {speaker: Boy, en: "Of course! I wouldn't miss it. Oh, the baby will be so cute… and maybe fat, like Minh was!", vi: "Tất nhiên rồi ạ! Con không bỏ lỡ đâu. Ôi, em bé sẽ dễ thương lắm… và có khi mũm mĩm như Minh hồi bé!"}
+      - {speaker: Minh, en: "Hey! In America, that's rude, you know!", vi: "Này! Ở Mỹ nói vậy là bất lịch sự đấy nhé!"}
+      - {speaker: Boy, en: "Ha! I'm sorry. I love you all. Tell everyone in the family I said hi.", vi: "Ha! Chị xin lỗi. Con thương cả nhà. Gửi lời chào cả họ giúp con nhé."}
+missions:
+  - prompt_vi: "Giới thiệu gia đình bạn: có bao nhiêu người, mỗi người làm gì, bạn thân với ai nhất?"
+    prompt_en: "Introduce your family. Who's who? Who are you closest to?"
+    targets: [family|n, parent|n, brother|n, sister|n, mother|n, father|n, own|j]
+    sample: "There are five people in my family: my parents, my big sister, my little brother and me. My father is an engineer and my mother is a nurse. I'm closest to my sister. We had our own room together as kids."
+  - prompt_vi: "Kể về một đám cưới trong họ hàng bạn: ai cưới ai, cô dâu trông thế nào, có ai phát biểu không?"
+    prompt_en: "Tell me about a wedding in your family."
+    targets: [wedding|n, marry|v, husband|n, wife|n, beautiful|j, uncle|n, aunt|n]
+    sample: "Last year my cousin got married. She married a nice guy from Hue. The bride looked beautiful. My uncle gave a funny speech, and my aunt cried. Now they're husband and wife!"
+  - prompt_vi: "Báo tin vui về một thành viên gia đình (em bé, đám cưới, nhà mới…) và phản ứng bằng các tính từ: wonderful, fantastic, cute…"
+    prompt_en: "Share good family news and react with great adjectives."
+    targets: [baby|n, pregnant|j, wonderful|j, fantastic|j, cute|j, interested|j]
+    sample: "Guess what? My aunt is pregnant! That's wonderful news. A new baby in the family is fantastic. Babies are so cute. Are you interested in seeing the photos?"
+  - prompt_vi: "Kể về tuổi thơ: hồi 12 tuổi bạn thế nào? Có anh chị em nào hay quát bạn không? Có lần nào rụng răng buồn cười không?"
+    prompt_en: "Tell me about your childhood at twelve."
+    targets: [child|n, twelve|m, yell|v, tooth|n, terrible|j, horrible|j, careful|j]
+    sample: "As a child, I was terrible at math. At twelve, I lost my last tooth in a horrible way: on an apple! My big brother always yelled, 'Be careful!'"
+resources:
+  - title: "Nghe người Mỹ nói “aunt”"
+    url: "https://youglish.com/pronounce/aunt/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Phần lớn người Mỹ đọc /ænt/ giống 'ant'. Nói tên 3 cô/dì của bạn: 'My aunt…'."
+    targets: [aunt|n]
+  - title: "Video: Family members in English (family tree)"
+    url: "https://www.youtube.com/results?search_query=family+members+vocabulary+english+family+tree"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Vẽ cây gia đình của bạn và giới thiệu bằng tiếng Anh trong 1 phút."
+    targets: [family|n, parent|n, uncle|n]
+  - title: "Video: Best man wedding speech examples"
+    url: "https://www.youtube.com/results?search_query=funny+wedding+speech+brother+of+the+bride"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 bài phát biểu đám cưới. Ghi lại 3 câu hay. Viết và đọc to một bài 30 giây cho anh/chị/bạn thân của bạn."
+    targets: [wedding|n, sister|n, brother|n]

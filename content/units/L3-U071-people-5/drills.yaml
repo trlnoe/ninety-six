@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The novel described a bravo for hire.
+  target_ids:
+  - bravo|u
+  answer: The novel described a bravo for hire.
+- type: shadowing
+  prompt: Whew, that climb was harder than I expected!
+  target_ids:
+  - whew|u
+  answer: Whew, that climb was harder than I expected!
+- type: shadowing
+  prompt: A spider spun a web in the corner.
+  target_ids:
+  - Web|K
+  answer: A spider spun a web in the corner.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'argh' ((tượng thanh) Biểu đạt sự khó chịu,
+    mất tinh thần, bối rối hoặc thất vọng).
+  target_ids:
+  - argh|u
+  accept:
+  - argh
+  - argh
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'reasonable' (Có lý, hợp lý; Biết lẽ phải,
+    biết điều; vừa phải, phải chăng).
+  target_ids:
+  - reasonable|j
+  accept:
+  - reasonable
+  - reasonable
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'establish' (Lập, thành lập, thiết lập, kiến
+    lập; Đặt (ai vào một địa vị...)).
+  target_ids:
+  - establish|v
+  accept:
+  - establish
+  - establish
+  - established
+  - establishes
+  - establishing
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''Nazi''
+    (Đảng viên đảng Quốc xã (Đức); Quốc xã).'
+  target_ids:
+  - Nazi|K
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'minority' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'minority'.
+  target_ids:
+  - minority|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (5)'' (dùng các từ: bravo, whew, Web,
+    argh, reasonable) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - bravo|u
+  - whew|u
+  - Web|K
+  - argh|u
+  - reasonable|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - bravo|u
+  - whew|u
+  - Web|K
+  time_limit_s: 60

@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: I need to buy new clothes.
+  target_ids:
+  - buy|v
+  answer: I need to buy new clothes.
+- type: shadowing
+  prompt: What should I wear to the interview?
+  target_ids:
+  - wear|v
+  answer: What should I wear to the interview?
+- type: shadowing
+  prompt: Do you sell shoes here?
+  target_ids:
+  - sell|v
+  answer: Do you sell shoes here?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'black' (đen).
+  target_ids:
+  - black|j
+  accept:
+  - black
+  - black
+  - blacker
+  - blackest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'store' (cửa hàng).
+  target_ids:
+  - store|n
+  accept:
+  - store
+  - store
+  - stores
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pants' (quần dài (tiếng Mỹ)).
+  target_ids:
+  - pants|n
+  accept:
+  - pants
+  - pants
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''gift''
+    (món quà).'
+  target_ids:
+  - gift|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'white' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'white'.
+  target_ids:
+  - white|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping for an Interview'' (dùng các từ: buy, wear, sell,
+    black, store) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - buy|v
+  - wear|v
+  - sell|v
+  - black|j
+  - store|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping for an Interview' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - buy|v
+  - wear|v
+  - sell|v
+  time_limit_s: 60

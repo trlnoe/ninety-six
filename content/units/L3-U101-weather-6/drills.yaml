@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: We can feel the biting cold of winter today.
+  target_ids:
+  - cold|n
+  answer: We can feel the biting cold of winter today.
+- type: shadowing
+  prompt: The opposite of hot is cold.
+  target_ids:
+  - opposite|n
+  answer: The opposite of hot is cold.
+- type: shadowing
+  prompt: She hurt her arm in the upper jaw area.
+  target_ids:
+  - upper|j
+  answer: She hurt her arm in the upper jaw area.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'defeat' (Đánh thắng, đánh bại; Làm thất bại
+    (một kế hoạch... ); làm tiêu tan (hy vọng... )).
+  target_ids:
+  - defeat|v
+  accept:
+  - defeat
+  - defeat
+  - defeated
+  - defeating
+  - defeats
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'jam' (Mứt lỏng; Sự kẹp chặt, sự ép chặt).
+  target_ids:
+  - jam|n
+  accept:
+  - jam
+  - jam
+  - jams
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'blast' (Luồng gió; luồng hơi (bễ lò), hơi
+    (bom... ); Tiếng kèn).
+  target_ids:
+  - blast|n
+  accept:
+  - blast
+  - blast
+  - blasts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cough''
+    (Chứng ho; sự ho; tiếng ho).'
+  target_ids:
+  - cough|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'principle' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'principle'.
+  target_ids:
+  - principle|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (6)'' (dùng các từ: cold, opposite, upper,
+    defeat, jam) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cold|n
+  - opposite|n
+  - upper|j
+  - defeat|v
+  - jam|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - cold|n
+  - opposite|n
+  - upper|j
+  time_limit_s: 60

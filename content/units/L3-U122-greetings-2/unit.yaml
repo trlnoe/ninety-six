@@ -1,0 +1,56 @@
+id: L3-U122-greetings-2
+level: L3
+theme: greetings
+title_en: Greetings & Socializing (2)
+title_vi: Chào hỏi & Giao tiếp (2)
+words:
+- gesture|n
+- halfway|r
+- thanks|n
+- reception|n
+- following|j
+- bowel|n
+- welcome|n
+- plaque|n
+- arrival|n
+- absurd|j
+- masterpiece|n
+- penalty|n
+- baloney|n
+- shenanigan|n
+- convenient|j
+authored: false
+chunks:
+- a good gesture
+- about this gesture
+- work halfway
+- speak halfway
+- a good thanks
+- about this thanks
+- a good reception
+- about this reception
+- really following
+- feel following
+- a good bowel
+- about this bowel
+model_sentences:
+- He made a small gesture to thank her.
+- We should meet him halfway to solve this.
+- She sent her thanks for the gift.
+- Their warm reception made us feel welcome.
+- We will meet again on the following day.
+- He had a stomach ache and bowel trouble.
+- The visitors received a warm welcome.
+- A bronze plaque marked the old house.
+- Her arrival was late but welcome.
+- That excuse sounds absurd to me.
+- The painting is a true masterpiece.
+- The penalty for his crime was to pay a fine.
+- That excuse is pure baloney.
+- His excuse was just a shenanigan.
+- Is it convenient for us to meet at noon?
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Chào hỏi & Giao tiếp (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

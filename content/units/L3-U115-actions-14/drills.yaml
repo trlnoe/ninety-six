@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: They camp beside the lake each summer.
+  target_ids:
+  - camp|v
+  answer: They camp beside the lake each summer.
+- type: shadowing
+  prompt: I sneeze when the air is dusty.
+  target_ids:
+  - sneeze|v
+  answer: I sneeze when the air is dusty.
+- type: shadowing
+  prompt: They monitor the broadcast for clear sound.
+  target_ids:
+  - monitor|v
+  answer: They monitor the broadcast for clear sound.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'perfume' (Toả hương thơm vào, toả mùi thơm
+    vào (không khí... ); Xức nước hoa vào (khăn tay, tóc... )).
+  target_ids:
+  - perfume|v
+  accept:
+  - perfume
+  - perfume
+  - perfumes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pity' (Thương hại, thương xót, động lòng
+    trắc ẩn đối với).
+  target_ids:
+  - pity|v
+  accept:
+  - pity
+  - pity
+  - pitied
+  - pities
+  - pitying
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'escape' (Sự trốn thoát; phương tiện để trốn
+    thoát, con đường thoát, lối thoát).
+  target_ids:
+  - escape|n
+  accept:
+  - escape
+  - escape
+  - escapes
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''subtle''
+    (Phảng phất; Huyền ảo).'
+  target_ids:
+  - subtle|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'measure' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'measure'.
+  target_ids:
+  - measure|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (14)'' (dùng các từ: camp, sneeze, monitor,
+    perfume, pity) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - camp|v
+  - sneeze|v
+  - monitor|v
+  - perfume|v
+  - pity|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (14)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - camp|v
+  - sneeze|v
+  - monitor|v
+  time_limit_s: 60

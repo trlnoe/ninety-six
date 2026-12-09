@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “actually”
+  url: https://youglish.com/pronounce/actually/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Người Mỹ hay đọc nhanh thành /ˈæktʃəli/. Để ý họ dùng 'actually'
+    để sửa ý hay để nói điều bất ngờ.
+  targets:
+  - actually|r
+- title: Nghe người Mỹ nói “pretty good”
+  url: https://youglish.com/pronounce/pretty%20good/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Chữ ''t'' trong ''pretty'' đọc gần như ''đ'' nhẹ: /ˈprɪdi/.
+    Trả lời ''How are you?'' bằng ''Pretty good!'' cả tuần này.'
+  targets:
+  - pretty|r
+- title: 'Video: Job interview in English — common questions'
+  url: https://www.youtube.com/results?search_query=part+time+job+interview+english+common+questions
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Chọn 3 câu hỏi phỏng vấn, ghi âm câu trả lời của bạn (mỗi
+    câu 20 giây).
+  targets:
+  - job|n
+  - team|n
+  - hard|j

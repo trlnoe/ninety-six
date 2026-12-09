@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: Tonight it's the Cubs versus the Sox.
+  target_ids:
+  - versus|fw
+  answer: Tonight it's the Cubs versus the Sox.
+- type: shadowing
+  prompt: I felt at home among my friends.
+  target_ids:
+  - among|fw
+  answer: I felt at home among my friends.
+- type: shadowing
+  prompt: Everyone came, including Walter.
+  target_ids:
+  - including|fw
+  answer: Everyone came, including Walter.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'below' (bên dưới).
+  target_ids:
+  - below|fw
+  accept:
+  - below
+  - below
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: 'Nói một câu tiếng Anh dùng từ ''toward'' (về phía (kiểu Mỹ; kiểu Anh: towards)).'
+  target_ids:
+  - toward|fw
+  accept:
+  - toward
+  - toward
+  - towards
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wherever' (bất cứ nơi nào).
+  target_ids:
+  - wherever|fw
+  accept:
+  - wherever
+  - wherever
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''whom''
+    (ai, người mà (tân ngữ, trang trọng)).'
+  target_ids:
+  - whom|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'thee' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'thee'.
+  target_ids:
+  - thee|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shakespeare in the Park'' (dùng các từ: versus, among,
+    including, below, toward) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - versus|fw
+  - among|fw
+  - including|fw
+  - below|fw
+  - toward|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shakespeare in the Park' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - versus|fw
+  - among|fw
+  - including|fw
+  time_limit_s: 60

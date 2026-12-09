@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “where does it hurt”
+  url: https://youglish.com/pronounce/where%20does%20it%20hurt/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Tập trả lời: ''My … hurts'' với 5 bộ phận cơ thể khác nhau.'
+  targets:
+  - hurt|v
+- title: 'Video: At the doctor — English conversation'
+  url: https://www.youtube.com/results?search_query=at+the+doctor+english+conversation+symptoms
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 5 triệu chứng bằng tiếng Anh. Đóng vai bác sĩ – bệnh
+    nhân 2 phút.
+  targets:
+  - doctor|n
+  - sick|j
+  - pain|n
+- title: Human body — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Human_body
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Chỉ vào 10 bộ phận cơ thể của bạn và nói tên tiếng Anh thật
+    nhanh.
+  targets:
+  - body|n
+  - head|n
+  - arm|n
+  - leg|n

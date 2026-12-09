@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: I need to feed my cat every morning.
+  target_ids:
+  - feed|v
+  answer: I need to feed my cat every morning.
+- type: shadowing
+  prompt: The goods were transported by sea last week.
+  target_ids:
+  - sea|n
+  answer: The goods were transported by sea last week.
+- type: shadowing
+  prompt: The sun warmed the garden all afternoon.
+  target_ids:
+  - sun|n
+  answer: The sun warmed the garden all afternoon.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'miracle' (Phép lạ, phép mầu, phép thần diệu;
+    Điều thần diệu, điều huyền diệu).
+  target_ids:
+  - miracle|n
+  accept:
+  - miracle
+  - miracle
+  - miracles
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'spring' (Sự nhảy; cái nhảy; Mùa xuân (đen
+    & bóng)).
+  target_ids:
+  - spring|n
+  accept:
+  - spring
+  - spring
+  - springs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'familiar' (Thuộc gia đình; Thân thuộc, thân;
+    quen thuộc, quen (với một vấn đề)).
+  target_ids:
+  - familiar|j
+  accept:
+  - familiar
+  - familiar
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''East''
+    (Hướng đông, phương đông, phía đông; Miền đông).'
+  target_ids:
+  - East|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'South' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'South'.
+  target_ids:
+  - South|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (1)'' (dùng các từ: feed, sea, sun, miracle,
+    spring) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - feed|v
+  - sea|n
+  - sun|n
+  - miracle|n
+  - spring|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - feed|v
+  - sea|n
+  - sun|n
+  time_limit_s: 60

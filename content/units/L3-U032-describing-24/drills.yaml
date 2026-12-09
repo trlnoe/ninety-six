@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The consciousness of self is a deep topic.
+  target_ids:
+  - self|n
+  answer: The consciousness of self is a deep topic.
+- type: shadowing
+  prompt: The old gate looked rusti and weak.
+  target_ids:
+  - rusty|j
+  answer: The old gate looked rusti and weak.
+- type: shadowing
+  prompt: Please empty the ashtray before it smells.
+  target_ids:
+  - ashtray|n
+  answer: Please empty the ashtray before it smells.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'thus' (Vậy, như vậy, như thế; Vì vậy, vì
+    thế, vậy thì).
+  target_ids:
+  - thus|r
+  accept:
+  - thus
+  - thus
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'soy' (Tương, nước tương; Đậu tương, đậu nành).
+  target_ids:
+  - soy|n
+  accept:
+  - soy
+  - soy
+  - soya
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'interview' (Gặp riêng, nói chuyện riêng;
+    Phỏng vấn).
+  target_ids:
+  - interview|v
+  accept:
+  - interview
+  - interview
+  - interviewed
+  - interviewing
+  - interviews
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''millennium''
+    (Thiên niên kỷ, nghìn năm, mười thế kỷ; Thời đại hoàng kim).'
+  target_ids:
+  - millennium|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'memorial' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'memorial'.
+  target_ids:
+  - memorial|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (24)'' (dùng các từ: self, rusty, ashtray,
+    thus, soy) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - self|n
+  - rusty|j
+  - ashtray|n
+  - thus|r
+  - soy|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (24)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - self|n
+  - rusty|j
+  - ashtray|n
+  time_limit_s: 60

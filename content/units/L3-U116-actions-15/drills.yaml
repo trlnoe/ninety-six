@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: Put the book on the top shelf.
+  target_ids:
+  - top|v
+  answer: Put the book on the top shelf.
+- type: shadowing
+  prompt: They poison the data carefully.
+  target_ids:
+  - poison|v
+  answer: They poison the data carefully.
+- type: shadowing
+  prompt: Dogs can guard the house from intruders.
+  target_ids:
+  - guard|v
+  answer: Dogs can guard the house from intruders.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'predict' (Nói trước; đoán trước, dự đoán,
+    tiên tri).
+  target_ids:
+  - predict|v
+  accept:
+  - predict
+  - predict
+  - predicted
+  - predicting
+  - predicts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'force' (Sức, lực, sức mạnh; Vũ lực, quyền
+    lực; sự bắt buộc).
+  target_ids:
+  - force|n
+  accept:
+  - force
+  - force
+  - forces
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wicked' (Xấu, hư, tệ, đồi bại, tội lỗi; Ác,
+    độc ác).
+  target_ids:
+  - wicked|j
+  accept:
+  - wicked
+  - wicked
+  - wickeder
+  - wickedest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''fold''
+    (Gấp, gập; vén, xắn; Khoanh (tay)).'
+  target_ids:
+  - fold|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'testify' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'testify'.
+  target_ids:
+  - testify|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (15)'' (dùng các từ: top, poison, guard,
+    predict, force) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - top|v
+  - poison|v
+  - guard|v
+  - predict|v
+  - force|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (15)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - top|v
+  - poison|v
+  - guard|v
+  time_limit_s: 60

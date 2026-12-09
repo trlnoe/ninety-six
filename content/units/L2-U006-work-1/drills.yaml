@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: She is my most trusted business partner.
+  target_ids:
+  - partner|n
+  answer: She is my most trusted business partner.
+- type: shadowing
+  prompt: From this time forward, we will follow new rules.
+  target_ids:
+  - forward|r
+  answer: From this time forward, we will follow new rules.
+- type: shadowing
+  prompt: A rat hid behind the kitchen shelf.
+  target_ids:
+  - rat|n
+  answer: A rat hid behind the kitchen shelf.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sweetheart' (Người yêu, người tình).
+  target_ids:
+  - sweetheart|n
+  accept:
+  - sweetheart
+  - sweetheart
+  - sweethearts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'break' (Xe vực ngựa (tập cho ngựa kéo xe);
+    Xe ngựa không mui).
+  target_ids:
+  - break|n
+  accept:
+  - break
+  - break
+  - breaks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'concert' (Sự phối hợp, sự hoà hợp; Buổi hoà
+    nhạc).
+  target_ids:
+  - concert|n
+  accept:
+  - concert
+  - concert
+  - concerts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''purpose''
+    (Mục đích, ý định; Chủ định, chủ tâm).'
+  target_ids:
+  - purpose|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'literally' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'literally'.
+  target_ids:
+  - literally|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (1)'' (dùng các từ: partner, forward, rat,
+    sweetheart, break) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - partner|n
+  - forward|r
+  - rat|n
+  - sweetheart|n
+  - break|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - partner|n
+  - forward|r
+  - rat|n
+  time_limit_s: 60

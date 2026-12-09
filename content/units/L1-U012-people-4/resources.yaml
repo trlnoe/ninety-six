@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “to be honest”
+  url: https://youglish.com/pronounce/to%20be%20honest/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Chữ 'h' trong 'honest' câm — đọc là /ˈɑːnɪst/. Nhại lại cả
+    cụm 'to be honest' cho trôi.
+  targets:
+  - honest|j
+- title: 'Video: How to talk about your hometown in English'
+  url: https://www.youtube.com/results?search_query=talk+about+your+hometown+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 3 tính từ để tả quê hương. Ghi âm 30 giây giới thiệu
+    quê bạn.
+  targets:
+  - town|n
+  - country|n
+- title: Vietnam — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Vietnam
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc đoạn đầu: người nước ngoài biết gì về Việt Nam? Bổ sung 2 điều bạn
+    muốn họ biết, nói bằng tiếng Anh.'
+  targets:
+  - country|n

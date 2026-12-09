@@ -1,0 +1,198 @@
+unit: L1-U001-actions-1
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-07 — needs teacher review"
+title_vi: "Buổi sáng hỗn loạn"
+title_en: "A Crazy Morning"
+intro_vi: "Tập 1: Boy vừa sang Chicago du học và ở chung nhà với Jake. Sáng nay máy tính hỏng đúng lúc sắp vào lớp, rồi một con chim bay vào bếp! Học cách nhờ giúp đỡ, trấn an người khác và kể lại chuyện bất ngờ."
+cast: [Boy, Jake]
+extra_vocab:
+  battery: "pin"
+  charger: "sạc"
+  towel: "khăn tắm"
+  window: "cửa sổ"
+  neighbors: "hàng xóm"
+  slowly: "chậm rãi, từ từ"
+words:
+  be|v:
+    gloss_vi: "là, thì, ở; (đang/bị/được — trợ động từ)"
+    chunks: ["be careful", "be right back", "be late", "be ready"]
+    example: "Be careful, the floor is wet."
+    example_vi: "Cẩn thận nhé, sàn đang ướt."
+  get|v:
+    gloss_vi: "lấy, có được, nhận; trở nên; đến nơi"
+    note_vi: "Từ đa năng nhất tiếng Mỹ: get ready (chuẩn bị), get home (về nhà), get in (vào), get it (hiểu rồi)."
+    chunks: ["get ready", "get in", "get home", "I get it"]
+    example: "Can you get me a glass of water?"
+    example_vi: "Bạn lấy giúp mình một cốc nước được không?"
+  look|v:
+    gloss_vi: "nhìn, xem; trông có vẻ"
+    chunks: ["take a look", "look at", "look for", "look tired"]
+    example: "Look at that dog! It's so big."
+    example_vi: "Nhìn con chó kia kìa! To quá."
+  let|v:
+    gloss_vi: "để, cho phép (ai làm gì)"
+    chunks: ["let me see", "let me check", "let's go", "let me know"]
+    example: "Let me know when you get home."
+    example_vi: "Về đến nhà thì báo mình nhé."
+  shall|v:
+    gloss_vi: "nhé? (dùng để đề nghị: Shall I/we…?)"
+    note_vi: "Người Mỹ gần như chỉ dùng 'shall' trong câu đề nghị lịch sự: 'Shall we go?' = 'Mình đi nhé?'. Khi nói về tương lai, dùng 'will'."
+    chunks: ["Shall we go?", "Shall I open it?"]
+    example: "It's getting late. Shall we go?"
+    example_vi: "Muộn rồi. Mình đi nhé?"
+  put|v:
+    gloss_vi: "đặt, để, cho vào"
+    chunks: ["put on", "put it on the table", "put away"]
+    example: "Put your phone away and eat."
+    example_vi: "Cất điện thoại đi rồi ăn nào."
+  help|v:
+    gloss_vi: "giúp, giúp đỡ"
+    chunks: ["help me with", "can I help you?", "help yourself"]
+    example: "Can you help me with my bags?"
+    example_vi: "Bạn giúp mình mang mấy cái túi được không?"
+  stay|v:
+    gloss_vi: "ở lại, lưu lại; giữ (bình tĩnh…)"
+    chunks: ["stay calm", "stay home", "stay up late"]
+    example: "I'm tired, so I'll stay home tonight."
+    example_vi: "Mình mệt nên tối nay ở nhà thôi."
+  cool|j:
+    gloss_vi: "hay, ngầu, tuyệt; mát"
+    note_vi: "Văn nói Mỹ: 'That's cool!' = 'Hay đấy!/Ngầu thế!'. 'It's cool' cũng có nghĩa 'Không sao đâu'."
+    chunks: ["that's cool", "so cool", "cool weather"]
+    example: "Your new jacket is really cool."
+    example_vi: "Áo khoác mới của bạn ngầu thật đấy."
+  four|m:
+    gloss_vi: "bốn, số 4"
+    chunks: ["four o'clock", "four of us", "four times"]
+    example: "There are four of us in the house."
+    example_vi: "Nhà mình có bốn người."
+  wonder|v:
+    gloss_vi: "tự hỏi, thắc mắc"
+    chunks: ["I wonder if…", "I was wondering…", "I wonder why"]
+    example: "I wonder if it will rain today."
+    example_vi: "Không biết hôm nay có mưa không nhỉ."
+  trouble|n:
+    gloss_vi: "rắc rối, phiền phức, khó khăn"
+    chunks: ["no trouble at all", "in trouble", "have trouble with"]
+    example: "I'm having trouble with my phone."
+    example_vi: "Điện thoại của mình đang có vấn đề."
+  need|n:
+    gloss_vi: "sự cần, nhu cầu"
+    note_vi: "Ở bài này 'need' là danh từ: 'There's no need to…' = 'Không cần phải…'."
+    chunks: ["no need to", "in need", "there's no need"]
+    example: "There's no need to say sorry."
+    example_vi: "Không cần phải xin lỗi đâu."
+  lucky|j:
+    gloss_vi: "may mắn"
+    chunks: ["you're so lucky", "lucky day", "get lucky"]
+    example: "You're lucky you didn't miss the bus."
+    example_vi: "Bạn may đấy, không bị lỡ xe buýt."
+  fix|v:
+    gloss_vi: "sửa, sửa chữa"
+    chunks: ["fix it", "fix the problem", "get it fixed"]
+    example: "My brother can fix almost anything."
+    example_vi: "Anh trai mình sửa được gần như mọi thứ."
+  animal|n:
+    gloss_vi: "động vật, con vật"
+    chunks: ["wild animal", "animal lover", "farm animals"]
+    example: "My sister loves animals, especially dogs."
+    example_vi: "Em gái mình rất thích động vật, nhất là chó."
+  alive|j:
+    gloss_vi: "còn sống"
+    chunks: ["still alive", "feel alive", "keep it alive"]
+    example: "Is this plant still alive?"
+    example_vi: "Cái cây này còn sống không nhỉ?"
+  cover|v:
+    gloss_vi: "che, phủ, đậy"
+    chunks: ["cover your mouth", "cover it with", "covered in snow"]
+    example: "Cover the food so it stays warm."
+    example_vi: "Đậy thức ăn lại để giữ ấm nhé."
+  bird|n:
+    gloss_vi: "con chim"
+    chunks: ["a little bird", "bird song", "early bird"]
+    example: "A bird is singing outside my window."
+    example_vi: "Có con chim đang hót ngoài cửa sổ phòng mình."
+  computer|n:
+    gloss_vi: "máy tính"
+    chunks: ["turn on the computer", "computer screen", "on the computer"]
+    example: "My computer is really slow today."
+    example_vi: "Hôm nay máy tính mình chạy chậm quá."
+  hurry|v:
+    gloss_vi: "vội, khẩn trương"
+    chunks: ["hurry up", "in a hurry", "no need to hurry"]
+    example: "Hurry up! The movie starts in five minutes."
+    example_vi: "Nhanh lên! Năm phút nữa phim chiếu rồi."
+  scene|n:
+    gloss_vi: "cảnh, cảnh tượng; (làm) ầm ĩ"
+    chunks: ["what a scene", "make a scene", "behind the scenes"]
+    example: "Please don't make a scene in the restaurant."
+    example_vi: "Làm ơn đừng làm ầm lên trong nhà hàng."
+  check|n:
+    gloss_vi: "sự kiểm tra; hoá đơn (nhà hàng)"
+    note_vi: "Ở nhà hàng Mỹ, gọi tính tiền: 'Can we get the check, please?'"
+    chunks: ["a quick check", "the check, please", "do a check"]
+    example: "Can we get the check, please?"
+    example_vi: "Cho chúng tôi tính tiền nhé?"
+dialogues:
+  - title_vi: "Máy tính hỏng đúng lúc sắp vào lớp"
+    title_en: "My computer won't turn on!"
+    situation_vi: "8 giờ sáng. Boy có lớp lúc 9 giờ nhưng máy tính không lên nguồn. Jake, bạn cùng nhà, đang uống cà phê."
+    lines:
+      - {speaker: Boy, en: "Jake, can you help me? My computer won't turn on.", vi: "Jake ơi, giúp mình với? Máy tính của mình không lên nguồn."}
+      - {speaker: Jake, en: "Uh-oh. Okay, let me take a look.", vi: "Ôi. Được rồi, để mình xem thử."}
+      - {speaker: Boy, en: "I have class at nine, so I really need to hurry.", vi: "Mình có lớp lúc 9 giờ nên phải nhanh lắm."}
+      - {speaker: Jake, en: "Don't worry. Let me do a quick check first.", vi: "Đừng lo. Để mình kiểm tra nhanh trước đã."}
+      - {speaker: Jake, en: "I think the battery is just dead. Put it on the charger for four minutes.", vi: "Mình nghĩ chỉ là hết pin thôi. Cắm sạc khoảng bốn phút đi."}
+      - {speaker: Boy, en: "Four minutes? I wonder if I'll be late.", vi: "Bốn phút á? Không biết mình có bị muộn không."}
+      - {speaker: Jake, en: "You'll be fine. Go get ready. I'll stay here and watch it.", vi: "Không sao đâu. Đi chuẩn bị đi. Mình ở đây trông máy cho."}
+      - {speaker: Boy, en: "Thank you so much! Sorry for the trouble.", vi: "Cảm ơn bạn nhiều! Xin lỗi đã làm phiền nhé."}
+      - {speaker: Jake, en: "No trouble at all. And if it doesn't work, I can fix it tonight.", vi: "Có gì đâu. Nếu vẫn không được thì tối nay mình sửa cho."}
+  - title_vi: "Vị khách bất ngờ trong bếp"
+    title_en: "A surprise visitor"
+    situation_vi: "Vừa sạc xong máy, Boy nghe tiếng động lạ trong bếp. Một con chim đã bay vào nhà qua cửa sổ."
+    lines:
+      - {speaker: Boy, en: "Jake! There's a bird in the kitchen!", vi: "Jake! Có con chim trong bếp!"}
+      - {speaker: Jake, en: "What? How did it get in here?", vi: "Hả? Sao nó vào được đây?"}
+      - {speaker: Boy, en: "Through the window, I think. Look, it's on top of the TV!", vi: "Chắc là qua cửa sổ. Nhìn kìa, nó đậu trên nóc TV!"}
+      - {speaker: Jake, en: "Okay, stay calm. Animals get scared when people yell.", vi: "Được rồi, bình tĩnh. Con vật sẽ sợ khi người ta la hét."}
+      - {speaker: Boy, en: "Is it alive? It's not moving at all.", vi: "Nó còn sống không? Nó chẳng động đậy gì cả."}
+      - {speaker: Jake, en: "It's alive. It's just scared. Can you get me a towel?", vi: "Còn sống. Chỉ đang sợ thôi. Bạn lấy giúp mình cái khăn được không?"}
+      - {speaker: Jake, en: "I'll cover it slowly and carry it outside.", vi: "Mình sẽ phủ khăn lên nhẹ nhàng rồi mang nó ra ngoài."}
+      - {speaker: Boy, en: "Shall I open the window for you?", vi: "Để mình mở cửa sổ cho bạn nhé?"}
+      - {speaker: Jake, en: "Yes, please. … Got it! Okay, little guy, go home.", vi: "Ừ, mở giúp mình. … Được rồi! Nào anh bạn nhỏ, về nhà đi."}
+      - {speaker: Boy, en: "Wow, that was so cool! The bird was lucky you were here.", vi: "Trời, ngầu thật đấy! Con chim may mà có bạn ở đây."}
+      - {speaker: Jake, en: "Ha! What a scene. The neighbors must think we're crazy.", vi: "Ha! Đúng là một cảnh tượng. Chắc hàng xóm nghĩ tụi mình điên mất."}
+      - {speaker: Boy, en: "Thank you again, Jake.", vi: "Cảm ơn bạn lần nữa nhé, Jake."}
+      - {speaker: Jake, en: "There's no need to thank me. Now go! You're going to be late!", vi: "Không cần cảm ơn đâu. Giờ thì đi đi! Muộn bây giờ!"}
+missions:
+  - prompt_vi: "Kể lại một lần máy tính hoặc điện thoại của bạn gặp sự cố. Ai đã giúp bạn?"
+    prompt_en: "Tell me about a time your computer or phone had a problem. Who helped you?"
+    targets: [computer|n, trouble|n, fix|v, help|v]
+    sample: "Last month I had trouble with my computer. It was really slow. My friend helped me, and he fixed it in ten minutes."
+  - prompt_vi: "Bạn đang trễ giờ. Nói 3 câu nhờ bạn cùng phòng giúp (lấy đồ, đặt đồ, trông đồ)."
+    prompt_en: "You're late. Ask your roommate for help with three things."
+    targets: [hurry|v, get|v, put|v, let|v, stay|v]
+    sample: "I'm in a hurry! Can you get my keys? Put my lunch in my bag, please. Let me know if my phone rings."
+  - prompt_vi: "Kể về một con vật làm bạn bất ngờ (ở nhà, ngoài đường, ở quê…). Chuyện gì đã xảy ra?"
+    prompt_en: "Tell a short story about an animal that surprised you."
+    targets: [animal|n, bird|n, alive|j, lucky|j, scene|n]
+    sample: "One day a bird flew into my classroom. Everyone was shouting. What a scene! The bird was lucky, it was still alive, and my teacher let it go."
+resources:
+  - title: "Nghe người Mỹ nói “let me check” trong video thật"
+    url: "https://youglish.com/pronounce/let%20me%20check/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 đoạn clip. Để ý 'let me' thường được nói nối thành /ˈlɛmi/. Nhại lại cả câu theo đúng nhịp của người nói."
+    targets: [let|v, check|n]
+  - title: "Video hội thoại: nhờ người khác giúp đỡ"
+    url: "https://www.youtube.com/results?search_query=asking+for+help+in+English+conversation+american"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Chọn 1 video dưới 5 phút. Ghi lại 3 câu nhờ giúp đỡ bạn nghe được, rồi dùng chúng để nhờ một người bạn thật."
+    targets: [help|v, let|v]
+  - title: "Bird — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Bird"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu tiên. Tìm các từ của bài (animal, alive, cover…) và nói lại 2 điều thú vị về loài chim bằng tiếng Anh."
+    targets: [bird|n, animal|n]

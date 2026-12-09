@@ -1,0 +1,11 @@
+# Only app/web is deployed. Anchor every pattern to the repo root (leading /),
+# so app/web/public/data (the lesson bundles) is never stripped.
+/data/
+/pipeline/
+/notebooks/
+/evaluation/
+/tests/
+/docs/
+/content/
+/.cache/
+*.parquet

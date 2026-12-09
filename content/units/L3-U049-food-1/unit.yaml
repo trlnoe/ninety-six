@@ -1,0 +1,73 @@
+id: L3-U049-food-1
+level: L3
+theme: food
+title_en: Food & Eating (1)
+title_vi: Ăn uống (1)
+words:
+- smell|n
+- punk|n
+- nasty|j
+- raisin|n
+- necklace|n
+- cheesecake|n
+- smack|v
+- thirsty|j
+- hybrid|n
+- heck|u
+- crystal|n
+- enormous|j
+- shelf|n
+- wax|n
+- water|v
+- bitter|j
+- stir|v
+- upset|v
+- snap|u
+- useful|j
+- wipe|n
+- caterer|n
+- platter|n
+authored: false
+chunks:
+- a good smell
+- about this smell
+- a good punk
+- about this punk
+- really nasty
+- feel nasty
+- a good raisin
+- about this raisin
+- a good necklace
+- about this necklace
+- a good cheesecake
+- about this cheesecake
+model_sentences:
+- The smell of bread filled the kitchen.
+- The old table was held together by punk.
+- There is a nasty smell in the kitchen.
+- She added raisins to the warm bread.
+- She wore a gold necklace to dinner.
+- We shared a slice of cheesecake after dinner.
+- The tea smack of lemon and mint.
+- I am very thirsty after running that long race.
+- This tomato is a hybrid with a sweet taste.
+- Fish were trapped in the heck.
+- Condensed matter physics compares the long-range order of a crystal with the structure
+  of an amorphous solid.
+- They bought an enormous table for the kitchen.
+- She placed the cup on the shelf.
+- The bees made wax in the wooden hive.
+- She tried to water the issue.
+- The coffee tastes too bitter for me.
+- Please stir the tea with a spoon.
+- Be careful not to upset the glass of water.
+- The dog gave a quick snap at the food.
+- This tool is useful in the kitchen.
+- She gave the table a quick wipe.
+- The caterer prepared food for the party.
+- She served rice on a wooden platter.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (1)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

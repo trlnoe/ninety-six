@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Please sit in the middle of the room.
+  target_ids:
+  - middle|n
+  answer: Please sit in the middle of the room.
+- type: shadowing
+  prompt: Please continue your narrative for the audience.
+  target_ids:
+  - continue|v
+  answer: Please continue your narrative for the audience.
+- type: shadowing
+  prompt: I like to sit alone in the park.
+  target_ids:
+  - alone|r
+  answer: I like to sit alone in the park.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'awkward' (Vụng về; Lúng túng, ngượng nghịu).
+  target_ids:
+  - awkward|j
+  accept:
+  - awkward
+  - awkward
+  - awkwarder
+  - awkwardest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'obvious' (Rõ ràng, rành mạch, hiển nhiên).
+  target_ids:
+  - obvious|j
+  accept:
+  - obvious
+  - obvious
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'copy' (Bản sao, bản chép lại; Sự sao lại,
+    sự chép lại, sự bắt chước, sự phỏng theo, sự mô phỏng).
+  target_ids:
+  - copy|n
+  accept:
+  - copy
+  - copy
+  - copies
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''remove''
+    (Dời đi, di chuyển, dọn, cất dọn; Bỏ ra, tháo ra).'
+  target_ids:
+  - remove|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'express' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'express'.
+  target_ids:
+  - express|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (8)'' (dùng các từ: middle, continue,
+    alone, awkward, obvious) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - middle|n
+  - continue|v
+  - alone|r
+  - awkward|j
+  - obvious|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (8)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - middle|n
+  - continue|v
+  - alone|r
+  time_limit_s: 60

@@ -1,0 +1,82 @@
+# ~30 fixed communication themes for Layer 2 clustering
+themes:
+  - id: greetings
+    title_en: Greetings & Socializing
+    title_vi: Chào hỏi & Giao tiếp
+    keywords: [hello, hi, bye, goodbye, thanks, thank, please, sorry, excuse, welcome, meet, name, nice, fine, okay, alright, hey, yeah, yes, no, sure]
+  - id: family
+    title_en: Family & Relationships
+    title_vi: Gia đình & Mối quan hệ
+    keywords: [family, mother, mom, father, dad, parent, brother, sister, son, daughter, child, kid, baby, husband, wife, friend, love, marry, wedding, uncle, aunt, cousin, home]
+  - id: food
+    title_en: Food & Eating
+    title_vi: Ăn uống
+    keywords: [eat, food, drink, water, coffee, tea, milk, bread, rice, meat, chicken, fish, fruit, vegetable, breakfast, lunch, dinner, hungry, thirsty, cook, kitchen, restaurant, table, plate, cup, taste, delicious, sweet, hot, cold]
+  - id: home
+    title_en: Home & Daily Living
+    title_vi: Nhà cửa & Sinh hoạt
+    keywords: [house, home, room, bed, bedroom, bathroom, door, window, floor, wall, chair, desk, light, clean, wash, sleep, wake, live, stay, key, lock, neighbor]
+  - id: time
+    title_en: Time & Schedule
+    title_vi: Thời gian & Lịch trình
+    keywords: [time, day, week, month, year, hour, minute, second, morning, afternoon, evening, night, today, tomorrow, yesterday, now, soon, late, early, always, never, sometimes, often, wait, schedule]
+  - id: work
+    title_en: Work & Career
+    title_vi: Công việc & Nghề nghiệp
+    keywords: [work, job, office, boss, company, team, meeting, project, business, career, manager, worker, email, phone, call, plan, finish, busy, hard, pay, salary]
+  - id: school
+    title_en: School & Learning
+    title_vi: Học tập & Trường lớp
+    keywords: [school, class, student, teacher, study, learn, read, write, book, pen, paper, test, exam, question, answer, know, understand, remember, forget, language, english, word, speak]
+  - id: travel
+    title_en: Travel & Transportation
+    title_vi: Đi lại & Du lịch
+    keywords: [go, come, walk, run, drive, car, bus, train, plane, fly, airport, ticket, hotel, trip, travel, street, road, map, turn, left, right, straight, stop, station, far, near]
+  - id: shopping
+    title_en: Shopping & Clothes
+    title_vi: Mua sắm & Trang phục
+    keywords: [buy, sell, shop, store, market, price, cheap, expensive, clothes, shirt, pants, shoes, dress, wear, size, color, red, blue, black, white, bag, gift, choose]
+  - id: money
+    title_en: Money & Finance
+    title_vi: Tiền bạc & Tài chính
+    keywords: [money, dollar, cash, card, bank, pay, cost, spend, save, rich, poor, free, bill, account, borrow, lend, owe, worth, budget]
+  - id: health
+    title_en: Health & Body
+    title_vi: Sức khoẻ & Cơ thể
+    keywords: [health, healthy, sick, ill, pain, hurt, doctor, hospital, medicine, head, hand, arm, leg, foot, eye, ear, mouth, heart, body, feel, tired, rest, sleep, exercise]
+  - id: feelings
+    title_en: Feelings & Emotions
+    title_vi: Cảm xúc & Tâm trạng
+    keywords: [feel, happy, sad, angry, mad, afraid, scared, worry, worried, excited, bored, surprised, proud, calm, cry, laugh, smile, hate, like, love, miss, hope, wish]
+  - id: weather
+    title_en: Weather & Nature
+    title_vi: Thời tiết & Thiên nhiên
+    keywords: [weather, sun, sunny, rain, snow, wind, cloud, hot, warm, cool, cold, sky, tree, flower, river, sea, ocean, mountain, animal, dog, cat, bird, world, earth]
+  - id: hobbies
+    title_en: Hobbies & Entertainment
+    title_vi: Sở thích & Giải trí
+    keywords: [play, game, music, song, sing, dance, movie, film, watch, tv, picture, photo, art, sport, ball, swim, fun, enjoy, party, hobby, read, story]
+  - id: opinions
+    title_en: Opinions & Decisions
+    title_vi: Quan điểm & Quyết định
+    keywords: [think, believe, know, guess, mean, agree, disagree, right, wrong, true, false, real, idea, reason, opinion, decision, decide, choose, matter, important, maybe, probably]
+  - id: communication
+    title_en: Talking & Information
+    title_vi: Trò chuyện & Thông tin
+    keywords: [say, tell, talk, speak, ask, answer, listen, hear, word, story, news, message, explain, promise, lie, truth, loud, quiet, voice, sound]
+  - id: actions
+    title_en: Everyday Actions
+    title_vi: Hành động thường ngày
+    keywords: [do, make, get, take, give, put, bring, carry, hold, open, close, start, begin, stop, end, try, use, help, need, want, find, lose, keep, leave, stay, move, sit, stand]
+  - id: people
+    title_en: People & Society
+    title_vi: Con người & Xã hội
+    keywords: [person, people, man, woman, boy, girl, guy, kid, age, young, old, life, live, die, city, town, country, law, police, government, rule, group, world]
+  - id: tech
+    title_en: Technology & Media
+    title_vi: Công nghệ & Truyền thông
+    keywords: [computer, phone, internet, screen, video, app, message, online, website, camera, picture, record, send, share, check, click, search, number]
+  - id: describing
+    title_en: Describing Things
+    title_vi: Mô tả sự vật & Tính chất
+    keywords: [big, small, large, little, long, short, tall, high, low, new, old, good, bad, great, best, worst, same, different, easy, hard, fast, slow, full, empty, strong, weak]

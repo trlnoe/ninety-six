@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: A thief took my bicycle from the yard.
+  target_ids:
+  - thief|n
+  answer: A thief took my bicycle from the yard.
+- type: shadowing
+  prompt: Do you know where I can find a good refrigerator around here?
+  target_ids:
+  - refrigerator|n
+  answer: Do you know where I can find a good refrigerator around here?
+- type: shadowing
+  prompt: She needed therapy after the long illness.
+  target_ids:
+  - therapy|n
+  answer: She needed therapy after the long illness.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rainbow' (Cầu vồng).
+  target_ids:
+  - rainbow|n
+  accept:
+  - rainbow
+  - rainbow
+  - rainbows
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'crotch' (Chạc (của cây); Đáy chậu).
+  target_ids:
+  - crotch|n
+  accept:
+  - crotch
+  - crotch
+  - crotches
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'goo' (Vật nhờn, cái dính nhớp nháp).
+  target_ids:
+  - goo|n
+  accept:
+  - goo
+  - goo
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''survivor''
+    (Người sống sót).'
+  target_ids:
+  - survivor|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'facility' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'facility'.
+  target_ids:
+  - facility|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (4)'' (dùng các từ: thief, refrigerator,
+    therapy, rainbow, crotch) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - thief|n
+  - refrigerator|n
+  - therapy|n
+  - rainbow|n
+  - crotch|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - thief|n
+  - refrigerator|n
+  - therapy|n
+  time_limit_s: 60

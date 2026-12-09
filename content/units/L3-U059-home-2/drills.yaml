@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: We talked about that fur for a long time at home.
+  target_ids:
+  - fur|n
+  answer: We talked about that fur for a long time at home.
+- type: shadowing
+  prompt: The fossil showed a perfectly preserved skull.
+  target_ids:
+  - skull|n
+  answer: The fossil showed a perfectly preserved skull.
+- type: shadowing
+  prompt: We talked about that superhero for a long time at home.
+  target_ids:
+  - superhero|n
+  answer: We talked about that superhero for a long time at home.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'semester' (Học kỳ sáu tháng).
+  target_ids:
+  - semester|n
+  accept:
+  - semester
+  - semester
+  - semesters
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nickel' (Mạ kền).
+  target_ids:
+  - nickel|n
+  accept:
+  - nickel
+  - nickel
+  - nickels
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'average' (Số trung bình, mức trung bình;
+    sự ước lượng trung bình; Loại trung bình, tiêu chuẩn bình thường).
+  target_ids:
+  - average|n
+  accept:
+  - average
+  - average
+  - averages
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''wuss''
+    (wuss (danh từ)).'
+  target_ids:
+  - wuss|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'passenger' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'passenger'.
+  target_ids:
+  - passenger|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (2)'' (dùng các từ: fur, skull, superhero,
+    semester, nickel) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - fur|n
+  - skull|n
+  - superhero|n
+  - semester|n
+  - nickel|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - fur|n
+  - skull|n
+  - superhero|n
+  time_limit_s: 60

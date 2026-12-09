@@ -1,0 +1,24 @@
+- title: Nghe người Mỹ nói “I'll be right back”
+  url: https://youglish.com/pronounce/i%27ll%20be%20right%20back/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Người Mỹ nối cả câu thành một hơi. Nhại lại 5 lần cho trôi.
+  targets:
+  - back|r
+- title: 'Video: Ordering at a coffee shop in English'
+  url: https://www.youtube.com/results?search_query=ordering+coffee+in+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Đứng ở vai nhân viên: ghi lại 3 câu nhân viên nói, rồi đóng
+    vai với bạn cùng học.'
+  targets:
+  - else|r
+  - here|r
+- title: Nghe người Mỹ nói “definitely”
+  url: https://youglish.com/pronounce/definitely/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Trọng âm ở âm đầu: /ˈdefɪnətli/. Trả lời 3 câu hỏi của bạn
+    bè bằng ''Definitely!''.'
+  targets:
+  - definitely|r

@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: I'd love to see you again.
+  target_ids:
+  - love|v
+  answer: I'd love to see you again.
+- type: shadowing
+  prompt: Thanks a lot for listening.
+  target_ids:
+  - lot|n
+  answer: Thanks a lot for listening.
+- type: shadowing
+  prompt: I'm happy to help.
+  target_ids:
+  - happy|j
+  answer: I'm happy to help.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hate' (ghét).
+  target_ids:
+  - hate|v
+  accept:
+  - hate
+  - hate
+  - hated
+  - hates
+  - hating
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'miss' (nhớ; lỡ (chuyến xe, cuộc gọi)).
+  target_ids:
+  - miss|v
+  accept:
+  - miss
+  - miss
+  - missed
+  - misses
+  - missing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'seem' (có vẻ).
+  target_ids:
+  - seem|v
+  accept:
+  - seem
+  - seem
+  - seemed
+  - seeming
+  - seems
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''wish''
+    (ước).'
+  target_ids:
+  - wish|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'afraid' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'afraid'.
+  target_ids:
+  - afraid|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Missing Home'' (dùng các từ: love, lot, happy, hate, miss)
+    trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - love|v
+  - lot|n
+  - happy|j
+  - hate|v
+  - miss|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Missing Home' và cố gắng dùng ít nhất 3 từ mới
+    trong bài.
+  target_ids:
+  - love|v
+  - lot|n
+  - happy|j
+  time_limit_s: 60

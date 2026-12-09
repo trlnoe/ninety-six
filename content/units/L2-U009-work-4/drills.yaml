@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Please vote for the best picture in the contest.
+  target_ids:
+  - vote|v
+  answer: Please vote for the best picture in the contest.
+- type: shadowing
+  prompt: He raised his right member to wave.
+  target_ids:
+  - member|n
+  answer: He raised his right member to wave.
+- type: shadowing
+  prompt: Let me introduce you to my new colleague.
+  target_ids:
+  - introduce|v
+  answer: Let me introduce you to my new colleague.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'perfectly' (Hoàn toàn, hoàn hảo).
+  target_ids:
+  - perfectly|r
+  accept:
+  - perfectly
+  - perfectly
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'barely' (Công khai, rõ ràng; Rỗng không,
+    trơ trụi; nghèo nàn).
+  target_ids:
+  - barely|r
+  accept:
+  - barely
+  - barely
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'split' (Ghẻ, bửa, tách; Chia ra từng phần).
+  target_ids:
+  - split|v
+  accept:
+  - split
+  - split
+  - splits
+  - splitting
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''sight''
+    (Sự nhìn, thị lực; Sự nhìn, sự trông; cách nhìn).'
+  target_ids:
+  - sight|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'recently' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'recently'.
+  target_ids:
+  - recently|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (4)'' (dùng các từ: vote, member, introduce,
+    perfectly, barely) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - vote|v
+  - member|n
+  - introduce|v
+  - perfectly|r
+  - barely|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (4)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - vote|v
+  - member|n
+  - introduce|v
+  time_limit_s: 60

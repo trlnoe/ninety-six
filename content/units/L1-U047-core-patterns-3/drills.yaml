@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: Please stay with us.
+  target_ids:
+  - us|fw
+  answer: Please stay with us.
+- type: shadowing
+  prompt: The kids are here. Let's meet them.
+  target_ids:
+  - them|fw
+  answer: The kids are here. Let's meet them.
+- type: shadowing
+  prompt: Do you want to see the paintings or the old toys?
+  target_ids:
+  - or|fw
+  answer: Do you want to see the paintings or the old toys?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'something' (điều gì đó, cái gì đó).
+  target_ids:
+  - something|fw
+  accept:
+  - something
+  - something
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'by' (bởi; bằng (phương tiện); cạnh; trước
+    (thời hạn)).
+  target_ids:
+  - by|fw
+  accept:
+  - by
+  - by
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'over' (trên; qua; hơn; kết thúc).
+  target_ids:
+  - over|fw
+  accept:
+  - over
+  - over
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''more''
+    (nhiều hơn, thêm).'
+  target_ids:
+  - more|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'off' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'off'.
+  target_ids:
+  - off|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Leading a School Group'' (dùng các từ: us, them, or, something,
+    by) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - us|fw
+  - them|fw
+  - or|fw
+  - something|fw
+  - by|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Leading a School Group' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - us|fw
+  - them|fw
+  - or|fw
+  time_limit_s: 60

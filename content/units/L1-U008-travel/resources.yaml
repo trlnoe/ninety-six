@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “turn left”, “on the right side”
+  url: https://youglish.com/pronounce/turn%20left/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Âm /t/ ở cuối 'left' thường rất nhẹ. Tự chỉ đường từ phòng
+    bạn ra cửa chính bằng tiếng Anh.
+  targets:
+  - turn|v
+- title: 'Video: Asking for directions in English'
+  url: https://www.youtube.com/results?search_query=asking+for+directions+in+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Dừng sau mỗi lời chỉ đường và vẽ lại đường đi ra giấy. Sau
+    đó tự đóng vai người hỏi đường.
+  targets:
+  - walk|v
+  - turn|v
+  - street|n
+- title: New York City — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/New_York_City
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc đoạn đầu. Chọn 2 thông tin và nói: ''I want to go to New York because…'''
+  targets:
+  - go|v
+  - trip|n

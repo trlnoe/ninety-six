@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “favorite”
+  url: https://youglish.com/pronounce/favorite/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Người Mỹ đọc 'favorite' chỉ 2 âm tiết /ˈfeɪvrɪt/. Nhại lại
+    cụm 'my favorite teacher'.
+  targets:
+  - favorite|j
+  - teacher|n
+- title: 'Video: Phrases for when you don''t understand'
+  url: https://www.youtube.com/results?search_query=english+phrases+when+you+don%27t+understand
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Chọn 3 câu bạn thích nhất, viết ra và luyện nói to cho thuộc.
+  targets:
+  - understand|v
+  - speak|v
+- title: School — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/School
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. So sánh trường ở Mỹ và Việt Nam bằng 3 câu nói (dùng student,
+    teacher, class).
+  targets:
+  - student|n
+  - teacher|n
+  - class|n

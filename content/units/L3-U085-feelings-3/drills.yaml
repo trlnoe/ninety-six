@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: He looked pleased with the final result.
+  target_ids:
+  - pleased|j
+  answer: He looked pleased with the final result.
+- type: shadowing
+  prompt: Lying can feel like a small sin.
+  target_ids:
+  - sin|n
+  answer: Lying can feel like a small sin.
+- type: shadowing
+  prompt: He studied political economy at the local university.
+  target_ids:
+  - political|j
+  answer: He studied political economy at the local university.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'purple' (Đỏ tía; Hoa mỹ, văn hoa (văn...)).
+  target_ids:
+  - purple|j
+  accept:
+  - purple
+  - purple
+  - purpler
+  - purplest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Easter' (Lễ Phục sinh).
+  target_ids:
+  - Easter|K
+  accept:
+  - Easter
+  - Easter
+  - Easters
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'suspicious' (Đáng ngờ, khả nghi; ám muội,
+    mập mờ (thái độ... ); Đa nghi, hay nghi ngờ, hay ngờ vực).
+  target_ids:
+  - suspicious|j
+  accept:
+  - suspicious
+  - suspicious
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''similar''
+    (Giống nhau, như nhau, tương tự; Đồng dạng).'
+  target_ids:
+  - similar|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'greet' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'greet'.
+  target_ids:
+  - greet|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (3)'' (dùng các từ: pleased, sin, political,
+    purple, Easter) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pleased|j
+  - sin|n
+  - political|j
+  - purple|j
+  - Easter|K
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (3)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - pleased|j
+  - sin|n
+  - political|j
+  time_limit_s: 60

@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: You must keep up your courage now.
+  target_ids:
+  - courage|n
+  answer: You must keep up your courage now.
+- type: shadowing
+  prompt: We need a folding ladder to reach the roof.
+  target_ids:
+  - ladder|n
+  answer: We need a folding ladder to reach the roof.
+- type: shadowing
+  prompt: Please sign the document before you leave.
+  target_ids:
+  - document|n
+  answer: Please sign the document before you leave.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'organize' (Tổ chức, cấu tạo, thiết lập; Lập
+    thành nghiệp đoàn, đưa vào nghiệp đoàn).
+  target_ids:
+  - organize|v
+  accept:
+  - organize
+  - organize
+  - organized
+  - organizes
+  - organizing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'frighten' (Làm hoảng sợ, làm sợ).
+  target_ids:
+  - frighten|v
+  accept:
+  - frighten
+  - frighten
+  - frightened
+  - frightening
+  - frightens
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'protection' (Sự bảo vệ, sự bảo hộ, sự che
+    chở; sự bảo trợ; Người bảo vệ, người che chở; vật bảo vệ, vật che chở).
+  target_ids:
+  - protection|n
+  accept:
+  - protection
+  - protection
+  - protections
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''eliminate''
+    (Loại ra, loại trừ; Bài tiết).'
+  target_ids:
+  - eliminate|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'acknowledge' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'acknowledge'.
+  target_ids:
+  - acknowledge|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (6)'' (dùng các từ: courage, ladder, document,
+    organize, frighten) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - courage|n
+  - ladder|n
+  - document|n
+  - organize|v
+  - frighten|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - courage|n
+  - ladder|n
+  - document|n
+  time_limit_s: 60

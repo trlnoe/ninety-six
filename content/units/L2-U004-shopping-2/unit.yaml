@@ -1,0 +1,64 @@
+id: L2-U004-shopping-2
+level: L2
+theme: shopping
+title_en: Shopping & Clothes (2)
+title_vi: Mua sắm & Trang phục (2)
+words:
+- button|n
+- shop|v
+- color|n
+- classic|j
+- sugar|n
+- press|v
+- wrap|v
+- expensive|j
+- duck|n
+- elephant|n
+- t-shirt|n
+- paint|n
+- tear|n
+- crappy|j
+- jeans|n
+- decent|j
+- helmet|n
+- hippie|n
+- hose|n
+authored: false
+chunks:
+- a good button
+- about this button
+- a good color
+- about this color
+- really classic
+- feel classic
+- a good sugar
+- about this sugar
+- really expensive
+- feel expensive
+- a good duck
+- about this duck
+model_sentences:
+- A button fell off my shirt.
+- We shop for fresh fruit on Saturdays.
+- The spectrometer identifies each colour by the angle at which it appears.
+- This movie is considered a classic of modern cinema.
+- I need to buy some white sugar today.
+- You need to press the grapes to make juice.
+- Please wrap the gift in paper.
+- This watch is too expensive for me.
+- A duck crossed the path near the pond.
+- The elephant moved quietly through the trees.
+- He packed a clean t-shirt for the trip.
+- I need to buy some blue paint for the wall.
+- A single tear fell down her cheek.
+- The movie was cheap and crappy.
+- I bought a new pair of blue jeans today.
+- Please wear a decent shirt to dinner.
+- Always wear a helmet when you ride.
+- The hippie wore bright clothes and long hair.
+- She wore long hose with her dress.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mua sắm & Trang phục (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,62 @@
+id: L2-U009-work-4
+level: L2
+theme: work
+title_en: Work & Career (4)
+title_vi: Công việc & Nghề nghiệp (4)
+words:
+- vote|v
+- member|n
+- introduce|v
+- perfectly|r
+- barely|r
+- split|v
+- sight|n
+- recently|r
+- energy|n
+- faith|n
+- worker|n
+- reality|n
+- aside|r
+- demand|v
+- affect|v
+- booth|n
+- creative|j
+- capital|n
+authored: false
+chunks:
+- a good member
+- about this member
+- work perfectly
+- speak perfectly
+- work barely
+- speak barely
+- a good sight
+- about this sight
+- work recently
+- speak recently
+- a good energy
+- about this energy
+model_sentences:
+- Please vote for the best picture in the contest.
+- He raised his right member to wave.
+- Let me introduce you to my new colleague.
+- The team finished perfectly and left.
+- The answer was bareli visible in the dark.
+- Please split the log into two pieces.
+- The eagle has very sharp long sight for hunting.
+- I have seen him at the park recently.
+- She has the energy to finish her work early.
+- She has great faith in her new business.
+- Each worker wore a bright safety vest.
+- Hard work can turn your dreams into reality.
+- Please step aside so others can pass through.
+- We demand clear answers from the manager.
+- Frequent changes in weather affect my health quite often.
+- We bought some snacks at the refreshment booth.
+- We need more creative ideas for this project.
+- The capital is busy during the morning.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Công việc & Nghề nghiệp (4)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

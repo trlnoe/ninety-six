@@ -1,0 +1,24 @@
+- title: Nghe người Mỹ nói “Ms.” (Mr / Mrs / Ms)
+  url: https://www.youtube.com/results?search_query=mr+mrs+ms+miss+difference+pronunciation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Phân biệt cách đọc Mrs /ˈmɪsɪz/, Ms /mɪz/, Miss /mɪs/. Gọi
+    tên 3 thầy cô của bạn đúng cách.
+  targets:
+  - Mrs|n
+  - Ms|n
+- title: Nghe người Mỹ nói “pay attention”
+  url: https://youglish.com/pronounce/pay%20attention/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Trọng âm ở ''TEN'': /əˈtenʃən/. Nhại lại cả cụm.'
+  targets:
+  - attention|n
+- title: Soul food — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Soul_food
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc đoạn đầu: ''soul food'' của người Mỹ gốc Phi là gì? So sánh với món
+    ăn quê nhà của bạn trong 3 câu.'
+  targets:
+  - soul|n

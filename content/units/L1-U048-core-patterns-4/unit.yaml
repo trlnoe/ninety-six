@@ -1,0 +1,424 @@
+id: L1-U048-core-patterns-4
+level: L1
+theme: core-patterns
+title_en: The Planning Meeting
+title_vi: Cuộc họp lên kế hoạch
+words:
+- every|fw
+- everything|fw
+- everyone|fw
+- another|fw
+- someone|fw
+- which|fw
+- through|fw
+- everybody|fw
+- enough|fw
+- most|fw
+- yourself|fw
+- somebody|fw
+- without|fw
+- many|fw
+- such|fw
+- since|fw
+- myself|fw
+- anyone|fw
+- each|fw
+- both|fw
+theme_title_en: Core Sentence Patterns (4)
+theme_title_vi: Mẫu câu nền tảng (4)
+intro_vi: 'Tập 48: Bảo tàng sắp tổ chức ''Ngày hội gia đình''. Bà Rivera họp nhóm
+  và giao việc cho từng người. Boy đưa ra một ý tưởng táo bạo. Bài này luyện các từ
+  chỉ ''mọi người, ai đó, mỗi, cả hai, đủ, hầu hết…'''
+authored: true
+chunks:
+- every day
+- every time
+- every single…
+- everything is fine
+- thanks for everything
+- everything else
+- everyone knows
+- hi, everyone
+- everyone else
+- another one
+- another day
+- one another
+- someone else
+- someone special
+- talk to someone
+- which one?
+- which way?
+- … which is great
+- go through
+- through the door
+- Monday through Friday
+- everybody knows
+- hey, everybody
+- everybody else
+- enough time
+- good enough
+- that's enough
+- most people
+- the most…
+- most of the time
+- help yourself
+- enjoy yourself
+- be yourself
+- by yourself
+- somebody else
+- somebody told me
+- without you
+- without a doubt
+- go without
+- how many?
+- too many
+- many people
+- many times
+- such a…
+- such as
+- no such thing
+- since then
+- ever since
+- since Monday
+- by myself
+- I did it myself
+- talk to myself
+- anyone else?
+- does anyone…?
+- not anyone
+- each other
+- each one
+- each of us
+- both of us
+- both… and…
+- both sides
+model_sentences:
+- We meet every Monday at nine.
+- Is everything ready for tomorrow?
+- Good morning, everyone. Let's start.
+- Can I have another cup of coffee?
+- We need someone to talk to the families.
+- Which room is better for kids?
+- Let's go through the plan one more time.
+- Everybody loves free food.
+- Do we have enough chairs?
+- Most families come in the morning.
+- Help yourself to some cookies.
+- Somebody left a coffee on my desk.
+- I can't start my day without coffee.
+- How many people are coming?
+- That's such a good idea!
+- I've worked here since March.
+- I made the signs myself.
+- Does anyone have a question?
+- Each of you will have one room.
+- You can both help me with the music.
+model_sentences_vi:
+- Thứ Hai nào tụi mình cũng họp lúc chín giờ.
+- Mọi thứ cho ngày mai sẵn sàng chưa?
+- Chào buổi sáng mọi người. Bắt đầu thôi.
+- Cho mình thêm một cốc cà phê nữa được không?
+- Chúng ta cần ai đó nói chuyện với các gia đình.
+- Phòng nào hợp với trẻ con hơn?
+- Mình xem lại kế hoạch thêm một lần nữa.
+- Ai cũng thích đồ ăn miễn phí.
+- Mình có đủ ghế không?
+- Hầu hết các gia đình đến vào buổi sáng.
+- Cứ tự nhiên lấy bánh quy nhé.
+- Ai đó để một cốc cà phê trên bàn mình.
+- Thiếu cà phê là mình không bắt đầu ngày mới được.
+- Có bao nhiêu người đến?
+- Ý tưởng hay đến thế!
+- Mình làm ở đây từ tháng Ba.
+- Mình tự làm biển hiệu đấy.
+- Có ai có câu hỏi không?
+- Mỗi người sẽ phụ trách một phòng.
+- Cả hai bạn có thể giúp mình phần âm nhạc.
+conversations:
+- title: Họp nhóm
+  title_en: Monday meeting
+  situation_vi: Thứ Hai, phòng họp nhỏ. Bà Rivera đặt hộp bánh quy lên bàn.
+  lines:
+  - speaker: Ms. Rivera
+    text: Good morning, everyone. Help yourself to some cookies.
+    vi: Chào buổi sáng mọi người. Cứ tự nhiên lấy bánh quy nhé.
+  - speaker: Kevin
+    text: Cookies on a Monday? Something big is coming.
+    vi: Bánh quy vào thứ Hai à? Sắp có chuyện lớn rồi.
+  - speaker: Ms. Rivera
+    text: Ha! Yes. Family Day is in two weeks. We need everything ready by Friday.
+    vi: Ha! Đúng vậy. Hai tuần nữa là Ngày hội gia đình. Mọi thứ phải sẵn sàng trước
+      thứ Sáu.
+  - speaker: Priya
+    text: How many families are coming?
+    vi: Có bao nhiêu gia đình đến ạ?
+  - speaker: Ms. Rivera
+    text: Last year, about five hundred. Most came in the morning.
+    vi: Năm ngoái khoảng năm trăm. Hầu hết đến vào buổi sáng.
+  - speaker: Kevin
+    text: Five hundred? Do we have enough people? Enough chairs?
+    vi: Năm trăm? Mình có đủ người không? Đủ ghế không?
+  - speaker: Ms. Rivera
+    text: That's why we're here. Each of you will have one room.
+    vi: Đó là lý do chúng ta họp. Mỗi người sẽ phụ trách một phòng.
+  - speaker: Ms. Rivera
+    text: Kevin and Priya, you can both do the music room. Boy, which room do you
+      want?
+    vi: Kevin và Priya, cả hai lo phòng âm nhạc. Boy, em muốn phòng nào?
+  - speaker: Boy
+    text: Can I ask something? Since many families here are from Asia, maybe we could
+      do a lantern room?
+    vi: Cho em hỏi một chuyện được không ạ? Vì nhiều gia đình ở đây đến từ châu Á,
+      mình làm phòng đèn lồng được không ạ?
+  - speaker: Ms. Rivera
+    text: A lantern room… Kids make their own lanterns? That's such a good idea!
+    vi: Phòng đèn lồng… Trẻ con tự làm đèn lồng à? Ý tưởng hay quá!
+  - speaker: Priya
+    text: Everybody loves that kind of thing. I love it.
+    vi: Ai cũng thích kiểu đó. Mình thích lắm.
+  - speaker: Ms. Rivera
+    text: Does anyone have another idea? No? Then let's go through the plan one more
+      time.
+    vi: Có ai có ý khác không? Không à? Vậy mình xem lại kế hoạch thêm một lần.
+- title: Sau cuộc họp
+  title_en: After the meeting
+  situation_vi: Boy ngồi lại bàn làm việc. Kevin đi ngang qua.
+  lines:
+  - speaker: Kevin
+    text: Lanterns! That was smart. Did you plan that?
+    vi: Đèn lồng! Ý đó hay đấy. Bạn tính trước à?
+  - speaker: Boy
+    text: Not really. It just came to me. We make them every year for the Moon Festival.
+    vi: Không hẳn. Tự nhiên nghĩ ra thôi. Năm nào tụi mình cũng làm đèn lồng cho Tết
+      Trung thu.
+  - speaker: Kevin
+    text: Can you teach me? I want to make one myself.
+    vi: Bạn dạy mình được không? Mình muốn tự làm một cái.
+  - speaker: Boy
+    text: Sure. But I can't do the whole room without help. It's a lot of work.
+    vi: Được chứ. Nhưng mình không làm cả phòng một mình được. Nhiều việc lắm.
+  - speaker: Kevin
+    text: Ask somebody from the art school. Someone there always wants to help.
+    vi: Hỏi ai đó bên trường mỹ thuật đi. Ở đó lúc nào cũng có người muốn giúp.
+  - speaker: Boy
+    text: Good idea. Somebody left a coffee on my desk, by the way. Was it you?
+    vi: Ý hay. À mà có ai để cốc cà phê trên bàn mình. Bạn à?
+  - speaker: Kevin
+    text: Maybe. You can't start a big project without coffee.
+    vi: Có thể. Không thể bắt đầu dự án lớn mà thiếu cà phê được.
+  - speaker: Boy
+    text: Thanks. I've been here since March, and this is the best day so far.
+    vi: Cảm ơn bạn. Mình làm ở đây từ tháng Ba, và đây là ngày tuyệt nhất từ trước
+      đến giờ.
+missions:
+- prompt_vi: Bạn là trưởng nhóm. Giao việc cho từng người cho một sự kiện. Dùng each,
+    both, everyone, someone, enough.
+  prompt_en: You're the team leader. Give everyone a job for an event.
+  targets:
+  - each|fw
+  - both|fw
+  - everyone|fw
+  - someone|fw
+  - enough|fw
+  - many|fw
+  sample: Okay, everyone. Each of you has one job. Lan and Minh, you can both do the
+    food. We need someone to buy drinks. How many people are coming? Fifty? Do we
+    have enough chairs?
+- prompt_vi: Đề xuất một ý tưởng trong cuộc họp. Bắt đầu bằng 'Can I ask something?'
+    và giải thích lý do bằng since.
+  prompt_en: Suggest an idea in a meeting.
+  targets:
+  - since|fw
+  - such|fw
+  - another|fw
+  - which|fw
+  - most|fw
+  - anyone|fw
+  sample: Can I ask something? Since most of our students love music, which is great,
+    maybe we could have a concert? Does anyone have another idea? I think it's such
+    a fun plan.
+- prompt_vi: Kể về một việc bạn tự làm lấy (nấu ăn, sửa đồ, làm quà…). Dùng myself,
+    yourself, without, every, everything, through.
+  prompt_en: Tell me about something you made yourself.
+  targets:
+  - myself|fw
+  - yourself|fw
+  - without|fw
+  - every|fw
+  - everything|fw
+  - through|fw
+  - everybody|fw
+  - somebody|fw
+  sample: Last year I made a birthday cake myself, without any help. I went through
+    every step on a video. Everything was perfect! Everybody said, 'You did it yourself?'
+    Somebody even asked me to make one for them.
+extra_vocab:
+  museum: bảo tàng
+  lantern: đèn lồng
+  lanterns: những chiếc đèn lồng
+  festival: lễ hội
+word_notes:
+  every|fw:
+    gloss_vi: mỗi, mọi
+    chunks:
+    - every day
+    - every time
+    - every single…
+    example: We meet every Monday at nine.
+    example_vi: Thứ Hai nào tụi mình cũng họp lúc chín giờ.
+  everything|fw:
+    gloss_vi: mọi thứ
+    chunks:
+    - everything is fine
+    - thanks for everything
+    - everything else
+    example: Is everything ready for tomorrow?
+    example_vi: Mọi thứ cho ngày mai sẵn sàng chưa?
+  everyone|fw:
+    gloss_vi: mọi người
+    chunks:
+    - everyone knows
+    - hi, everyone
+    - everyone else
+    example: Good morning, everyone. Let's start.
+    example_vi: Chào buổi sáng mọi người. Bắt đầu thôi.
+  another|fw:
+    gloss_vi: một cái khác, thêm một
+    chunks:
+    - another one
+    - another day
+    - one another
+    example: Can I have another cup of coffee?
+    example_vi: Cho mình thêm một cốc cà phê nữa được không?
+  someone|fw:
+    gloss_vi: ai đó
+    chunks:
+    - someone else
+    - someone special
+    - talk to someone
+    example: We need someone to talk to the families.
+    example_vi: Chúng ta cần ai đó nói chuyện với các gia đình.
+  which|fw:
+    gloss_vi: cái nào; (đại từ quan hệ) mà, cái mà
+    chunks:
+    - which one?
+    - which way?
+    - … which is great
+    example: Which room is better for kids?
+    example_vi: Phòng nào hợp với trẻ con hơn?
+  through|fw:
+    gloss_vi: qua, xuyên qua; từ đầu đến cuối
+    chunks:
+    - go through
+    - through the door
+    - Monday through Friday
+    example: Let's go through the plan one more time.
+    example_vi: Mình xem lại kế hoạch thêm một lần nữa.
+  everybody|fw:
+    gloss_vi: mọi người (= everyone, thân mật hơn)
+    chunks:
+    - everybody knows
+    - hey, everybody
+    - everybody else
+    example: Everybody loves free food.
+    example_vi: Ai cũng thích đồ ăn miễn phí.
+  enough|fw:
+    gloss_vi: đủ
+    chunks:
+    - enough time
+    - good enough
+    - that's enough
+    example: Do we have enough chairs?
+    example_vi: Mình có đủ ghế không?
+  most|fw:
+    gloss_vi: hầu hết; nhất
+    chunks:
+    - most people
+    - the most…
+    - most of the time
+    example: Most families come in the morning.
+    example_vi: Hầu hết các gia đình đến vào buổi sáng.
+  yourself|fw:
+    gloss_vi: chính bạn
+    chunks:
+    - help yourself
+    - enjoy yourself
+    - be yourself
+    - by yourself
+    example: Help yourself to some cookies.
+    example_vi: Cứ tự nhiên lấy bánh quy nhé.
+  somebody|fw:
+    gloss_vi: ai đó (= someone)
+    chunks:
+    - somebody else
+    - somebody told me
+    example: Somebody left a coffee on my desk.
+    example_vi: Ai đó để một cốc cà phê trên bàn mình.
+  without|fw:
+    gloss_vi: không có
+    chunks:
+    - without you
+    - without a doubt
+    - go without
+    example: I can't start my day without coffee.
+    example_vi: Thiếu cà phê là mình không bắt đầu ngày mới được.
+  many|fw:
+    gloss_vi: nhiều (đếm được)
+    chunks:
+    - how many?
+    - too many
+    - many people
+    - many times
+    example: How many people are coming?
+    example_vi: Có bao nhiêu người đến?
+  such|fw:
+    gloss_vi: như thế, đến thế
+    chunks:
+    - such a…
+    - such as
+    - no such thing
+    example: That's such a good idea!
+    example_vi: Ý tưởng hay đến thế!
+  since|fw:
+    gloss_vi: từ khi; vì
+    chunks:
+    - since then
+    - ever since
+    - since Monday
+    example: I've worked here since March.
+    example_vi: Mình làm ở đây từ tháng Ba.
+  myself|fw:
+    gloss_vi: chính tôi
+    chunks:
+    - by myself
+    - I did it myself
+    - talk to myself
+    example: I made the signs myself.
+    example_vi: Mình tự làm biển hiệu đấy.
+  anyone|fw:
+    gloss_vi: bất kỳ ai; (câu hỏi) ai không
+    chunks:
+    - anyone else?
+    - does anyone…?
+    - not anyone
+    example: Does anyone have a question?
+    example_vi: Có ai có câu hỏi không?
+  each|fw:
+    gloss_vi: mỗi
+    chunks:
+    - each other
+    - each one
+    - each of us
+    example: Each of you will have one room.
+    example_vi: Mỗi người sẽ phụ trách một phòng.
+  both|fw:
+    gloss_vi: cả hai
+    chunks:
+    - both of us
+    - both… and…
+    - both sides
+    example: You can both help me with the music.
+    example_vi: Cả hai bạn có thể giúp mình phần âm nhạc.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Cuộc họp lên kế hoạch'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

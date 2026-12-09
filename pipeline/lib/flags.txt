@@ -1,0 +1,42 @@
+# Curated flags for adult/young-learner filtering: <lemma>\t<flag>
+# Allowed flags: sensitive, slang, offensive
+alcohol	sensitive
+beer	sensitive
+wine	sensitive
+drunk	sensitive
+cigarette	sensitive
+smoke	sensitive
+drug	sensitive
+drugs	sensitive
+cocaine	sensitive
+heroin	sensitive
+marijuana	sensitive
+weed	sensitive
+gun	sensitive
+shoot	sensitive
+kill	sensitive
+murder	sensitive
+blood	sensitive
+dead	sensitive
+death	sensitive
+die	sensitive
+sex	sensitive
+sexy	sensitive
+naked	sensitive
+kiss	sensitive
+damn	slang
+hell	slang
+crap	slang
+suck	slang
+cool	slang
+dude	slang
+guy	slang
+stuff	slang
+shit	offensive
+fuck	offensive
+bitch	offensive
+ass	offensive
+bastard	offensive
+idiot	offensive
+stupid	offensive
+shut up	slang

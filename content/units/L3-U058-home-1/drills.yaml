@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: She wore a small earring made of silver.
+  target_ids:
+  - earring|n
+  answer: She wore a small earring made of silver.
+- type: shadowing
+  prompt: A tall wooden fence surrounds the garden.
+  target_ids:
+  - fence|n
+  answer: A tall wooden fence surrounds the garden.
+- type: shadowing
+  prompt: The rebels took the mayor as a hostage.
+  target_ids:
+  - hostage|n
+  answer: The rebels took the mayor as a hostage.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'syndrome' (Hội chứng).
+  target_ids:
+  - syndrome|n
+  accept:
+  - syndrome
+  - syndrome
+  - syndromes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'blowjob' (Sự kích thích dương vật bằng cách
+    mút, liếm).
+  target_ids:
+  - blowjob|n
+  accept:
+  - blowjob
+  - blowjob
+  - blowjobs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cheerleader' (Hoạt náo viên).
+  target_ids:
+  - cheerleader|n
+  accept:
+  - cheerleader
+  - cheerleader
+  - cheerleaders
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''wrestler''
+    (Đô vật, tay vật).'
+  target_ids:
+  - wrestler|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ingredient' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'ingredient'.
+  target_ids:
+  - ingredient|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (1)'' (dùng các từ: earring, fence,
+    hostage, syndrome, blowjob) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - earring|n
+  - fence|n
+  - hostage|n
+  - syndrome|n
+  - blowjob|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - earring|n
+  - fence|n
+  - hostage|n
+  time_limit_s: 60

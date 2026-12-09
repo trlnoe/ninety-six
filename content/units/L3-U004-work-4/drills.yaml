@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: She kept a secret about her new job.
+  target_ids:
+  - secret|j
+  answer: She kept a secret about her new job.
+- type: shadowing
+  prompt: Please arrange the books in alphabetical order.
+  target_ids:
+  - arrange|v
+  answer: Please arrange the books in alphabetical order.
+- type: shadowing
+  prompt: The workers march for better pay.
+  target_ids:
+  - march|v
+  answer: The workers march for better pay.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lawsuit' (Việc kiện cáo, việc tố tụng; Vụ
+    kiện).
+  target_ids:
+  - lawsuit|n
+  accept:
+  - lawsuit
+  - lawsuit
+  - lawsuits
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'confident' (Tin chắc, chắc chắn; Tự tin).
+  target_ids:
+  - confident|j
+  accept:
+  - confident
+  - confident
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'shape' (Nặn, đẽo, gọt, tạo thành hình; Uốn
+    nắn).
+  target_ids:
+  - shape|v
+  accept:
+  - shape
+  - shape
+  - shaped
+  - shapes
+  - shaping
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''highway''
+    (Đường cái, quốc lộ; Con đường chính (bộ hoặc thuỷ)).'
+  target_ids:
+  - highway|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sheriff' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sheriff'.
+  target_ids:
+  - sheriff|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (4)'' (dùng các từ: secret, arrange, march,
+    lawsuit, confident) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - secret|j
+  - arrange|v
+  - march|v
+  - lawsuit|n
+  - confident|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (4)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - secret|j
+  - arrange|v
+  - march|v
+  time_limit_s: 60

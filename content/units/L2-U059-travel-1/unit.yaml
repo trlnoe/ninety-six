@@ -1,0 +1,72 @@
+id: L2-U059-travel-1
+level: L2
+theme: travel
+title_en: Travel & Transportation (1)
+title_vi: Đi lại & Du lịch (1)
+words:
+- plane|n
+- straight|j
+- cab|n
+- mess|v
+- turn|n
+- regular|j
+- wood|n
+- sweater|n
+- straight|r
+- airport|n
+- travel|v
+- insurance|n
+- midnight|n
+- train|v
+- far|j
+- garage|n
+- walk|n
+- map|n
+- brush|v
+- main|j
+- inspector|n
+- wave|v
+- left|n
+authored: false
+chunks:
+- a good plane
+- about this plane
+- really straight
+- feel straight
+- a good cab
+- about this cab
+- a good turn
+- about this turn
+- really regular
+- feel regular
+- a good wood
+- about this wood
+model_sentences:
+- A large plane tree stands in our backyard.
+- Please draw a perfectly straight line on paper.
+- The cab stopped outside the station.
+- Do not mess up the plan for our trip.
+- It was a slow turn of the wheel.
+- She takes a regular bus to work every morning.
+- This table is made of high quality wood.
+- He was a sweater after the long run.
+- The train will go straight toward the city.
+- We met near the airport entrance at dawn.
+- They will travel by sea to reach Japan.
+- We bought insurance for the car.
+- Midnight arrived before the train did.
+- They train their dogs to perform clever tricks.
+- The hills looked far from the city.
+- The car is in the garage.
+- We went for a long walk in the park.
+- She checked the map before the trip.
+- Please brush your hair before you go out.
+- This is the main street of our small town.
+- The inspector checked the bridge carefully.
+- Her hair wave with the wind on the hill.
+- The left appeared in the report.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (1)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

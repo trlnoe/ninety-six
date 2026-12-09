@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: The kids made the lanterns themselves.
+  target_ids:
+  - themselves|fw
+  answer: The kids made the lanterns themselves.
+- type: shadowing
+  prompt: She made the slides herself.
+  target_ids:
+  - herself|fw
+  answer: She made the slides herself.
+- type: shadowing
+  prompt: Once upon a time, there was a small museum.
+  target_ids:
+  - upon|fw
+  answer: Once upon a time, there was a small museum.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whoever' (bất cứ ai, người nào).
+  target_ids:
+  - whoever|fw
+  accept:
+  - whoever
+  - whoever
+  - whomever
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'past' (qua, ngang qua; (giờ) quá).
+  target_ids:
+  - past|fw
+  accept:
+  - past
+  - past
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'near' (gần).
+  target_ids:
+  - near|fw
+  accept:
+  - near
+  - near
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''according''
+    ((according to) theo (như)).'
+  target_ids:
+  - according|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'whether' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'whether'.
+  target_ids:
+  - whether|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Boy''s First Presentation'' (dùng các từ: themselves, herself,
+    upon, whoever, past) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - themselves|fw
+  - herself|fw
+  - upon|fw
+  - whoever|fw
+  - past|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Boy's First Presentation' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - themselves|fw
+  - herself|fw
+  - upon|fw
+  time_limit_s: 60

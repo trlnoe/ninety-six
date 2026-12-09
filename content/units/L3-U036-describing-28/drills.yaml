@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The ruler has graduation marks every centimeter.
+  target_ids:
+  - graduation|n
+  answer: The ruler has graduation marks every centimeter.
+- type: shadowing
+  prompt: Please throw the filth into the bin.
+  target_ids:
+  - filth|n
+  answer: Please throw the filth into the bin.
+- type: shadowing
+  prompt: The newspaper print is very clear and easy to read.
+  target_ids:
+  - print|n
+  answer: The newspaper print is very clear and easy to read.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'onion' (Củ hành; Cây hành).
+  target_ids:
+  - onion|n
+  accept:
+  - onion
+  - onion
+  - onions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'essence' (Tính chất (nghĩa đen) & (nghĩa
+    bóng)); Bản chất, thực chất).
+  target_ids:
+  - essence|n
+  accept:
+  - essence
+  - essence
+  - essences
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'amusement' (Sự vui chơi; trò vui, trò giải
+    trí, trò tiêu khiển; Sự làm cho thích thú, sự làm buồn cười; sự thích thú, sự
+    buồn cười).
+  target_ids:
+  - amusement|n
+  accept:
+  - amusement
+  - amusement
+  - amusements
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''stud''
+    (Lứa ngựa nuôi; Trại nuôi ngựa giống).'
+  target_ids:
+  - stud|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'freezer' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'freezer'.
+  target_ids:
+  - freezer|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (28)'' (dùng các từ: graduation, filth,
+    print, onion, essence) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - graduation|n
+  - filth|n
+  - print|n
+  - onion|n
+  - essence|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (28)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - graduation|n
+  - filth|n
+  - print|n
+  time_limit_s: 60

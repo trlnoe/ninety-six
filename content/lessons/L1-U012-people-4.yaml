@@ -1,0 +1,166 @@
+unit: L1-U012-people-4
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Bà nội của Jake hỏi chuyện"
+title_en: "Grandma Asks Questions"
+intro_vi: "Tập 12: Sáng hôm sau Giáng sinh, bà nội Jake hỏi Boy đủ thứ về Việt Nam và quê hương. Chiều thứ Bảy, Jake rủ Boy đi ăn đồ Trung Hoa — và quên ví. Học cách giới thiệu quê mình, nói thật lòng và trả tiền."
+cast: [Boy, Jake, Grandma]
+names: [Vietnam, Da Lat, Beijing]
+extra_vocab:
+  noodles: "mì, bún"
+  wallet: "ví tiền"
+words:
+  man|n:
+    gloss_vi: "người đàn ông; (Man!) Trời ơi! (cảm thán)"
+    note_vi: "Văn nói: 'Oh, man!' = 'Trời ơi!' khi tiếc hoặc bực."
+    chunks: ["an old man", "oh, man!", "a man of his word"]
+    example: "Oh, man! I forgot my keys again."
+    example_vi: "Trời ơi! Mình lại quên chìa khoá."
+  kid|n:
+    gloss_vi: "đứa trẻ, con (văn nói)"
+    chunks: ["as a kid", "have kids", "the kids"]
+    example: "As a kid, I wanted to be a pilot."
+    example_vi: "Hồi nhỏ mình muốn làm phi công."
+  first|m:
+    gloss_vi: "đầu tiên, thứ nhất"
+    chunks: ["first time", "at first", "first of all"]
+    example: "Is this your first time in Chicago?"
+    example_vi: "Đây là lần đầu bạn đến Chicago à?"
+  girl|n:
+    gloss_vi: "cô gái, bé gái"
+    chunks: ["a little girl", "girls' night", "good girl"]
+    example: "When I was a little girl, I loved drawing."
+    example_vi: "Hồi bé mình rất thích vẽ."
+  person|n:
+    gloss_vi: "người (một người)"
+    chunks: ["a morning person", "in person", "a nice person"]
+    example: "I'm not a morning person."
+    example_vi: "Mình không phải kiểu người dậy sớm."
+  town|n:
+    gloss_vi: "thị trấn, phố (nhỏ)"
+    chunks: ["small town", "in town", "out of town", "downtown"]
+    example: "I grew up in a small town by the sea."
+    example_vi: "Mình lớn lên ở một thị trấn nhỏ ven biển."
+  young|j:
+    gloss_vi: "trẻ"
+    chunks: ["young people", "when I was young", "look young"]
+    example: "You look so young in this photo!"
+    example_vi: "Trong ảnh này trông bạn trẻ quá!"
+  serious|j:
+    gloss_vi: "nghiêm túc; nghiêm trọng"
+    note_vi: "'Are you serious?' = 'Thật hả?/Bạn nói thật à?' — dùng khi ngạc nhiên."
+    chunks: ["are you serious?", "serious problem", "take it serious(ly)"]
+    example: "Are you serious? You've never seen snow?"
+    example_vi: "Thật hả? Bạn chưa bao giờ thấy tuyết?"
+  country|n:
+    gloss_vi: "đất nước; vùng quê"
+    chunks: ["my country", "in the country", "country music"]
+    example: "Which country are you from?"
+    example_vi: "Bạn đến từ nước nào?"
+  space|n:
+    gloss_vi: "chỗ trống, không gian; vũ trụ"
+    chunks: ["parking space", "give me some space", "outer space"]
+    example: "There's no space in my bag."
+    example_vi: "Túi mình hết chỗ rồi."
+  American|K:
+    gloss_vi: "người Mỹ; thuộc về Mỹ"
+    chunks: ["American food", "an American", "Asian American"]
+    example: "What's your favorite American food?"
+    example_vi: "Món ăn Mỹ bạn thích nhất là gì?"
+  fifty|m:
+    gloss_vi: "năm mươi"
+    chunks: ["fifty dollars", "in my fifties", "fifty-fifty"]
+    example: "The tickets were fifty dollars each."
+    example_vi: "Mỗi vé năm mươi đô."
+  Saturday|K:
+    gloss_vi: "thứ Bảy"
+    chunks: ["on Saturday", "this Saturday", "Saturday night"]
+    example: "What are you doing on Saturday?"
+    example_vi: "Thứ Bảy này bạn làm gì?"
+  honest|j:
+    gloss_vi: "thật thà, trung thực; (to be honest) nói thật thì"
+    chunks: ["to be honest", "an honest answer", "be honest with me"]
+    example: "To be honest, I didn't like the movie."
+    example_vi: "Nói thật thì mình không thích bộ phim đó."
+  credit|n:
+    gloss_vi: "tín dụng; công lao"
+    chunks: ["credit card", "pay by credit card", "give credit to"]
+    example: "Can I pay by credit card?"
+    example_vi: "Tôi trả bằng thẻ tín dụng được không?"
+  lovely|j:
+    gloss_vi: "đáng yêu, dễ thương, tuyệt"
+    chunks: ["lovely day", "you look lovely", "that's lovely"]
+    example: "What a lovely house!"
+    example_vi: "Ngôi nhà đẹp quá!"
+  Chinese|K:
+    gloss_vi: "người/tiếng Trung Quốc; thuộc về Trung Quốc"
+    chunks: ["Chinese food", "speak Chinese", "Chinese New Year"]
+    example: "Let's order Chinese food tonight."
+    example_vi: "Tối nay gọi đồ ăn Trung Hoa đi."
+  heaven|n:
+    gloss_vi: "thiên đường"
+    note_vi: "'This is heaven!' = 'Sướng như tiên!'. 'Thank heavens!' = 'Ơn trời!'"
+    chunks: ["this is heaven", "thank heavens", "heaven on earth"]
+    example: "Hot soup on a cold day? This is heaven."
+    example_vi: "Súp nóng ngày lạnh à? Sướng như tiên."
+dialogues:
+  - title_vi: "Bà nội hỏi về Việt Nam"
+    title_en: "Tell me about your country"
+    situation_vi: "Sáng 26 tháng Mười Hai. Bà nội Jake pha trà, ngồi nói chuyện với Boy bên cửa sổ."
+    lines:
+      - {speaker: Grandma, en: "So, dear, is this your first time in America?", vi: "Này cháu, đây là lần đầu cháu đến Mỹ à?"}
+      - {speaker: Boy, en: "Yes, it is. I came here in August.", vi: "Dạ vâng. Cháu sang đây hồi tháng Tám."}
+      - {speaker: Grandma, en: "Tell me about your country. Where did you grow up?", vi: "Kể bà nghe về đất nước cháu đi. Cháu lớn lên ở đâu?"}
+      - {speaker: Boy, en: "In Da Lat. It's a small town in the mountains. It's cool, with lots of flowers.", vi: "Ở Đà Lạt ạ. Đó là một thị trấn nhỏ trên núi. Trời mát, nhiều hoa lắm."}
+      - {speaker: Grandma, en: "Oh, that sounds lovely. Do you miss it?", vi: "Ồ, nghe thật tuyệt. Cháu có nhớ nhà không?"}
+      - {speaker: Boy, en: "To be honest, yes. Sometimes I feel like a little girl again and I just want my mom.", vi: "Nói thật là có ạ. Đôi khi cháu thấy mình như cô bé, chỉ muốn có mẹ bên cạnh."}
+      - {speaker: Grandma, en: "Of course you do. You're so young, and so far from home.", vi: "Tất nhiên rồi. Cháu còn trẻ quá, lại xa nhà nữa."}
+      - {speaker: Grandma, en: "When Jake was a kid, he cried every time he went to camp.", vi: "Hồi Jake còn nhỏ, lần nào đi trại hè nó cũng khóc."}
+      - {speaker: Jake, en: "Grandma! Are you serious? I was eight!", vi: "Bà ơi! Bà nói thật hả? Hồi đó cháu mới tám tuổi!"}
+      - {speaker: Grandma, en: "Ha! Boy, you're a very nice person. Come back any time.", vi: "Ha! Boy, cháu là một người rất tốt. Lúc nào cũng có thể quay lại đây nhé."}
+  - title_vi: "Đi ăn đồ Trung Hoa và… quên ví"
+    title_en: "Who's paying?"
+    situation_vi: "Chiều thứ Bảy, về lại Chicago. Jake và Boy ăn ở một quán mì Trung Hoa đông khách."
+    lines:
+      - {speaker: Jake, en: "This place is always full on Saturday. Look, there's some space by the window.", vi: "Quán này thứ Bảy lúc nào cũng kín chỗ. Nhìn kìa, còn chỗ trống bên cửa sổ."}
+      - {speaker: Boy, en: "Is this real Chinese food, or American Chinese food?", vi: "Đây là đồ ăn Trung Hoa thật, hay đồ Trung Hoa kiểu Mỹ?"}
+      - {speaker: Jake, en: "Real. The man who owns it is from Beijing.", vi: "Thật đấy. Ông chủ quán là người Bắc Kinh."}
+      - {speaker: Boy, en: "Wow, these noodles… This is heaven.", vi: "Chà, mì này… Ngon như trên thiên đường."}
+      - {speaker: Jake, en: "Told you. Okay, let me pay. Oh, man.", vi: "Đã bảo mà. Rồi, để mình trả. Ôi trời."}
+      - {speaker: Boy, en: "What's wrong?", vi: "Sao thế?"}
+      - {speaker: Jake, en: "I left my wallet at home. My credit card is in it.", vi: "Mình để quên ví ở nhà. Thẻ tín dụng ở trong đó."}
+      - {speaker: Boy, en: "Ha! It's okay. It's only fifty dollars. I'll pay this time.", vi: "Ha! Không sao. Có năm mươi đô thôi. Lần này mình trả."}
+      - {speaker: Jake, en: "Thank you. I'm a terrible person.", vi: "Cảm ơn bạn. Mình đúng là tệ thật."}
+      - {speaker: Boy, en: "You're not. But next time, dinner is on you!", vi: "Không đâu. Nhưng lần sau bạn bao nhé!"}
+missions:
+  - prompt_vi: "Giới thiệu quê của bạn với một người nước ngoài: thị trấn/thành phố đó thế nào, có gì đẹp, bạn có nhớ nó không?"
+    prompt_en: "Introduce your hometown to a foreigner. What is it like? Do you miss it?"
+    targets: [town|n, country|n, lovely|j, young|j, honest|j]
+    sample: "I'm from a small town in the north of my country. It's quiet and lovely. To be honest, I didn't like it when I was young, but now I miss it."
+  - prompt_vi: "Hồi nhỏ bạn là đứa trẻ thế nào? Kể một chuyện xấu hổ mà gia đình hay nhắc lại."
+    prompt_en: "What kind of kid were you? Tell a funny story your family always tells."
+    targets: [kid|n, girl|n, first|m, serious|j, person|n]
+    sample: "As a kid, I was a very serious person. My mom always tells this story: the first time I went to school, I cried all day!"
+  - prompt_vi: "Bạn đi ăn với bạn và đến lúc trả tiền thì… Hãy nói 3–4 câu (dùng credit card, fifty dollars, Oh man!)."
+    prompt_en: "You're at a restaurant with a friend and it's time to pay. What happens?"
+    targets: [credit|n, fifty|m, man|n, Saturday|K]
+    sample: "Last Saturday I went out for dinner with my friend. The bill was fifty dollars. Oh, man, my credit card didn't work! My friend paid for me."
+resources:
+  - title: "Nghe người Mỹ nói “to be honest”"
+    url: "https://youglish.com/pronounce/to%20be%20honest/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Chữ 'h' trong 'honest' câm — đọc là /ˈɑːnɪst/. Nhại lại cả cụm 'to be honest' cho trôi."
+    targets: [honest|j]
+  - title: "Video: How to talk about your hometown in English"
+    url: "https://www.youtube.com/results?search_query=talk+about+your+hometown+in+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 3 tính từ để tả quê hương. Ghi âm 30 giây giới thiệu quê bạn."
+    targets: [town|n, country|n]
+  - title: "Vietnam — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Vietnam"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu: người nước ngoài biết gì về Việt Nam? Bổ sung 2 điều bạn muốn họ biết, nói bằng tiếng Anh."
+    targets: [country|n]

@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: He wrote with a pen.
+  target_ids:
+  - pen|n
+  answer: He wrote with a pen.
+- type: shadowing
+  prompt: Please do not tear the paper into pieces.
+  target_ids:
+  - tear|v
+  answer: Please do not tear the paper into pieces.
+- type: shadowing
+  prompt: You must test someone's endurance during training.
+  target_ids:
+  - test|v
+  answer: You must test someone's endurance during training.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'address' (Địa chỉ; Bài nói chuyện, diễn văn).
+  target_ids:
+  - address|n
+  accept:
+  - address
+  - address
+  - addresses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'percent' (Phần trăm).
+  target_ids:
+  - percent|n
+  accept:
+  - percent
+  - percent
+  - percents
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'writer' (Nhà văn; tác giả; tác gia; Người
+    viết, người thảo (bức thư, văn kiện, bài thơ, vở kịch)).
+  target_ids:
+  - writer|n
+  accept:
+  - writer
+  - writer
+  - writers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''subject''
+    (Chủ đề; vấn đề; Dân, thần dân).'
+  target_ids:
+  - subject|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'advertisement' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'advertisement'.
+  target_ids:
+  - advertisement|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (3)'' (dùng các từ: pen, tear, test,
+    address, percent) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pen|n
+  - tear|v
+  - test|v
+  - address|n
+  - percent|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - pen|n
+  - tear|v
+  - test|v
+  time_limit_s: 60

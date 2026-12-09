@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Turn on the electric lamp to see better.
+  target_ids:
+  - lamp|n
+  answer: Turn on the electric lamp to see better.
+- type: shadowing
+  prompt: You must register your new car today.
+  target_ids:
+  - register|v
+  answer: You must register your new car today.
+- type: shadowing
+  prompt: The goose began to honk loudly near the water.
+  target_ids:
+  - honk|v
+  answer: The goose began to honk loudly near the water.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fly' (fly (danh từ)).
+  target_ids:
+  - fly|n
+  accept:
+  - fly
+  - fly
+  - flies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lobby' (Hành lang.lbb; Hành lang ở nghị viện).
+  target_ids:
+  - lobby|n
+  accept:
+  - lobby
+  - lobby
+  - lobbies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sunshine' (Ánh sáng mặt trời, ánh nắng; Sự
+    vui tươi, sự hớn hở, sự tươi sáng).
+  target_ids:
+  - sunshine|n
+  accept:
+  - sunshine
+  - sunshine
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''instinct''
+    (Bản năng; Thiên hướng, năng khiếu).'
+  target_ids:
+  - instinct|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'patient' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'patient'.
+  target_ids:
+  - patient|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (3)'' (dùng các từ: lamp, register,
+    honk, fly, lobby) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - lamp|n
+  - register|v
+  - honk|v
+  - fly|n
+  - lobby|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (3)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - lamp|n
+  - register|v
+  - honk|v
+  time_limit_s: 60

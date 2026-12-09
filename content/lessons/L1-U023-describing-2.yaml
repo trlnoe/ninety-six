@@ -1,0 +1,171 @@
+unit: L1-U023-describing-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Sinh nhật bất ngờ cho ông Walter"
+title_en: "A Surprise for Walter"
+intro_vi: "Tập 23: Ông Walter sắp 80 tuổi! Boy, Jake và Ben lên kế hoạch tiệc bất ngờ: mượn xe tải, mua bánh sô-cô-la, chuẩn bị quà… và Elvis suýt làm hỏng tất cả. Học cách mô tả đồ vật, sự việc và phản ứng khi bất ngờ."
+cast: [Boy, Jake, Ben, Walter]
+names: [Elvis]
+extra_vocab:
+  eighty: "tám mươi"
+words:
+  great|j:
+    gloss_vi: "tuyệt; to lớn"
+    chunks: ["great idea", "sounds great", "a great time"]
+    example: "That sounds great! Count me in."
+    example_vi: "Nghe tuyệt đấy! Cho mình tham gia."
+  Mr|n:
+    gloss_vi: "ông, ngài (trước họ của đàn ông)"
+    note_vi: "Dùng với họ, không dùng với tên: 'Mr. Davis', không nói 'Mr. Walter' trừ khi thân mật kiểu trẻ con."
+    chunks: ["Mr. Davis", "Mr. and Mrs.…"]
+    example: "Mr. Brown is my history teacher."
+    example_vi: "Thầy Brown là giáo viên lịch sử của mình."
+  long|r:
+    gloss_vi: "lâu"
+    chunks: ["how long?", "so long", "long ago", "as long as"]
+    example: "How long have you lived here?"
+    example_vi: "Bạn sống ở đây bao lâu rồi?"
+  deal|n:
+    gloss_vi: "thoả thuận; (big deal) chuyện lớn"
+    note_vi: "'Deal!' = 'Chốt!'. 'It's no big deal' = 'Không có gì to tát'."
+    chunks: ["it's a deal", "no big deal", "a good deal", "deal!"]
+    example: "You buy the cake, I'll get the gift. Deal?"
+    example_vi: "Bạn mua bánh, mình lo quà. Chốt nhé?"
+  mind|n:
+    gloss_vi: "tâm trí, đầu óc"
+    chunks: ["change your mind", "on my mind", "make up your mind", "out of your mind"]
+    example: "Are you out of your mind?"
+    example_vi: "Bạn điên rồi à?"
+  fact|n:
+    gloss_vi: "sự thật, thực tế"
+    chunks: ["in fact", "the fact is…", "fun fact"]
+    example: "In fact, he never had a birthday party."
+    example_vi: "Thật ra, ông ấy chưa bao giờ có tiệc sinh nhật."
+  box|n:
+    gloss_vi: "cái hộp, thùng"
+    chunks: ["a box of…", "a big box", "think outside the box"]
+    example: "He bought a box of chocolates."
+    example_vi: "Anh ấy mua một hộp sô-cô-la."
+  quite|r:
+    gloss_vi: "khá, hoàn toàn"
+    chunks: ["quite a…", "quite good", "not quite"]
+    example: "It was quite a surprise."
+    example_vi: "Đó quả là một bất ngờ."
+  star|n:
+    gloss_vi: "ngôi sao"
+    chunks: ["movie star", "a rock star", "under the stars"]
+    example: "You're the star of the party tonight!"
+    example_vi: "Tối nay bạn là ngôi sao của bữa tiệc!"
+  fast|r:
+    gloss_vi: "nhanh"
+    chunks: ["run fast", "drive too fast", "as fast as you can"]
+    example: "Come here, fast! You have to see this."
+    example_vi: "Lại đây, nhanh lên! Bạn phải xem cái này."
+  lord|n:
+    gloss_vi: "Chúa; chúa tể; (Oh Lord!) Trời ơi!"
+    note_vi: "'Oh Lord!' / 'Good Lord!' = 'Trời đất ơi!' — người lớn tuổi hay dùng khi ngạc nhiên."
+    chunks: ["oh Lord", "good Lord", "thank the Lord"]
+    example: "Good Lord, look at all these people!"
+    example_vi: "Trời đất ơi, nhìn bao nhiêu người kìa!"
+  short|j:
+    gloss_vi: "ngắn; thấp"
+    chunks: ["short hair", "short time", "life is short", "in short"]
+    example: "Life is short. Let's have fun!"
+    example_vi: "Đời ngắn lắm. Vui lên thôi!"
+  surprise|n:
+    gloss_vi: "sự bất ngờ"
+    chunks: ["surprise party", "what a surprise!", "a big surprise", "surprise!"]
+    example: "We're planning a surprise party for him."
+    example_vi: "Tụi mình đang lên kế hoạch một bữa tiệc bất ngờ cho ông ấy."
+  hole|n:
+    gloss_vi: "cái lỗ"
+    chunks: ["a hole in…", "dig a hole"]
+    example: "There's a hole in my sock."
+    example_vi: "Tất của mình bị thủng một lỗ."
+  usually|r:
+    gloss_vi: "thường thường"
+    chunks: ["usually", "as usual", "I usually…"]
+    example: "He usually goes to bed at nine."
+    example_vi: "Ông ấy thường đi ngủ lúc chín giờ."
+  chocolate|n:
+    gloss_vi: "sô-cô-la"
+    chunks: ["chocolate cake", "a box of chocolates", "hot chocolate"]
+    example: "Do you like chocolate cake?"
+    example_vi: "Bạn có thích bánh sô-cô-la không?"
+  field|n:
+    gloss_vi: "cánh đồng; sân (thể thao); lĩnh vực"
+    chunks: ["a baseball field", "in the field of…", "open field"]
+    example: "The kids are playing on the field."
+    example_vi: "Bọn trẻ đang chơi ngoài sân."
+  cell|n:
+    gloss_vi: "điện thoại di động (cell phone); tế bào; phòng giam"
+    note_vi: "Người Mỹ gọi điện thoại di động là 'cell phone' hoặc chỉ 'cell': 'Call me on my cell.'"
+    chunks: ["cell phone", "call my cell", "cell number"]
+    example: "Call me on my cell if you get lost."
+    example_vi: "Nếu lạc thì gọi di động cho mình."
+  truck|n:
+    gloss_vi: "xe tải"
+    chunks: ["a pickup truck", "drive a truck", "food truck"]
+    example: "My brother has a big truck."
+    example_vi: "Anh mình có một chiếc xe tải to."
+dialogues:
+  - title_vi: "Lên kế hoạch bí mật"
+    title_en: "The secret plan"
+    situation_vi: "Ben, cháu trai ông Walter, ghé nhà Boy và Jake. Ông Walter đang đi dạo ngoài công viên."
+    lines:
+      - {speaker: Ben, en: "Guys, Uncle Walter turns eighty on Saturday. Let's give him a surprise party.", vi: "Mọi người ơi, thứ Bảy này chú Walter tròn tám mươi. Mình làm tiệc bất ngờ cho chú đi."}
+      - {speaker: Boy, en: "That's a great idea! Does he usually do anything for his birthday?", vi: "Ý hay đấy! Thường thì ông có làm gì vào sinh nhật không?"}
+      - {speaker: Ben, en: "Nope. In fact, he never had a party. He says it's no big deal.", vi: "Không. Thật ra chú chưa bao giờ có tiệc. Chú bảo chẳng có gì to tát."}
+      - {speaker: Jake, en: "Then we make it a big deal! I can get my dad's truck for the tables.", vi: "Vậy mình làm cho nó to tát! Mình mượn được xe tải của bố để chở bàn."}
+      - {speaker: Boy, en: "I'll make a chocolate cake. Ben, can you get him out of the house?", vi: "Mình sẽ làm bánh sô-cô-la. Ben, anh đưa ông ra khỏi nhà được không?"}
+      - {speaker: Ben, en: "Sure. I'll take him to watch a baseball game. The field is close.", vi: "Được. Anh sẽ đưa chú đi xem bóng chày. Sân gần đây thôi."}
+      - {speaker: Jake, en: "How long can you keep him there?", vi: "Anh giữ ông ở đó được bao lâu?"}
+      - {speaker: Ben, en: "Two hours. Call me on my cell when you're ready. Deal?", vi: "Hai tiếng. Xong thì gọi di động cho anh. Chốt nhé?"}
+      - {speaker: Boy, en: "Deal! Oh, and he has a hole in his favorite hat. Let's buy him a new one.", vi: "Chốt! À, mũ yêu thích của ông bị thủng một lỗ. Mình mua cho ông cái mới đi."}
+      - {speaker: Jake, en: "Perfect. Put it in a big box so he can't guess.", vi: "Hoàn hảo. Bỏ vào hộp to cho ông khỏi đoán ra."}
+  - title_vi: "Bất ngờ!"
+    title_en: "Surprise!"
+    situation_vi: "Thứ Bảy, 5 giờ chiều. Mọi người trốn trong phòng khách nhà Walter, tắt đèn. Nghe tiếng chìa khoá…"
+    lines:
+      - {speaker: Jake, en: "Shh! They're here. Get down, fast!", vi: "Suỵt! Họ về rồi. Cúi xuống, nhanh lên!"}
+      - {speaker: Boy, en: "Oh no, Elvis is on the table. He's eating the cake!", vi: "Ôi không, Elvis trèo lên bàn rồi. Nó đang ăn bánh!"}
+      - {speaker: Everyone, en: "Surprise! Happy birthday, Walter!", vi: "Bất ngờ chưa! Chúc mừng sinh nhật bác Walter!"}
+      - {speaker: Walter, en: "Good Lord! Are you all out of your minds?", vi: "Trời đất ơi! Mấy đứa điên hết rồi à?"}
+      - {speaker: Ben, en: "Ha! You're the star tonight, Uncle Walter.", vi: "Ha! Tối nay chú là ngôi sao đấy."}
+      - {speaker: Walter, en: "Well, this is quite a surprise. I don't know what to say.", vi: "Chà, đúng là bất ngờ thật. Tôi không biết nói gì nữa."}
+      - {speaker: Boy, en: "Sorry, Mr. Elvis ate part of your cake. It's a little short on one side.", vi: "Xin lỗi bác, 'ngài' Elvis ăn mất một phần bánh rồi. Bánh hơi hụt một bên."}
+      - {speaker: Walter, en: "Ha! It's perfect. Life is short. Eat cake first!", vi: "Ha! Hoàn hảo mà. Đời ngắn lắm. Cứ ăn bánh trước đã!"}
+      - {speaker: Walter, en: "And a new hat! How did you know about the hole?", vi: "Còn có mũ mới nữa! Sao các cháu biết cái mũ bị thủng?"}
+      - {speaker: Boy, en: "We have eyes, Walter. Happy birthday!", vi: "Tụi cháu có mắt mà bác. Chúc mừng sinh nhật bác!"}
+missions:
+  - prompt_vi: "Lên kế hoạch tiệc bất ngờ cho một người bạn. Phân công: ai làm gì? Kết thúc bằng 'Deal?'."
+    prompt_en: "Plan a surprise party for someone. Who does what? Finish with 'Deal?'"
+    targets: [surprise|n, great|j, chocolate|n, box|n, deal|n]
+    sample: "Let's have a surprise party for Hoa. Great idea, right? I'll make a chocolate cake. You buy a gift and put it in a nice box. Deal?"
+  - prompt_vi: "Kể về một lần bạn thực sự bất ngờ. Bạn đã nói gì? (Dùng Oh Lord, quite, in fact.)"
+    prompt_en: "Tell me about a time you were really surprised."
+    targets: [quite|r, fact|n, lord|n, mind|n, star|n]
+    sample: "On my last birthday, my friends had a party for me. In fact, I had no idea! It was quite a surprise. I said, 'Oh Lord, are you out of your minds?' I felt like a star."
+  - prompt_vi: "Kể thói quen cuối tuần của một người lớn tuổi trong nhà bạn (ông, bà…). Dùng usually, long, fast."
+    prompt_en: "Describe the weekend habits of an older person in your family."
+    targets: [usually|r, long|r, fast|r, field|n, cell|n]
+    sample: "My grandpa usually walks in the field near his house. He doesn't walk fast, but he walks for a long time. He never takes his cell phone!"
+resources:
+  - title: "Nghe người Mỹ nói “no big deal”"
+    url: "https://youglish.com/pronounce/no%20big%20deal/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Khi ai cảm ơn hay xin lỗi bạn chuyện nhỏ, đáp lại 'No big deal!' cả tuần này."
+    targets: [deal|n]
+  - title: "Video: How to plan a surprise party"
+    url: "https://www.youtube.com/results?search_query=how+to+plan+a+surprise+party"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Liệt kê 5 bước bằng tiếng Anh. Kể lại kế hoạch của bạn trong 1 phút."
+    targets: [surprise|n]
+  - title: "Nghe người Mỹ nói “in fact”"
+    url: "https://youglish.com/pronounce/in%20fact/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Để ý 'in fact' dùng để thêm thông tin mạnh hơn. Đặt 3 câu với 'In fact,…'."
+    targets: [fact|n]

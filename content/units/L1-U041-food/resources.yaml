@@ -1,0 +1,27 @@
+- title: 'Video: Vietnamese spring rolls recipe (English)'
+  url: https://www.youtube.com/results?search_query=vietnamese+spring+rolls+recipe+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video nấu ăn bằng tiếng Anh. Giải thích cách làm nem cho bạn nước
+    ngoài trong 1 phút.
+  targets:
+  - cook|v
+  - food|n
+- title: 'Video: Ordering food at a restaurant in English'
+  url: https://www.youtube.com/results?search_query=ordering+food+at+a+restaurant+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 5 câu khách hàng nói. Đóng vai khách – phục vụ với
+    bạn cùng học.
+  targets:
+  - restaurant|n
+  - table|n
+- title: Vietnamese cuisine — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Vietnamese_cuisine
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc bài. Chọn 3 món, giới thiệu bằng tiếng Anh: tên, nguyên liệu, vị (sweet,
+    spicy…).'
+  targets:
+  - food|n
+  - sweet|j

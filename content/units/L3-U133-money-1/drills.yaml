@@ -1,0 +1,80 @@
+- type: shadowing
+  prompt: She has a rosy cheek from the cold weather.
+  target_ids:
+  - cheek|n
+  answer: She has a rosy cheek from the cold weather.
+- type: shadowing
+  prompt: Before I can give you money from your bank account, you have to prove your
+    identity.
+  target_ids:
+  - identity|n
+  answer: Before I can give you money from your bank account, you have to prove your
+    identity.
+- type: shadowing
+  prompt: The bank will loan you some money now.
+  target_ids:
+  - loan|v
+  answer: The bank will loan you some money now.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lend' (Cho vay, cho mượn; Thêm phần, thêm
+    vào).
+  target_ids:
+  - lend|v
+  accept:
+  - lend
+  - lend
+  - lending
+  - lends
+  - lent
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rush' (Cây bấc; Vật vô giá trị).
+  target_ids:
+  - rush|n
+  accept:
+  - rush
+  - rush
+  - rushes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cash' (Trả tiền mặt, lĩnh tiền mặt).
+  target_ids:
+  - cash|v
+  accept:
+  - cash
+  - cash
+  - cashed
+  - cashes
+  - cashing
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''pity''
+    (lòng thương hại, lòng thương xót, lòng trắc ẩn; Điều đáng thương hại, điều đáng
+    tiếc).'
+  target_ids:
+  - pity|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'abuse' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'abuse'.
+  target_ids:
+  - abuse|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Money & Finance (1)'' (dùng các từ: cheek, identity, loan,
+    lend, rush) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cheek|n
+  - identity|n
+  - loan|v
+  - lend|v
+  - rush|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Money & Finance (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - cheek|n
+  - identity|n
+  - loan|v
+  time_limit_s: 60

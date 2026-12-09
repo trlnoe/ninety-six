@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Do not shout at the top of your voice.
+  target_ids:
+  - shout|v
+  answer: Do not shout at the top of your voice.
+- type: shadowing
+  prompt: The story said the virgin lived alone.
+  target_ids:
+  - virgin|n
+  answer: The story said the virgin lived alone.
+- type: shadowing
+  prompt: The novel followed the life of a prostitute.
+  target_ids:
+  - prostitute|n
+  answer: The novel followed the life of a prostitute.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rage' (Cơn thịnh nộ, cơn giận dữ; Cơn dữ
+    dội (đau... ); sự cuồng bạo; sự ác liệt (của cuộc chiến đấu... )).
+  target_ids:
+  - rage|n
+  accept:
+  - rage
+  - rage
+  - rages
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'telephone' (Dây nói, điện thoại).
+  target_ids:
+  - telephone|n
+  accept:
+  - telephone
+  - telephone
+  - telephones
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'laughter' (Sự cười, tiếng cười).
+  target_ids:
+  - laughter|n
+  accept:
+  - laughter
+  - laughter
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''naturally''
+    (Vốn, tự nhiên; Đương nhiên, tất nhiên, cố nhiên).'
+  target_ids:
+  - naturally|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'meaning' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'meaning'.
+  target_ids:
+  - meaning|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (2)'' (dùng các từ: shout, virgin,
+    prostitute, rage, telephone) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - shout|v
+  - virgin|n
+  - prostitute|n
+  - rage|n
+  - telephone|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - shout|v
+  - virgin|n
+  - prostitute|n
+  time_limit_s: 60

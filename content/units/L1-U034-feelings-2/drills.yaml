@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: How do you feel today?
+  target_ids:
+  - feel|v
+  answer: How do you feel today?
+- type: shadowing
+  prompt: We need to talk to each other.
+  target_ids:
+  - other|j
+  answer: We need to talk to each other.
+- type: shadowing
+  prompt: You look so pretty tonight.
+  target_ids:
+  - pretty|j
+  answer: You look so pretty tonight.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'worry' (lo lắng).
+  target_ids:
+  - worry|v
+  accept:
+  - worry
+  - worry
+  - worried
+  - worries
+  - worrying
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'crazy' (điên, điên rồ; (crazy about) mê mẩn).
+  target_ids:
+  - crazy|j
+  accept:
+  - crazy
+  - crazy
+  - crazier
+  - craziest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hope' (hy vọng).
+  target_ids:
+  - hope|v
+  accept:
+  - hope
+  - hope
+  - hoped
+  - hopes
+  - hoping
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''love''
+    (tình yêu).'
+  target_ids:
+  - love|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mad' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'mad'.
+  target_ids:
+  - mad|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Jake and Emma''s Fight'' (dùng các từ: feel, other, pretty,
+    worry, crazy) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - feel|v
+  - other|j
+  - pretty|j
+  - worry|v
+  - crazy|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Jake and Emma's Fight' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - feel|v
+  - other|j
+  - pretty|j
+  time_limit_s: 60

@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: She felt a deep sense of shame.
+  target_ids:
+  - shame|n
+  answer: She felt a deep sense of shame.
+- type: shadowing
+  prompt: A yellow flag grew beside the pond.
+  target_ids:
+  - flag|n
+  answer: A yellow flag grew beside the pond.
+- type: shadowing
+  prompt: My stomach felt full after lunch.
+  target_ids:
+  - stomach|n
+  answer: My stomach felt full after lunch.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mostly' (chủ yếu; phần lớn; Hầu hết, phần
+    lớn; thường là, chủ yếu là).
+  target_ids:
+  - mostly|r
+  accept:
+  - mostly
+  - mostly
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'architect' (Kiến trúc sư; người làm ra, người
+    xây dựng, người sáng tạo).
+  target_ids:
+  - architect|n
+  accept:
+  - architect
+  - architect
+  - architects
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'performance' (Sự làm; sự thực hiện; sự thi
+    hành (lệnh... ); sự cử hành (lễ... ); sự hoàn thành (nhiệm vụ)).
+  target_ids:
+  - performance|n
+  accept:
+  - performance
+  - performance
+  - performances
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''scout''
+    (Người trinh sát; sự đi trinh sát; sự do thám; Tàu thám thính).'
+  target_ids:
+  - scout|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'magical' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'magical'.
+  target_ids:
+  - magical|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (8)'' (dùng các từ: shame, flag, stomach,
+    mostly, architect) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - shame|n
+  - flag|n
+  - stomach|n
+  - mostly|r
+  - architect|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (8)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - shame|n
+  - flag|n
+  - stomach|n
+  time_limit_s: 60

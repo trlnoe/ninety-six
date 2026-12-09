@@ -1,0 +1,433 @@
+id: L1-U047-core-patterns-3
+level: L1
+theme: core-patterns
+title_en: Leading a School Group
+title_vi: Dẫn đoàn học sinh
+words:
+- us|fw
+- them|fw
+- or|fw
+- something|fw
+- by|fw
+- over|fw
+- more|fw
+- off|fw
+- these|fw
+- much|fw
+- into|fw
+- those|fw
+- any|fw
+- anything|fw
+- than|fw
+- nothing|fw
+- their|fw
+- around|fw
+- before|fw
+- after|fw
+theme_title_en: Core Sentence Patterns (3)
+theme_title_vi: Mẫu câu nền tảng (3)
+intro_vi: 'Tập 47: Lần đầu Boy dẫn một đoàn học sinh tham quan bảo tàng. Trẻ con hỏi
+  đủ thứ, chạy khắp nơi, và một bé bị lạc! Bài này luyện các từ chỉ vị trí, số lượng
+  và so sánh: over, off, into, around, more than, much, any, nothing…'
+authored: true
+chunks:
+- let us (let's)
+- with us
+- tell us
+- tell them
+- all of them
+- with them
+- or not
+- more or less
+- sooner or later
+- something else
+- something like that
+- or something
+- by bus
+- by Friday
+- by the door
+- painted by…
+- over there
+- it's over
+- over a hundred
+- all over
+- more than
+- one more
+- any more
+- turn off
+- day off
+- get off
+- take off
+- these days
+- these ones
+- these kids
+- how much?
+- too much
+- thank you so much
+- not much
+- go into
+- get into
+- turn into
+- those days
+- those people
+- one of those
+- any questions?
+- any time
+- not any
+- anything else?
+- anything you want
+- not anything
+- better than
+- less than
+- nothing much
+- nothing else
+- for nothing
+- their names
+- their teacher
+- in their house
+- look around
+- around here
+- around ten
+- turn around
+- before lunch
+- before you go
+- never before
+- after lunch
+- after work
+- after all
+model_sentences:
+- Please stay with us.
+- The kids are here. Let's meet them.
+- Do you want to see the paintings or the old toys?
+- Can I ask you something?
+- This was painted by a woman a long time ago.
+- The tour is over. Thank you, everyone!
+- There are more than ten thousand paintings here.
+- Please turn off your phones.
+- These paintings are very old.
+- Thank you so much for your help.
+- Let's go into the next room.
+- Who are those people in the painting?
+- Does anyone have any questions?
+- Don't touch anything, please.
+- This painting is older than America!
+- What's in the box? — Nothing.
+- The kids wrote their names on the board.
+- Look around. What do you see?
+- Wash your hands before lunch.
+- We'll go to the gift shop after lunch.
+model_sentences_vi:
+- Các em ở cùng với cô nhé.
+- Bọn trẻ tới rồi. Ra gặp chúng đi.
+- Các em muốn xem tranh hay đồ chơi cổ?
+- Cho em hỏi cô một chuyện được không?
+- Bức này do một người phụ nữ vẽ từ rất lâu rồi.
+- Chuyến tham quan kết thúc rồi. Cảm ơn mọi người!
+- Ở đây có hơn mười nghìn bức tranh.
+- Các em vui lòng tắt điện thoại.
+- Những bức tranh này rất cổ.
+- Cảm ơn bạn nhiều vì đã giúp.
+- Mình vào phòng tiếp theo nhé.
+- Những người trong bức tranh kia là ai?
+- Có ai có câu hỏi nào không?
+- Vui lòng không chạm vào bất cứ thứ gì.
+- Bức tranh này còn cổ hơn cả nước Mỹ!
+- Trong hộp có gì? — Không có gì.
+- Bọn trẻ viết tên của chúng lên bảng.
+- Nhìn xung quanh xem. Các em thấy gì?
+- Rửa tay trước khi ăn trưa nhé.
+- Sau bữa trưa mình sẽ đến cửa hàng quà lưu niệm.
+conversations:
+- title: Chào các em!
+  title_en: Welcome, kids!
+  situation_vi: 10 giờ sáng. Ba mươi học sinh lớp ba ùa vào sảnh bảo tàng. Boy và
+    Kevin ra đón.
+  lines:
+  - speaker: Kevin
+    text: Good morning, everyone! I'm Kevin, and this is Boy. You'll be with us today.
+    vi: Chào buổi sáng các em! Anh là Kevin, còn đây là chị Boy. Hôm nay các em đi
+      cùng tụi anh.
+  - speaker: Boy
+    text: Before we start, please turn off your phones. And don't touch anything.
+    vi: Trước khi bắt đầu, các em tắt điện thoại nhé. Và không chạm vào bất cứ thứ
+      gì.
+  - speaker: Sam
+    text: Can I ask you something? Is this museum older than my grandma?
+    vi: Cho em hỏi cái này được không? Bảo tàng này có già hơn bà em không?
+  - speaker: Boy
+    text: Ha! Much older. It has more than ten thousand paintings.
+    vi: Ha! Già hơn nhiều. Ở đây có hơn mười nghìn bức tranh.
+  - speaker: Kevin
+    text: Okay, let's go into the first room. Do you want to see paintings or old
+      toys?
+    vi: Rồi, vào phòng đầu tiên nhé. Các em muốn xem tranh hay đồ chơi cổ?
+  - speaker: Lily
+    text: Toys! Toys!
+    vi: Đồ chơi! Đồ chơi!
+  - speaker: Boy
+    text: Look around. These toys are a hundred years old. Kids played with them by
+      the fire.
+    vi: Nhìn xung quanh đi. Những món đồ chơi này một trăm năm tuổi rồi. Trẻ con hồi
+      đó chơi bên lò sưởi.
+  - speaker: Sam
+    text: Those dolls are scary. Their eyes follow you!
+    vi: Mấy con búp bê kia đáng sợ quá. Mắt chúng nhìn theo mình!
+  - speaker: Kevin
+    text: Ha! Any questions? No? After this, we'll see the paintings, and then lunch.
+    vi: Ha! Có câu hỏi nào không? Không à? Sau phòng này mình xem tranh, rồi ăn trưa.
+- title: Bé bị lạc
+  title_en: A lost kid
+  situation_vi: Giờ ăn trưa. Cô giáo của lớp đếm học sinh và thấy thiếu một em.
+  lines:
+  - speaker: Teacher
+    text: Twenty-five… Oh no. One kid is missing. Where's Sam?
+    vi: Hai mươi lăm… Ôi không. Thiếu một em. Sam đâu rồi?
+  - speaker: Boy
+    text: Don't worry. I'll look for him. Kevin, can you stay with them?
+    vi: Cô đừng lo. Em sẽ đi tìm cậu bé. Kevin, anh ở lại với các em được không?
+  - speaker: Kevin
+    text: Sure. Check the toy room. He loved it more than anything.
+    vi: Được. Xem phòng đồ chơi đi. Thằng bé mê phòng đó hơn mọi thứ.
+  - speaker: Boy
+    text: (in the toy room) Sam! There you are. What are you doing over there?
+    vi: (trong phòng đồ chơi) Sam! Em đây rồi. Em đang làm gì ở đằng đó vậy?
+  - speaker: Sam
+    text: Nothing. I wanted to say goodbye to the dolls. Or… maybe I was a little
+      lost.
+    vi: Không có gì ạ. Em muốn chào tạm biệt mấy con búp bê. Hoặc… có lẽ em hơi bị
+      lạc.
+  - speaker: Boy
+    text: That's okay. But next time, stay with us. Your teacher was scared.
+    vi: Không sao. Nhưng lần sau ở cùng mọi người nhé. Cô giáo em sợ lắm đấy.
+  - speaker: Sam
+    text: Sorry. Can we get something from the gift shop after lunch?
+    vi: Em xin lỗi. Ăn trưa xong mình ghé cửa hàng quà lưu niệm được không chị?
+  - speaker: Boy
+    text: If your teacher says yes. Come on, let's go.
+    vi: Nếu cô giáo em đồng ý. Nào, đi thôi.
+  - speaker: Teacher
+    text: Sam! Thank you so much, Boy. I was so worried.
+    vi: Sam! Cảm ơn em nhiều lắm, Boy. Cô lo quá.
+  - speaker: Kevin
+    text: Great job. Your first lost kid, and it's not even one o'clock. Day one is
+      over… almost!
+    vi: Giỏi lắm. Bé lạc đầu tiên, mà chưa tới một giờ chiều. Ngày đầu sắp xong rồi…
+      gần như vậy!
+missions:
+- prompt_vi: Dẫn một nhóm bạn tham quan một nơi bạn biết (trường, bảo tàng, phố cổ).
+    Dùng into, around, before, after, these/those.
+  prompt_en: Lead a group tour of a place you know.
+  targets:
+  - into|fw
+  - around|fw
+  - before|fw
+  - after|fw
+  - these|fw
+  - those|fw
+  sample: Welcome! Before we start, look around. These buildings are very old. Those
+    houses over there are from the 1800s. Let's go into the temple. After that, we'll
+    have lunch.
+- prompt_vi: So sánh hai thứ (hai thành phố, hai món ăn…). Dùng more than, much, than,
+    or.
+  prompt_en: Compare two things.
+  targets:
+  - more|fw
+  - than|fw
+  - much|fw
+  - or|fw
+  - by|fw
+  sample: Do you like Hanoi or Saigon more? Saigon is much bigger than Hanoi. It has
+    more than nine million people. Hanoi is quieter. I go there by train every summer.
+- prompt_vi: Kể về một lần bạn hoặc ai đó bị lạc. Dùng something, nothing, anything,
+    any, them, us, their.
+  prompt_en: Tell me about a time someone got lost.
+  targets:
+  - something|fw
+  - nothing|fw
+  - anything|fw
+  - any|fw
+  - them|fw
+  - us|fw
+  - their|fw
+  - off|fw
+  - over|fw
+  sample: Once my little cousins got lost at a market. We couldn't find them anywhere!
+    Their mom was scared. Nothing was open, and nobody saw anything. Then my cousin
+    called us. They were by the ice cream stand. It was over in an hour.
+extra_vocab:
+  museum: bảo tàng
+  painting: bức tranh
+  paintings: những bức tranh
+word_notes:
+  us|fw:
+    gloss_vi: chúng tôi, chúng ta (tân ngữ)
+    chunks:
+    - let us (let's)
+    - with us
+    - tell us
+    example: Please stay with us.
+    example_vi: Các em ở cùng với cô nhé.
+  them|fw:
+    gloss_vi: họ, chúng (tân ngữ)
+    chunks:
+    - tell them
+    - all of them
+    - with them
+    example: The kids are here. Let's meet them.
+    example_vi: Bọn trẻ tới rồi. Ra gặp chúng đi.
+  or|fw:
+    gloss_vi: hoặc, hay
+    chunks:
+    - or not
+    - more or less
+    - sooner or later
+    example: Do you want to see the paintings or the old toys?
+    example_vi: Các em muốn xem tranh hay đồ chơi cổ?
+  something|fw:
+    gloss_vi: điều gì đó, cái gì đó
+    chunks:
+    - something else
+    - something like that
+    - or something
+    example: Can I ask you something?
+    example_vi: Cho em hỏi cô một chuyện được không?
+  by|fw:
+    gloss_vi: bởi; bằng (phương tiện); cạnh; trước (thời hạn)
+    chunks:
+    - by bus
+    - by Friday
+    - by the door
+    - painted by…
+    example: This was painted by a woman a long time ago.
+    example_vi: Bức này do một người phụ nữ vẽ từ rất lâu rồi.
+  over|fw:
+    gloss_vi: trên; qua; hơn; kết thúc
+    chunks:
+    - over there
+    - it's over
+    - over a hundred
+    - all over
+    example: The tour is over. Thank you, everyone!
+    example_vi: Chuyến tham quan kết thúc rồi. Cảm ơn mọi người!
+  more|fw:
+    gloss_vi: nhiều hơn, thêm
+    chunks:
+    - more than
+    - one more
+    - any more
+    - more or less
+    example: There are more than ten thousand paintings here.
+    example_vi: Ở đây có hơn mười nghìn bức tranh.
+  off|fw:
+    gloss_vi: tắt; rời khỏi; nghỉ
+    chunks:
+    - turn off
+    - day off
+    - get off
+    - take off
+    example: Please turn off your phones.
+    example_vi: Các em vui lòng tắt điện thoại.
+  these|fw:
+    gloss_vi: những cái này
+    chunks:
+    - these days
+    - these ones
+    - these kids
+    example: These paintings are very old.
+    example_vi: Những bức tranh này rất cổ.
+  much|fw:
+    gloss_vi: nhiều (không đếm được)
+    chunks:
+    - how much?
+    - too much
+    - thank you so much
+    - not much
+    example: Thank you so much for your help.
+    example_vi: Cảm ơn bạn nhiều vì đã giúp.
+  into|fw:
+    gloss_vi: vào trong
+    chunks:
+    - go into
+    - get into
+    - turn into
+    example: Let's go into the next room.
+    example_vi: Mình vào phòng tiếp theo nhé.
+  those|fw:
+    gloss_vi: những cái kia
+    chunks:
+    - those days
+    - those people
+    - one of those
+    example: Who are those people in the painting?
+    example_vi: Những người trong bức tranh kia là ai?
+  any|fw:
+    gloss_vi: bất kỳ; (câu hỏi/phủ định) nào
+    chunks:
+    - any questions?
+    - any time
+    - not any
+    example: Does anyone have any questions?
+    example_vi: Có ai có câu hỏi nào không?
+  anything|fw:
+    gloss_vi: bất cứ điều gì; (câu hỏi) gì không
+    chunks:
+    - anything else?
+    - anything you want
+    - not anything
+    example: Don't touch anything, please.
+    example_vi: Vui lòng không chạm vào bất cứ thứ gì.
+  than|fw:
+    gloss_vi: hơn (dùng khi so sánh)
+    note_vi: Đừng nhầm 'than' (hơn) với 'then' (sau đó). 'bigger than', 'more than'.
+    chunks:
+    - more than
+    - better than
+    - less than
+    example: This painting is older than America!
+    example_vi: Bức tranh này còn cổ hơn cả nước Mỹ!
+  nothing|fw:
+    gloss_vi: không có gì
+    chunks:
+    - nothing much
+    - nothing else
+    - for nothing
+    example: What's in the box? — Nothing.
+    example_vi: Trong hộp có gì? — Không có gì.
+  their|fw:
+    gloss_vi: của họ
+    note_vi: '''their'' (của họ), ''there'' (ở đó), ''they''re'' (họ là) — đọc giống
+      nhau /ðer/.'
+    chunks:
+    - their names
+    - their teacher
+    - in their house
+    example: The kids wrote their names on the board.
+    example_vi: Bọn trẻ viết tên của chúng lên bảng.
+  around|fw:
+    gloss_vi: xung quanh; khoảng
+    chunks:
+    - look around
+    - around here
+    - around ten
+    - turn around
+    example: Look around. What do you see?
+    example_vi: Nhìn xung quanh xem. Các em thấy gì?
+  before|fw:
+    gloss_vi: trước, trước khi
+    chunks:
+    - before lunch
+    - before you go
+    - never before
+    example: Wash your hands before lunch.
+    example_vi: Rửa tay trước khi ăn trưa nhé.
+  after|fw:
+    gloss_vi: sau, sau khi
+    chunks:
+    - after lunch
+    - after work
+    - after all
+    example: We'll go to the gift shop after lunch.
+    example_vi: Sau bữa trưa mình sẽ đến cửa hàng quà lưu niệm.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Dẫn đoàn học sinh'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

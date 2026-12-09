@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: The bartender poured water for the child.
+  target_ids:
+  - bartender|n
+  answer: The bartender poured water for the child.
+- type: shadowing
+  prompt: My daughter started kindergarten this week.
+  target_ids:
+  - kindergarten|n
+  answer: My daughter started kindergarten this week.
+- type: shadowing
+  prompt: A visitor came to see my family.
+  target_ids:
+  - visitor|n
+  answer: A visitor came to see my family.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'observe' (Quan sát, nhận xét, theo dõi; Tiến
+    hành, cử hành, làm (lễ kỷ niệm... )).
+  target_ids:
+  - observe|v
+  accept:
+  - observe
+  - observe
+  - observed
+  - observes
+  - observing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'demon' (Ma quỷ, yêu ma, ma quái; Người độc
+    ác, người ác hiểm, người hung ác).
+  target_ids:
+  - demon|n
+  accept:
+  - demon
+  - demon
+  - demons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lad' (Chàng trai, chú bé; Chú coi chuồng
+    ngựa).
+  target_ids:
+  - lad|n
+  accept:
+  - lad
+  - lad
+  - lads
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''related''
+    (Có liên quan, có quan hệ với ai/ cái gì; Có họ với (cùng một họ, cùng một tầng
+    lớp )).'
+  target_ids:
+  - related|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'crib' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'crib'.
+  target_ids:
+  - crib|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Family & Relationships (2)'' (dùng các từ: bartender, kindergarten,
+    visitor, observe, demon) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - bartender|n
+  - kindergarten|n
+  - visitor|n
+  - observe|v
+  - demon|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Family & Relationships (2)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - bartender|n
+  - kindergarten|n
+  - visitor|n
+  time_limit_s: 60

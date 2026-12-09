@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: The machine ground the coffee beans into powder.
+  target_ids:
+  - ground|v
+  answer: The machine ground the coffee beans into powder.
+- type: shadowing
+  prompt: Please divide the cake into four equal pieces.
+  target_ids:
+  - divide|v
+  answer: Please divide the cake into four equal pieces.
+- type: shadowing
+  prompt: Rain can damage wooden furniture.
+  target_ids:
+  - damage|v
+  answer: Rain can damage wooden furniture.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bug' (Con bọ; Sửa lỗi).
+  target_ids:
+  - bug|v
+  accept:
+  - bug
+  - bug
+  - bugged
+  - bugging
+  - bugs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stomp' (stomp (động từ)).
+  target_ids:
+  - stomp|v
+  accept:
+  - stomp
+  - stomp
+  - stomps
+  - stomped
+  - stomping
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'open' (Mở, ngỏ; Mở rộng, không hạn chế; không
+    cấm).
+  target_ids:
+  - open|j
+  accept:
+  - open
+  - open
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''foolish''
+    (Dại dột, ngu xuẩn, xuẩn ngốc ((cũng) fool)).'
+  target_ids:
+  - foolish|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sort' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'sort'.
+  target_ids:
+  - sort|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (13)'' (dùng các từ: ground, divide, damage,
+    bug, stomp) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ground|v
+  - divide|v
+  - damage|v
+  - bug|v
+  - stomp|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (13)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - ground|v
+  - divide|v
+  - damage|v
+  time_limit_s: 60

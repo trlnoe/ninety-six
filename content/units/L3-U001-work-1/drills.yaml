@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: She asked for privacy while making the call.
+  target_ids:
+  - privacy|n
+  answer: She asked for privacy while making the call.
+- type: shadowing
+  prompt: I need to purchase a new notebook.
+  target_ids:
+  - purchase|v
+  answer: I need to purchase a new notebook.
+- type: shadowing
+  prompt: I approve your careful work.
+  target_ids:
+  - approve|v
+  answer: I approve your careful work.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'intend' (Định, có ý định, có ý muốn; Định
+    dùng, dành).
+  target_ids:
+  - intend|v
+  accept:
+  - intend
+  - intend
+  - intended
+  - intending
+  - intends
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'round' (Tròn; Tròn, chẵn).
+  target_ids:
+  - round|r
+  accept:
+  - round
+  - round
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'status' (Địa vị, thân phận, thân thế; Quân
+    hệ pháp lý (giữa người này với những người khác)).
+  target_ids:
+  - status|n
+  accept:
+  - status
+  - status
+  - statuses
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''accomplish''
+    (Hoàn thành, làm xong, làm trọn; Thực hiện, đạt tới (mục đích... )).'
+  target_ids:
+  - accomplish|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'horny' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'horny'.
+  target_ids:
+  - horny|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (1)'' (dùng các từ: privacy, purchase, approve,
+    intend, round) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - privacy|n
+  - purchase|v
+  - approve|v
+  - intend|v
+  - round|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - privacy|n
+  - purchase|v
+  - approve|v
+  time_limit_s: 60

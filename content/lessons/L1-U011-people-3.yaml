@@ -1,0 +1,174 @@
+unit: L1-U011-people-3
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Giáng sinh đầu tiên ở Mỹ"
+title_en: "My First American Christmas"
+intro_vi: "Tập 11: Jake mời Boy về nhà bố mẹ đón Giáng sinh. Có chú Mike làm cảnh sát, có ông già Noel, có luật lệ trong nhà… và mất điện giữa bữa tối! Học cách nói chuyện ở buổi tụ họp gia đình, đùa vui và hỏi về phong tục."
+cast: [Boy, Jake, Uncle Mike, Grandma, Chloe, Rachel]
+names: [Hanukkah]
+extra_vocab:
+  turkey: "gà tây"
+  candles: "nến"
+words:
+  guy|n:
+    gloss_vi: "anh chàng, gã; (you guys) các bạn"
+    note_vi: "'You guys' dùng cho cả nam lẫn nữ: 'Hi, guys!' = 'Chào mọi người!'"
+    chunks: ["you guys", "a nice guy", "this guy"]
+    example: "Hi, guys! Sorry I'm late."
+    example_vi: "Chào mọi người! Xin lỗi mình đến muộn."
+  people|n:
+    gloss_vi: "mọi người, người ta"
+    chunks: ["a lot of people", "some people", "people say"]
+    example: "There were so many people at the party."
+    example_vi: "Bữa tiệc đông người quá."
+  boy|n:
+    gloss_vi: "cậu bé, con trai; (Oh boy!) Trời ạ!"
+    note_vi: "'Oh boy!' là câu cảm thán: 'Trời ạ!' (ngạc nhiên hoặc ngán ngẩm). Đừng nhầm với Boy viết hoa: đó là tên nhân vật chính của chúng ta."
+    chunks: ["little boy", "oh boy", "boys and girls"]
+    example: "Oh boy, that's a lot of food!"
+    example_vi: "Trời ạ, nhiều đồ ăn quá!"
+  life|n:
+    gloss_vi: "cuộc sống, cuộc đời"
+    chunks: ["in my life", "that's life", "real life"]
+    example: "This is the best day of my life!"
+    example_vi: "Đây là ngày tuyệt nhất đời mình!"
+  woman|n:
+    gloss_vi: "người phụ nữ"
+    chunks: ["a young woman", "an old woman"]
+    example: "The woman at the front desk was really kind."
+    example_vi: "Cô gái ở quầy lễ tân rất tốt bụng."
+  die|v:
+    gloss_vi: "chết; (be dying to) rất muốn"
+    note_vi: "Văn nói: 'I'm dying to try it!' = 'Mình thèm thử lắm rồi!'. Không mang nghĩa buồn."
+    chunks: ["I'm dying to…", "my phone died", "die of laughing"]
+    example: "I'm dying to see that new movie."
+    example_vi: "Mình đang rất muốn xem phim mới đó."
+  Christmas|K:
+    gloss_vi: "Giáng sinh, Noel"
+    chunks: ["Merry Christmas", "Christmas tree", "for Christmas", "Christmas Eve"]
+    example: "What do you want for Christmas?"
+    example_vi: "Giáng sinh này bạn muốn quà gì?"
+  kid|v:
+    gloss_vi: "đùa, nói đùa"
+    note_vi: "'Just kidding!' = 'Đùa thôi!'. 'Are you kidding me?' = 'Đùa à?/Thật hả?'"
+    chunks: ["just kidding", "are you kidding?", "no kidding"]
+    example: "Are you kidding? That's amazing!"
+    example_vi: "Đùa à? Tuyệt vời quá!"
+  piece|n:
+    gloss_vi: "miếng, mẩu; (a piece of cake) dễ ợt"
+    chunks: ["a piece of cake", "a piece of paper", "in one piece"]
+    example: "Can I have another piece of pie?"
+    example_vi: "Cho mình thêm một miếng bánh nữa được không?"
+  dear|j:
+    gloss_vi: "thân mến, yêu quý; (Oh dear) Ôi trời"
+    note_vi: "Người lớn tuổi hay gọi người trẻ là 'dear' (cưng, cháu). 'Oh dear' = 'Ôi trời'."
+    chunks: ["oh dear", "my dear", "Dear John"]
+    example: "Come in, dear. You must be cold."
+    example_vi: "Vào đi cháu. Chắc cháu lạnh lắm."
+  rule|n:
+    gloss_vi: "quy tắc, luật lệ"
+    chunks: ["house rules", "break the rules", "the rule is…"]
+    example: "In our house, the rule is no phones at dinner."
+    example_vi: "Nhà mình có luật: không dùng điện thoại khi ăn tối."
+  power|n:
+    gloss_vi: "điện; sức mạnh, quyền lực"
+    note_vi: "'The power is out / The power went out' = 'Mất điện rồi'."
+    chunks: ["the power went out", "power outage", "power of love"]
+    example: "The power went out last night."
+    example_vi: "Tối qua mất điện."
+  Santa|K:
+    gloss_vi: "ông già Noel"
+    chunks: ["Santa Claus", "believe in Santa", "dress up as Santa"]
+    example: "When I was little, I believed in Santa."
+    example_vi: "Hồi nhỏ mình tin có ông già Noel."
+  age|n:
+    gloss_vi: "tuổi; thời đại"
+    chunks: ["at your age", "for ages", "the same age"]
+    example: "I haven't seen you for ages!"
+    example_vi: "Lâu lắm rồi không gặp bạn!"
+  cop|n:
+    gloss_vi: "cảnh sát, cớm (văn nói)"
+    chunks: ["a cop", "call the cops", "cop show"]
+    example: "My uncle has been a cop for twenty years."
+    example_vi: "Chú mình làm cảnh sát hai mươi năm rồi."
+  Jew|K:
+    gloss_vi: "người Do Thái"
+    note_vi: "Khi nói về một người, người Mỹ thường dùng tính từ 'Jewish' ('She's Jewish') nghe tự nhiên và lịch sự hơn 'She's a Jew'. Danh từ số nhiều 'Jews' dùng khi nói chung."
+    chunks: ["a Jew", "Jewish holidays", "Jewish food"]
+    example: "My grandpa was a Jew from New York."
+    example_vi: "Ông mình là người Do Thái ở New York."
+  fifteen|m:
+    gloss_vi: "mười lăm"
+    chunks: ["fifteen minutes", "at fifteen", "fifteen dollars"]
+    example: "Dinner will be ready in fifteen minutes."
+    example_vi: "Mười lăm phút nữa là có bữa tối."
+  spirit|n:
+    gloss_vi: "tinh thần; linh hồn"
+    chunks: ["Christmas spirit", "team spirit", "in good spirits"]
+    example: "Everyone is full of Christmas spirit this week."
+    example_vi: "Tuần này ai cũng tràn đầy không khí Giáng sinh."
+dialogues:
+  - title_vi: "Bữa tối đêm Giáng sinh"
+    title_en: "Christmas Eve dinner"
+    situation_vi: "Nhà bố mẹ Jake ở ngoại ô Chicago. Cả nhà ngồi quanh bàn ăn với con gà tây to."
+    lines:
+      - {speaker: Grandma, en: "Come in, dear! You must be Boy. Merry Christmas!", vi: "Vào đi cháu! Cháu là Boy phải không. Giáng sinh vui vẻ!"}
+      - {speaker: Boy, en: "Merry Christmas! Thank you for having me.", vi: "Giáng sinh vui vẻ ạ! Cảm ơn bà đã mời cháu."}
+      - {speaker: Jake, en: "Boy, this is my Uncle Mike. Be careful, he's a cop.", vi: "Boy, đây là chú Mike. Cẩn thận nhé, chú ấy là cảnh sát đấy."}
+      - {speaker: Uncle Mike, en: "Ha! Don't listen to him. I'm off work tonight.", vi: "Ha! Đừng nghe nó. Tối nay chú nghỉ làm mà."}
+      - {speaker: Grandma, en: "Okay, people, one rule in this house: no phones at the table.", vi: "Rồi, mọi người, nhà này có một luật: không dùng điện thoại trên bàn ăn."}
+      - {speaker: Jake, en: "Oh boy. Grandma is serious about that rule.", vi: "Trời ạ. Bà nghiêm túc với luật đó lắm."}
+      - {speaker: Boy, en: "That's okay. I'm dying to try this turkey anyway.", vi: "Không sao ạ. Dù sao cháu cũng đang rất muốn ăn thử gà tây."}
+      - {speaker: Uncle Mike, en: "Here, take a big piece. You're a growing girl!", vi: "Đây, lấy miếng to vào. Cháu còn đang tuổi lớn mà!"}
+      - {speaker: Boy, en: "At my age? I'm twenty!", vi: "Tuổi cháu á? Cháu hai mươi rồi!"}
+      - {speaker: Uncle Mike, en: "I'm just kidding. Eat as much as you want.", vi: "Chú đùa thôi. Cháu cứ ăn bao nhiêu tuỳ thích."}
+      - {speaker: Grandma, en: "Oh dear, the power just went out!", vi: "Ôi trời, mất điện rồi!"}
+      - {speaker: Jake, en: "Don't worry, I'll get the candles. Dinner with candles, guys!", vi: "Đừng lo, để cháu lấy nến. Ăn tối dưới ánh nến nhé mọi người!"}
+  - title_vi: "Ông già Noel và những ngày lễ khác"
+    title_en: "Santa and other holidays"
+    situation_vi: "Sau bữa tối, điện đã có lại. Boy ngồi cạnh Chloe và Rachel, bạn của Chloe."
+    lines:
+      - {speaker: Boy, en: "Do kids here really believe in Santa?", vi: "Trẻ con ở đây tin có ông già Noel thật à?"}
+      - {speaker: Chloe, en: "Until about eight. I found out when I saw my dad in a Santa suit.", vi: "Đến khoảng tám tuổi thôi. Mình biết khi thấy bố mặc đồ ông già Noel."}
+      - {speaker: Boy, en: "That's so cute! Does everyone in America have Christmas?", vi: "Dễ thương ghê! Mà ở Mỹ ai cũng đón Giáng sinh à?"}
+      - {speaker: Rachel, en: "Not everyone. My family is Jewish, so we have Hanukkah.", vi: "Không phải ai cũng vậy. Nhà mình là người Do Thái, nên tụi mình đón lễ Hanukkah."}
+      - {speaker: Rachel, en: "My grandpa always jokes that he's a Jew who loves the Christmas spirit.", vi: "Ông mình hay đùa rằng ông là người Do Thái mê không khí Giáng sinh."}
+      - {speaker: Boy, en: "Cool. What do you do for Hanukkah?", vi: "Hay quá. Lễ Hanukkah thì làm gì?"}
+      - {speaker: Rachel, en: "We light candles for eight nights. And we eat way too much.", vi: "Tụi mình thắp nến tám đêm liền. Và ăn quá trời luôn."}
+      - {speaker: Chloe, en: "Same here. My uncle can eat fifteen cookies in one night.", vi: "Nhà này cũng vậy. Chú mình ăn được mười lăm cái bánh quy một tối."}
+      - {speaker: Boy, en: "Is he the guy who's a cop?", vi: "Có phải chú làm cảnh sát không?"}
+      - {speaker: Chloe, en: "Yep. A woman once said he has the power to find any cookie in this house.", vi: "Đúng rồi. Có lần một cô còn nói chú có siêu năng lực tìm ra mọi cái bánh trong nhà."}
+      - {speaker: Boy, en: "Ha! This is the best Christmas of my life. Well, my first one!", vi: "Ha! Đây là Giáng sinh tuyệt nhất đời mình. À, mà cũng là lần đầu!"}
+      - {speaker: Rachel, en: "Then it's also the best one!", vi: "Vậy thì cũng là lần tuyệt nhất rồi!"}
+missions:
+  - prompt_vi: "Kể về một dịp lễ lớn ở gia đình bạn (Tết, Trung thu…): mọi người làm gì, có luật lệ gì trong nhà?"
+    prompt_en: "Tell me about a big holiday with your family. What do people do? Are there any house rules?"
+    targets: [people|n, rule|n, life|n, spirit|n, piece|n]
+    sample: "For Tet, all the people in my family come to my grandma's house. The rule is: no fighting! We eat a lot of food, and everyone is full of holiday spirit."
+  - prompt_vi: "Bạn có tin vào ông già Noel (hoặc một nhân vật cổ tích) hồi nhỏ không? Bạn phát hiện sự thật năm mấy tuổi?"
+    prompt_en: "Did you believe in Santa or a story character as a kid? At what age did you find out?"
+    targets: [Santa|K, age|n, boy|n, Christmas|K]
+    sample: "When I was a little boy, I believed in Santa. At the age of seven, I saw my mom putting gifts under the Christmas tree. Oh boy, I was so sad!"
+  - prompt_vi: "Kể về một lần mất điện (hoặc điện thoại hết pin) vào lúc không thể tệ hơn. Có ai nói đùa không?"
+    prompt_en: "Tell me about a time the power went out at the worst moment."
+    targets: [power|n, die|v, kid|v, guy|n]
+    sample: "Last summer the power went out during my online exam! My phone died too. My friend said, 'Just kidding, it's a test from God.' You guys, I was so angry!"
+resources:
+  - title: "Nghe người Mỹ nói “just kidding”"
+    url: "https://youglish.com/pronounce/just%20kidding/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Để ý ngữ điệu khi người ta đùa xong rồi nói 'just kidding'. Dùng câu này 1 lần khi nói đùa với bạn bè tuần này."
+    targets: [kid|v]
+  - title: "Video: American Christmas traditions explained"
+    url: "https://www.youtube.com/results?search_query=american+christmas+traditions+explained+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video ngắn. Ghi lại 3 phong tục Giáng sinh ở Mỹ, rồi so sánh với Tết bằng 3 câu tiếng Anh."
+    targets: [Christmas|K, Santa|K, spirit|n]
+  - title: "Christmas — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Christmas"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. Tìm các từ của bài (people, Santa…). Kể lại cho bạn cùng học: Giáng sinh là gì, người ta làm gì."
+    targets: [Christmas|K, people|n]

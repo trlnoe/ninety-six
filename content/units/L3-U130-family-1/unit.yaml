@@ -1,0 +1,65 @@
+id: L3-U130-family-1
+level: L3
+theme: family
+title_en: Family & Relationships (1)
+title_vi: Gia đình & Mối quan hệ (1)
+words:
+- valuable|j
+- blond|j
+- anonymous|j
+- yummy|j
+- opposite|j
+- messy|j
+- sudden|j
+- meaningless|j
+- dramatic|j
+- freaky|j
+- weekly|j
+- funky|j
+- spooky|j
+- solar|j
+- uptight|j
+- chilly|j
+- ex-wife|n
+- lecture|n
+- father-in-law|n
+authored: false
+chunks:
+- really valuable
+- feel valuable
+- really blond
+- feel blond
+- really anonymous
+- feel anonymous
+- really yummy
+- feel yummy
+- really opposite
+- feel opposite
+- really messy
+- feel messy
+model_sentences:
+- Your help provided very valuable assistance during the trip.
+- Her blond hair shone in the sun.
+- The donor chose to remain anonymous for now.
+- This soup is yummi and warm.
+- Equal vectors point in the same direction, while equal-length vectors in opposite
+  directions sum to zero.
+- His desk became messi after a week of work.
+- A sudden change in weather surprised all the hikers.
+- The answer was meaningless without context.
+- Her dramatic pause kept the audience waiting.
+- The entry freaky points to freakish.
+- We used a weekli schedule for the class.
+- He felt funki before speaking to the class.
+- The spooki hallway made the child walk faster.
+- The solar energy is very clean and sustainable.
+- My friend said the whole thing was very uptight.
+- My friend said the whole thing was very chilly.
+- We talked about that ex-wife for a long time at home.
+- The lecture covered basic grammar.
+- We talked about that father-in-law for a long time at home.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Gia đình & Mối quan hệ (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,59 @@
+id: L3-U115-actions-14
+level: L3
+theme: actions
+title_en: Everyday Actions (14)
+title_vi: Hành động thường ngày (14)
+words:
+- camp|v
+- sneeze|v
+- monitor|v
+- perfume|v
+- pity|v
+- escape|n
+- subtle|j
+- measure|v
+- hog|v
+- bribe|v
+- doodle|v
+- take|n
+- liberty|n
+- storm|v
+- tune|v
+- label|v
+- memorize|v
+- merge|v
+authored: false
+chunks:
+- a good escape
+- about this escape
+- really subtle
+- feel subtle
+- a good take
+- about this take
+- a good liberty
+- about this liberty
+model_sentences:
+- They camp beside the lake each summer.
+- I sneeze when the air is dusty.
+- They monitor the broadcast for clear sound.
+- Jasmine perfume filled the warm room.
+- I piti the lost child at the station.
+- The open door gave us an escape.
+- I noticed a subtle perfume in the hallway.
+- To measure the physical quantity length, record each measurement and give the mean
+  quantity in metres.
+- He hogged his back while lifting.
+- He tried to bribe the guard.
+- He likes to doodle while he talks.
+- His quick take surprised everyone.
+- Everyone deserves the liberty to speak freely.
+- He stormed out after the argument.
+- We can tune the result quickly.
+- We can label the result quickly.
+- The entry memorize points to memorise.
+- Two small streams merge into one river.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (14)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

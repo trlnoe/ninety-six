@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Please lower your voice in the library.
+  target_ids:
+  - lower|v
+  answer: Please lower your voice in the library.
+- type: shadowing
+  prompt: His reaction to the news was very surprising.
+  target_ids:
+  - reaction|n
+  answer: His reaction to the news was very surprising.
+- type: shadowing
+  prompt: She worked hard to keep her promise.
+  target_ids:
+  - promise|n
+  answer: She worked hard to keep her promise.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'define' (Định nghĩa (một từ... ); Định rõ,
+    vạch rõ (hình dạng, ranh giới... )).
+  target_ids:
+  - define|v
+  accept:
+  - define
+  - define
+  - defined
+  - defines
+  - defining
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hah' (A!, ha ha! (tỏ ý ngạc nhiên, nghi ngờ,
+    vui sướng hay đắc thắng); Kêu ha ha).
+  target_ids:
+  - hah|u
+  accept:
+  - hah
+  - hah
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'poetry' (Thơ; nghệ thuật thơ; Chất thơ, thi
+    vị).
+  target_ids:
+  - poetry|n
+  accept:
+  - poetry
+  - poetry
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''communicate''
+    (Truyền; truyền đạt, thông tri; Ban thánh thể (cho ai)).'
+  target_ids:
+  - communicate|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sleepy' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sleepy'.
+  target_ids:
+  - sleepy|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (1)'' (dùng các từ: lower, reaction,
+    promise, define, hah) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - lower|v
+  - reaction|n
+  - promise|n
+  - define|v
+  - hah|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - lower|v
+  - reaction|n
+  - promise|n
+  time_limit_s: 60

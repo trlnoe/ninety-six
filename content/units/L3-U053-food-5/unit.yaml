@@ -1,0 +1,61 @@
+id: L3-U053-food-5
+level: L3
+theme: food
+title_en: Food & Eating (5)
+title_vi: Ăn uống (5)
+words:
+- cleaner|n
+- steam|n
+- straighten|v
+- conditioner|n
+- download|v
+- spray|v
+- scrub|v
+- businessman|n
+- crossword|n
+- boil|v
+- expand|v
+- steam|v
+- peel|v
+- Frisbee|K
+- porch|n
+- owl|n
+- grade|v
+authored: false
+chunks:
+- a good cleaner
+- about this cleaner
+- a good steam
+- about this steam
+- a good conditioner
+- about this conditioner
+- a good businessman
+- about this businessman
+- a good crossword
+- about this crossword
+- a good porch
+- about this porch
+model_sentences:
+- The cleaner washed the windows before lunch.
+- Steam rose from the hot cup.
+- Please straighten the iron bar on the table.
+- We turned on the conditioner before lunch.
+- The download finished before lunch.
+- Please spray water on the plants.
+- Please scrub the table before dinner.
+- The businessman met the client after lunch.
+- He finished the crossword before dinner.
+- The water starts to boil when it reaches its boiling point, and bubbles form throughout
+  the liquid during boiling.
+- Please expand the table to fit the new data.
+- Hot soup will steam on the table soon.
+- Please peel the apple before eating it.
+- We threw a frisbee in the park after lunch.
+- He waited on the porch before dinner.
+- An owl hooted outside my window.
+- They need to grade the milk before selling it.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (5)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

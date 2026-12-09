@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Children love to sit on the grass ground.
+  target_ids:
+  - ground|n
+  answer: Children love to sit on the grass ground.
+- type: shadowing
+  prompt: They live in a quiet residential area near town.
+  target_ids:
+  - area|n
+  answer: They live in a quiet residential area near town.
+- type: shadowing
+  prompt: Please enter through the front door.
+  target_ids:
+  - enter|v
+  answer: Please enter through the front door.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'weekend' (Cuối tuần (thứ bảy và chủ nhật)).
+  target_ids:
+  - weekend|n
+  accept:
+  - weekend
+  - weekend
+  - weekends
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bless' (Giáng phúc, ban phúc; Làm cho may
+    mắn, làm cho hạnh phúc).
+  target_ids:
+  - bless|v
+  accept:
+  - bless
+  - bless
+  - blesses
+  - blessing
+  - blessed
+  - blest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dessert' (Món tráng miệng; Món ngọt cuối
+    bữa (ăn trước khi ăn hoa quả)).
+  target_ids:
+  - dessert|n
+  accept:
+  - dessert
+  - dessert
+  - desserts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lesbian''
+    (Người đồng tính nữ, lét).'
+  target_ids:
+  - lesbian|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'eventually' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'eventually'.
+  target_ids:
+  - eventually|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (3)'' (dùng các từ: ground, area, enter,
+    weekend, bless) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ground|n
+  - area|n
+  - enter|v
+  - weekend|n
+  - bless|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (3)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - ground|n
+  - area|n
+  - enter|v
+  time_limit_s: 60

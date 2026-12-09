@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: He gave the wood a chop.
+  target_ids:
+  - chop|n
+  answer: He gave the wood a chop.
+- type: shadowing
+  prompt: A brave soldier fought for his country's freedom.
+  target_ids:
+  - soldier|n
+  answer: A brave soldier fought for his country's freedom.
+- type: shadowing
+  prompt: The captain studied the chart before sailing.
+  target_ids:
+  - chart|n
+  answer: The captain studied the chart before sailing.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'casino' (Câu lạc bộ, nhà chơi; Sòng bạc).
+  target_ids:
+  - casino|n
+  accept:
+  - casino
+  - casino
+  - casinos
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'musical' (Chương trình nhạc (của một buổi
+    dạ hội); (Vở) nhạc kịch, phim ca nhạc).
+  target_ids:
+  - musical|n
+  accept:
+  - musical
+  - musical
+  - musicals
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pottery' (Đồ gốm; Nghề làm đồ gốm).
+  target_ids:
+  - pottery|n
+  accept:
+  - pottery
+  - pottery
+  - potteries
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''maniac''
+    (Người điên).'
+  target_ids:
+  - maniac|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'clubhouse' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'clubhouse'.
+  target_ids:
+  - clubhouse|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (14)'' (dùng các từ: chop, soldier, chart,
+    casino, musical) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - chop|n
+  - soldier|n
+  - chart|n
+  - casino|n
+  - musical|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (14)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - chop|n
+  - soldier|n
+  - chart|n
+  time_limit_s: 60

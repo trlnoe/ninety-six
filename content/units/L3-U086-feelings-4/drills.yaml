@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: We had a delightful holiday in the mountains.
+  target_ids:
+  - delightful|j
+  answer: We had a delightful holiday in the mountains.
+- type: shadowing
+  prompt: The armed guards stood at the gate.
+  target_ids:
+  - armed|j
+  answer: The armed guards stood at the gate.
+- type: shadowing
+  prompt: His shocking behavior surprised all the guests.
+  target_ids:
+  - shocking|j
+  answer: His shocking behavior surprised all the guests.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'achieve' (Đạt được, giành được; Hoàn thành,
+    thực hiện).
+  target_ids:
+  - achieve|v
+  accept:
+  - achieve
+  - achieve
+  - achieved
+  - achieves
+  - achieving
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'supportive' (Đem lại sự giúp đỡ, khuyến khích;
+    thông cảm).
+  target_ids:
+  - supportive|j
+  accept:
+  - supportive
+  - supportive
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'thoughtful' (Ngẫm nghĩ, trầm tư, tư lự; Có
+    suy nghĩ, chín chắn, thận trọng).
+  target_ids:
+  - thoughtful|j
+  accept:
+  - thoughtful
+  - thoughtful
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''extreme''
+    (Ở tít đằng đầu, ở đằng cùng, xa nhất, ở tột cùng; Vô cùng, tột bực, cùng cực,
+    cực độ).'
+  target_ids:
+  - extreme|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'shrink' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'shrink'.
+  target_ids:
+  - shrink|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (4)'' (dùng các từ: delightful, armed,
+    shocking, achieve, supportive) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - delightful|j
+  - armed|j
+  - shocking|j
+  - achieve|v
+  - supportive|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (4)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - delightful|j
+  - armed|j
+  - shocking|j
+  time_limit_s: 60

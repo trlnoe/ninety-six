@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: We behold the city from the hill.
+  target_ids:
+  - behold|u
+  answer: We behold the city from the hill.
+- type: shadowing
+  prompt: The singer wowed the crowd with one song.
+  target_ids:
+  - singer|n
+  answer: The singer wowed the crowd with one song.
+- type: shadowing
+  prompt: The radio played a very beautiful tune.
+  target_ids:
+  - tune|n
+  answer: The radio played a very beautiful tune.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'commission' (Lệnh, mệnh lệnh; Nhiệm vụ, phận
+    sự).
+  target_ids:
+  - commission|n
+  accept:
+  - commission
+  - commission
+  - commissions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'grass' (Cỏ; Bãi cỏ, đồng cỏ).
+  target_ids:
+  - grass|n
+  accept:
+  - grass
+  - grass
+  - grasses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'chore' (Việc vặt, việc mọn; Công việc vặt
+    trong nhà).
+  target_ids:
+  - chore|n
+  accept:
+  - chore
+  - chore
+  - chores
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''prisoner''
+    (Người bị giam giữ, người tù; con vật bị nhốt; Tù binh ((cũng) prisoner of war)).'
+  target_ids:
+  - prisoner|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'raccoon' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'raccoon'.
+  target_ids:
+  - raccoon|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (2)'' (dùng các từ: behold, singer, tune,
+    commission, grass) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - behold|u
+  - singer|n
+  - tune|n
+  - commission|n
+  - grass|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - behold|u
+  - singer|n
+  - tune|n
+  time_limit_s: 60

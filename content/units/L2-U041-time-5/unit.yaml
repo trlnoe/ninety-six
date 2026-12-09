@@ -1,0 +1,71 @@
+id: L2-U041-time-5
+level: L2
+theme: time
+title_en: Time & Schedule (5)
+title_vi: Thời gian & Lịch trình (5)
+words:
+- client|n
+- glasses|n
+- planet|n
+- event|n
+- plant|n
+- peanut|n
+- track|n
+- belt|n
+- burger|n
+- laboratory|n
+- cent|n
+- laser|n
+- massage|n
+- invitation|n
+- patient|n
+- panda|n
+- flavor|n
+- bagel|n
+- limo|n
+- pussy|n
+- mustache|n
+- route|n
+authored: false
+chunks:
+- a good client
+- about this client
+- a good glasses
+- about this glasses
+- a good planet
+- about this planet
+- a good event
+- about this event
+- a good plant
+- about this plant
+- a good peanut
+- about this peanut
+model_sentences:
+- The client asked for a later appointment.
+- We can glasses the result quickly.
+- Mars is a rocky planet in our solar system.
+- The concert was the main event of summer.
+- Every green plant needs water and sunlight.
+- She ate a handful of peanut snacks.
+- The car left a clear track in the mud.
+- He wore a brown belt.
+- Last night, my friend told me a lot about this burger.
+- The laboratory smelled of clean glass and soap.
+- I found a red cent on the sidewalk.
+- A metastable state helps build a population inversion so stimulated emission can
+  amplify coherent light in the laser.
+- She booked a relaxing massage after work.
+- The wedding invitations were mailed a week ago.
+- The patient waited quietly in the hall.
+- The panda ate bamboo all afternoon.
+- I love the orange flavor of this soda.
+- He toasted a bagel for breakfast.
+- Last night, my friend told me a lot about this limo.
+- The pussi hid under the table all morning.
+- He trimmed his mustache before the meeting.
+- We are currently en route to the city.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (5)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

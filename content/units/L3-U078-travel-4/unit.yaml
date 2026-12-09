@@ -1,0 +1,66 @@
+id: L3-U078-travel-4
+level: L3
+theme: travel
+title_en: Travel & Transportation (4)
+title_vi: Đi lại & Du lịch (4)
+words:
+- expense|n
+- agent|n
+- travel|n
+- desire|n
+- frustrate|v
+- April|K
+- cripple|v
+- psst|u
+- June|K
+- March|K
+- zip|v
+- refund|v
+- November|K
+- handy|j
+- historical|j
+- various|j
+- coma|n
+- dryer|n
+- unpack|v
+- swimsuit|n
+authored: false
+chunks:
+- a good expense
+- about this expense
+- a good agent
+- about this agent
+- a good travel
+- about this travel
+- a good desire
+- about this desire
+- really handy
+- feel handy
+- really historical
+- feel historical
+model_sentences:
+- We paid the travel expense ourselves.
+- The travel agent booked our tickets quickly.
+- Her travel across Asia was very exciting.
+- She expressed a desire to travel around the world.
+- A sudden storm will frustrate our travel plans.
+- We will travel in April.
+- The injury can cripple a young athlete.
+- Psst, come here and look at this.
+- We will travel in June.
+- We will travel in march.
+- The car will zip past you very quickly.
+- They will refund the ticket price.
+- We plan to travel in november.
+- This phone is handy during travel.
+- We visited many historical sites during our trip.
+- Many people travel to various places every summer.
+- The accident left him in a coma.
+- The dryer left the towels soft.
+- We unpack after lunch at the hotel.
+- She packed her swimsuit for the beach trip.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (4)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

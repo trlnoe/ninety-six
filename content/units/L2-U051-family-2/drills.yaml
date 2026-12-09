@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: He will assume the name of his father.
+  target_ids:
+  - assume|v
+  answer: He will assume the name of his father.
+- type: shadowing
+  prompt: We shared thanksgiving at the family table.
+  target_ids:
+  - Thanksgiving|K
+  answer: We shared thanksgiving at the family table.
+- type: shadowing
+  prompt: He felt jealous of his brother's success.
+  target_ids:
+  - jealous|j
+  answer: He felt jealous of his brother's success.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'advice' (Lời khuyên, lời chỉ bảo; tin tức).
+  target_ids:
+  - advice|n
+  accept:
+  - advice
+  - advice
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'golf' (Môn đánh gôn).
+  target_ids:
+  - golf|n
+  accept:
+  - golf
+  - golf
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nurse' (Cá nhám; Vú em, người bảo mẫu, người
+    giữ trẻ).
+  target_ids:
+  - nurse|n
+  accept:
+  - nurse
+  - nurse
+  - nurses
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hug''
+    (Ôm, ôm chặt; Ghì chặt bằng hai chân trước (gấu)).'
+  target_ids:
+  - hug|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'nipple' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'nipple'.
+  target_ids:
+  - nipple|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Family & Relationships (2)'' (dùng các từ: assume, Thanksgiving,
+    jealous, advice, golf) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - assume|v
+  - Thanksgiving|K
+  - jealous|j
+  - advice|n
+  - golf|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Family & Relationships (2)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - assume|v
+  - Thanksgiving|K
+  - jealous|j
+  time_limit_s: 60

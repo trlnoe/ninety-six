@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Honey, did you eat breakfast?
+  target_ids:
+  - honey|n
+  answer: Honey, did you eat breakfast?
+- type: shadowing
+  prompt: The lady at the store was very kind.
+  target_ids:
+  - lady|n
+  answer: The lady at the store was very kind.
+- type: shadowing
+  prompt: My mom flies home tomorrow.
+  target_ids:
+  - tomorrow|n
+  answer: My mom flies home tomorrow.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'moment' (khoảnh khắc, lúc).
+  target_ids:
+  - moment|n
+  accept:
+  - moment
+  - moment
+  - moments
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'machine' (cái máy).
+  target_ids:
+  - machine|n
+  accept:
+  - machine
+  - machine
+  - machines
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'college' (đại học, cao đẳng).
+  target_ids:
+  - college|n
+  accept:
+  - college
+  - college
+  - colleges
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''fault''
+    (lỗi (trách nhiệm)).'
+  target_ids:
+  - fault|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'brain' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'brain'.
+  target_ids:
+  - brain|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Mom''s Last Day'' (dùng các từ: honey, lady, tomorrow,
+    moment, machine) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - honey|n
+  - lady|n
+  - tomorrow|n
+  - moment|n
+  - machine|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Mom's Last Day' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - honey|n
+  - lady|n
+  - tomorrow|n
+  time_limit_s: 60

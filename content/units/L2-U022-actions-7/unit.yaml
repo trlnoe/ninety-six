@@ -1,0 +1,70 @@
+id: L2-U022-actions-7
+level: L2
+theme: actions
+title_en: Everyday Actions (7)
+title_vi: Hành động thường ngày (7)
+words:
+- report|n
+- form|n
+- afford|v
+- vacation|n
+- slip|v
+- convince|v
+- pill|n
+- concern|v
+- library|n
+- nap|n
+- menu|n
+- necessary|j
+- gain|v
+- loss|n
+- block|v
+- float|v
+- permission|n
+- melt|v
+- determine|v
+- heat|v
+- backup|n
+authored: false
+chunks:
+- a good report
+- about this report
+- a good form
+- about this form
+- a good vacation
+- about this vacation
+- a good pill
+- about this pill
+- a good library
+- about this library
+- a good nap
+- about this nap
+model_sentences:
+- to give a report on...
+- The form of the vase is simple.
+- I cannot afford to lose my job right now.
+- We plan to take a vacation next summer.
+- They will slip anchor before the storm hits.
+- I need to convince her to join us.
+- Take the pill with water.
+- This private issue does not concern you.
+- I need to return these books to the library.
+- I will take a nap after lunch.
+- I want to see the dinner menu.
+- Good sleep is necessary for your overall health.
+- You can gain experience by working here.
+- We felt the loss of her help.
+- We moved a heavy block into the corner.
+- A stone will sink if it cannot displace enough water to float while only partly
+  submerged.
+- I need permission from my teacher to leave early.
+- During melting, the remaining ice continues to melt without a rise in temperature.
+- We must determine the meaning of these words.
+- We heat the block by placing it in thermal contact with a hotter block so that heat
+  flows into it.
+- Keep a backup in case the file is lost.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (7)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

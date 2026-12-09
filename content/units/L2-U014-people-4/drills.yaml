@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: The abbreviation ew stands for cụm từ "Extinct in the Wild.
+  target_ids:
+  - ew|u
+  answer: The abbreviation ew stands for cụm từ "Extinct in the Wild.
+- type: shadowing
+  prompt: His blah about success sounded fake.
+  target_ids:
+  - blah|u
+  answer: His blah about success sounded fake.
+- type: shadowing
+  prompt: Uhh, Tom!
+  target_ids:
+  - uhh|u
+  answer: Uhh, Tom!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ha-ha' (Hàng rào thấp (xây ở dưới đường hào,
+    xung quanh vườn... )).
+  target_ids:
+  - ha-ha|u
+  accept:
+  - ha-ha
+  - ha-ha
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'woohoo' (woohoo (thán từ)).
+  target_ids:
+  - woohoo|u
+  accept:
+  - woohoo
+  - woohoo
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'duh' (duh (thán từ)).
+  target_ids:
+  - duh|u
+  accept:
+  - duh
+  - duh
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''whoo-hoo''
+    (whoo-hoo (thán từ)).'
+  target_ids:
+  - whoo-hoo|u
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'five hundred' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'five hundred'.
+  target_ids:
+  - five hundred|m
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (4)'' (dùng các từ: ew, blah, uhh, ha-ha,
+    woohoo) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ew|u
+  - blah|u
+  - uhh|u
+  - ha-ha|u
+  - woohoo|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - ew|u
+  - blah|u
+  - uhh|u
+  time_limit_s: 60

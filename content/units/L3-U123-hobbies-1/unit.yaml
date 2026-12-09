@@ -1,0 +1,54 @@
+id: L3-U123-hobbies-1
+level: L3
+theme: hobbies
+title_en: Hobbies & Entertainment (1)
+title_vi: Sở thích & Giải trí (1)
+words:
+- tonight|n
+- bounce|v
+- react|v
+- film|v
+- troll|n
+- gorilla|n
+- amuse|v
+- critic|n
+- quarterback|n
+- illusion|n
+- animate|v
+- teens|n
+- many|j
+- swipe|v
+authored: false
+chunks:
+- a good tonight
+- about this tonight
+- a good troll
+- about this troll
+- a good gorilla
+- about this gorilla
+- a good critic
+- about this critic
+- a good quarterback
+- about this quarterback
+- a good illusion
+- about this illusion
+model_sentences:
+- We are going to watch a movie tonight.
+- The ball will bounce off the wall.
+- Hot weather can react quickly to metal tools.
+- He will film the files later.
+- The children read a story about a troll under the bridge.
+- A gorilla sat quietly in the cage.
+- This funny movie will amuse all the children.
+- The literary critic wrote a very harsh review.
+- The quarterback called the next play.
+- He lived under the illusion of eternal wealth.
+- Good music can animate a quiet crowd.
+- Many teens enjoy spending time at the local mall.
+- Many people enjoy walking in the park every day.
+- She tried to swipe the ball away.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sở thích & Giải trí (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “totally”
+  url: https://youglish.com/pronounce/totally/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. ''t'' giữa đọc như ''đ'' nhẹ: /ˈtoʊdəli/. Trả lời bạn bè
+    bằng ''Totally!'' 3 lần hôm nay.'
+  targets:
+  - totally|r
+- title: 'Video: Spring break in America'
+  url: https://www.youtube.com/results?search_query=what+is+spring+break+in+america
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Kể lại: sinh viên Mỹ làm gì dịp nghỉ xuân? Bạn muốn đi đâu
+    một tuần?'
+  targets:
+  - week|n
+  - island|n
+- title: Nghe người Mỹ nói “that's not fair”
+  url: https://youglish.com/pronounce/that%27s%20not%20fair/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Để ý ngữ điệu phàn nàn. Đóng vai: bạn bị chia việc nhiều
+    hơn người khác.'
+  targets:
+  - fair|j

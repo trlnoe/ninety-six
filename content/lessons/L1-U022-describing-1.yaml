@@ -1,0 +1,170 @@
+unit: L1-U022-describing-1
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Chloe và Dan sắp cưới"
+title_en: "Wedding Plans"
+intro_vi: "Tập 22: Chloe đã nhận lời cầu hôn! Cô kể cho Boy chuyện tình của mình với Dan — gặp nhau ở buổi quay quảng cáo, từng cãi nhau to… Boy so sánh đám cưới ở Mỹ và Việt Nam. Học cách kể chuyện tình cảm và so sánh sự khác nhau."
+cast: [Boy, Chloe, Dan]
+names: []
+extra_vocab:
+  thicker: "đặc hơn (thick: đặc, dày)"
+words:
+  little|j:
+    gloss_vi: "nhỏ, bé; (a little) một chút"
+    chunks: ["a little", "little sister", "a little bit", "little by little"]
+    example: "I'm a little nervous about the wedding."
+    example_vi: "Mình hơi hồi hộp về đám cưới."
+  way|n:
+    gloss_vi: "cách; con đường; (No way!) Không thể nào!"
+    chunks: ["no way!", "by the way", "the way you…", "on my way"]
+    example: "By the way, Dan and I are getting married!"
+    example_vi: "À nhân tiện, mình với Dan sắp cưới!"
+  kind|n:
+    gloss_vi: "loại, kiểu; (kind of) hơi, kiểu như"
+    note_vi: "'Kind of' (đọc nhanh: 'kinda') = 'hơi, kiểu như': 'It's kind of funny.' = 'Hơi buồn cười.'"
+    chunks: ["kind of", "what kind of…?", "that kind of thing"]
+    example: "What kind of wedding do you want?"
+    example_vi: "Bạn muốn đám cưới kiểu gì?"
+  couple|n:
+    gloss_vi: "cặp đôi; (a couple of) vài"
+    chunks: ["a couple of…", "a cute couple", "married couple"]
+    example: "They're such a cute couple."
+    example_vi: "Họ là một cặp dễ thương quá."
+  ago|r:
+    gloss_vi: "cách đây, trước đây"
+    chunks: ["a long time ago", "two years ago", "a minute ago"]
+    example: "We met three years ago."
+    example_vi: "Tụi mình gặp nhau cách đây ba năm."
+  different|j:
+    gloss_vi: "khác"
+    chunks: ["different from", "something different", "a different way"]
+    example: "Weddings here are very different from back home."
+    example_vi: "Đám cưới ở đây khác ở quê nhiều lắm."
+  relationship|n:
+    gloss_vi: "mối quan hệ (tình cảm)"
+    chunks: ["in a relationship", "a long relationship", "good relationship"]
+    example: "Are you in a relationship right now?"
+    example_vi: "Hiện tại bạn có đang hẹn hò ai không?"
+  small|j:
+    gloss_vi: "nhỏ"
+    chunks: ["small town", "a small wedding", "small talk"]
+    example: "We want a small wedding with only family."
+    example_vi: "Tụi mình muốn đám cưới nhỏ, chỉ có gia đình."
+  follow|v:
+    gloss_vi: "đi theo; theo dõi (mạng xã hội); làm theo"
+    chunks: ["follow me", "follow your heart", "follow someone online"]
+    example: "Follow me, the room is this way."
+    example_vi: "Đi theo mình, phòng ở lối này."
+  fight|n:
+    gloss_vi: "trận cãi nhau; trận đánh nhau"
+    note_vi: "Giữa các cặp đôi, 'have a fight' thường là cãi nhau, không phải đánh nhau."
+    chunks: ["have a fight", "a big fight", "a fight about…"]
+    example: "We had a big fight about money."
+    example_vi: "Tụi mình cãi nhau to về chuyện tiền."
+  marriage|n:
+    gloss_vi: "hôn nhân"
+    chunks: ["a happy marriage", "marriage is hard work"]
+    example: "My parents have a happy marriage."
+    example_vi: "Bố mẹ mình có cuộc hôn nhân hạnh phúc."
+  strong|j:
+    gloss_vi: "mạnh, khoẻ; (cà phê) đậm; bền chặt"
+    chunks: ["strong coffee", "a strong relationship", "stay strong"]
+    example: "Their love is really strong."
+    example_vi: "Tình yêu của họ rất bền chặt."
+  blood|n:
+    gloss_vi: "máu"
+    note_vi: "Thành ngữ: 'Blood is thicker than water' = 'Một giọt máu đào hơn ao nước lã'."
+    chunks: ["blood type", "family blood", "blood is thicker than water"]
+    example: "There was blood on his shirt, but it was fake."
+    example_vi: "Áo anh ấy dính máu, nhưng là máu giả."
+  conversation|n:
+    gloss_vi: "cuộc trò chuyện"
+    chunks: ["have a conversation", "a long conversation", "start a conversation"]
+    example: "We had a long conversation about our future."
+    example_vi: "Tụi mình đã nói chuyện rất lâu về tương lai."
+  difference|n:
+    gloss_vi: "sự khác nhau"
+    chunks: ["what's the difference?", "make a difference", "a big difference"]
+    example: "What's the biggest difference between our weddings?"
+    example_vi: "Khác biệt lớn nhất giữa đám cưới hai nước là gì?"
+  summer|n:
+    gloss_vi: "mùa hè"
+    chunks: ["next summer", "summer job", "in the summer"]
+    example: "The wedding is next summer."
+    example_vi: "Đám cưới vào mùa hè năm sau."
+  service|n:
+    gloss_vi: "dịch vụ, sự phục vụ; buổi lễ"
+    chunks: ["good service", "customer service", "the church service"]
+    example: "The service at that restaurant is excellent."
+    example_vi: "Phục vụ ở nhà hàng đó tuyệt lắm."
+  kiss|n:
+    gloss_vi: "nụ hôn"
+    chunks: ["a kiss", "first kiss", "give me a kiss"]
+    example: "Their first kiss was in the rain."
+    example_vi: "Nụ hôn đầu của họ là dưới mưa."
+  commercial|n:
+    gloss_vi: "quảng cáo (trên TV)"
+    chunks: ["a TV commercial", "during the commercials", "in a commercial"]
+    example: "I saw you in a TV commercial!"
+    example_vi: "Mình thấy bạn trong một quảng cáo trên TV!"
+dialogues:
+  - title_vi: "Chuyện tình của Chloe và Dan"
+    title_en: "How we met"
+    situation_vi: "Chủ nhật, Chloe rủ Boy đi uống cà phê. Trên tay chị là chiếc nhẫn mới lấp lánh."
+    lines:
+      - {speaker: Boy, en: "Let me see the ring! Oh, it's beautiful. You two are such a cute couple.", vi: "Cho em xem nhẫn với! Ôi, đẹp quá. Hai người đúng là cặp đôi dễ thương."}
+      - {speaker: Chloe, en: "Thanks! I'm still a little surprised. We met only three years ago.", vi: "Cảm ơn em! Chị vẫn hơi bất ngờ. Tụi chị mới quen nhau ba năm."}
+      - {speaker: Boy, en: "How did you meet?", vi: "Hai người gặp nhau thế nào?"}
+      - {speaker: Chloe, en: "On a TV commercial. I was the actor, and Dan was the camera guy.", vi: "Ở buổi quay quảng cáo. Chị là diễn viên, còn Dan quay phim."}
+      - {speaker: Chloe, en: "In the commercial, I cut my finger and there was fake blood everywhere.", vi: "Trong quảng cáo, chị bị đứt tay và máu giả văng khắp nơi."}
+      - {speaker: Chloe, en: "Dan thought it was real and ran to help me. That's the kind of guy he is.", vi: "Dan tưởng thật nên chạy tới giúp. Anh ấy là người như vậy đấy."}
+      - {speaker: Boy, en: "Aw! And your first kiss?", vi: "Ôi! Còn nụ hôn đầu thì sao?"}
+      - {speaker: Chloe, en: "After a long conversation in his car. Two hours, about everything.", vi: "Sau một cuộc trò chuyện dài trong xe anh ấy. Hai tiếng, đủ thứ chuyện."}
+      - {speaker: Boy, en: "Did you ever have a big fight?", vi: "Hai người có bao giờ cãi nhau to không?"}
+      - {speaker: Chloe, en: "Oh, yes. About his dog and my cat. But our relationship is strong now.", vi: "Có chứ. Về con chó của anh ấy và con mèo của chị. Nhưng giờ tụi chị rất bền chặt."}
+  - title_vi: "Đám cưới Mỹ và đám cưới Việt"
+    title_en: "Two kinds of weddings"
+    situation_vi: "Vẫn ở quán cà phê. Dan đến đón Chloe và ngồi xuống cùng hai người."
+    lines:
+      - {speaker: Dan, en: "Hey, Boy! Did Chloe tell you? The wedding is next summer.", vi: "Chào Boy! Chloe kể em chưa? Đám cưới vào hè năm sau."}
+      - {speaker: Boy, en: "Yes! What kind of wedding do you want?", vi: "Rồi ạ! Anh chị muốn đám cưới kiểu gì?"}
+      - {speaker: Dan, en: "Small. Maybe fifty people, a short service, then dinner and dancing.", vi: "Nhỏ thôi. Khoảng năm mươi người, lễ ngắn, rồi ăn tối và khiêu vũ."}
+      - {speaker: Boy, en: "Fifty? In Vietnam, that's very different. We often have five hundred people!", vi: "Năm mươi á? Ở Việt Nam khác lắm. Tụi em hay mời năm trăm người!"}
+      - {speaker: Chloe, en: "No way! Who are they all?", vi: "Không thể nào! Họ là ai hết vậy?"}
+      - {speaker: Boy, en: "Family, friends, neighbors, my dad's friends from work… everyone!", vi: "Họ hàng, bạn bè, hàng xóm, bạn làm cùng của bố… tất cả mọi người!"}
+      - {speaker: Dan, en: "So that's the biggest difference. Is marriage different there too?", vi: "Vậy đó là khác biệt lớn nhất. Còn hôn nhân ở đó có khác không?"}
+      - {speaker: Boy, en: "In a way. Family is a big part of it. Blood is thicker than water, you know.", vi: "Theo một cách nào đó. Gia đình là phần rất quan trọng. Một giọt máu đào hơn ao nước lã mà."}
+      - {speaker: Chloe, en: "Then you have to come and teach us. Will you be in the wedding?", vi: "Vậy em phải đến dạy tụi chị. Em làm phù dâu nhé?"}
+      - {speaker: Boy, en: "Really? Of course! I'll follow you anywhere. Well, to the wedding, at least!", vi: "Thật ạ? Đương nhiên rồi! Chị đi đâu em theo đó. À, ít nhất là đến đám cưới!"}
+missions:
+  - prompt_vi: "Kể chuyện hai người bạn biết đã gặp nhau thế nào (bố mẹ, anh chị, bạn bè). Dùng ago, first, kind of."
+    prompt_en: "Tell me how a couple you know met."
+    targets: [couple|n, ago|r, kind|n, kiss|n, conversation|n]
+    sample: "My parents are a sweet couple. They met thirty years ago at a bus stop. They had a long conversation, kind of by accident. Their first kiss was a year later!"
+  - prompt_vi: "So sánh đám cưới ở Việt Nam và ở Mỹ (hoặc nước khác): khác nhau thế nào?"
+    prompt_en: "Compare weddings in Vietnam and in America. What's the difference?"
+    targets: [different|j, difference|n, small|j, service|n, marriage|n]
+    sample: "Weddings in Vietnam are very different. The biggest difference is size: American weddings can be small, but ours are huge. The service is also shorter in America."
+  - prompt_vi: "Theo bạn, điều gì làm một mối quan hệ bền chặt? Các cặp đôi có nên cãi nhau không?"
+    prompt_en: "What makes a relationship strong? Is it okay for couples to fight?"
+    targets: [relationship|n, strong|j, fight|n, way|n, little|j]
+    sample: "I think a strong relationship needs trust. A little fight is okay. It's a way to understand each other. By the way, my parents fight a lot, but they're still happy!"
+resources:
+  - title: "Nghe người Mỹ nói “kind of”"
+    url: "https://youglish.com/pronounce/kind%20of/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. 'kind of' thường đọc thành 'kinda' /ˈkaɪndə/. Nói 3 câu với 'kinda': I'm kinda tired…"
+    targets: [kind|n]
+  - title: "Video: American wedding traditions"
+    url: "https://www.youtube.com/results?search_query=american+wedding+traditions+explained"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 3 điều khác với đám cưới Việt Nam. Nói lại bằng 'The difference is…'."
+    targets: [different|j, difference|n, marriage|n]
+  - title: "Wedding — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Wedding"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. Tìm 3 từ của bài (service, marriage, couple…). Kể về đám cưới gần nhất bạn đi dự trong 30 giây."
+    targets: [service|n, marriage|n, couple|n]

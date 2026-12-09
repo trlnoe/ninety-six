@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: The company will promote her to manager next month.
+  target_ids:
+  - promote|v
+  answer: The company will promote her to manager next month.
+- type: shadowing
+  prompt: We need to develop a global strategy for success.
+  target_ids:
+  - global|j
+  answer: We need to develop a global strategy for success.
+- type: shadowing
+  prompt: We ate dinner and talked afterwards.
+  target_ids:
+  - afterwards|r
+  answer: We ate dinner and talked afterwards.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'badge' (Huy hiệu, phù hiệu; quân hàm, lon;
+    Biểu hiện, vật tượng trưng; dấu hiệu).
+  target_ids:
+  - badge|n
+  accept:
+  - badge
+  - badge
+  - badges
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'found' (tìm thấy (quá khứ của find); thành
+    lập).
+  target_ids:
+  - found|v
+  accept:
+  - found
+  - found
+  - founds
+  - founding
+  - founded
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whisper' (Nói thầm; xì xào (lá); xào xạc
+    (gió); Xì xào bàn tán).
+  target_ids:
+  - whisper|v
+  accept:
+  - whisper
+  - whisper
+  - whispered
+  - whispering
+  - whispers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tavern''
+    (Quán rượu; Cửa hàng ăn uống).'
+  target_ids:
+  - tavern|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'proposal' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'proposal'.
+  target_ids:
+  - proposal|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (6)'' (dùng các từ: promote, global, afterwards,
+    badge, found) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - promote|v
+  - global|j
+  - afterwards|r
+  - badge|n
+  - found|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (6)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - promote|v
+  - global|j
+  - afterwards|r
+  time_limit_s: 60

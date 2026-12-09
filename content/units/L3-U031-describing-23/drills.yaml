@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Her small investment grew slowly over the years.
+  target_ids:
+  - investment|n
+  answer: Her small investment grew slowly over the years.
+- type: shadowing
+  prompt: She bought lotion for her dry hands.
+  target_ids:
+  - lotion|n
+  answer: She bought lotion for her dry hands.
+- type: shadowing
+  prompt: He fought a gaming addiction for years.
+  target_ids:
+  - addiction|n
+  answer: He fought a gaming addiction for years.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dry-cleaner' (Máy tẩy khô, máy tẩy hoá học).
+  target_ids:
+  - dry-cleaner|n
+  accept:
+  - dry-cleaner
+  - dry-cleaner
+  - dry-cleaners
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'land' (Đất; đất liền; Đất, đất trồng, đất
+    đai).
+  target_ids:
+  - land|n
+  accept:
+  - land
+  - land
+  - lands
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'release' (Sự giải thoát, sự thoát khỏi (điều
+    lo lắng, sầu muộn, bệnh tật... ); Sự thả, sự phóng thích).
+  target_ids:
+  - release|n
+  accept:
+  - release
+  - release
+  - releases
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''technique''
+    (Kỹ xảo; Phương pháp kỹ thuật, kỹ thuật).'
+  target_ids:
+  - technique|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'madness' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'madness'.
+  target_ids:
+  - madness|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (23)'' (dùng các từ: investment, lotion,
+    addiction, dry-cleaner, land) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - investment|n
+  - lotion|n
+  - addiction|n
+  - dry-cleaner|n
+  - land|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (23)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - investment|n
+  - lotion|n
+  - addiction|n
+  time_limit_s: 60

@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: A large plane tree stands in our backyard.
+  target_ids:
+  - plane|n
+  answer: A large plane tree stands in our backyard.
+- type: shadowing
+  prompt: Please draw a perfectly straight line on paper.
+  target_ids:
+  - straight|j
+  answer: Please draw a perfectly straight line on paper.
+- type: shadowing
+  prompt: The cab stopped outside the station.
+  target_ids:
+  - cab|n
+  answer: The cab stopped outside the station.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mess' (Làm lộn xộn, làm mất trật tự, xáo
+    lộn; làm bẩn, làm hỏng; Ăn chung với nhau).
+  target_ids:
+  - mess|v
+  accept:
+  - mess
+  - mess
+  - messes
+  - messing
+  - messed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'turn' (Sự quay; vòng quay; Vòng cuộn, vòng
+    xoắn (dây thép... )).
+  target_ids:
+  - turn|n
+  accept:
+  - turn
+  - turn
+  - turns
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'regular' (Đều đều, không thay đổi; thường
+    lệ; Cân đối, đều, đều đặn).
+  target_ids:
+  - regular|j
+  accept:
+  - regular
+  - regular
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''wood''
+    (Gỗ; Củi).'
+  target_ids:
+  - wood|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sweater' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sweater'.
+  target_ids:
+  - sweater|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (1)'' (dùng các từ: plane, straight,
+    cab, mess, turn) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - plane|n
+  - straight|j
+  - cab|n
+  - mess|v
+  - turn|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - plane|n
+  - straight|j
+  - cab|n
+  time_limit_s: 60

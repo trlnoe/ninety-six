@@ -1,0 +1,28 @@
+- title: 'Video: he / she / his / her — common mistakes'
+  url: https://www.youtube.com/results?search_query=he+she+his+her+common+mistakes+english+learners
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Người Việt hay nhầm he/she. Xem 1 video, rồi kể về 3 người trong gia đình
+    — nhờ bạn đếm lỗi he/she.
+  targets:
+  - he|fw
+  - she|fw
+  - his|fw
+  - her|fw
+- title: Nghe người Mỹ nói “because”
+  url: https://youglish.com/pronounce/because/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý nhiều người nói ''cause'. Trả lời 3 câu 'Why…?' bằng
+    'Because…'.
+  targets:
+  - because|fw
+- title: Art Institute of Chicago — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Art_Institute_of_Chicago
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Giới thiệu bảo tàng này trong 3 câu, dùng 'There is/are…'
+    và 'It's…'.
+  targets:
+  - there|fw
+  - '''s|fw'

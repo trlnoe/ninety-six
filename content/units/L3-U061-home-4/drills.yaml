@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: The room fell into chaos after the alarm.
+  target_ids:
+  - chaos|n
+  answer: The room fell into chaos after the alarm.
+- type: shadowing
+  prompt: I took a taxi home after dark.
+  target_ids:
+  - taxi|n
+  answer: I took a taxi home after dark.
+- type: shadowing
+  prompt: She leaned against the wall.
+  target_ids:
+  - lean|v
+  answer: She leaned against the wall.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sense' (Thấy, cảm thấy, có cảm giác, có cảm
+    tưởng; Hiểu).
+  target_ids:
+  - sense|v
+  accept:
+  - sense
+  - sense
+  - sensed
+  - senses
+  - sensing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'intense' (Mạnh, có cường độ lớn; Mãnh liệt,
+    dữ dội).
+  target_ids:
+  - intense|j
+  accept:
+  - intense
+  - intense
+  - intenser
+  - intensest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lighting' (Sự thắp đèn, sự chăng đèn; Thuật
+    bố trí ánh sáng).
+  target_ids:
+  - lighting|n
+  accept:
+  - lighting
+  - lighting
+  - lightings
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''sweaty''
+    (Đầy mồ hôi, đẫm mồ hôi; Như mồ hôi).'
+  target_ids:
+  - sweaty|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'grace' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'grace'.
+  target_ids:
+  - grace|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (4)'' (dùng các từ: chaos, taxi, lean,
+    sense, intense) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - chaos|n
+  - taxi|n
+  - lean|v
+  - sense|v
+  - intense|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (4)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - chaos|n
+  - taxi|n
+  - lean|v
+  time_limit_s: 60

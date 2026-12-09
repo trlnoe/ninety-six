@@ -1,0 +1,80 @@
+- type: shadowing
+  prompt: Please pin the note to the board.
+  target_ids:
+  - pin|n
+  answer: Please pin the note to the board.
+- type: shadowing
+  prompt: Can you pass the salt please?
+  target_ids:
+  - pass|n
+  answer: Can you pass the salt please?
+- type: shadowing
+  prompt: Please inform me of any change.
+  target_ids:
+  - inform|v
+  answer: Please inform me of any change.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'delete' (Gạch đi, xoá đi, bỏ đi).
+  target_ids:
+  - delete|v
+  accept:
+  - delete
+  - delete
+  - deleted
+  - deletes
+  - deleting
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'select' (Lựa chọn, chọn lọc, tuyển lựa).
+  target_ids:
+  - select|v
+  accept:
+  - select
+  - select
+  - selected
+  - selecting
+  - selects
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'post' (Dán (yết thị, thông báo...); Thông
+    báo (việc gì, cho ai...) bằng thông cáo).
+  target_ids:
+  - post|v
+  accept:
+  - post
+  - post
+  - posted
+  - posting
+  - posts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''raise''
+    (Nâng lên, đỡ dậy; giơ lên, đưa lên, kéo lên; ngước lên, ngẩng lên; Xây dựng,
+    dựng).'
+  target_ids:
+  - raise|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'spoon' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'spoon'.
+  target_ids:
+  - spoon|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Greetings & Socializing (1)'' (dùng các từ: pin, pass,
+    inform, delete, select) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pin|n
+  - pass|n
+  - inform|v
+  - delete|v
+  - select|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Greetings & Socializing (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - pin|n
+  - pass|n
+  - inform|v
+  time_limit_s: 60

@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: You look depressed after hearing that sad news.
+  target_ids:
+  - depressed|j
+  answer: You look depressed after hearing that sad news.
+- type: shadowing
+  prompt: The tragic actor gave a powerful performance tonight.
+  target_ids:
+  - tragic|j
+  answer: The tragic actor gave a powerful performance tonight.
+- type: shadowing
+  prompt: Making useless efforts will not solve this difficult problem.
+  target_ids:
+  - useless|j
+  answer: Making useless efforts will not solve this difficult problem.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'silent' (Không nói, ít nói, làm thinh; Yên
+    lặng, yên tĩnh, tĩnh mịch, thanh vắng).
+  target_ids:
+  - silent|j
+  accept:
+  - silent
+  - silent
+  - silenter
+  - silentest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'deadly' (Làm chết người, trí mạng, chí tử;
+    Sự chết chóc; như chết).
+  target_ids:
+  - deadly|j
+  accept:
+  - deadly
+  - deadly
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'smug' (Thiển cận mà tự mãn; Đỏm dáng, bảnh
+    choẹ).
+  target_ids:
+  - smug|j
+  accept:
+  - smug
+  - smug
+  - smugger
+  - smuggest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''spray''
+    (Cành nhỏ (có hoa); Cành thoa).'
+  target_ids:
+  - spray|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'pointless' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'pointless'.
+  target_ids:
+  - pointless|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (1)'' (dùng các từ: depressed, tragic,
+    useless, silent, deadly) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - depressed|j
+  - tragic|j
+  - useless|j
+  - silent|j
+  - deadly|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - depressed|j
+  - tragic|j
+  - useless|j
+  time_limit_s: 60

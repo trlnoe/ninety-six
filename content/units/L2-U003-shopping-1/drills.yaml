@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: In the sealed vessel, the vapour above the liquid is water in the gas phase.
+  target_ids:
+  - gas|n
+  answer: In the sealed vessel, the vapour above the liquid is water in the gas phase.
+- type: shadowing
+  prompt: The price of this new car is too high.
+  target_ids:
+  - price|n
+  answer: The price of this new car is too high.
+- type: shadowing
+  prompt: The shop closed early today.
+  target_ids:
+  - shop|n
+  answer: The shop closed early today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'department' (Cục; sở; ty; ban; khoa; Gian
+    hàng, khu bày hàng (trong cửa hiệu)).
+  target_ids:
+  - department|n
+  accept:
+  - department
+  - department
+  - departments
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wet' (Ẩm ướt, thấm nước, đẫm nước, đầm đìa;
+    Có mưa).
+  target_ids:
+  - wet|j
+  accept:
+  - wet
+  - wet
+  - wetter
+  - wettest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'market' (Chợ; Thị trường, nơi tiêu thụ; khách
+    hàng).
+  target_ids:
+  - market|n
+  accept:
+  - market
+  - market
+  - markets
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''uncomfortable''
+    (Bất tiện, không tiện; Không thoải mái; bực bội, khó chịu).'
+  target_ids:
+  - uncomfortable|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'cheap' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'cheap'.
+  target_ids:
+  - cheap|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (1)'' (dùng các từ: gas, price, shop,
+    department, wet) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - gas|n
+  - price|n
+  - shop|n
+  - department|n
+  - wet|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - gas|n
+  - price|n
+  - shop|n
+  time_limit_s: 60

@@ -1,0 +1,43 @@
+- url: https://learningenglish.voanews.com/a/lets-learn-english-lesson-1-welcome/3111026.html
+  title: 'VOA Let''s Learn English — Lesson 1: Welcome!'
+  kind: video
+  source: VOA Learning English
+  duration_s: 240
+  coverage:
+    L1: 0.98
+    L2: 0.99
+    L3: 1.0
+  target_hits:
+  - hello|u
+  - name|n
+  - nice|j
+  - meet|v
+  checked_at: '2026-12-07'
+- url: https://www.youtube.com/watch?v=x23rTDl4AMs
+  title: Everyday English Greetings & Introductions
+  kind: video
+  source: YouTube
+  duration_s: 310
+  coverage:
+    L1: 0.96
+    L2: 0.98
+    L3: 0.99
+  target_hits:
+  - hi|u
+  - please|u
+  - thank|v
+  - sorry|j
+  checked_at: '2026-12-07'
+- url: https://simple.wikipedia.org/wiki/Greeting
+  title: Greeting — Simple English Wikipedia
+  kind: article
+  source: Simple English Wikipedia
+  coverage:
+    L1: 0.95
+    L2: 0.97
+    L3: 0.99
+  target_hits:
+  - hello|u
+  - bye|u
+  - welcome|v
+  checked_at: '2026-12-07'

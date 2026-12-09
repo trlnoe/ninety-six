@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: She left her shoes in the hallway.
+  target_ids:
+  - hallway|n
+  answer: She left her shoes in the hallway.
+- type: shadowing
+  prompt: The garden background was soft blue.
+  target_ids:
+  - background|n
+  answer: The garden background was soft blue.
+- type: shadowing
+  prompt: She wore a dress as black as jet.
+  target_ids:
+  - jet|n
+  answer: She wore a dress as black as jet.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cart' (Xe bò, xe ngựa (hai bánh để chở hàng)).
+  target_ids:
+  - cart|n
+  accept:
+  - cart
+  - cart
+  - carts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'tissue' (Vải mỏng; Mớ, tràng, dây (chuyện
+    nói láo, chuyện vô lý... )).
+  target_ids:
+  - tissue|n
+  accept:
+  - tissue
+  - tissue
+  - tissues
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'shopping' (Sự đi mua hàng).
+  target_ids:
+  - shopping|n
+  accept:
+  - shopping
+  - shopping
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''dot''
+    (Của hồi môn; Chấm nhỏ, điểm).'
+  target_ids:
+  - dot|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'bow' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'bow'.
+  target_ids:
+  - bow|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (3)'' (dùng các từ: hallway, background,
+    jet, cart, tissue) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - hallway|n
+  - background|n
+  - jet|n
+  - cart|n
+  - tissue|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - hallway|n
+  - background|n
+  - jet|n
+  time_limit_s: 60

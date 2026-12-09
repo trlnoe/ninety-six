@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: This park is a good site for a picnic.
+  target_ids:
+  - site|n
+  answer: This park is a good site for a picnic.
+- type: shadowing
+  prompt: That is a good-looking jacket.
+  target_ids:
+  - good-looking|j
+  answer: That is a good-looking jacket.
+- type: shadowing
+  prompt: We walked along the coast at sunset.
+  target_ids:
+  - coast|n
+  answer: We walked along the coast at sunset.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'curse' (Sự nguyền rủa, sự chửi rủa; Tai ương,
+    tai hoạ; vật ghê tởm, vật đáng nguyền rủa).
+  target_ids:
+  - curse|n
+  accept:
+  - curse
+  - curse
+  - curses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fit' (Đoạn thơ ((cũng) fytte); Cơn (đau)).
+  target_ids:
+  - fit|n
+  accept:
+  - fit
+  - fit
+  - fits
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'professional' (Chuyên gia, người chuyên nghiệp;
+    Đấu thủ nhà nghề).
+  target_ids:
+  - professional|n
+  accept:
+  - professional
+  - professional
+  - professionals
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''request''
+    (Lời thỉnh cầu, lời yêu cầu, lời đề nghị; Nhu cầu, sự hỏi mua).'
+  target_ids:
+  - request|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'seminar' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'seminar'.
+  target_ids:
+  - seminar|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (7)'' (dùng các từ: site, good-looking,
+    coast, curse, fit) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - site|n
+  - good-looking|j
+  - coast|n
+  - curse|n
+  - fit|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - site|n
+  - good-looking|j
+  - coast|n
+  time_limit_s: 60

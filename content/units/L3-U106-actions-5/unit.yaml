@@ -1,0 +1,68 @@
+id: L3-U106-actions-5
+level: L3
+theme: actions
+title_en: Everyday Actions (5)
+title_vi: Hành động thường ngày (5)
+words:
+- bush|n
+- dork|n
+- piano|n
+- triangle|n
+- jelly|n
+- dumbass|n
+- booty|n
+- burrito|n
+- data|n
+- designer|n
+- blues|n
+- restroom|n
+- touchdown|n
+- booger|n
+- liquid|n
+- meter|n
+- district|n
+- tux|n
+- stat|n
+- cafe|n
+authored: false
+chunks:
+- a good bush
+- about this bush
+- a good dork
+- about this dork
+- a good piano
+- about this piano
+- a good triangle
+- about this triangle
+- a good jelly
+- about this jelly
+- a good dumbass
+- about this dumbass
+model_sentences:
+- A bush blocked the narrow path.
+- Do you know where I can find a good dork around here?
+- She plays the piano beautifully every evening.
+- Draw an equilateral triangle on the white board.
+- She made a sweet jelli for dessert.
+- Do you know where I can find a good dumbass around here?
+- The booti was hidden in the cave.
+- Do you know where I can find a good burrito around here?
+- Each data point in the plot represents one pair of readings from the raw data, with
+  the processed data shown separately.
+- The designer sketched a bright room.
+- The cold blues his fingertips quickly.
+- Do you know where I can find a good restroom around here?
+- Do you know where I can find a good touchdown around here?
+- Do you know where I can find a good booger around here?
+- In the sealed vessel, the vapour above the liquid is water in the gas phase.
+- The pointer on the meter moves over a scale, while the newer instrument has a digital
+  display.
+- Roppongi and Kabukicho are Tokyo's main entertainment districts.
+- He wore a tux to the formal dinner.
+- Do you know where I can find a good stat around here?
+- The entry cafe points to café.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (5)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

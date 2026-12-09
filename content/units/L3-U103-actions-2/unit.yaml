@@ -1,0 +1,63 @@
+id: L3-U103-actions-2
+level: L3
+theme: actions
+title_en: Everyday Actions (2)
+title_vi: Hành động thường ngày (2)
+words:
+- dry|v
+- chop|v
+- hopeless|j
+- harm|n
+- object|n
+- handle|n
+- increase|v
+- addition|n
+- value|v
+- grind|v
+- transform|v
+- consume|v
+- cleanse|v
+- apart|j
+- wax|v
+- spank|v
+- limbo|n
+- assist|v
+authored: false
+chunks:
+- really hopeless
+- feel hopeless
+- a good harm
+- about this harm
+- a good object
+- about this object
+- a good handle
+- about this handle
+- a good addition
+- about this addition
+- really apart
+- feel apart
+model_sentences:
+- You should dry your tears with a towel.
+- Please help me chop some wood for the fire.
+- The situation seems hopeless without some outside help.
+- His actions caused serious harm to the local environment.
+- Please move that object off the floor.
+- Please carry the bucket by the handle.
+- You should increase your speed on the highway.
+- Two and three make five in addition.
+- Experts will value goods at the local market.
+- Please grind the corn into fine white flour.
+- The generator can transform mechanical energy into electricity, an energy conversion
+  that allows power lines to transfer energy to homes.
+- The fire will consume the dry wood.
+- You should cleanse your face before going out.
+- She tried to hold herself apart from them.
+- You should wax the table to make it shine.
+- Please don't spank the child; talk calmly instead.
+- In limbo, the lost keys seemed impossible to find.
+- Can you assist me in moving these heavy boxes?
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

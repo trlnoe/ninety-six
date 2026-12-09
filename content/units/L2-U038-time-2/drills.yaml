@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Madam, your seat is ready now.
+  target_ids:
+  - madam|n
+  answer: Madam, your seat is ready now.
+- type: shadowing
+  prompt: He spent a night in jail.
+  target_ids:
+  - jail|n
+  answer: He spent a night in jail.
+- type: shadowing
+  prompt: A cold often grows into a worse disease.
+  target_ids:
+  - disease|n
+  answer: A cold often grows into a worse disease.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rent' (Tô, lợi, tiền thuê).
+  target_ids:
+  - rent|v
+  accept:
+  - rent
+  - rent
+  - rents
+  - renting
+  - rented
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'judge' (Xét xử, phân xử (một vụ kiện, một
+    người có tội... ); Xét, xét đoán, phán đoán, đánh giá).
+  target_ids:
+  - judge|v
+  accept:
+  - judge
+  - judge
+  - judges
+  - judging
+  - judged
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'eleven' (Mười một; Số mười một).
+  target_ids:
+  - eleven|m
+  accept:
+  - eleven
+  - eleven
+  - elevens
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''rise''
+    (Dậy, trở dậy, đứng dậy, đứng lên; Mọc (mặt trời, mặt trăng... )).'
+  target_ids:
+  - rise|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'danger' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'danger'.
+  target_ids:
+  - danger|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (2)'' (dùng các từ: madam, jail, disease,
+    rent, judge) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - madam|n
+  - jail|n
+  - disease|n
+  - rent|v
+  - judge|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - madam|n
+  - jail|n
+  - disease|n
+  time_limit_s: 60

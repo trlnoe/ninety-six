@@ -1,0 +1,23 @@
+- title: 'Video: Halloween in America explained'
+  url: https://www.youtube.com/results?search_query=halloween+in+america+explained+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Kể lại 3 điều người Mỹ làm vào Halloween (costume, trick-or-treat…).
+  targets:
+  - costume|n
+- title: Halloween — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Halloween
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. So sánh Halloween với Trung thu ở Việt Nam bằng 3 câu nói.
+  targets:
+  - costume|n
+  - birthday|n
+- title: Nghe người Mỹ nói “I'm a big fan of”
+  url: https://youglish.com/pronounce/i%27m%20a%20big%20fan%20of/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Nói 3 câu: ''I''m a big fan of…'' về ca sĩ, đội bóng, món
+    ăn bạn thích.'
+  targets:
+  - fan|n

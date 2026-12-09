@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: He studied magic tricks for the show.
+  target_ids:
+  - magic|j
+  answer: He studied magic tricks for the show.
+- type: shadowing
+  prompt: The adorable option was chosen.
+  target_ids:
+  - adorable|j
+  answer: The adorable option was chosen.
+- type: shadowing
+  prompt: The official report arrived by email.
+  target_ids:
+  - official|j
+  answer: The official report arrived by email.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'neat' (Sạch gọn, ngăn nắp; Rõ ràng, rành
+    mạch; ngắn gọn).
+  target_ids:
+  - neat|j
+  accept:
+  - neat
+  - neat
+  - neater
+  - neatest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'impossible' (Không thể làm được; Không thể
+    có được, không thể xảy ra được).
+  target_ids:
+  - impossible|j
+  accept:
+  - impossible
+  - impossible
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'shave' (Cạo (râu, mặt); Bào sơ qua (gỗ);
+    cắt sát (cỏ)).
+  target_ids:
+  - shave|v
+  accept:
+  - shave
+  - shave
+  - shaved
+  - shaven
+  - shaves
+  - shaving
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''apply''
+    (áp dụng, nộp đơn; Gắn vào, áp vào, ghép vào, đính vào, đắp vào, tra vào).'
+  target_ids:
+  - apply|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'butter' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'butter'.
+  target_ids:
+  - butter|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (6)'' (dùng các từ: magic, adorable, official,
+    neat, impossible) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - magic|j
+  - adorable|j
+  - official|j
+  - neat|j
+  - impossible|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - magic|j
+  - adorable|j
+  - official|j
+  time_limit_s: 60

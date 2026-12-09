@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The doctor will pronounce a patient out of danger soon.
+  target_ids:
+  - pronounce|v
+  answer: The doctor will pronounce a patient out of danger soon.
+- type: shadowing
+  prompt: We had brunch after sleeping late.
+  target_ids:
+  - brunch|n
+  answer: We had brunch after sleeping late.
+- type: shadowing
+  prompt: My assignment is due tomorrow morning.
+  target_ids:
+  - assignment|n
+  answer: My assignment is due tomorrow morning.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'debt' (Nợ).
+  target_ids:
+  - debt|n
+  accept:
+  - debt
+  - debt
+  - debts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'adult' (Trưởng thành).
+  target_ids:
+  - adult|j
+  accept:
+  - adult
+  - adult
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'disco' (Sự khiêu vũ theo các điệu nhạc pop
+    ghi băng).
+  target_ids:
+  - disco|n
+  accept:
+  - disco
+  - disco
+  - discos
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''twenty-two''
+    (Số hai mươi hai; Súng lục hoặc súng trường cỡ nòng 22).'
+  target_ids:
+  - twenty-two|m
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'return' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'return'.
+  target_ids:
+  - return|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (2)'' (dùng các từ: pronounce, brunch,
+    assignment, debt, adult) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pronounce|v
+  - brunch|n
+  - assignment|n
+  - debt|n
+  - adult|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - pronounce|v
+  - brunch|n
+  - assignment|n
+  time_limit_s: 60

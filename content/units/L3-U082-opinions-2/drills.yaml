@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Please choose a quiet location for study.
+  target_ids:
+  - location|n
+  answer: Please choose a quiet location for study.
+- type: shadowing
+  prompt: Do these two accounts disagree on the price?
+  target_ids:
+  - disagree|v
+  answer: Do these two accounts disagree on the price?
+- type: shadowing
+  prompt: There is a real possibility of war.
+  target_ids:
+  - possibility|n
+  answer: There is a real possibility of war.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rap' (Cuộn (len, sợi... ) 120 iat; Một tí,
+    mảy may).
+  target_ids:
+  - rap|n
+  accept:
+  - rap
+  - rap
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'weakness' (Tính chất yếu, tính yếu đuối,
+    tính yếu ớt; sự ốm yếu; Tính nhu nhược, tính mềm yếu (tính tình)).
+  target_ids:
+  - weakness|n
+  accept:
+  - weakness
+  - weakness
+  - weaknesses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'objection' (Sự phản đối, sự chống đối; Sự
+    bất bình; sự không thích, sự khó chịu).
+  target_ids:
+  - objection|n
+  accept:
+  - objection
+  - objection
+  - objections
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''slight''
+    (Mỏng mảnh, thon, gầy, mảnh khảnh, yếu ớt; Nhẹ, qua loa, sơ sài; không đáng kể,
+    mong manh).'
+  target_ids:
+  - slight|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'development' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'development'.
+  target_ids:
+  - development|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Opinions & Decisions (2)'' (dùng các từ: location, disagree,
+    possibility, rap, weakness) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - location|n
+  - disagree|v
+  - possibility|n
+  - rap|n
+  - weakness|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Opinions & Decisions (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - location|n
+  - disagree|v
+  - possibility|n
+  time_limit_s: 60

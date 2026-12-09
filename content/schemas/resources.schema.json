@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ninety-Six Resources",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "url",
+      "title",
+      "kind",
+      "source"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "article",
+          "video",
+          "podcast",
+          "search",
+          "pronunciation"
+        ]
+      },
+      "source": {
+        "type": "string"
+      },
+      "duration_s": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "coverage": {
+        "type": "object",
+        "required": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "properties": {
+          "L1": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "L2": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "L3": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "target_hits": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "timestamps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "t"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "t": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "checked_at": {
+        "type": "string"
+      },
+      "task_vi": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What the learner does with this resource"
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

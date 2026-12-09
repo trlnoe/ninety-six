@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Joy is the strongest emotion she feels.
+  target_ids:
+  - emotion|n
+  answer: Joy is the strongest emotion she feels.
+- type: shadowing
+  prompt: Scientists are studying every species in the forest.
+  target_ids:
+  - species|n
+  answer: Scientists are studying every species in the forest.
+- type: shadowing
+  prompt: She is a strong candidate for the position.
+  target_ids:
+  - candidate|n
+  answer: She is a strong candidate for the position.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mile' (Dặm, lý; Cuộc chạy đua một dặm).
+  target_ids:
+  - mile|n
+  accept:
+  - mile
+  - mile
+  - miles
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ex-girlfriend' (Bạn gái cũ, người yêu cũ).
+  target_ids:
+  - ex-girlfriend|n
+  accept:
+  - ex-girlfriend
+  - ex-girlfriend
+  - ex-girlfriends
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hurricane' (Bão (gió cấp 8); Cái dữ dội mãnh
+    liệt, cơn bão tố).
+  target_ids:
+  - hurricane|n
+  accept:
+  - hurricane
+  - hurricane
+  - hurricanes
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''dealer''
+    (Người buôn bán; Người chia bài).'
+  target_ids:
+  - dealer|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'military' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'military'.
+  target_ids:
+  - military|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (4)'' (dùng các từ: emotion, species,
+    candidate, mile, ex-girlfriend) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - emotion|n
+  - species|n
+  - candidate|n
+  - mile|n
+  - ex-girlfriend|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - emotion|n
+  - species|n
+  - candidate|n
+  time_limit_s: 60

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: He walked with a staff on the hill.
+  target_ids:
+  - staff|n
+  answer: He walked with a staff on the hill.
+- type: shadowing
+  prompt: The wizard waved his staff over the fire.
+  target_ids:
+  - wizard|n
+  answer: The wizard waved his staff over the fire.
+- type: shadowing
+  prompt: He felt guilt after lying.
+  target_ids:
+  - guilt|n
+  answer: He felt guilt after lying.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'drum' (Cái trống; Tiếng trống; tiếng kêu
+    như tiếng trống (của con vạc... )).
+  target_ids:
+  - drum|n
+  accept:
+  - drum
+  - drum
+  - drums
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mercy' (lòng thương, lòng nhân từ, lòng từ
+    bi; Lòng khoan dung).
+  target_ids:
+  - mercy|n
+  accept:
+  - mercy
+  - mercy
+  - mercies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'atheist' (Người theo thuyết vô thần; Người
+    vô thần).
+  target_ids:
+  - atheist|n
+  accept:
+  - atheist
+  - atheist
+  - atheists
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''altar''
+    (Bàn thờ, bệ thờ, án thờ).'
+  target_ids:
+  - altar|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'robe' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'robe'.
+  target_ids:
+  - robe|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (12)'' (dùng các từ: staff, wizard, guilt,
+    drum, mercy) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - staff|n
+  - wizard|n
+  - guilt|n
+  - drum|n
+  - mercy|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (12)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - staff|n
+  - wizard|n
+  - guilt|n
+  time_limit_s: 60

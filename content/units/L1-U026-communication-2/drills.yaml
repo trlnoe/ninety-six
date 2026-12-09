@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Tell me everything about your trip!
+  target_ids:
+  - tell|v
+  answer: Tell me everything about your trip!
+- type: shadowing
+  prompt: Did you hear the news?
+  target_ids:
+  - hear|v
+  answer: Did you hear the news?
+- type: shadowing
+  prompt: I don't know the word for it in English.
+  target_ids:
+  - word|n
+  answer: I don't know the word for it in English.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'news' (tin tức).
+  target_ids:
+  - news|n
+  accept:
+  - news
+  - news
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'face' (khuôn mặt).
+  target_ids:
+  - face|n
+  accept:
+  - face
+  - face
+  - faces
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'promise' (hứa).
+  target_ids:
+  - promise|v
+  accept:
+  - promise
+  - promise
+  - promises
+  - promising
+  - promised
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''screw''
+    (vặn (ốc); (screw up) làm hỏng, làm be bét).'
+  target_ids:
+  - screw|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'trust' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'trust'.
+  target_ids:
+  - trust|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Big News: Mom Is Coming!'' (dùng các từ: tell, hear, word,
+    news, face) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tell|v
+  - hear|v
+  - word|n
+  - news|n
+  - face|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: 'Đóng vai hội thoại ngắn về ''Big News: Mom Is Coming!'' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.'
+  target_ids:
+  - tell|v
+  - hear|v
+  - word|n
+  time_limit_s: 60

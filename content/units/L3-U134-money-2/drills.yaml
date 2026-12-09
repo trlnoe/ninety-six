@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: His hard work deserves a reward equal to desert.
+  target_ids:
+  - desert|n
+  answer: His hard work deserves a reward equal to desert.
+- type: shadowing
+  prompt: Did you accuse him of stealing the money?
+  target_ids:
+  - accuse|v
+  answer: Did you accuse him of stealing the money?
+- type: shadowing
+  prompt: Can you tap the barrel for me?
+  target_ids:
+  - tap|v
+  answer: Can you tap the barrel for me?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'organization' (Sự tổ chức, sự cấu tạo; Tổ
+    chức, cơ quan).
+  target_ids:
+  - organization|n
+  accept:
+  - organization
+  - organization
+  - organizations
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'saving' (Sự tiết kiệm; Tiền tiết kiệm).
+  target_ids:
+  - saving|n
+  accept:
+  - saving
+  - saving
+  - savings
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'deed' (Việc làm, hành động, hành vi; Kỳ công,
+    chiến công, thành tích lớn).
+  target_ids:
+  - deed|n
+  accept:
+  - deed
+  - deed
+  - deeds
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cost''
+    (Giá; Chi phí, phí tổn).'
+  target_ids:
+  - cost|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'recycle' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'recycle'.
+  target_ids:
+  - recycle|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Money & Finance (2)'' (dùng các từ: desert, accuse, tap,
+    organization, saving) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - desert|n
+  - accuse|v
+  - tap|v
+  - organization|n
+  - saving|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Money & Finance (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - desert|n
+  - accuse|v
+  - tap|v
+  time_limit_s: 60

@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: We donate food to the shelter every month.
+  target_ids:
+  - donate|v
+  answer: We donate food to the shelter every month.
+- type: shadowing
+  prompt: They plan to publish the book next month.
+  target_ids:
+  - publish|v
+  answer: They plan to publish the book next month.
+- type: shadowing
+  prompt: He decided to ditch his old car yesterday.
+  target_ids:
+  - ditch|v
+  answer: He decided to ditch his old car yesterday.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cast' (Quăng, ném, liệng, thả; Lột, tuột,
+    mất, bỏ, thay).
+  target_ids:
+  - cast|v
+  accept:
+  - cast
+  - cast
+  - casting
+  - casts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'election' (Sự chọn; Sự bầu cử; cuộc tuyển
+    cử).
+  target_ids:
+  - election|n
+  accept:
+  - election
+  - election
+  - elections
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'championship' (Chức vô địch; danh hiệu quán
+    quân; Sự bảo vệ, sự bênh vực, sự đấu tranh cho).
+  target_ids:
+  - championship|n
+  accept:
+  - championship
+  - championship
+  - championships
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tick''
+    (Kêu tích tắc (đồng hồ); Mua chịu; bán chịu cho (ai); mua chịu (hàng); bán chịu
+    (hàng)).'
+  target_ids:
+  - tick|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hail' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'hail'.
+  target_ids:
+  - hail|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (3)'' (dùng các từ: donate, publish, ditch,
+    cast, election) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - donate|v
+  - publish|v
+  - ditch|v
+  - cast|v
+  - election|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - donate|v
+  - publish|v
+  - ditch|v
+  time_limit_s: 60

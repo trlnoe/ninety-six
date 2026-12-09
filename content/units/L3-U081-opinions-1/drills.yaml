@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: You should concentrate on your homework right now.
+  target_ids:
+  - concentrate|v
+  answer: You should concentrate on your homework right now.
+- type: shadowing
+  prompt: The chief made the final decision.
+  target_ids:
+  - chief|n
+  answer: The chief made the final decision.
+- type: shadowing
+  prompt: The teacher welcomed intervention when the lesson went wrong.
+  target_ids:
+  - intervention|n
+  answer: The teacher welcomed intervention when the lesson went wrong.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'beverage' (Đồ uống).
+  target_ids:
+  - beverage|n
+  accept:
+  - beverage
+  - beverage
+  - beverages
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'evolve' (Mở ra ((nghĩa đen) & (nghĩa bóng));
+    Rút ra, suy ra, luận ra, lấy ra (lý thuyết, sự kiện... )).
+  target_ids:
+  - evolve|v
+  accept:
+  - evolve
+  - evolve
+  - evolved
+  - evolves
+  - evolving
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'donkey' (Con lừa; Người ngu đần (như lừa)).
+  target_ids:
+  - donkey|n
+  accept:
+  - donkey
+  - donkey
+  - donkeys
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''effective''
+    (Hữu hiệu, có kết quả; Có hiệu lực, có kết quả).'
+  target_ids:
+  - effective|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mighty' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'mighty'.
+  target_ids:
+  - mighty|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Opinions & Decisions (1)'' (dùng các từ: concentrate, chief,
+    intervention, beverage, evolve) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - concentrate|v
+  - chief|n
+  - intervention|n
+  - beverage|n
+  - evolve|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Opinions & Decisions (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - concentrate|v
+  - chief|n
+  - intervention|n
+  time_limit_s: 60

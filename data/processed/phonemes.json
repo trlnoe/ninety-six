@@ -1,0 +1,626 @@
+{
+  "AA": {
+    "arpabet": "AA",
+    "ipa": "ɑ",
+    "word_ids": [
+      "not|fw",
+      "on|fw",
+      "want|v",
+      "sorry|j",
+      "God|u",
+      "stop|v",
+      "mom|n",
+      "lot|n",
+      "start|v",
+      "watch|v"
+    ]
+  },
+  "AE": {
+    "arpabet": "AE",
+    "ipa": "æ",
+    "word_ids": [
+      "that|fw",
+      "have|v",
+      "can|v",
+      "yeah|r",
+      "at|fw",
+      "as|fw",
+      "back|r",
+      "man|n",
+      "shall|v",
+      "thank|v"
+    ]
+  },
+  "AH": {
+    "arpabet": "AH",
+    "ipa": "ʌ",
+    "word_ids": [
+      "the|fw",
+      "a|fw",
+      "and|fw",
+      "of|fw",
+      "what|fw",
+      "just|r",
+      "but|fw",
+      "about|fw",
+      "come|v",
+      "up|r"
+    ]
+  },
+  "AO": {
+    "arpabet": "AO",
+    "ipa": "ɔ",
+    "word_ids": [
+      "for|fw",
+      "your|fw",
+      "all|fw",
+      "because|fw",
+      "or|fw",
+      "talk|v",
+      "call|v",
+      "more|fw",
+      "off|fw",
+      "before|fw"
+    ]
+  },
+  "AW": {
+    "arpabet": "AW",
+    "ipa": "aʊ",
+    "word_ids": [
+      "out|r",
+      "about|fw",
+      "now|r",
+      "how|r",
+      "our|fw",
+      "down|r",
+      "around|fw",
+      "wow|u",
+      "house|n",
+      "sound|v"
+    ]
+  },
+  "AY": {
+    "arpabet": "AY",
+    "ipa": "aɪ",
+    "word_ids": [
+      "I|fw",
+      "my|fw",
+      "like|v",
+      "right|j",
+      "guy|n",
+      "why|r",
+      "time|n",
+      "like|r",
+      "by|fw",
+      "try|v"
+    ]
+  },
+  "B": {
+    "arpabet": "B",
+    "ipa": "b",
+    "word_ids": [
+      "be|v",
+      "but|fw",
+      "about|fw",
+      "because|fw",
+      "back|r",
+      "by|fw",
+      "big|j",
+      "maybe|r",
+      "boy|n",
+      "bad|j"
+    ]
+  },
+  "CH": {
+    "arpabet": "CH",
+    "ipa": "tʃ",
+    "word_ids": [
+      "much|fw",
+      "actually|r",
+      "watch|v",
+      "which|fw",
+      "child|n",
+      "change|v",
+      "check|v",
+      "such|fw",
+      "each|fw",
+      "picture|n"
+    ]
+  },
+  "D": {
+    "arpabet": "D",
+    "ipa": "d",
+    "word_ids": [
+      "and|fw",
+      "do|v",
+      "good|j",
+      "need|v",
+      "down|r",
+      "day|n",
+      "God|u",
+      "dad|n",
+      "friend|n",
+      "find|v"
+    ]
+  },
+  "DH": {
+    "arpabet": "DH",
+    "ipa": "ð",
+    "word_ids": [
+      "the|fw",
+      "that|fw",
+      "this|fw",
+      "with|fw",
+      "they|fw",
+      "there|r",
+      "there|fw",
+      "them|fw",
+      "then|r",
+      "these|fw"
+    ]
+  },
+  "EH": {
+    "arpabet": "EH",
+    "ipa": "ɛ",
+    "word_ids": [
+      "get|v",
+      "'s|fw",
+      "well|r",
+      "let|v",
+      "tell|v",
+      "there|r",
+      "when|r",
+      "yes|r",
+      "there|fw",
+      "them|fw"
+    ]
+  },
+  "ER": {
+    "arpabet": "ER",
+    "ipa": "ɝ",
+    "word_ids": [
+      "her|fw",
+      "our|fw",
+      "never|r",
+      "over|fw",
+      "work|v",
+      "first|m",
+      "ever|r",
+      "Mr|n",
+      "girl|n",
+      "around|fw"
+    ]
+  },
+  "EY": {
+    "arpabet": "EY",
+    "ipa": "eɪ",
+    "word_ids": [
+      "say|v",
+      "hey|u",
+      "they|fw",
+      "make|v",
+      "take|v",
+      "okay|r",
+      "okay|j",
+      "great|j",
+      "way|n",
+      "wait|v"
+    ]
+  },
+  "F": {
+    "arpabet": "F",
+    "ipa": "f",
+    "word_ids": [
+      "for|fw",
+      "if|fw",
+      "from|fw",
+      "off|fw",
+      "feel|v",
+      "friend|n",
+      "find|v",
+      "first|m",
+      "life|n",
+      "fine|j"
+    ]
+  },
+  "G": {
+    "arpabet": "G",
+    "ipa": "ɡ",
+    "word_ids": [
+      "get|v",
+      "go|v",
+      "good|j",
+      "guy|n",
+      "give|v",
+      "great|j",
+      "God|u",
+      "big|j",
+      "again|r",
+      "girl|n"
+    ]
+  },
+  "HH": {
+    "arpabet": "HH",
+    "ipa": "h",
+    "word_ids": [
+      "have|v",
+      "he|fw",
+      "here|r",
+      "hey|u",
+      "how|r",
+      "her|fw",
+      "him|fw",
+      "who|fw",
+      "his|fw",
+      "happen|v"
+    ]
+  },
+  "IH": {
+    "arpabet": "IH",
+    "ipa": "ɪ",
+    "word_ids": [
+      "it|fw",
+      "in|fw",
+      "this|fw",
+      "with|fw",
+      "think|v",
+      "if|fw",
+      "really|r",
+      "him|fw",
+      "thing|n",
+      "will|v"
+    ]
+  },
+  "IY": {
+    "arpabet": "IY",
+    "ipa": "i",
+    "word_ids": [
+      "be|v",
+      "we|fw",
+      "me|fw",
+      "he|fw",
+      "here|r",
+      "see|v",
+      "she|fw",
+      "really|r",
+      "mean|v",
+      "need|v"
+    ]
+  },
+  "JH": {
+    "arpabet": "JH",
+    "ipa": "dʒ",
+    "word_ids": [
+      "just|r",
+      "job|n",
+      "change|v",
+      "enjoy|v",
+      "joke|n",
+      "gentleman|n",
+      "join|v",
+      "college|n",
+      "message|n",
+      "huge|j"
+    ]
+  },
+  "K": {
+    "arpabet": "K",
+    "ipa": "k",
+    "word_ids": [
+      "can|v",
+      "think|v",
+      "come|v",
+      "like|v",
+      "look|v",
+      "make|v",
+      "take|v",
+      "okay|r",
+      "like|r",
+      "because|fw"
+    ]
+  },
+  "L": {
+    "arpabet": "L",
+    "ipa": "l",
+    "word_ids": [
+      "all|fw",
+      "well|r",
+      "like|v",
+      "look|v",
+      "let|v",
+      "really|r",
+      "tell|v",
+      "will|v",
+      "like|r",
+      "little|j"
+    ]
+  },
+  "M": {
+    "arpabet": "M",
+    "ipa": "m",
+    "word_ids": [
+      "my|fw",
+      "me|fw",
+      "come|v",
+      "make|v",
+      "him|fw",
+      "time|n",
+      "from|fw",
+      "some|fw",
+      "mean|v",
+      "man|n"
+    ]
+  },
+  "N": {
+    "arpabet": "N",
+    "ipa": "n",
+    "word_ids": [
+      "not|fw",
+      "and|fw",
+      "in|fw",
+      "can|v",
+      "no|fw",
+      "on|fw",
+      "know|v",
+      "want|v",
+      "now|r",
+      "one|m"
+    ]
+  },
+  "NG": {
+    "arpabet": "NG",
+    "ipa": "ŋ",
+    "word_ids": [
+      "think|v",
+      "thing|n",
+      "something|fw",
+      "thank|v",
+      "anything|fw",
+      "nothing|fw",
+      "thanks|u",
+      "bring|v",
+      "everything|fw",
+      "wrong|j"
+    ]
+  },
+  "OW": {
+    "arpabet": "OW",
+    "ipa": "oʊ",
+    "word_ids": [
+      "go|v",
+      "oh|u",
+      "no|fw",
+      "know|v",
+      "so|r",
+      "okay|r",
+      "okay|j",
+      "over|fw",
+      "those|fw",
+      "only|r"
+    ]
+  },
+  "OY": {
+    "arpabet": "OY",
+    "ipa": "ɔɪ",
+    "word_ids": [
+      "boy|n",
+      "point|n",
+      "enjoy|v",
+      "point|v",
+      "join|v",
+      "boyfriend|n",
+      "choice|n",
+      "voice|n",
+      "toilet|n",
+      "destroy|v"
+    ]
+  },
+  "P": {
+    "arpabet": "P",
+    "ipa": "p",
+    "word_ids": [
+      "up|r",
+      "people|n",
+      "put|v",
+      "please|r",
+      "happen|v",
+      "stop|v",
+      "keep|v",
+      "help|v",
+      "play|v",
+      "place|n"
+    ]
+  },
+  "R": {
+    "arpabet": "R",
+    "ipa": "ɹ",
+    "word_ids": [
+      "for|fw",
+      "your|fw",
+      "here|r",
+      "right|j",
+      "really|r",
+      "there|r",
+      "from|fw",
+      "there|fw",
+      "or|fw",
+      "where|r"
+    ]
+  },
+  "S": {
+    "arpabet": "S",
+    "ipa": "s",
+    "word_ids": [
+      "this|fw",
+      "just|r",
+      "'s|fw",
+      "so|r",
+      "say|v",
+      "see|v",
+      "some|fw",
+      "yes|r",
+      "us|fw",
+      "something|fw"
+    ]
+  },
+  "SH": {
+    "arpabet": "SH",
+    "ipa": "ʃ",
+    "word_ids": [
+      "she|fw",
+      "shall|v",
+      "sure|j",
+      "show|v",
+      "shut|v",
+      "shoot|v",
+      "wish|v",
+      "special|j",
+      "relationship|n",
+      "show|n"
+    ]
+  },
+  "T": {
+    "arpabet": "T",
+    "ipa": "t",
+    "word_ids": [
+      "to|fw",
+      "it|fw",
+      "not|fw",
+      "that|fw",
+      "what|fw",
+      "get|v",
+      "just|r",
+      "but|fw",
+      "want|v",
+      "out|r"
+    ]
+  },
+  "TH": {
+    "arpabet": "TH",
+    "ipa": "θ",
+    "word_ids": [
+      "think|v",
+      "thing|n",
+      "something|fw",
+      "thank|v",
+      "anything|fw",
+      "nothing|fw",
+      "three|m",
+      "thanks|u",
+      "everything|fw",
+      "through|fw"
+    ]
+  },
+  "UH": {
+    "arpabet": "UH",
+    "ipa": "ʊ",
+    "word_ids": [
+      "good|j",
+      "look|v",
+      "sure|j",
+      "put|v",
+      "woman|n",
+      "book|n",
+      "look|n",
+      "pull|v",
+      "full|j",
+      "foot|n"
+    ]
+  },
+  "UW": {
+    "arpabet": "UW",
+    "ipa": "u",
+    "word_ids": [
+      "you|fw",
+      "to|fw",
+      "do|v",
+      "who|fw",
+      "too|r",
+      "two|m",
+      "into|fw",
+      "use|v",
+      "new|j",
+      "actually|r"
+    ]
+  },
+  "V": {
+    "arpabet": "V",
+    "ipa": "v",
+    "word_ids": [
+      "of|fw",
+      "have|v",
+      "give|v",
+      "never|r",
+      "over|fw",
+      "love|v",
+      "very|r",
+      "even|r",
+      "leave|v",
+      "ever|r"
+    ]
+  },
+  "W": {
+    "arpabet": "W",
+    "ipa": "w",
+    "word_ids": [
+      "what|fw",
+      "we|fw",
+      "with|fw",
+      "well|r",
+      "want|v",
+      "one|m",
+      "why|r",
+      "will|v",
+      "when|r",
+      "where|r"
+    ]
+  },
+  "Y": {
+    "arpabet": "Y",
+    "ipa": "j",
+    "word_ids": [
+      "you|fw",
+      "your|fw",
+      "yeah|r",
+      "yes|r",
+      "year|n",
+      "use|v",
+      "excuse|v",
+      "yourself|fw",
+      "beautiful|j",
+      "yet|fw"
+    ]
+  },
+  "Z": {
+    "arpabet": "Z",
+    "ipa": "z",
+    "word_ids": [
+      "as|fw",
+      "because|fw",
+      "his|fw",
+      "these|fw",
+      "please|r",
+      "those|fw",
+      "always|r",
+      "lose|v",
+      "suppose|v",
+      "crazy|j"
+    ]
+  },
+  "ZH": {
+    "arpabet": "ZH",
+    "ipa": "ʒ",
+    "word_ids": [
+      "television|n",
+      "usually|r",
+      "decision|n",
+      "pleasure|n",
+      "version|n",
+      "massage|n",
+      "garage|n",
+      "treasure|n",
+      "Asian|K",
+      "usual|j"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+id: L3-U047-time-11
+level: L3
+theme: time
+title_en: Time & Schedule (11)
+title_vi: Thời gian & Lịch trình (11)
+words:
+- volunteer|n
+- resolve|v
+- pit|n
+- vet|n
+- foul|n
+- meantime|n
+- liberal|j
+- wait|n
+- constantly|r
+- sadly|r
+- poorly|r
+- author|v
+- acquire|v
+- athlete|n
+- circle|v
+- diary|n
+- invention|n
+- reading|n
+- spare|j
+authored: false
+chunks:
+- a good volunteer
+- about this volunteer
+- a good pit
+- about this pit
+- a good vet
+- about this vet
+- a good foul
+- about this foul
+- a good meantime
+- about this meantime
+- really liberal
+- feel liberal
+model_sentences:
+- A volunteer arrived early to help.
+- I resolve to finish my homework early.
+- They discussed the pit today.
+- They discussed the vet today.
+- They discussed the foul today.
+- In the meantime, please wait here.
+- She was generous and always liberal with help.
+- There was a long wait at the airport.
+- They worked constantly all day.
+- They worked sadly all day.
+- They worked poorly all day.
+- He authored a simple guide for learners.
+- XYZ company has acquired a new factory in Shanghai.
+- The athlete trained early every morning.
+- They circle the park every morning.
+- She wrote every day in her diary.
+- That simple invention saved a lot of time.
+- She spent the whole afternoon fond of reading books.
+- Do you have any spare time today?
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (11)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

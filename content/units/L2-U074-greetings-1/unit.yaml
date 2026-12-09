@@ -1,0 +1,63 @@
+id: L2-U074-greetings-1
+level: L2
+theme: greetings
+title_en: Greetings & Socializing (1)
+title_vi: Chào hỏi & Giao tiếp (1)
+words:
+- treat|v
+- welcome|u
+- center|n
+- corner|n
+- pack|v
+- appointment|n
+- Tuesday|K
+- wipe|v
+- aware|j
+- statement|n
+- tape|v
+- distance|n
+- lawn|n
+- pepper|n
+- invent|v
+- spit|v
+- crap|v
+- excuse|n
+authored: false
+chunks:
+- a good center
+- about this center
+- a good corner
+- about this corner
+- a good appointment
+- about this appointment
+- really aware
+- feel aware
+- a good statement
+- about this statement
+- a good distance
+- about this distance
+model_sentences:
+- You should always treat your neighbors with respect.
+- You are a welcome guest in our home.
+- Please meet me at the center of town.
+- Please meet me at the corner of the street.
+- Please pack the gifts in one box.
+- She has a new appointment at the clinic.
+- We will meet again on tuesday morning.
+- Please wipe your face before you enter.
+- Please be aware of the danger ahead.
+- Please provide a clearer statement about your plans.
+- You should tape the edges of this dress.
+- After walking a distance of ten metres back to her starting position, her total
+  displacement was zero despite the distance travelled.
+- The dress was made of fine lawn.
+- Please add some pepper to the soup.
+- Scientists invent new tools to save time.
+- Please spit the note for me.
+- Please crap the note for me.
+- She gave a polite excuse for leaving early.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Chào hỏi & Giao tiếp (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

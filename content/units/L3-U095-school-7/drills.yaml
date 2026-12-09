@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: My teacher complained to me about my personality.
+  target_ids:
+  - personality|n
+  answer: My teacher complained to me about my personality.
+- type: shadowing
+  prompt: I need to study hard for my final exam.
+  target_ids:
+  - exam|n
+  answer: I need to study hard for my final exam.
+- type: shadowing
+  prompt: The final exam was somewhat difficult for everyone.
+  target_ids:
+  - somewhat|r
+  answer: The final exam was somewhat difficult for everyone.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mug' (Học gạo (để đi thi)).
+  target_ids:
+  - mug|v
+  accept:
+  - mug
+  - mug
+  - mugged
+  - mugging
+  - mugs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'classmate' (Bạn cùng lớp).
+  target_ids:
+  - classmate|n
+  accept:
+  - classmate
+  - classmate
+  - classmates
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'anxious' (Áy náy, lo âu, lo lắng, băn khoăn;
+    Ước ao, khao khát; khắc khoải).
+  target_ids:
+  - anxious|j
+  accept:
+  - anxious
+  - anxious
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''noodle''
+    (Người ngớ ngẩn, người xuẩn ngốc, người khờ dại; Cái đầu).'
+  target_ids:
+  - noodle|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'umbrella' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'umbrella'.
+  target_ids:
+  - umbrella|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (7)'' (dùng các từ: personality, exam,
+    somewhat, mug, classmate) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - personality|n
+  - exam|n
+  - somewhat|r
+  - mug|v
+  - classmate|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - personality|n
+  - exam|n
+  - somewhat|r
+  time_limit_s: 60

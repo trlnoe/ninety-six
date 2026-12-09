@@ -1,0 +1,62 @@
+id: L3-U098-weather-3
+level: L3
+theme: weather
+title_en: Weather & Nature (3)
+title_vi: Thời tiết & Thiên nhiên (3)
+words:
+- condo|n
+- cage|n
+- shine|v
+- dragon|n
+- nest|n
+- steer|v
+- meteor|n
+- ancestor|n
+- skeleton|n
+- flash|v
+- steady|j
+- feature|v
+- transplant|n
+- rabies|n
+- stunning|j
+- camel|n
+- leaf|n
+- female|n
+authored: false
+chunks:
+- a good condo
+- about this condo
+- a good cage
+- about this cage
+- a good dragon
+- about this dragon
+- a good nest
+- about this nest
+- a good meteor
+- about this meteor
+- a good ancestor
+- about this ancestor
+model_sentences:
+- They bought a condo near the river.
+- The bird stayed quiet inside the cage.
+- Stars shine in the clear night sky.
+- A dragon guarded the treasure in the story.
+- A small bird built a nest in the tree.
+- Please steer the car carefully in rain.
+- A bright meteor crossed the night sky.
+- My ancestor crossed the ocean many years ago.
+- The skeleton of the bird was small.
+- Lightning flashed across the dark sky.
+- The mountain was steady as a rock in the storm.
+- Kindness features in his daily life.
+- They transplant the tree into a bigger pot.
+- The dog was treated quickly for rabies.
+- The view from the mountain top was stunning.
+- The camel walked across the hot sand.
+- The tree is covered in green leaf.
+- The female bird sat on the nest.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (3)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

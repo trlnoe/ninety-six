@@ -1,0 +1,27 @@
+- title: 'Video: Shakespeare''s English — thee, thou, thy explained'
+  url: https://www.youtube.com/results?search_query=thee+thou+thy+shakespeare+english+explained
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Dịch 3 câu tiếng Anh cổ sang tiếng Anh hiện đại. Chỉ cần nghe
+    hiểu, không cần dùng.
+  targets:
+  - thee|fw
+  - thy|fw
+- title: Romeo and Juliet — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Romeo_and_Juliet
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc phần tóm tắt. Kể lại câu chuyện trong 5 câu tiếng Anh hiện đại.
+  targets:
+  - where|fw
+  - despite|fw
+- title: 'Video: How to write a formal email in English'
+  url: https://www.youtube.com/results?search_query=how+to+write+a+formal+email+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 3 câu mở đầu và 3 câu kết thúc email trang trọng (Regarding…,
+    Please see below…).
+  targets:
+  - regarding|fw
+  - below|fw
+  - whom|fw

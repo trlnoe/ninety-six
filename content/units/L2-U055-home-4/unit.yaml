@@ -1,0 +1,67 @@
+id: L2-U055-home-4
+level: L2
+theme: home
+title_en: Home & Daily Living (4)
+title_vi: Nhà cửa & Sinh hoạt (4)
+words:
+- football|n
+- genius|n
+- turkey|n
+- cancer|n
+- ship|n
+- pal|n
+- opportunity|n
+- artist|n
+- nerd|n
+- math|n
+- lover|n
+- scientist|n
+- puppy|n
+- shrimp|n
+- skill|n
+- oven|n
+- signal|n
+- wheelchair|n
+- haircut|n
+- squirrel|n
+authored: false
+chunks:
+- a good football
+- about this football
+- a good genius
+- about this genius
+- a good turkey
+- about this turkey
+- a good cancer
+- about this cancer
+- a good ship
+- about this ship
+- a good pal
+- about this pal
+model_sentences:
+- They discussed the football today.
+- The poet was considered a genius of his time.
+- We roasted a turkey for the holiday meal.
+- The doctor said he survived cancer last year.
+- A large ship arrived at the harbor this morning.
+- The pal played a key role.
+- Sleep provides an opportunity for the body to repair itself.
+- He is a talented artist who paints beautiful landscapes.
+- We talked about that nerd for a long time at home.
+- We used math to solve the puzzle.
+- She is a true lover of classical music.
+- The scientist studied the sample all night.
+- The puppy slept beside the warm fire.
+- We saw a shrimp in the shallow water.
+- I go to a class every weekend to help me improve on my writing skills.
+- The bread baked slowly in the oven.
+- The electronics in the recorder convert the analogue signal from the temperature
+  sensor into digital values.
+- The patient moved slowly in a wheelchair.
+- We talked about that haircut for a long time at home.
+- A squyrrel ran across the garden wall.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (4)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

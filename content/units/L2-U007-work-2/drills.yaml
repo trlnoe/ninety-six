@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Good training will involve careful practice.
+  target_ids:
+  - involve|v
+  answer: Good training will involve careful practice.
+- type: shadowing
+  prompt: That plan sounds nuts to me.
+  target_ids:
+  - nuts|j
+  answer: That plan sounds nuts to me.
+- type: shadowing
+  prompt: She wants to start a career in medicine.
+  target_ids:
+  - career|n
+  answer: She wants to start a career in medicine.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'season' (Mùa (trong năm); Thời cơ, lúc mùa,
+    vụ, thời gian hoạt động mạnh).
+  target_ids:
+  - season|n
+  accept:
+  - season
+  - season
+  - seasons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'certain' (Chắc, chắc chắn; Nào đó).
+  target_ids:
+  - certain|r
+  accept:
+  - certain
+  - certain
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'West' (Hướng tây, phương tây, phía tây; Miền
+    tây).
+  target_ids:
+  - West|n
+  accept:
+  - West
+  - West
+  - west
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cheer''
+    (Làm vui mừng, làm phấn khởi; làm hớn hở ((cũng) cheer up); Khích lệ, cổ vũ).'
+  target_ids:
+  - cheer|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'complain' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'complain'.
+  target_ids:
+  - complain|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (2)'' (dùng các từ: involve, nuts, career,
+    season, certain) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - involve|v
+  - nuts|j
+  - career|n
+  - season|n
+  - certain|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (2)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - involve|v
+  - nuts|j
+  - career|n
+  time_limit_s: 60

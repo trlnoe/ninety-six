@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: She has a lot of experience in this field.
+  target_ids:
+  - experience|n
+  answer: She has a lot of experience in this field.
+- type: shadowing
+  prompt: Stealing a bike is a crime.
+  target_ids:
+  - crime|n
+  answer: Stealing a bike is a crime.
+- type: shadowing
+  prompt: No parking is allowed in this area.
+  target_ids:
+  - parking|n
+  answer: No parking is allowed in this area.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'closet' (Buồng nhỏ, buồng riêng; Phòng để
+    đồ; phòng kho).
+  target_ids:
+  - closet|n
+  accept:
+  - closet
+  - closet
+  - closets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sock' (Bít tất ngắn cổ; Giày kịch (giày của
+    diễn viên hài kịch thời xưa); (nghĩa bóng) hài kịch).
+  target_ids:
+  - sock|n
+  accept:
+  - sock
+  - sock
+  - socks
+  - sox
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'divorce' (Sự ly dị; Sự lìa ra, sự tách ra).
+  target_ids:
+  - divorce|n
+  accept:
+  - divorce
+  - divorce
+  - divorces
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''neighborhood''
+    ((dân) hàng xóm; Vùng, vùng lân cận).'
+  target_ids:
+  - neighborhood|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'devil' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'devil'.
+  target_ids:
+  - devil|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (6)'' (dùng các từ: experience, crime,
+    parking, closet, sock) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - experience|n
+  - crime|n
+  - parking|n
+  - closet|n
+  - sock|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - experience|n
+  - crime|n
+  - parking|n
+  time_limit_s: 60

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The store sells cereal in large boxes.
+  target_ids:
+  - cereal|n
+  answer: The store sells cereal in large boxes.
+- type: shadowing
+  prompt: This particular dress fits you very well today.
+  target_ids:
+  - particular|j
+  answer: This particular dress fits you very well today.
+- type: shadowing
+  prompt: The referee called him for unfair play during the game.
+  target_ids:
+  - unfair|j
+  answer: The referee called him for unfair play during the game.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'coupon' (Vé, cuống vé; phiếu, cuống phiếu
+    (mua hàng, thực phẩm, vải... ); Lãi phiếu).
+  target_ids:
+  - coupon|n
+  accept:
+  - coupon
+  - coupon
+  - coupons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'weirdo' ([[|]] người lập dị; người cư xử
+    (ăn mặc ) lập dị, không bình thường).
+  target_ids:
+  - weirdo|n
+  accept:
+  - weirdo
+  - weirdo
+  - weirdos
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'management' (Sự trông nom, sự quản lý; Sự
+    điều khiển).
+  target_ids:
+  - management|n
+  accept:
+  - management
+  - management
+  - managements
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''scheme''
+    (Sự sắp xếp theo hệ thống, sự phối hợp; Kế hoạch; âm mưu; mưu đồ; ý đồ).'
+  target_ids:
+  - scheme|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'drill' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'drill'.
+  target_ids:
+  - drill|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (2)'' (dùng các từ: cereal, particular,
+    unfair, coupon, weirdo) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cereal|n
+  - particular|j
+  - unfair|j
+  - coupon|n
+  - weirdo|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - cereal|n
+  - particular|j
+  - unfair|j
+  time_limit_s: 60

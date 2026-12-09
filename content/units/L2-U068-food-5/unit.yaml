@@ -1,0 +1,52 @@
+id: L2-U068-food-5
+level: L2
+theme: food
+title_en: Food & Eating (5)
+title_vi: Ăn uống (5)
+words:
+- trash|n
+- taco|n
+- cafeteria|n
+- normally|r
+- avenue|n
+- discuss|v
+- bust|v
+- steak|n
+- guitar|n
+- cigar|n
+- spread|v
+- penny|n
+- detective|n
+authored: false
+chunks:
+- a good trash
+- about this trash
+- a good taco
+- about this taco
+- a good cafeteria
+- about this cafeteria
+- work normally
+- speak normally
+- a good avenue
+- about this avenue
+- a good steak
+- about this steak
+model_sentences:
+- We threw the trash away after lunch.
+- We ate a taco for lunch.
+- We ate lunch at the cafeteria.
+- Normally, we eat lunch at 12:00.
+- We walked down the main avenue after lunch.
+- We discuss the lesson after dinner.
+- The shop could bust after many losses.
+- He ordered steak for dinner.
+- She plays guitar after dinner.
+- He lit a cigar after dinner.
+- Please spread a clean cloth over the table.
+- She found a penny under the table.
+- The detective found a clue under the table.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (5)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

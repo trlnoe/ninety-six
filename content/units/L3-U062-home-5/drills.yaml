@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Please retire to your room after the dinner is over.
+  target_ids:
+  - retire|v
+  answer: Please retire to your room after the dinner is over.
+- type: shadowing
+  prompt: He kept a daily diary.
+  target_ids:
+  - daily|j
+  answer: He kept a daily diary.
+- type: shadowing
+  prompt: The nanny read stories before bed.
+  target_ids:
+  - nanny|n
+  answer: The nanny read stories before bed.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hill' (Đồi; Cồn, gò, đống, đụn, mô đất, chỗ
+    đất đùn lên (mối, kiến...)).
+  target_ids:
+  - hill|n
+  accept:
+  - hill
+  - hill
+  - hills
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pregnancy' (Sự có thai, sự có mang thai,
+    sự có chửa; Sự phong phú, sự dồi dào, sự giàu (trí tưởng tượng... )).
+  target_ids:
+  - pregnancy|n
+  accept:
+  - pregnancy
+  - pregnancy
+  - pregnancies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'jam' (Ép chặt, kẹp chặt; ấn vào, tọng vào,
+    nhồi nhét, nhồi chặt).
+  target_ids:
+  - jam|v
+  accept:
+  - jam
+  - jam
+  - jammed
+  - jamming
+  - jams
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''task''
+    (Nhiệm vụ, nghĩa vụ, phận sự; Bài làm, bài tập).'
+  target_ids:
+  - task|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sober' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'sober'.
+  target_ids:
+  - sober|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (5)'' (dùng các từ: retire, daily,
+    nanny, hill, pregnancy) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - retire|v
+  - daily|j
+  - nanny|n
+  - hill|n
+  - pregnancy|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (5)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - retire|v
+  - daily|j
+  - nanny|n
+  time_limit_s: 60

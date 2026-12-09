@@ -1,0 +1,63 @@
+id: L3-U089-school-1
+level: L3
+theme: school
+title_en: School & Learning (1)
+title_vi: Học tập & Trường lớp (1)
+words:
+- drama|n
+- counselor|n
+- treatment|n
+- badly|r
+- scooter|n
+- unhappy|j
+- way|r
+- sloppy|j
+- bicycle|n
+- temple|n
+- donation|n
+- Thai|K
+- instrument|n
+- regard|n
+- absence|n
+- bluff|v
+- ideal|j
+- faculty|n
+authored: false
+chunks:
+- a good drama
+- about this drama
+- a good counselor
+- about this counselor
+- a good treatment
+- about this treatment
+- work badly
+- speak badly
+- a good scooter
+- about this scooter
+- really unhappy
+- feel unhappy
+model_sentences:
+- The courtroom drama stars Melissa Gilbert as a young lawyer.
+- The counselor helped her choose a school.
+- He appreciated her kind treatment at school.
+- He behaved badly during the long school trip.
+- He rode his scooter to school.
+- He felt unhappy after losing his favorite book.
+- Please show me the way to school.
+- His sloppy notes were hard to read.
+- She rode her bicycle to school.
+- The temple was quiet at sunrise.
+- Her donation helped the local school.
+- A thai vendor sold rice at the market.
+- The pointer on the meter moves over a scale, while the newer instrument has a digital
+  display.
+- He has a high regard for his teacher.
+- His long absence from school worried his parents.
+- He tried to bluff his way through the test.
+- His ideal teacher was patient and fair.
+- She has a natural faculty for learning languages.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Học tập & Trường lớp (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

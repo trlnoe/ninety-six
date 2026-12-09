@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Last night, my friend told me a lot about this ninja.
+  target_ids:
+  - ninja|n
+  answer: Last night, my friend told me a lot about this ninja.
+- type: shadowing
+  prompt: The scarecrow looked like a dummi in the field.
+  target_ids:
+  - dummy|n
+  answer: The scarecrow looked like a dummi in the field.
+- type: shadowing
+  prompt: Please follow the standard procedure to complete your application.
+  target_ids:
+  - procedure|n
+  answer: Please follow the standard procedure to complete your application.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'equipment' (Sự trang bị; Đồ trang bị, thiết
+    bị, dụng cụ, đồ dùng cần thiết (cho một cuộc đi, cho một nhà máy... )).
+  target_ids:
+  - equipment|n
+  accept:
+  - equipment
+  - equipment
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'salmon' (Cá hồi).
+  target_ids:
+  - salmon|n
+  accept:
+  - salmon
+  - salmon
+  - salmons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'maker' (Người làm, người sáng tạo, người
+    tạo ra; Ông tạo, con tạo).
+  target_ids:
+  - maker|n
+  accept:
+  - maker
+  - maker
+  - makers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''catalog''
+    (catalog (danh từ)).'
+  target_ids:
+  - catalog|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'lightning' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'lightning'.
+  target_ids:
+  - lightning|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (7)'' (dùng các từ: ninja, dummy, procedure,
+    equipment, salmon) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ninja|n
+  - dummy|n
+  - procedure|n
+  - equipment|n
+  - salmon|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - ninja|n
+  - dummy|n
+  - procedure|n
+  time_limit_s: 60

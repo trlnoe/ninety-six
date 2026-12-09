@@ -1,0 +1,75 @@
+id: L2-U061-money
+level: L2
+theme: money
+title_en: Money & Finance
+title_vi: Tiền bạc & Tài chính
+words:
+- tiny|j
+- player|n
+- twice|r
+- scary|j
+- bank|n
+- protect|v
+- cash|n
+- borrow|v
+- disgusting|j
+- corporate|j
+- guilty|j
+- account|n
+- adventure|n
+- commit|v
+- nuclear|j
+- actual|j
+- squeeze|v
+- refuse|v
+- fellow|j
+- fry|n
+- betray|v
+- budget|n
+- mature|j
+- fellow|n
+- talented|j
+authored: false
+chunks:
+- really tiny
+- feel tiny
+- a good player
+- about this player
+- work twice
+- speak twice
+- really scary
+- feel scary
+- a good bank
+- about this bank
+- a good cash
+- about this cash
+model_sentences:
+- She found a tiny gold ring on the floor.
+- Each player warmed up before the match.
+- I have visited that museum twice before.
+- That dark hallway looks scary at night.
+- We parked beside the grassy bank.
+- We must work together to protect the environment.
+- I do not have any cash in my wallet.
+- Can I borrow your pen for a moment?
+- The smell from the bin was disgusting.
+- The corporate office is located in the city center.
+- The guilty option was chosen.
+- We need to make an account for this.
+- Their weekend adventure led them through deep forest trails.
+- They decided to commit the task to her care.
+- The nuclear force holds protons and neutrons together in the nucleus.
+- The actual cost was higher than we expected.
+- You need to squeeze the lemon for the juice.
+- Please refuse to give him any more money.
+- He is a good fellow and a loyal friend.
+- A fry swam near the bank.
+- He would never betray a friend for money.
+- Our budget is tight this month.
+- She became a mature woman in her early twenties.
+- He is a talented pianist in the band.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Tiền bạc & Tài chính'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

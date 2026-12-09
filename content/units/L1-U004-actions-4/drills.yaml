@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: Did you see the game last night?
+  target_ids:
+  - see|v
+  answer: Did you see the game last night?
+- type: shadowing
+  prompt: Please sit down and make yourself at home.
+  target_ids:
+  - sit|v
+  answer: Please sit down and make yourself at home.
+- type: shadowing
+  prompt: I need to cut my hair.
+  target_ids:
+  - cut|v
+  answer: I need to cut my hair.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stick' (dính, dán; cắm vào; (bị) kẹt).
+  target_ids:
+  - stick|v
+  accept:
+  - stick
+  - stick
+  - sticks
+  - sticking
+  - stuck
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'point' (ý chính, mục đích; điểm (số)).
+  target_ids:
+  - point|n
+  accept:
+  - point
+  - point
+  - points
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pull' (kéo).
+  target_ids:
+  - pull|v
+  accept:
+  - pull
+  - pull
+  - pulled
+  - pulling
+  - pulls
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''touch''
+    (chạm, sờ).'
+  target_ids:
+  - touch|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'smell' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'smell'.
+  target_ids:
+  - smell|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Pho Night and the Late Train'' (dùng các từ: see, sit,
+    cut, stick, point) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - see|v
+  - sit|v
+  - cut|v
+  - stick|v
+  - point|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Pho Night and the Late Train' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - see|v
+  - sit|v
+  - cut|v
+  time_limit_s: 60

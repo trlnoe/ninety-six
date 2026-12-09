@@ -1,0 +1,90 @@
+id: L2-U062-hobbies
+level: L2
+theme: hobbies
+title_en: Hobbies & Entertainment
+title_vi: Sở thích & Giải trí
+words:
+- photo|n
+- mess|n
+- handsome|j
+- swim|v
+- fake|v
+- radio|n
+- chase|v
+- over|j
+- brave|j
+- watch|n
+- fun|j
+- director|n
+- distract|v
+- goat|n
+- thrill|v
+- toss|v
+- Russian|K
+- smash|v
+- poop|v
+- popcorn|n
+- entertainment|n
+- comment|n
+- tie|v
+- double|j
+- dance|n
+- play|n
+- hit|n
+- role|n
+- stuff|v
+- tennis|n
+- central|j
+- easily|r
+authored: false
+chunks:
+- a good photo
+- about this photo
+- a good mess
+- about this mess
+- really handsome
+- feel handsome
+- a good radio
+- about this radio
+- really over
+- feel over
+- really brave
+- feel brave
+model_sentences:
+- Can you take a photo of us?
+- The whole room was in a mess after the party.
+- That is a very handsome man in the photo.
+- Can you swim on your back in the pool?
+- He fake the rope neatly into a coil.
+- I used to carry a small radio, but now I have an MP3 player.
+- We chase the ball across the field.
+- The ball went over the high wall.
+- She was brave in the dark cave.
+- He checked his watch before class.
+- We had a fun time at the party.
+- The director approved the final budget.
+- Music can distract you from your worries.
+- The goat climbed the rocky hill.
+- The music thrilled the whole room.
+- Can you toss the ball to me now?
+- She learned a Russian song for class.
+- The wave smashed the shell on the rocks.
+- The waves pooped the boat all night.
+- We made popcorn for the movie night.
+- The hotel offered warm entertainment for all visitors.
+- I left a comment under the photo.
+- They need to tie the boat to the dock.
+- I noticed a small double chin on him.
+- The dance lasted until midnight.
+- The children enjoy their daily play in the garden.
+- He landed a clever hit on the target.
+- She played the leading role in the new play.
+- Do not stuff your ears with cotton wool.
+- We play tennis every Saturday morning.
+- The central bank manages the national currency.
+- They won the game easily, 6–0.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sở thích & Giải trí'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

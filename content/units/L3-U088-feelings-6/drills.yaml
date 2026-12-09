@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: She was very happy to see her old friend.
+  target_ids:
+  - very|j
+  answer: She was very happy to see her old friend.
+- type: shadowing
+  prompt: She is intelligent and solves problems quickly.
+  target_ids:
+  - intelligent|j
+  answer: She is intelligent and solves problems quickly.
+- type: shadowing
+  prompt: Her manner was calm and friendly.
+  target_ids:
+  - manner|n
+  answer: Her manner was calm and friendly.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'allergic' (Dị ứng; Dễ có ác cảm).
+  target_ids:
+  - allergic|j
+  accept:
+  - allergic
+  - allergic
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'thick' (Dày; To, mập).
+  target_ids:
+  - thick|j
+  accept:
+  - thick
+  - thick
+  - thicker
+  - thickest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'typical' (Tiêu biểu, điển hình ((cũng) typic);
+    Đặc thù, đặc trưng).
+  target_ids:
+  - typical|j
+  accept:
+  - typical
+  - typical
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''massive''
+    (To lớn, đồ sộ; chắc nặng; Thô).'
+  target_ids:
+  - massive|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'delicate' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'delicate'.
+  target_ids:
+  - delicate|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (6)'' (dùng các từ: very, intelligent,
+    manner, allergic, thick) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - very|j
+  - intelligent|j
+  - manner|n
+  - allergic|j
+  - thick|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (6)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - very|j
+  - intelligent|j
+  - manner|n
+  time_limit_s: 60

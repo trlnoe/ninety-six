@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: His nickname was given by his friends.
+  target_ids:
+  - nickname|n
+  answer: His nickname was given by his friends.
+- type: shadowing
+  prompt: I have no knowledge of his secret plans.
+  target_ids:
+  - knowledge|n
+  answer: I have no knowledge of his secret plans.
+- type: shadowing
+  prompt: Strong will can help you overcome any habit.
+  target_ids:
+  - will|n
+  answer: Strong will can help you overcome any habit.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'destiny' (Vận số, vận mệnh, số phận).
+  target_ids:
+  - destiny|n
+  accept:
+  - destiny
+  - destiny
+  - destinies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'symbol' (Vật tượng trưng; Ký hiệu).
+  target_ids:
+  - symbol|n
+  accept:
+  - symbol
+  - symbol
+  - symbols
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cult' (Sự thờ cúng, sự cúng bái; Sự tôn sùng,
+    sự tôn kính, sự sùng bái; sự sính).
+  target_ids:
+  - cult|n
+  accept:
+  - cult
+  - cult
+  - cults
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''circumstance''
+    (Hoàn cảnh, trường hợp, tình huống; Sự kiện, sự việc, chi tiết).'
+  target_ids:
+  - circumstance|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'particle' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'particle'.
+  target_ids:
+  - particle|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (17)'' (dùng các từ: nickname, knowledge,
+    will, destiny, symbol) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - nickname|n
+  - knowledge|n
+  - will|n
+  - destiny|n
+  - symbol|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (17)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - nickname|n
+  - knowledge|n
+  - will|n
+  time_limit_s: 60

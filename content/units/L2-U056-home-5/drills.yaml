@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The drag model can predict a skydiver's speed, and we checked its prediction
+    against the data.
+  target_ids:
+  - model|n
+  answer: The drag model can predict a skydiver's speed, and we checked its prediction
+    against the data.
+- type: shadowing
+  prompt: The driver parked the car in the garage.
+  target_ids:
+  - driver|n
+  answer: The driver parked the car in the garage.
+- type: shadowing
+  prompt: Pack extra underwear for the long trip.
+  target_ids:
+  - underwear|n
+  answer: Pack extra underwear for the long trip.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'type' (Kiểu mẫu; Kiểu).
+  target_ids:
+  - type|n
+  accept:
+  - type
+  - type
+  - types
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pressure' (Sức ép, áp lực ((nghĩa đen) &
+    (nghĩa bóng)), áp suất; Sự đè nặng, sự ép buộc, sự thúc bách; cảnh quẩn bách).
+  target_ids:
+  - pressure|n
+  accept:
+  - pressure
+  - pressure
+  - pressures
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'attack' (Sự tấn công, sự công kích; Cơn (bệnh)).
+  target_ids:
+  - attack|n
+  accept:
+  - attack
+  - attack
+  - attacks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''airplane''
+    (Máy bay, tàu bay).'
+  target_ids:
+  - airplane|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'army' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'army'.
+  target_ids:
+  - army|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (5)'' (dùng các từ: model, driver,
+    underwear, type, pressure) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - model|n
+  - driver|n
+  - underwear|n
+  - type|n
+  - pressure|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (5)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - model|n
+  - driver|n
+  - underwear|n
+  time_limit_s: 60

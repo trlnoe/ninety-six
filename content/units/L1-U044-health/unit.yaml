@@ -1,0 +1,414 @@
+id: L1-U044-health
+level: L1
+theme: health
+title_en: Boy Gets Sick
+title_vi: Boy bị ốm
+words:
+- doctor|n
+- head|n
+- eye|n
+- hand|n
+- hurt|v
+- heart|n
+- sick|j
+- body|n
+- foot|n
+- hand|v
+- mouth|n
+- rest|n
+- leg|n
+- hospital|n
+- tired|j
+- arm|n
+- head|v
+- lesson|n
+- pain|n
+- ear|n
+theme_title_en: Health & Body
+theme_title_vi: Sức khoẻ & Cơ thể
+intro_vi: 'Tập 44: Ngay trước buổi phỏng vấn, Boy bị ốm: đau đầu, đau họng, mệt rã
+  rời. Jake đưa cô đi khám bác sĩ. Học cách mô tả triệu chứng, nói chỗ nào đau và
+  hiểu lời dặn của bác sĩ.'
+authored: true
+chunks:
+- see a doctor
+- go to the doctor
+- doctor's office
+- my head hurts
+- head of…
+- use your head
+- close your eyes
+- keep an eye on…
+- eye contact
+- wash your hands
+- give me a hand
+- on the other hand
+- it hurts
+- hurt yourself
+- where does it hurt?
+- heart attack
+- with all my heart
+- by heart (thuộc lòng)
+- feel sick
+- call in sick
+- sick of…
+- my whole body
+- body and mind
+- listen to your body
+- on foot
+- my feet hurt
+- put your foot down
+- hand me…
+- hand in (nộp)
+- hand out
+- open your mouth
+- shut your mouth
+- word of mouth
+- get some rest
+- take a rest
+- the rest of…
+- break a leg (chúc may mắn)
+- my legs hurt
+- leg day
+- go to the hospital
+- in the hospital
+- hospital bed
+- so tired
+- tired of…
+- sick and tired
+- my arm
+- arm in arm
+- cost an arm and a leg (đắt cắt cổ)
+- head home
+- head out
+- where are you headed?
+- learn a lesson
+- English lesson
+- lesson learned
+- in pain
+- a lot of pain
+- a pain in the neck
+- my ear hurts
+- I'm all ears (mình đang nghe đây)
+- earache
+model_sentences:
+- You should see a doctor.
+- My head hurts so much.
+- Close your eyes and rest.
+- Can you give me a hand?
+- Where does it hurt?
+- Let me listen to your heart.
+- I feel sick. I'm staying home today.
+- My whole body feels tired.
+- My feet are cold.
+- Can you hand me that water?
+- Open your mouth and say 'ah'.
+- You need to get some rest.
+- Break a leg at your interview!
+- Do I need to go to the hospital?
+- I'm so tired. I didn't sleep at all.
+- The doctor visit cost an arm and a leg!
+- I'm heading home now.
+- 'Lesson learned: wear a jacket!'
+- Do you have any pain in your chest?
+- Tell me everything. I'm all ears.
+model_sentences_vi:
+- Bạn nên đi khám bác sĩ.
+- Đầu mình đau quá.
+- Nhắm mắt lại và nghỉ ngơi đi.
+- Bạn giúp mình một tay được không?
+- Đau ở đâu?
+- Để tôi nghe tim của cô.
+- Mình thấy ốm. Hôm nay mình ở nhà.
+- Cả người mình mệt rã rời.
+- Chân mình lạnh quá.
+- Bạn đưa mình chai nước kia được không?
+- Há miệng ra và nói 'a'.
+- Bạn cần nghỉ ngơi.
+- Chúc phỏng vấn thành công nhé!
+- Tôi có cần đến bệnh viện không?
+- Mình mệt quá. Mình không ngủ được chút nào.
+- Đi khám bác sĩ đắt cắt cổ!
+- Mình đang về nhà đây.
+- 'Rút ra bài học: nhớ mặc áo khoác!'
+- Cô có đau ngực không?
+- Kể mình nghe hết đi. Mình đang nghe đây.
+conversations:
+- title: Sáng nay Boy không ổn
+  title_en: Not feeling well
+  situation_vi: 7 giờ sáng. Boy ra khỏi phòng, mặt tái nhợt, quấn chăn.
+  lines:
+  - speaker: Jake
+    text: Whoa, you don't look good. Are you okay?
+    vi: Ối, trông bạn không ổn rồi. Bạn ổn không?
+  - speaker: Boy
+    text: I feel sick. My head hurts, and my whole body hurts too.
+    vi: Mình thấy ốm. Đầu mình đau, cả người cũng đau.
+  - speaker: Jake
+    text: Let me feel your head. You're hot! You have a fever.
+    vi: Để mình sờ trán. Nóng quá! Bạn bị sốt rồi.
+  - speaker: Boy
+    text: And my throat. It hurts when I talk. My interview is tomorrow!
+    vi: Còn họng nữa. Nói là đau. Mai là phỏng vấn rồi!
+  - speaker: Jake
+    text: You need to see a doctor. I'll take you. Hand me your jacket.
+    vi: Bạn cần đi khám. Mình chở bạn đi. Đưa mình áo khoác của bạn.
+  - speaker: Boy
+    text: I'm so tired. I can't even feel my feet.
+    vi: Mình mệt quá. Không còn cảm giác chân nữa.
+  - speaker: Jake
+    text: Hold my arm. Careful, there's ice outside.
+    vi: Vịn tay mình này. Cẩn thận, ngoài trời đóng băng.
+  - speaker: Boy
+    text: Thanks for giving me a hand, Jake.
+    vi: Cảm ơn bạn đã giúp mình một tay, Jake.
+- title: Ở phòng khám
+  title_en: At the doctor's office
+  situation_vi: Phòng khám gần trường. Y tá đo nhiệt độ cho Boy, rồi bác sĩ bước vào.
+  lines:
+  - speaker: Nurse
+    text: The doctor will see you now. Please sit here.
+    vi: Bác sĩ sẽ khám cho cô bây giờ. Mời cô ngồi đây.
+  - speaker: Doctor
+    text: Hi, Boy. So, where does it hurt?
+    vi: Chào Boy. Vậy, cô đau ở đâu?
+  - speaker: Boy
+    text: My head, my throat, and my ears. I have a lot of pain when I swallow.
+    vi: Đầu, họng và tai ạ. Nuốt thì đau lắm.
+  - speaker: Doctor
+    text: Open your mouth and say 'ah'. Hmm. Now, let me check your eyes and ears.
+    vi: Há miệng và nói 'a'. Ừm. Giờ để tôi kiểm tra mắt và tai.
+  - speaker: Doctor
+    text: And let me listen to your heart. Take a deep breath.
+    vi: Và để tôi nghe tim. Hít một hơi thật sâu.
+  - speaker: Boy
+    text: Is it serious? Do I need to go to the hospital?
+    vi: Có nghiêm trọng không ạ? Tôi có cần vào bệnh viện không?
+  - speaker: Doctor
+    text: No, no. It's just a bad cold. You need rest, water, and this medicine.
+    vi: Không, không. Chỉ là cảm nặng thôi. Cô cần nghỉ ngơi, uống nước và uống thuốc
+      này.
+  - speaker: Boy
+    text: But I have an interview tomorrow.
+    vi: Nhưng mai tôi có buổi phỏng vấn.
+  - speaker: Doctor
+    text: Call them and change the day. Your body needs two days of rest. That's my
+      lesson for you.
+    vi: Gọi cho họ và dời ngày. Cơ thể cô cần nghỉ hai ngày. Đó là bài học tôi dành
+      cho cô.
+  - speaker: Jake
+    text: (outside) Okay, let's head home. I'll make you chicken soup.
+    vi: (ra ngoài) Rồi, về nhà thôi. Mình sẽ nấu súp gà cho bạn.
+  - speaker: Boy
+    text: Thank you. But please, don't burn the kitchen.
+    vi: Cảm ơn bạn. Nhưng làm ơn, đừng làm cháy bếp nhé.
+  - speaker: Jake
+    text: Ha! I'm all ears. Tell me what to do, and I'll follow it. Break a leg… later!
+    vi: Ha! Mình đang nghe đây. Bạn bảo gì mình làm nấy. Chúc phỏng vấn may mắn… sau
+      nhé!
+missions:
+- prompt_vi: 'Bạn bị ốm. Gọi điện cho thầy/cô hoặc sếp: mô tả triệu chứng và xin nghỉ.'
+  prompt_en: You're sick. Call your teacher or boss and explain.
+  targets:
+  - sick|j
+  - head|n
+  - hurt|v
+  - tired|j
+  - rest|n
+  - doctor|n
+  sample: Hi, it's Boy. I'm sorry, I'm sick today. My head hurts, and I'm very tired.
+    I'm going to see a doctor. I need some rest. Can I stay home today?
+- prompt_vi: 'Đóng vai bác sĩ – bệnh nhân: hỏi ''Where does it hurt?'', mô tả chỗ
+    đau, nghe lời khuyên.'
+  prompt_en: Role-play a doctor's visit.
+  targets:
+  - pain|n
+  - mouth|n
+  - ear|n
+  - eye|n
+  - heart|n
+  - body|n
+  - hospital|n
+  sample: Doctor, I have pain in my ear and my mouth. My eyes are red too. — Let me
+    listen to your heart. Your body is okay. You don't need the hospital.
+- prompt_vi: Kể về một lần bạn bị thương (tay, chân…) và ai đã giúp bạn. Bạn rút ra
+    bài học gì?
+  prompt_en: Tell me about a time you got hurt. What lesson did you learn?
+  targets:
+  - arm|n
+  - leg|n
+  - foot|n
+  - hand|n
+  - hand|v
+  - lesson|n
+  - head|v
+  sample: 'When I was ten, I fell off my bike and hurt my arm and leg. My foot was
+    bleeding. A woman gave me a hand and handed me some water. Then I headed home.
+    Lesson: wear long pants!'
+extra_vocab:
+  throat: họng
+  fever: sốt
+word_notes:
+  doctor|n:
+    gloss_vi: bác sĩ
+    chunks:
+    - see a doctor
+    - go to the doctor
+    - doctor's office
+    example: You should see a doctor.
+    example_vi: Bạn nên đi khám bác sĩ.
+  head|n:
+    gloss_vi: cái đầu
+    chunks:
+    - my head hurts
+    - head of…
+    - use your head
+    example: My head hurts so much.
+    example_vi: Đầu mình đau quá.
+  eye|n:
+    gloss_vi: mắt
+    chunks:
+    - close your eyes
+    - keep an eye on…
+    - eye contact
+    example: Close your eyes and rest.
+    example_vi: Nhắm mắt lại và nghỉ ngơi đi.
+  hand|n:
+    gloss_vi: bàn tay
+    chunks:
+    - wash your hands
+    - give me a hand
+    - on the other hand
+    example: Can you give me a hand?
+    example_vi: Bạn giúp mình một tay được không?
+  hurt|v:
+    gloss_vi: đau; làm đau
+    chunks:
+    - it hurts
+    - hurt yourself
+    - where does it hurt?
+    example: Where does it hurt?
+    example_vi: Đau ở đâu?
+  heart|n:
+    gloss_vi: trái tim
+    chunks:
+    - heart attack
+    - with all my heart
+    - by heart (thuộc lòng)
+    example: Let me listen to your heart.
+    example_vi: Để tôi nghe tim của cô.
+  sick|j:
+    gloss_vi: ốm, bệnh; (sick of) chán ngấy
+    chunks:
+    - feel sick
+    - call in sick
+    - sick of…
+    example: I feel sick. I'm staying home today.
+    example_vi: Mình thấy ốm. Hôm nay mình ở nhà.
+  body|n:
+    gloss_vi: cơ thể
+    chunks:
+    - my whole body
+    - body and mind
+    - listen to your body
+    example: My whole body feels tired.
+    example_vi: Cả người mình mệt rã rời.
+  foot|n:
+    gloss_vi: 'bàn chân (số nhiều: feet)'
+    chunks:
+    - on foot
+    - my feet hurt
+    - put your foot down
+    example: My feet are cold.
+    example_vi: Chân mình lạnh quá.
+  hand|v:
+    gloss_vi: đưa (bằng tay)
+    chunks:
+    - hand me…
+    - hand in (nộp)
+    - hand out
+    example: Can you hand me that water?
+    example_vi: Bạn đưa mình chai nước kia được không?
+  mouth|n:
+    gloss_vi: miệng
+    chunks:
+    - open your mouth
+    - shut your mouth
+    - word of mouth
+    example: Open your mouth and say 'ah'.
+    example_vi: Há miệng ra và nói 'a'.
+  rest|n:
+    gloss_vi: sự nghỉ ngơi; phần còn lại
+    chunks:
+    - get some rest
+    - take a rest
+    - the rest of…
+    example: You need to get some rest.
+    example_vi: Bạn cần nghỉ ngơi.
+  leg|n:
+    gloss_vi: chân (cả cẳng chân)
+    chunks:
+    - break a leg (chúc may mắn)
+    - my legs hurt
+    - leg day
+    example: Break a leg at your interview!
+    example_vi: Chúc phỏng vấn thành công nhé!
+  hospital|n:
+    gloss_vi: bệnh viện
+    chunks:
+    - go to the hospital
+    - in the hospital
+    - hospital bed
+    example: Do I need to go to the hospital?
+    example_vi: Tôi có cần đến bệnh viện không?
+  tired|j:
+    gloss_vi: mệt
+    chunks:
+    - so tired
+    - tired of…
+    - sick and tired
+    example: I'm so tired. I didn't sleep at all.
+    example_vi: Mình mệt quá. Mình không ngủ được chút nào.
+  arm|n:
+    gloss_vi: cánh tay
+    chunks:
+    - my arm
+    - arm in arm
+    - cost an arm and a leg (đắt cắt cổ)
+    example: The doctor visit cost an arm and a leg!
+    example_vi: Đi khám bác sĩ đắt cắt cổ!
+  head|v:
+    gloss_vi: đi về phía, hướng tới
+    chunks:
+    - head home
+    - head out
+    - where are you headed?
+    example: I'm heading home now.
+    example_vi: Mình đang về nhà đây.
+  lesson|n:
+    gloss_vi: bài học
+    chunks:
+    - learn a lesson
+    - English lesson
+    - lesson learned
+    example: 'Lesson learned: wear a jacket!'
+    example_vi: 'Rút ra bài học: nhớ mặc áo khoác!'
+  pain|n:
+    gloss_vi: cơn đau
+    chunks:
+    - in pain
+    - a lot of pain
+    - a pain in the neck
+    example: Do you have any pain in your chest?
+    example_vi: Cô có đau ngực không?
+  ear|n:
+    gloss_vi: tai
+    chunks:
+    - my ear hurts
+    - I'm all ears (mình đang nghe đây)
+    - earache
+    example: Tell me everything. I'm all ears.
+    example_vi: Kể mình nghe hết đi. Mình đang nghe đây.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Boy bị ốm'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The child hugged her doll tightly.
+  target_ids:
+  - doll|n
+  answer: The child hugged her doll tightly.
+- type: shadowing
+  prompt: The soundproofing reduced street noise before it reached the listener's
+    eardrum, improving conditions for hearing tests.
+  target_ids:
+  - noise|n
+  answer: The soundproofing reduced street noise before it reached the listener's
+    eardrum, improving conditions for hearing tests.
+- type: shadowing
+  prompt: The princess waved from the balcony.
+  target_ids:
+  - princess|n
+  answer: The princess waved from the balcony.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'speed' (Sự mau lẹ; tốc độ, tốc lực; Sự thành
+    công, sự hưng thịnh, sự thịnh vượng).
+  target_ids:
+  - speed|n
+  accept:
+  - speed
+  - speed
+  - speeds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'potato' (Khoai tây).
+  target_ids:
+  - potato|n
+  accept:
+  - potato
+  - potato
+  - potatoes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whore' (Đĩ, gái điếm).
+  target_ids:
+  - whore|n
+  accept:
+  - whore
+  - whore
+  - whores
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''gang''
+    (Đoàn, tốp, toán, kíp; Bọn, lũ; băng đảng).'
+  target_ids:
+  - gang|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'weapon' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'weapon'.
+  target_ids:
+  - weapon|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (4)'' (dùng các từ: doll, noise, princess,
+    speed, potato) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - doll|n
+  - noise|n
+  - princess|n
+  - speed|n
+  - potato|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - doll|n
+  - noise|n
+  - princess|n
+  time_limit_s: 60

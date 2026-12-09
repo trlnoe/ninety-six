@@ -1,0 +1,456 @@
+id: L1-U027-time-1
+level: L1
+theme: time
+title_en: Late for the Second Date
+title_vi: Jake đến muộn buổi hẹn thứ hai
+words:
+- now|r
+- wait|v
+- show|v
+- late|j
+- must|v
+- second|m
+- hour|n
+- sometimes|r
+- chance|n
+- date|v
+- seven|m
+- early|j
+- mistake|n
+- hide|v
+- apologize|v
+- toilet|n
+- yesterday|n
+- bit|n
+- afternoon|n
+- park|n
+- second|n
+- bowl|n
+theme_title_en: Time & Schedule (1)
+theme_title_vi: Thời gian & Lịch trình (1)
+intro_vi: 'Tập 27: Jake đang hẹn hò với Emma. Buổi hẹn thứ hai ở công viên lúc 3 giờ
+  chiều — nhưng Jake ngủ quên! Boy phải giúp cậu. Học cách nói giờ giấc, đến sớm –
+  đến muộn, xin lỗi và chờ đợi.'
+authored: true
+chunks:
+- right now
+- now what?
+- for now
+- just now
+- wait for…
+- wait a second
+- I can't wait!
+- wait here
+- show me
+- show up
+- show someone around
+- be late
+- too late
+- late for…
+- sorry I'm late
+- you must be…
+- I must…
+- it must be…
+- second date
+- second time
+- second floor
+- the second one
+- an hour
+- for hours
+- half an hour
+- an hour ago
+- sometimes
+- sometimes I…
+- give me a chance
+- second chance
+- any chance…?
+- by chance
+- date someone
+- are you dating?
+- start dating
+- seven o'clock
+- seven days a week
+- early morning
+- too early
+- be early
+- an early night
+- make a mistake
+- by mistake
+- a big mistake
+- hide from…
+- hide something
+- nothing to hide
+- apologize for…
+- I apologize
+- apologize to someone
+- the toilet
+- flush the toilet
+- toilet paper
+- yesterday
+- yesterday morning
+- since yesterday
+- a bit
+- a little bit
+- wait a bit
+- a bit late
+- this afternoon
+- in the afternoon
+- good afternoon
+- in the park
+- go to the park
+- walk in the park
+- just a second
+- in a second
+- a bowl of…
+- soup bowl
+- a big bowl
+model_sentences:
+- I have to go now. See you!
+- Wait for me! I'm coming.
+- He didn't show up for class today.
+- Sorry I'm late. The bus was slow.
+- You must be tired after that long trip.
+- This is our second date.
+- I waited for an hour!
+- Sometimes I sleep too much on weekends.
+- Please give me one more chance.
+- How long have you been dating?
+- I get up at seven every day.
+- You're early! The movie starts at eight.
+- Don't worry, everyone makes mistakes.
+- The dog always hides under the bed.
+- I apologize for being late.
+- We're out of toilet paper again.
+- Yesterday was a really long day.
+- I'm a bit tired today.
+- Let's meet this afternoon.
+- Let's take a walk in the park.
+- Just a second, I'm almost ready.
+- I'd love a big bowl of hot soup.
+model_sentences_vi:
+- Mình phải đi bây giờ. Gặp sau nhé!
+- Đợi mình với! Mình tới đây.
+- Hôm nay cậu ấy không đến lớp.
+- Xin lỗi mình đến muộn. Xe buýt chậm quá.
+- Sau chuyến đi dài vậy chắc bạn mệt lắm.
+- Đây là buổi hẹn thứ hai của tụi mình.
+- Mình đã chờ cả tiếng đồng hồ!
+- Thỉnh thoảng cuối tuần mình ngủ quá nhiều.
+- Làm ơn cho mình thêm một cơ hội.
+- Hai bạn hẹn hò bao lâu rồi?
+- Ngày nào mình cũng dậy lúc bảy giờ.
+- Bạn đến sớm thế! Tám giờ phim mới chiếu.
+- Đừng lo, ai cũng mắc lỗi.
+- Con chó lúc nào cũng trốn dưới gầm giường.
+- Tôi xin lỗi vì đến muộn.
+- Nhà lại hết giấy vệ sinh rồi.
+- Hôm qua là một ngày rất dài.
+- Hôm nay mình hơi mệt.
+- Chiều nay gặp nhau nhé.
+- Mình đi dạo trong công viên đi.
+- Chờ chút, mình sắp xong rồi.
+- Mình muốn một tô súp nóng thật to.
+conversations:
+- title: Ngủ quên!
+  title_en: Wake up, Jake!
+  situation_vi: 2 giờ 40 chiều thứ Bảy. Boy gõ cửa phòng Jake. Không có tiếng trả
+    lời.
+  lines:
+  - speaker: Boy
+    text: Jake? Jake! Aren't you meeting Emma this afternoon?
+    vi: Jake? Jake! Chiều nay bạn không hẹn Emma à?
+  - speaker: Jake
+    text: Hmm? Yeah, at three. In the park. Why?
+    vi: Hả? Ừ, ba giờ. Ở công viên. Sao thế?
+  - speaker: Boy
+    text: Because it's two forty now!
+    vi: Vì bây giờ là hai giờ bốn mươi rồi!
+  - speaker: Jake
+    text: What? No, no, no! I set an alarm for seven… seven in the morning. Big mistake.
+    vi: Cái gì? Không, không! Mình đặt báo thức lúc bảy giờ… bảy giờ sáng. Sai lầm
+      to.
+  - speaker: Boy
+    text: You slept until now? You must be really tired.
+    vi: Bạn ngủ tới giờ à? Chắc bạn mệt lắm.
+  - speaker: Jake
+    text: I worked late yesterday. Okay, I need a shower. Is anyone in the bathroom?
+    vi: Hôm qua mình làm muộn. Rồi, mình cần tắm. Có ai trong phòng tắm không?
+  - speaker: Boy
+    text: No. But we're out of toilet paper, just so you know.
+    vi: Không. Nhưng hết giấy vệ sinh rồi đấy, nói trước cho bạn biết.
+  - speaker: Jake
+    text: Not now, Boy! Can you text Emma? Tell her I'll be a bit late.
+    vi: Không phải lúc này, Boy! Bạn nhắn Emma giúp mình được không? Bảo là mình đến
+      trễ một chút.
+  - speaker: Boy
+    text: Sure. It's only your second date. No pressure!
+    vi: Được thôi. Mới có buổi hẹn thứ hai thôi mà. Không áp lực gì đâu!
+  - speaker: Jake
+    text: Ha ha. Very funny. Just a second, where are my shoes?
+    vi: Ha ha. Buồn cười ghê. Chờ chút, giày mình đâu rồi?
+- title: Xin lỗi Emma
+  title_en: Sorry, Emma
+  situation_vi: 3 giờ 25. Emma ngồi trên ghế đá cạnh hồ, cầm hai ly cà phê đã nguội.
+  lines:
+  - speaker: Jake
+    text: Emma! I'm so sorry I'm late.
+    vi: Emma! Anh xin lỗi vì đến muộn.
+  - speaker: Emma
+    text: I waited almost half an hour, Jake. Sometimes I think you hide from me.
+      Why didn't you show up?
+    vi: Em chờ gần nửa tiếng rồi đấy Jake. Đôi khi em nghĩ anh trốn em. Sao anh không
+      đến?
+  - speaker: Jake
+    text: No, never! I apologize. I worked until midnight and slept through my alarm.
+    vi: Không bao giờ! Anh xin lỗi. Anh làm đến nửa đêm và ngủ quên không nghe báo
+      thức.
+  - speaker: Emma
+    text: Really? You didn't just forget about me?
+    vi: Thật không? Không phải anh quên em à?
+  - speaker: Jake
+    text: I promise. Can you give me a second chance? I'll buy you dinner.
+    vi: Anh hứa. Em cho anh thêm một cơ hội nhé? Anh mời em ăn tối.
+  - speaker: Emma
+    text: Hmm. Okay. But I want a big bowl of ramen.
+    vi: Ừm. Được. Nhưng em muốn một tô mì ramen thật to.
+  - speaker: Jake
+    text: Deal. And next time, I'll be early. Very early.
+    vi: Chốt. Và lần sau anh sẽ đến sớm. Rất sớm.
+  - speaker: Emma
+    text: Ha! We'll see. How long have you been dating girls, Jake?
+    vi: Ha! Để xem. Anh hẹn hò con gái được bao lâu rồi, Jake?
+  - speaker: Jake
+    text: Long enough to know I made a mistake. It won't happen again.
+    vi: Đủ lâu để biết anh đã sai. Chuyện này sẽ không lặp lại.
+  - speaker: Emma
+    text: Okay, then. Wait for me here. I'll throw away this cold coffee.
+    vi: Thôi được. Đợi em ở đây. Em đi vứt ly cà phê nguội này.
+missions:
+- prompt_vi: Bạn đến muộn một buổi hẹn. Xin lỗi, giải thích lý do và xin thêm cơ hội.
+  prompt_en: You're late for a meeting. Apologize, explain, and ask for another chance.
+  targets:
+  - late|j
+  - apologize|v
+  - mistake|n
+  - chance|n
+  - hour|n
+  sample: I'm really sorry I'm late. I apologize. My bus was an hour late. It was
+    my mistake, I should leave earlier. Can you give me another chance? Dinner is
+    on me.
+- prompt_vi: 'Kể lại ngày hôm qua của bạn theo giờ: sáng, chiều, tối. Bạn dậy sớm
+    hay muộn?'
+  prompt_en: Tell me about your day yesterday, from morning to night.
+  targets:
+  - yesterday|n
+  - seven|m
+  - early|j
+  - afternoon|n
+  - park|n
+  - bowl|n
+  sample: Yesterday I got up early, at seven. In the afternoon I went to the park
+    with my friend. In the evening I had a big bowl of pho.
+- prompt_vi: 'Nói về thói quen giờ giấc của bạn: bạn thường đúng giờ không? Thỉnh
+    thoảng bạn có trễ không? Vì sao?'
+  prompt_en: Are you usually on time? Do you sometimes run late? Why?
+  targets:
+  - sometimes|r
+  - wait|v
+  - now|r
+  - bit|n
+  - must|v
+  - show|v
+  sample: I'm usually on time, but sometimes I'm a bit late. I hate making people
+    wait. Now I always leave ten minutes early. If my friend doesn't show up, I think
+    she must be busy.
+extra_vocab:
+  ramen: mì ramen (mì Nhật)
+word_notes:
+  now|r:
+    gloss_vi: bây giờ
+    chunks:
+    - right now
+    - now what?
+    - for now
+    - just now
+    example: I have to go now. See you!
+    example_vi: Mình phải đi bây giờ. Gặp sau nhé!
+  wait|v:
+    gloss_vi: chờ, đợi
+    chunks:
+    - wait for…
+    - wait a second
+    - I can't wait!
+    - wait here
+    example: Wait for me! I'm coming.
+    example_vi: Đợi mình với! Mình tới đây.
+  show|v:
+    gloss_vi: chỉ, cho xem; (show up) xuất hiện, có mặt
+    chunks:
+    - show me
+    - show up
+    - show someone around
+    example: He didn't show up for class today.
+    example_vi: Hôm nay cậu ấy không đến lớp.
+  late|j:
+    gloss_vi: muộn, trễ
+    chunks:
+    - be late
+    - too late
+    - late for…
+    - sorry I'm late
+    example: Sorry I'm late. The bus was slow.
+    example_vi: Xin lỗi mình đến muộn. Xe buýt chậm quá.
+  must|v:
+    gloss_vi: phải; chắc hẳn là
+    note_vi: 'Trong văn nói, ''must'' hay dùng để đoán chắc: ''You must be tired.''
+      = ''Chắc bạn mệt lắm.'''
+    chunks:
+    - you must be…
+    - I must…
+    - it must be…
+    example: You must be tired after that long trip.
+    example_vi: Sau chuyến đi dài vậy chắc bạn mệt lắm.
+  second|m:
+    gloss_vi: thứ hai
+    chunks:
+    - second date
+    - second time
+    - second floor
+    - the second one
+    example: This is our second date.
+    example_vi: Đây là buổi hẹn thứ hai của tụi mình.
+  hour|n:
+    gloss_vi: giờ, tiếng đồng hồ
+    chunks:
+    - an hour
+    - for hours
+    - half an hour
+    - an hour ago
+    example: I waited for an hour!
+    example_vi: Mình đã chờ cả tiếng đồng hồ!
+  sometimes|r:
+    gloss_vi: thỉnh thoảng
+    chunks:
+    - sometimes
+    - sometimes I…
+    example: Sometimes I sleep too much on weekends.
+    example_vi: Thỉnh thoảng cuối tuần mình ngủ quá nhiều.
+  chance|n:
+    gloss_vi: cơ hội; khả năng
+    chunks:
+    - give me a chance
+    - second chance
+    - any chance…?
+    - by chance
+    example: Please give me one more chance.
+    example_vi: Làm ơn cho mình thêm một cơ hội.
+  date|v:
+    gloss_vi: hẹn hò
+    chunks:
+    - date someone
+    - are you dating?
+    - start dating
+    example: How long have you been dating?
+    example_vi: Hai bạn hẹn hò bao lâu rồi?
+  seven|m:
+    gloss_vi: bảy
+    chunks:
+    - seven o'clock
+    - seven days a week
+    example: I get up at seven every day.
+    example_vi: Ngày nào mình cũng dậy lúc bảy giờ.
+  early|j:
+    gloss_vi: sớm
+    chunks:
+    - early morning
+    - too early
+    - be early
+    - an early night
+    example: You're early! The movie starts at eight.
+    example_vi: Bạn đến sớm thế! Tám giờ phim mới chiếu.
+  mistake|n:
+    gloss_vi: lỗi, sai lầm
+    chunks:
+    - make a mistake
+    - by mistake
+    - a big mistake
+    example: Don't worry, everyone makes mistakes.
+    example_vi: Đừng lo, ai cũng mắc lỗi.
+  hide|v:
+    gloss_vi: trốn, giấu
+    chunks:
+    - hide from…
+    - hide something
+    - nothing to hide
+    example: The dog always hides under the bed.
+    example_vi: Con chó lúc nào cũng trốn dưới gầm giường.
+  apologize|v:
+    gloss_vi: xin lỗi (trang trọng hơn 'say sorry')
+    chunks:
+    - apologize for…
+    - I apologize
+    - apologize to someone
+    example: I apologize for being late.
+    example_vi: Tôi xin lỗi vì đến muộn.
+  toilet|n:
+    gloss_vi: bồn cầu; nhà vệ sinh
+    note_vi: Người Mỹ thường hỏi 'Where's the bathroom?' hoặc 'restroom' (nơi công
+      cộng). 'Toilet' chủ yếu chỉ cái bồn cầu.
+    chunks:
+    - the toilet
+    - flush the toilet
+    - toilet paper
+    example: We're out of toilet paper again.
+    example_vi: Nhà lại hết giấy vệ sinh rồi.
+  yesterday|n:
+    gloss_vi: hôm qua
+    chunks:
+    - yesterday
+    - yesterday morning
+    - since yesterday
+    example: Yesterday was a really long day.
+    example_vi: Hôm qua là một ngày rất dài.
+  bit|n:
+    gloss_vi: một chút, một mẩu
+    chunks:
+    - a bit
+    - a little bit
+    - wait a bit
+    - a bit late
+    example: I'm a bit tired today.
+    example_vi: Hôm nay mình hơi mệt.
+  afternoon|n:
+    gloss_vi: buổi chiều
+    chunks:
+    - this afternoon
+    - in the afternoon
+    - good afternoon
+    example: Let's meet this afternoon.
+    example_vi: Chiều nay gặp nhau nhé.
+  park|n:
+    gloss_vi: công viên
+    chunks:
+    - in the park
+    - go to the park
+    - walk in the park
+    example: Let's take a walk in the park.
+    example_vi: Mình đi dạo trong công viên đi.
+  second|n:
+    gloss_vi: giây; (just a second) chờ chút
+    chunks:
+    - wait a second
+    - just a second
+    - in a second
+    example: Just a second, I'm almost ready.
+    example_vi: Chờ chút, mình sắp xong rồi.
+  bowl|n:
+    gloss_vi: cái bát, tô
+    chunks:
+    - a bowl of…
+    - soup bowl
+    - a big bowl
+    example: I'd love a big bowl of hot soup.
+    example_vi: Mình muốn một tô súp nóng thật to.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Jake đến muộn buổi hẹn thứ hai'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

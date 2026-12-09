@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The airline canceled flights because of fog.
+  target_ids:
+  - airline|n
+  answer: The airline canceled flights because of fog.
+- type: shadowing
+  prompt: The grader smoothed the dirt road after the rain.
+  target_ids:
+  - grader|n
+  answer: The grader smoothed the dirt road after the rain.
+- type: shadowing
+  prompt: She wore a mask to hide her identity.
+  target_ids:
+  - mask|n
+  answer: She wore a mask to hide her identity.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'strip-club' (strip-club (danh từ)).
+  target_ids:
+  - strip-club|n
+  accept:
+  - strip-club
+  - strip-club
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fiance' (fiance (danh từ)).
+  target_ids:
+  - fiance|n
+  accept:
+  - fiance
+  - fiance
+  - fiances
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'groom' (Người giữ ngựa; Quan hầu (trong hoàng
+    gia Anh)).
+  target_ids:
+  - groom|n
+  accept:
+  - groom
+  - groom
+  - grooms
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''gravity''
+    (Sự hút, sự hấp dẫn; trọng lực; trọng lượng; Vẻ nghiêm trang, vẻ nghiêm nghị).'
+  target_ids:
+  - gravity|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'length' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'length'.
+  target_ids:
+  - length|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (6)'' (dùng các từ: airline, grader, mask,
+    strip-club, fiance) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - airline|n
+  - grader|n
+  - mask|n
+  - strip-club|n
+  - fiance|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - airline|n
+  - grader|n
+  - mask|n
+  time_limit_s: 60

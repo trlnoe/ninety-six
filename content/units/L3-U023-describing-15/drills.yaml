@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The colonel gave a short speech.
+  target_ids:
+  - colonel|n
+  answer: The colonel gave a short speech.
+- type: shadowing
+  prompt: The children laughed at the circus.
+  target_ids:
+  - circus|n
+  answer: The children laughed at the circus.
+- type: shadowing
+  prompt: The soldier delivered a powerful stroke of sword.
+  target_ids:
+  - stroke|n
+  answer: The soldier delivered a powerful stroke of sword.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'executive' (Quyền hành pháp; tổ chức hành
+    pháp; order chính sách được Tổng Thống Mỹ ban hành).
+  target_ids:
+  - executive|n
+  accept:
+  - executive
+  - executive
+  - executives
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'architecture' (Thuật kiến trúc, khoa kiến
+    trúc, khoa xây dựng; Công trình kiến trúc, công trình xây dựng; cấu trúc).
+  target_ids:
+  - architecture|n
+  accept:
+  - architecture
+  - architecture
+  - architectures
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'martini' (Rượu mác-tin).
+  target_ids:
+  - martini|n
+  accept:
+  - martini
+  - martini
+  - martinis
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''prime''
+    (Đầu tiên; Chủ yếu, quan trọng nhất, hàng đầu).'
+  target_ids:
+  - prime|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'excitement' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'excitement'.
+  target_ids:
+  - excitement|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (15)'' (dùng các từ: colonel, circus,
+    stroke, executive, architecture) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - colonel|n
+  - circus|n
+  - stroke|n
+  - executive|n
+  - architecture|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (15)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - colonel|n
+  - circus|n
+  - stroke|n
+  time_limit_s: 60

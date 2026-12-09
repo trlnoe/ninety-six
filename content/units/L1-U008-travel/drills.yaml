@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: Do you want to go out tonight?
+  target_ids:
+  - go|v
+  answer: Do you want to go out tonight?
+- type: shadowing
+  prompt: Do you want to come over for dinner?
+  target_ids:
+  - come|v
+  answer: Do you want to come over for dinner?
+- type: shadowing
+  prompt: It may rain later, so bring a jacket.
+  target_ids:
+  - may|v
+  answer: It may rain later, so bring a jacket.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'run' (chạy; điều hành).
+  target_ids:
+  - run|v
+  accept:
+  - run
+  - run
+  - ran
+  - running
+  - runs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'turn' (rẽ, quay; bật/tắt (turn on/off)).
+  target_ids:
+  - turn|v
+  accept:
+  - turn
+  - turn
+  - turned
+  - turning
+  - turns
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'walk' (đi bộ).
+  target_ids:
+  - walk|v
+  accept:
+  - walk
+  - walk
+  - walked
+  - walking
+  - walks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''last''
+    (cuối cùng; vừa qua (last week)).'
+  target_ids:
+  - last|m
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'drive' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'drive'.
+  target_ids:
+  - drive|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''A Weekend in New York'' (dùng các từ: go, come, may, run,
+    turn) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - go|v
+  - come|v
+  - may|v
+  - run|v
+  - turn|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'A Weekend in New York' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - go|v
+  - come|v
+  - may|v
+  time_limit_s: 60

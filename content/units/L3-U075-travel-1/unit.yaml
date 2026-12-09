@@ -1,0 +1,66 @@
+id: L3-U075-travel-1
+level: L3
+theme: travel
+title_en: Travel & Transportation (1)
+title_vi: Đi lại & Du lịch (1)
+words:
+- fate|n
+- footage|n
+- run|n
+- trip|v
+- mud|n
+- riot|n
+- ship|v
+- Mafia|K
+- peaceful|j
+- phew|u
+- villain|n
+- ramp|n
+- seat|v
+- reverse|j
+- gutter|n
+- greasy|j
+- orgy|n
+- permit|n
+- mailman|n
+- underpants|n
+authored: false
+chunks:
+- a good fate
+- about this fate
+- a good footage
+- about this footage
+- a good run
+- about this run
+- a good mud
+- about this mud
+- a good riot
+- about this riot
+- really peaceful
+- feel peaceful
+model_sentences:
+- She believed fate would guide her to the right job.
+- The footage showed the train arriving late.
+- They finished the race at a run.
+- Be careful not to trip up the stairs quickly.
+- The heavy rain turned the road into mud.
+- The riot blocked the street for hours.
+- They ship the boxes by train.
+- The mafia controlled the street quietly.
+- They hope for a peaceful life in the countryside.
+- Phew, that long walk is finally over!
+- The villain stole the map from the shelf.
+- The car drove up the long ramp slowly.
+- Please seat the children near the front.
+- The car moved in the reverse direction slowly.
+- Leaves clogged the gutter after the storm.
+- My hands felt greasi after the snack.
+- The loud orgy lasted far into the night.
+- You need a permit to park your car here.
+- The mailman left a package at the door.
+- He packed extra underpants for the trip.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (1)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

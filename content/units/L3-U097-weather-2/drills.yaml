@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: We let the metal cool in air before measuring its length again.
+  target_ids:
+  - cool|v
+  answer: We let the metal cool in air before measuring its length again.
+- type: shadowing
+  prompt: The dog began to bark at the moon.
+  target_ids:
+  - bark|v
+  answer: The dog began to bark at the moon.
+- type: shadowing
+  prompt: Mustard plants grow well in warm fields.
+  target_ids:
+  - mustard|n
+  answer: Mustard plants grow well in warm fields.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'curtain' (Màn cửa; Màn (ở rạp hát)).
+  target_ids:
+  - curtain|n
+  accept:
+  - curtain
+  - curtain
+  - curtains
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'grill' (Nướng, thiêu đốt (mặt trời); Hành
+    hạ, tra tấn (bằng lửa, phơi nắng... )).
+  target_ids:
+  - grill|v
+  accept:
+  - grill
+  - grill
+  - grilled
+  - grilling
+  - grills
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'relief' (Sự giảm nhẹ, sự bớt đi, sự làm khuây
+    (đau đớn, buồn rầu); Sự cứu tế, sự trợ cấp; sự cứu viện).
+  target_ids:
+  - relief|n
+  accept:
+  - relief
+  - relief
+  - reliefs
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''evolution''
+    (Sự tiến triển (tình hình... ); Sự tiến hoá, sự phát triển).'
+  target_ids:
+  - evolution|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'kitten' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'kitten'.
+  target_ids:
+  - kitten|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (2)'' (dùng các từ: cool, bark, mustard,
+    curtain, grill) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cool|v
+  - bark|v
+  - mustard|n
+  - curtain|n
+  - grill|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - cool|v
+  - bark|v
+  - mustard|n
+  time_limit_s: 60

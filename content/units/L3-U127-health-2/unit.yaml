@@ -1,0 +1,61 @@
+id: L3-U127-health-2
+level: L3
+theme: health
+title_en: Health & Body (2)
+title_vi: Sức khoẻ & Cơ thể (2)
+words:
+- muscle|n
+- stress|n
+- weigh|v
+- vow|n
+- imply|v
+- prevent|v
+- fragile|j
+- ill|j
+- bare|j
+- hood|n
+- advise|v
+- broken|j
+- insensitive|j
+- pharmacist|n
+- manipulate|v
+- link|n
+- x-ray|n
+authored: false
+chunks:
+- a good muscle
+- about this muscle
+- a good stress
+- about this stress
+- a good vow
+- about this vow
+- really fragile
+- feel fragile
+- really ill
+- feel ill
+- really bare
+- feel bare
+model_sentences:
+- Exercise helps build muscle over time.
+- Too much stress can hurt your sleep.
+- Please weigh the parcel before you send it.
+- I will make a vow to exercise every day.
+- By saying I should exercise more, she implied that I'm fat.
+- Good habits can prevent many health problems.
+- Please handle that fragile glass vase with great care.
+- She stayed home because she was seriously ill.
+- The man walked outside with his head bare.
+- She pulled the hood over her head.
+- I advise you to rest today.
+- Be careful because that glass vase is broken.
+- He was completely insensitive to the pain of others.
+- The pharmacist prepared my medicine quickly.
+- She can manipulate the controls with one hand.
+- There is a clear link between health and diet.
+- Some ultraviolet radiation is absorbed by glass, while an X-ray or a gamma ray can
+  penetrate farther.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (2)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

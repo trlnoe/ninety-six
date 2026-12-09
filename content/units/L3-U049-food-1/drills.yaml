@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: The smell of bread filled the kitchen.
+  target_ids:
+  - smell|n
+  answer: The smell of bread filled the kitchen.
+- type: shadowing
+  prompt: The old table was held together by punk.
+  target_ids:
+  - punk|n
+  answer: The old table was held together by punk.
+- type: shadowing
+  prompt: There is a nasty smell in the kitchen.
+  target_ids:
+  - nasty|j
+  answer: There is a nasty smell in the kitchen.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'raisin' (Nho khô; Màu nho khô).
+  target_ids:
+  - raisin|n
+  accept:
+  - raisin
+  - raisin
+  - raisins
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'necklace' (Chuỗi hạt (vàng, ngọc)).
+  target_ids:
+  - necklace|n
+  accept:
+  - necklace
+  - necklace
+  - necklaces
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cheesecake' (Bánh kem phó mát; Ảnh mát mẻ
+    của phụ nữ dùng trong quảng cáo).
+  target_ids:
+  - cheesecake|n
+  accept:
+  - cheesecake
+  - cheesecake
+  - cheesecakes
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''smack''
+    (Thoáng có vị, thoáng có mùi; Có vẻ).'
+  target_ids:
+  - smack|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'thirsty' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'thirsty'.
+  target_ids:
+  - thirsty|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (1)'' (dùng các từ: smell, punk, nasty, raisin,
+    necklace) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - smell|n
+  - punk|n
+  - nasty|j
+  - raisin|n
+  - necklace|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - smell|n
+  - punk|n
+  - nasty|j
+  time_limit_s: 60

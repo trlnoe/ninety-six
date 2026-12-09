@@ -1,0 +1,416 @@
+id: L1-U029-time-3
+level: L1
+theme: time
+title_en: Mom Explores Chicago
+title_vi: Mẹ khám phá Chicago
+words:
+- happen|v
+- care|v
+- break|v
+- suppose|v
+- win|v
+- throw|v
+- bite|v
+- suck|v
+- figure|v
+- kiss|v
+- build|v
+- amaze|v
+- order|v
+- act|v
+- notice|v
+- expect|v
+- fill|v
+- swear|v
+- appreciate|v
+- lead|v
+theme_title_en: Time & Schedule (3)
+theme_title_vi: Thời gian & Lịch trình (3)
+intro_vi: 'Tập 29: Boy, Jake và Chloe dẫn mẹ Boy đi chơi: dắt chó Captain ra công
+  viên, ngắm các toà nhà chọc trời, ăn pizza đế dày khổng lồ. Bài này toàn động từ
+  hay dùng: happen, break, throw, notice, expect, appreciate…'
+authored: true
+chunks:
+- what happened?
+- it happens
+- happen to…
+- I don't care
+- care about
+- who cares?
+- break a glass
+- break a leg
+- break the rules
+- break down
+- I suppose so
+- be supposed to
+- suppose that…
+- win a game
+- you win
+- win money
+- throw a ball
+- throw away
+- throw a party
+- bite someone
+- take a bite
+- does he bite?
+- that sucks
+- it sucks
+- I suck at…
+- figure out
+- I figured…
+- go figure
+- kiss someone
+- kiss goodnight
+- kiss on the cheek
+- build a house
+- built in…
+- build up
+- it amazes me
+- be amazed
+- amazing
+- order food
+- ready to order?
+- order online
+- act like…
+- act normal
+- act in a movie
+- did you notice?
+- I noticed…
+- notice something
+- I didn't expect…
+- expect a lot
+- what do you expect?
+- fill up
+- fill out a form
+- fill a glass
+- I swear
+- swear to God
+- don't swear
+- I appreciate it
+- really appreciate…
+- appreciate your help
+- lead the way
+- lead to…
+- lead a team
+model_sentences:
+- What happened to your shoe?
+- I really care about you.
+- Be careful, don't break it!
+- We're supposed to meet at twelve.
+- Who do you think will win?
+- Throw the ball, Captain will get it!
+- Don't worry, he doesn't bite.
+- I suck at dancing, but I love it.
+- I can't figure out this map.
+- Captain loves to kiss everyone's face.
+- When did they build this building?
+- This city never stops amazing me.
+- Are you ready to order?
+- Stop acting like a baby!
+- Did you notice her new hair?
+- I didn't expect it to be so big!
+- Can you fill my glass with water, please?
+- I swear, I didn't eat your cake!
+- I really appreciate your help.
+- You know the city. Lead the way!
+model_sentences_vi:
+- Giày bạn bị sao thế?
+- Mình thật sự quan tâm đến bạn.
+- Cẩn thận, đừng làm vỡ nhé!
+- Đáng lẽ tụi mình gặp nhau lúc trưa.
+- Bạn nghĩ ai sẽ thắng?
+- Ném bóng đi, Captain sẽ chạy lấy!
+- Đừng lo, nó không cắn đâu.
+- Mình nhảy dở tệ, nhưng mình thích lắm.
+- Mình không hiểu nổi cái bản đồ này.
+- Captain thích liếm mặt mọi người.
+- Toà nhà này được xây khi nào vậy?
+- Thành phố này không ngừng làm mình kinh ngạc.
+- Quý khách gọi món chưa ạ?
+- Đừng cư xử như em bé nữa!
+- Bạn có để ý tóc mới của cô ấy không?
+- Mình không ngờ nó to thế!
+- Rót đầy cốc nước giúp mình nhé?
+- Mình thề, mình không ăn bánh của bạn!
+- Mình thật sự cảm kích vì bạn đã giúp.
+- Bạn rành thành phố. Dẫn đường đi!
+conversations:
+- title: Ở công viên với Captain
+  title_en: Captain at the park
+  situation_vi: Sáng thứ Bảy. Chloe dắt Captain ra công viên gặp Boy, Jake và mẹ Boy.
+  lines:
+  - speaker: Chloe
+    text: Mrs. Nguyen, this is Captain. Don't worry, he doesn't bite.
+    vi: Cô Nguyễn, đây là Captain. Cô đừng lo, nó không cắn đâu.
+  - speaker: Mom
+    text: Oh! He's kissing my face! He's so big!
+    vi: Ôi! Nó liếm mặt cô! Nó to quá!
+  - speaker: Jake
+    text: He acts like a puppy, but he's as big as Boy.
+    vi: Nó cư xử như chó con, nhưng to ngang Boy đấy.
+  - speaker: Boy
+    text: Hey! Mom, throw the ball. He'll bring it back.
+    vi: Này! Mẹ ném bóng đi. Nó sẽ mang về.
+  - speaker: Mom
+    text: Like this? Oh no, it went in the water!
+    vi: Thế này à? Ôi không, nó rơi xuống nước rồi!
+  - speaker: Chloe
+    text: Ha! He doesn't care. He loves water.
+    vi: Ha! Nó chẳng quan tâm đâu. Nó mê nước lắm.
+  - speaker: Jake
+    text: Wait. What happened to my shoe? Captain!
+    vi: Khoan. Giày mình bị sao thế này? Captain!
+  - speaker: Chloe
+    text: Did you notice? He broke the other one last week too.
+    vi: Em để ý không? Tuần trước nó cũng làm hỏng chiếc kia rồi.
+  - speaker: Jake
+    text: That sucks. I swear this dog hates me.
+    vi: Chán thật. Em thề con chó này ghét em.
+  - speaker: Mom
+    text: No, Jake. I suppose he just loves your shoes!
+    vi: Không đâu Jake. Cô nghĩ nó chỉ mê giày của cháu thôi!
+- title: Pizza đế dày
+  title_en: Deep-dish pizza
+  situation_vi: Chiều tối, sau khi đi ngắm các toà nhà chọc trời, cả nhóm vào một
+    quán pizza nổi tiếng.
+  lines:
+  - speaker: Mom
+    text: These buildings amaze me. When did they build them?
+    vi: Mấy toà nhà này làm cô kinh ngạc. Họ xây chúng khi nào vậy?
+  - speaker: Jake
+    text: Most after the big fire, about a hundred and fifty years ago. Chicago had
+      to start again.
+    vi: Phần lớn sau trận hoả hoạn lớn, khoảng một trăm năm mươi năm trước. Chicago
+      phải xây lại từ đầu.
+  - speaker: Boy
+    text: Jake can lead a city tour. He knows everything.
+    vi: Jake có thể dẫn tour thành phố đấy. Bạn ấy biết hết.
+  - speaker: Waiter
+    text: Hi, folks. Are you ready to order?
+    vi: Chào mọi người. Mọi người gọi món chưa ạ?
+  - speaker: Chloe
+    text: One large deep-dish pizza, please. And can you fill our glasses with water?
+    vi: Cho một pizza đế dày cỡ lớn. Và rót đầy nước giúp tụi tôi nhé?
+  - speaker: Mom
+    text: (later) Oh my! I didn't expect it to be so big. It's like a cake!
+    vi: (lát sau) Trời ơi! Cô không ngờ nó to thế. Như cái bánh kem vậy!
+  - speaker: Jake
+    text: Ha! Can you figure out how to eat it? Use a fork.
+    vi: Ha! Cô có biết ăn thế nào không? Dùng nĩa ạ.
+  - speaker: Mom
+    text: 'It''s delicious. Who do you think wins: this or pho?'
+    vi: 'Ngon lắm. Cháu nghĩ cái nào thắng: món này hay phở?'
+  - speaker: Jake
+    text: Hmm. Pho. But don't tell anyone in Chicago!
+    vi: Ừm. Phở ạ. Nhưng đừng kể với ai ở Chicago nhé!
+  - speaker: Mom
+    text: Thank you, kids. I really appreciate this day.
+    vi: Cảm ơn các cháu. Cô thật sự trân trọng ngày hôm nay.
+missions:
+- prompt_vi: 'Kể về một con vật nuôi bạn biết: nó hay làm gì? Có cắn, có phá đồ không?'
+  prompt_en: Tell me about a pet you know. What does it do? Does it bite or break
+    things?
+  targets:
+  - bite|v
+  - break|v
+  - throw|v
+  - kiss|v
+  - act|v
+  sample: My cousin has a cat. It acts like a queen! It doesn't bite, but it breaks
+    glasses. When I throw a toy, it ignores me. But at night it kisses my face.
+- prompt_vi: 'Bạn đi ăn ở một nơi mới và món ăn khác hẳn bạn tưởng. Kể lại: bạn gọi
+    gì, bạn bất ngờ thế nào?'
+  prompt_en: Tell me about a meal that surprised you. What did you order?
+  targets:
+  - order|v
+  - expect|v
+  - amaze|v
+  - fill|v
+  - figure|v
+  sample: In Hanoi, I ordered bun cha. I expected a small bowl, but it was huge! It
+    amazed me. The waiter filled my glass with iced tea. I couldn't figure out how
+    to eat it at first.
+- prompt_vi: Cảm ơn sâu sắc một người đã giúp bạn, kể lại chuyện gì đã xảy ra. Dùng
+    I really appreciate…
+  prompt_en: Thank someone who helped you. Say what happened.
+  targets:
+  - appreciate|v
+  - happen|v
+  - care|v
+  - lead|v
+  - swear|v
+  sample: Thank you so much. When I got lost, you led me to the station. I swear I
+    didn't know what to do. I really appreciate it. Not many people care like you.
+extra_vocab:
+  pho: phở
+  fork: cái nĩa
+word_notes:
+  happen|v:
+    gloss_vi: xảy ra
+    chunks:
+    - what happened?
+    - it happens
+    - happen to…
+    example: What happened to your shoe?
+    example_vi: Giày bạn bị sao thế?
+  care|v:
+    gloss_vi: quan tâm; (care about) để ý đến
+    chunks:
+    - I don't care
+    - care about
+    - who cares?
+    example: I really care about you.
+    example_vi: Mình thật sự quan tâm đến bạn.
+  break|v:
+    gloss_vi: làm vỡ, gãy, hỏng
+    chunks:
+    - break a glass
+    - break a leg
+    - break the rules
+    - break down
+    example: Be careful, don't break it!
+    example_vi: Cẩn thận, đừng làm vỡ nhé!
+  suppose|v:
+    gloss_vi: cho là; (be supposed to) đáng lẽ phải
+    chunks:
+    - I suppose so
+    - be supposed to
+    - suppose that…
+    example: We're supposed to meet at twelve.
+    example_vi: Đáng lẽ tụi mình gặp nhau lúc trưa.
+  win|v:
+    gloss_vi: thắng
+    chunks:
+    - win a game
+    - you win
+    - win money
+    example: Who do you think will win?
+    example_vi: Bạn nghĩ ai sẽ thắng?
+  throw|v:
+    gloss_vi: ném, quăng; (throw away) vứt đi
+    chunks:
+    - throw a ball
+    - throw away
+    - throw a party
+    example: Throw the ball, Captain will get it!
+    example_vi: Ném bóng đi, Captain sẽ chạy lấy!
+  bite|v:
+    gloss_vi: cắn
+    chunks:
+    - bite someone
+    - take a bite
+    - does he bite?
+    example: Don't worry, he doesn't bite.
+    example_vi: Đừng lo, nó không cắn đâu.
+  suck|v:
+    gloss_vi: mút; (lóng) dở, tệ
+    note_vi: '''That sucks!'' = ''Tệ thật!/Chán thế!'' — tiếng lóng rất phổ biến với
+      bạn bè. Tránh dùng với thầy cô, sếp, người lớn tuổi.'
+    chunks:
+    - that sucks
+    - it sucks
+    - I suck at…
+    example: I suck at dancing, but I love it.
+    example_vi: Mình nhảy dở tệ, nhưng mình thích lắm.
+  figure|v:
+    gloss_vi: (figure out) tìm ra, hiểu ra; nghĩ là
+    chunks:
+    - figure out
+    - I figured…
+    - go figure
+    example: I can't figure out this map.
+    example_vi: Mình không hiểu nổi cái bản đồ này.
+  kiss|v:
+    gloss_vi: hôn
+    chunks:
+    - kiss someone
+    - kiss goodnight
+    - kiss on the cheek
+    example: Captain loves to kiss everyone's face.
+    example_vi: Captain thích liếm mặt mọi người.
+  build|v:
+    gloss_vi: xây dựng
+    chunks:
+    - build a house
+    - built in…
+    - build up
+    example: When did they build this building?
+    example_vi: Toà nhà này được xây khi nào vậy?
+  amaze|v:
+    gloss_vi: làm kinh ngạc
+    note_vi: 'Hay dùng dạng ''amazing'' (tuyệt vời) và ''amazed'' (kinh ngạc): ''I''m
+      amazed!'''
+    chunks:
+    - it amazes me
+    - be amazed
+    - amazing
+    example: This city never stops amazing me.
+    example_vi: Thành phố này không ngừng làm mình kinh ngạc.
+  order|v:
+    gloss_vi: gọi (món), đặt hàng
+    chunks:
+    - order food
+    - ready to order?
+    - order online
+    example: Are you ready to order?
+    example_vi: Quý khách gọi món chưa ạ?
+  act|v:
+    gloss_vi: hành động, cư xử; đóng vai
+    chunks:
+    - act like…
+    - act normal
+    - act in a movie
+    example: Stop acting like a baby!
+    example_vi: Đừng cư xử như em bé nữa!
+  notice|v:
+    gloss_vi: để ý, nhận thấy
+    chunks:
+    - did you notice?
+    - I noticed…
+    - notice something
+    example: Did you notice her new hair?
+    example_vi: Bạn có để ý tóc mới của cô ấy không?
+  expect|v:
+    gloss_vi: mong đợi, nghĩ là sẽ
+    chunks:
+    - I didn't expect…
+    - expect a lot
+    - what do you expect?
+    example: I didn't expect it to be so big!
+    example_vi: Mình không ngờ nó to thế!
+  fill|v:
+    gloss_vi: làm đầy, đổ đầy; (fill out) điền (đơn)
+    chunks:
+    - fill up
+    - fill out a form
+    - fill a glass
+    example: Can you fill my glass with water, please?
+    example_vi: Rót đầy cốc nước giúp mình nhé?
+  swear|v:
+    gloss_vi: thề; chửi thề
+    chunks:
+    - I swear
+    - swear to God
+    - don't swear
+    example: I swear, I didn't eat your cake!
+    example_vi: Mình thề, mình không ăn bánh của bạn!
+  appreciate|v:
+    gloss_vi: cảm kích, trân trọng
+    note_vi: '''I really appreciate it'' = cách cảm ơn sâu sắc, chân thành hơn ''Thanks''.'
+    chunks:
+    - I appreciate it
+    - really appreciate…
+    - appreciate your help
+    example: I really appreciate your help.
+    example_vi: Mình thật sự cảm kích vì bạn đã giúp.
+  lead|v:
+    gloss_vi: dẫn (đường), lãnh đạo
+    chunks:
+    - lead the way
+    - lead to…
+    - lead a team
+    example: You know the city. Lead the way!
+    example_vi: Bạn rành thành phố. Dẫn đường đi!
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mẹ khám phá Chicago'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

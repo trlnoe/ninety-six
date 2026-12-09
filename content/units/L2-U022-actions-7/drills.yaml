@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: to give a report on...
+  target_ids:
+  - report|n
+  answer: to give a report on...
+- type: shadowing
+  prompt: The form of the vase is simple.
+  target_ids:
+  - form|n
+  answer: The form of the vase is simple.
+- type: shadowing
+  prompt: I cannot afford to lose my job right now.
+  target_ids:
+  - afford|v
+  answer: I cannot afford to lose my job right now.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'vacation' (Sự bỏ trống, sự bỏ không; Sự bỏ,
+    sự thôi).
+  target_ids:
+  - vacation|n
+  accept:
+  - vacation
+  - vacation
+  - vacations
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'slip' (Thả; Đẻ non (súc vật)).
+  target_ids:
+  - slip|v
+  accept:
+  - slip
+  - slip
+  - slips
+  - slipping
+  - slipped
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'convince' (Làm cho tin, làm cho nghe theo,
+    thuyết phục; Làm cho nhận thức thấy (sai lầm, tội lỗi... )).
+  target_ids:
+  - convince|v
+  accept:
+  - convince
+  - convince
+  - convinces
+  - convincing
+  - convinced
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''pill''
+    (Viên thuốc; Điều cay đắng, điều tủi nhục, điều sỉ nhục).'
+  target_ids:
+  - pill|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'concern' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'concern'.
+  target_ids:
+  - concern|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (7)'' (dùng các từ: report, form, afford,
+    vacation, slip) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - report|n
+  - form|n
+  - afford|v
+  - vacation|n
+  - slip|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - report|n
+  - form|n
+  - afford|v
+  time_limit_s: 60

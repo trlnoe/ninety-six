@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Do you remember my name?
+  target_ids:
+  - remember|v
+  answer: Do you remember my name?
+- type: shadowing
+  prompt: Sorry, I don't understand. Can you say it again?
+  target_ids:
+  - understand|v
+  answer: Sorry, I don't understand. Can you say it again?
+- type: shadowing
+  prompt: Can you write it down for me?
+  target_ids:
+  - write|v
+  answer: Can you write it down for me?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'class' (lớp học, giờ học).
+  target_ids:
+  - class|n
+  accept:
+  - class
+  - class
+  - classes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'speak' (nói (một ngôn ngữ); phát biểu).
+  target_ids:
+  - speak|v
+  accept:
+  - speak
+  - speak
+  - speaks
+  - speaking
+  - spoke
+  - spoken
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sweetie' (cưng, con yêu (cách gọi thân mật)).
+  target_ids:
+  - sweetie|n
+  accept:
+  - sweetie
+  - sweetie
+  - sweeties
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''question''
+    (chất vấn, đặt câu hỏi về; nghi ngờ).'
+  target_ids:
+  - question|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'student' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'student'.
+  target_ids:
+  - student|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Test Results'' (dùng các từ: remember, understand, write,
+    class, speak) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - remember|v
+  - understand|v
+  - write|v
+  - class|n
+  - speak|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Test Results' và cố gắng dùng ít nhất 3 từ mới
+    trong bài.
+  target_ids:
+  - remember|v
+  - understand|v
+  - write|v
+  time_limit_s: 60

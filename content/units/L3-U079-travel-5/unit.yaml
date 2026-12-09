@@ -1,0 +1,64 @@
+id: L3-U079-travel-5
+level: L3
+theme: travel
+title_en: Travel & Transportation (5)
+title_vi: Đi lại & Du lịch (5)
+words:
+- local|n
+- deck|n
+- mob|n
+- hobo|n
+- mole|n
+- male|n
+- tribe|n
+- indicate|v
+- elf|n
+- layer|n
+- buffet|n
+- motel|n
+- toad|n
+- bay|n
+- near|j
+- pickup|n
+- cobra|n
+- origin|n
+- choir|n
+authored: false
+chunks:
+- a good local
+- about this local
+- a good deck
+- about this deck
+- a good mob
+- about this mob
+- a good hobo
+- about this hobo
+- a good mole
+- about this mole
+- a good male
+- about this male
+model_sentences:
+- A local helped us find the station.
+- The sailors stood on the deck of the ship.
+- A mob gathered outside the station.
+- The hobo slept near the train station.
+- The boat rested near the mole.
+- The male stayed near the nest.
+- The tribe lived near the forest.
+- The sign indicates the way to the station.
+- The elf danced near the fire.
+- The layer set the trap near the path.
+- We ate sandwiches at the station buffet.
+- We stayed at a motel near the highway.
+- A toad sat near the pond.
+- The bay stood quietly in the stable.
+- My house is quite near the station.
+- She met a pickup at the station.
+- A cobra raised its hood near the path.
+- The origin of the river is very far.
+- The choir sang softly in the hall.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (5)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

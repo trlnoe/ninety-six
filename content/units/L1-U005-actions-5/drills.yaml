@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: My head hurts like hell.
+  target_ids:
+  - hell|n
+  answer: My head hurts like hell.
+- type: shadowing
+  prompt: Put your stuff in my room.
+  target_ids:
+  - stuff|n
+  answer: Put your stuff in my room.
+- type: shadowing
+  prompt: I saw her on television last night.
+  target_ids:
+  - television|n
+  answer: I saw her on television last night.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'other' (người/cái khác (the others = những
+    người còn lại)).
+  target_ids:
+  - other|n
+  accept:
+  - other
+  - other
+  - others
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'back' (phía sau; cái lưng).
+  target_ids:
+  - back|n
+  accept:
+  - back
+  - back
+  - backs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'front' (phía trước).
+  target_ids:
+  - front|n
+  accept:
+  - front
+  - front
+  - fronts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''club''
+    (câu lạc bộ; hộp đêm, quán nhạc).'
+  target_ids:
+  - club|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'seat' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'seat'.
+  target_ids:
+  - seat|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''History Class and a Rock Show'' (dùng các từ: hell, stuff,
+    television, other, back) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - hell|n
+  - stuff|n
+  - television|n
+  - other|n
+  - back|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'History Class and a Rock Show' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - hell|n
+  - stuff|n
+  - television|n
+  time_limit_s: 60

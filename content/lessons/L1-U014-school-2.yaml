@@ -1,0 +1,155 @@
+unit: L1-U014-school-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Kết quả bài kiểm tra"
+title_en: "Test Results"
+intro_vi: "Tập 14: Có điểm kiểm tra rồi! Boy gọi video cho mẹ, Jake kể chuyện bà nội gọi TV bằng một từ lóng buồn cười. Học cách nói về điểm số, lớp học, thầy cô yêu thích và cách viết – nói tiếng Anh."
+cast: [Boy, Jake, Mom]
+names: [Nguyen, Vietnam]
+extra_vocab:
+  tube: "ống; (lóng, cũ) cái TV"
+words:
+  remember|v:
+    gloss_vi: "nhớ (ra)"
+    chunks: ["I remember…", "remember to…", "if I remember right"]
+    example: "Do you remember my name?"
+    example_vi: "Bạn có nhớ tên mình không?"
+  understand|v:
+    gloss_vi: "hiểu"
+    chunks: ["I understand", "I don't understand", "do you understand?"]
+    example: "Sorry, I don't understand. Can you say it again?"
+    example_vi: "Xin lỗi, mình không hiểu. Bạn nói lại được không?"
+  write|v:
+    gloss_vi: "viết"
+    chunks: ["write down", "write a letter", "write to me"]
+    example: "Can you write it down for me?"
+    example_vi: "Bạn viết ra giúp mình được không?"
+  class|n:
+    gloss_vi: "lớp học, giờ học"
+    chunks: ["in class", "after class", "skip class", "my English class"]
+    example: "I have class at nine tomorrow."
+    example_vi: "Mai mình có tiết lúc chín giờ."
+  speak|v:
+    gloss_vi: "nói (một ngôn ngữ); phát biểu"
+    chunks: ["speak English", "speak up", "speaking of…"]
+    example: "How many languages do you speak?"
+    example_vi: "Bạn nói được mấy thứ tiếng?"
+  sweetie|n:
+    gloss_vi: "cưng, con yêu (cách gọi thân mật)"
+    note_vi: "Bố mẹ, người yêu hoặc người lớn tuổi hay gọi người thân là 'sweetie'. Đừng dùng với người lạ hay đồng nghiệp."
+    chunks: ["hi, sweetie", "thank you, sweetie"]
+    example: "Good night, sweetie. Sleep well."
+    example_vi: "Ngủ ngon nhé con yêu."
+  question|v:
+    gloss_vi: "chất vấn, đặt câu hỏi về; nghi ngờ"
+    chunks: ["question someone", "question everything"]
+    example: "Good students question everything."
+    example_vi: "Học sinh giỏi luôn đặt câu hỏi về mọi thứ."
+  student|n:
+    gloss_vi: "học sinh, sinh viên"
+    chunks: ["a college student", "international student", "student card"]
+    example: "I'm a student from Vietnam."
+    example_vi: "Mình là sinh viên đến từ Việt Nam."
+  teacher|n:
+    gloss_vi: "giáo viên"
+    chunks: ["my teacher", "English teacher", "a good teacher"]
+    example: "My English teacher made class so fun."
+    example_vi: "Cô giáo tiếng Anh làm giờ học vui lắm."
+  favorite|j:
+    gloss_vi: "yêu thích nhất"
+    note_vi: "Viết kiểu Mỹ là 'favorite', kiểu Anh là 'favourite'. Đọc /ˈfeɪvrɪt/ — 2 âm tiết."
+    chunks: ["my favorite…", "favorite food", "favorite teacher"]
+    example: "Who was your favorite teacher?"
+    example_vi: "Thầy cô bạn thích nhất là ai?"
+  note|n:
+    gloss_vi: "ghi chú, ghi chép; mẩu giấy nhắn"
+    chunks: ["take notes", "leave a note", "class notes"]
+    example: "Can I borrow your notes from class?"
+    example_vi: "Mình mượn vở ghi bài trên lớp của bạn được không?"
+  boob|n:
+    gloss_vi: "(lóng) ngực phụ nữ; 'boob tube' = cái TV (lóng, cũ)"
+    note_vi: "Từ lóng, hơi thô — tránh dùng ở lớp, nơi làm việc hay với người lạ. Bạn có thể nghe thấy trong phim. 'The boob tube' là cách người lớn tuổi gọi đùa cái TV."
+    chunks: ["the boob tube"]
+    example: "My grandma calls the TV the boob tube."
+    example_vi: "Bà mình gọi cái TV là 'cái hộp ngốc'."
+  fail|v:
+    gloss_vi: "trượt, thất bại"
+    chunks: ["fail a test", "fail to…", "I failed"]
+    example: "I was so scared I would fail."
+    example_vi: "Mình đã sợ mình trượt lắm."
+  book|n:
+    gloss_vi: "quyển sách"
+    chunks: ["read a book", "open your books", "a good book"]
+    example: "This book is really easy to read."
+    example_vi: "Quyển sách này dễ đọc lắm."
+  test|n:
+    gloss_vi: "bài kiểm tra"
+    chunks: ["take a test", "pass the test", "study for a test"]
+    example: "How did you do on the test?"
+    example_vi: "Bài kiểm tra bạn làm thế nào?"
+  do|v:
+    gloss_vi: "làm; (do well/badly) làm tốt/kém"
+    chunks: ["do homework", "do well", "how did you do?", "what do you do?"]
+    example: "I did really well on my test!"
+    example_vi: "Mình làm bài kiểm tra tốt lắm!"
+dialogues:
+  - title_vi: "Có điểm rồi!"
+    title_en: "How did you do?"
+    situation_vi: "Sau giờ học, ở hành lang. Jake chạy đến chỗ Boy đang cầm tờ bài kiểm tra."
+    lines:
+      - {speaker: Jake, en: "So? How did you do on the test?", vi: "Sao rồi? Bài kiểm tra bạn làm thế nào?"}
+      - {speaker: Boy, en: "I got an A! I can't believe it. I was so scared I would fail.", vi: "Mình được điểm A! Không tin nổi. Mình đã sợ trượt lắm."}
+      - {speaker: Jake, en: "An A? Of course you did. You read the whole book!", vi: "Điểm A á? Đương nhiên rồi. Bạn đọc hết cả quyển sách mà!"}
+      - {speaker: Boy, en: "And your notes helped. What about you?", vi: "Với lại vở ghi của bạn cũng giúp nhiều. Còn bạn thì sao?"}
+      - {speaker: Jake, en: "Just a B. I didn't remember half the dates.", vi: "Chỉ được B. Mình không nhớ nổi một nửa số mốc năm."}
+      - {speaker: Boy, en: "That's not bad! Professor Brown said ideas count more.", vi: "Thế là không tệ đâu! Giáo sư Brown bảo ý chính quan trọng hơn mà."}
+      - {speaker: Jake, en: "True. He's my favorite teacher, you know. He never makes you feel stupid.", vi: "Đúng. Thầy là thầy mình thích nhất đấy. Thầy chẳng bao giờ làm mình thấy mình ngốc."}
+      - {speaker: Boy, en: "And he lets students question him. Back home, my teachers didn't like that.", vi: "Và thầy để sinh viên chất vấn thầy. Ở quê, thầy cô mình không thích vậy đâu."}
+      - {speaker: Jake, en: "Really? Here, if you don't speak in class, they think you're not listening.", vi: "Thật à? Ở đây, nếu bạn không phát biểu trong lớp, người ta nghĩ bạn không nghe giảng."}
+      - {speaker: Boy, en: "I understand that now. I'm getting better at it!", vi: "Giờ thì mình hiểu rồi. Mình đang tiến bộ dần đây!"}
+  - title_vi: "Gọi video cho mẹ"
+    title_en: "Video call with Mom"
+    situation_vi: "Tối hôm đó, Boy gọi video về nhà. Jake ngồi xem TV ở phòng khách."
+    lines:
+      - {speaker: Mom, en: "Hi, sweetie! You look happy today.", vi: "Chào con yêu! Hôm nay trông con vui thế."}
+      - {speaker: Boy, en: "Mom, I got an A on my history test!", vi: "Mẹ ơi, con được điểm A bài kiểm tra lịch sử!"}
+      - {speaker: Mom, en: "Wow! I'm so proud of you. Do you understand everything in class now?", vi: "Ôi! Mẹ tự hào về con lắm. Giờ con hiểu hết bài trên lớp chưa?"}
+      - {speaker: Boy, en: "Almost. I still write everything down, just in case.", vi: "Gần hết rồi mẹ. Con vẫn ghi lại hết, cho chắc."}
+      - {speaker: Mom, en: "Good girl. Who's that? Is that Jake?", vi: "Giỏi lắm. Ai kia? Jake hả con?"}
+      - {speaker: Jake, en: "Hi, Mrs. Nguyen! Sorry, I'm just watching the boob tube.", vi: "Cháu chào cô Nguyễn! Xin lỗi, cháu đang xem 'cái hộp ngốc' thôi ạ."}
+      - {speaker: Boy, en: "Jake! What does that mean?", vi: "Jake! Từ đó nghĩa là gì vậy?"}
+      - {speaker: Jake, en: "It's an old word for TV. My grandma says it. But don't say it in class!", vi: "Là từ cũ để gọi cái TV. Bà mình hay nói. Nhưng đừng nói ở lớp nhé!"}
+      - {speaker: Mom, en: "Ha! See, sweetie? You learn something new every day.", vi: "Ha! Thấy chưa con? Ngày nào cũng học được điều mới."}
+      - {speaker: Boy, en: "I'll remember that one. Love you, Mom!", vi: "Con sẽ nhớ từ đó. Con yêu mẹ!"}
+missions:
+  - prompt_vi: "Kể về thầy/cô giáo bạn thích nhất: dạy môn gì, vì sao bạn thích, bạn còn nhớ điều gì?"
+    prompt_en: "Tell me about your favorite teacher. Why do you like them? What do you remember?"
+    targets: [favorite|j, teacher|n, class|n, remember|v, student|n]
+    sample: "My favorite teacher was my high school English teacher. Her class was so fun. She made every student speak. I still remember her first lesson."
+  - prompt_vi: "Kể về một bài kiểm tra bạn rất lo: bạn ôn thế nào, kết quả ra sao?"
+    prompt_en: "Tell me about a test you were worried about. How did you do?"
+    targets: [test|n, fail|v, do|v, book|n, note|n]
+    sample: "Last year I had a big math test. I was afraid I would fail. I read the book and my notes every night. In the end, I did really well!"
+  - prompt_vi: "Khi không hiểu người nước ngoài nói gì, bạn sẽ nói 3 câu nào để nhờ họ giúp?"
+    prompt_en: "What do you say when you don't understand someone in English?"
+    targets: [understand|v, speak|v, write|v, question|v]
+    sample: "Sorry, I don't understand. Could you speak more slowly? Could you write it down for me? I don't want to question you, I just want to be sure."
+resources:
+  - title: "Nghe người Mỹ nói “favorite”"
+    url: "https://youglish.com/pronounce/favorite/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Người Mỹ đọc 'favorite' chỉ 2 âm tiết /ˈfeɪvrɪt/. Nhại lại cụm 'my favorite teacher'."
+    targets: [favorite|j, teacher|n]
+  - title: "Video: Phrases for when you don't understand"
+    url: "https://www.youtube.com/results?search_query=english+phrases+when+you+don%27t+understand"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Chọn 3 câu bạn thích nhất, viết ra và luyện nói to cho thuộc."
+    targets: [understand|v, speak|v]
+  - title: "School — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/School"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. So sánh trường ở Mỹ và Việt Nam bằng 3 câu nói (dùng student, teacher, class)."
+    targets: [student|n, teacher|n, class|n]

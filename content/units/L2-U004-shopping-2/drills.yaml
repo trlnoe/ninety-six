@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: A button fell off my shirt.
+  target_ids:
+  - button|n
+  answer: A button fell off my shirt.
+- type: shadowing
+  prompt: We shop for fresh fruit on Saturdays.
+  target_ids:
+  - shop|v
+  answer: We shop for fresh fruit on Saturdays.
+- type: shadowing
+  prompt: The spectrometer identifies each colour by the angle at which it appears.
+  target_ids:
+  - color|n
+  answer: The spectrometer identifies each colour by the angle at which it appears.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'classic' (Kinh điển; Viết bằng thể văn kinh
+    điển).
+  target_ids:
+  - classic|j
+  accept:
+  - classic
+  - classic
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sugar' (Đường; Lời đường mật, lời nịnh hót).
+  target_ids:
+  - sugar|n
+  accept:
+  - sugar
+  - sugar
+  - sugars
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'press' (Ép, nép, bóp, ấn; Là).
+  target_ids:
+  - press|v
+  accept:
+  - press
+  - press
+  - presses
+  - pressing
+  - pressed
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''wrap''
+    (Bao, bao bọc, bao phủ, gói, quấn; Bao trùm, bảo phủ).'
+  target_ids:
+  - wrap|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'expensive' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'expensive'.
+  target_ids:
+  - expensive|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (2)'' (dùng các từ: button, shop, color,
+    classic, sugar) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - button|n
+  - shop|v
+  - color|n
+  - classic|j
+  - sugar|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - button|n
+  - shop|v
+  - color|n
+  time_limit_s: 60

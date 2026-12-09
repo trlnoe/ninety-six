@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: What do you think I should do?
+  target_ids:
+  - think|v
+  answer: What do you think I should do?
+- type: shadowing
+  prompt: You're right. I should call my mom.
+  target_ids:
+  - right|j
+  answer: You're right. I should call my mom.
+- type: shadowing
+  prompt: I really want to go home this year.
+  target_ids:
+  - really|r
+  answer: I really want to go home this year.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mean' (có nghĩa là; ý là).
+  target_ids:
+  - mean|v
+  accept:
+  - mean
+  - mean
+  - meaning
+  - means
+  - meant
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'maybe' (có lẽ).
+  target_ids:
+  - maybe|r
+  accept:
+  - maybe
+  - maybe
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'right' ((Right?) đúng không?; (Right.) ừ,
+    đúng rồi).
+  target_ids:
+  - right|u
+  accept:
+  - right
+  - right
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''right''
+    (ngay; đúng (chỗ)).'
+  target_ids:
+  - right|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'believe' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'believe'.
+  target_ids:
+  - believe|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Go Home for Tet or Stay?'' (dùng các từ: think, right,
+    really, mean, maybe) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - think|v
+  - right|j
+  - really|r
+  - mean|v
+  - maybe|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Go Home for Tet or Stay?' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - think|v
+  - right|j
+  - really|r
+  time_limit_s: 60

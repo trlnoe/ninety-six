@@ -1,0 +1,374 @@
+id: L1-U038-home-2
+level: L1
+theme: home
+title_en: The Noisy Neighbor Upstairs
+title_vi: Hàng xóm ồn ào trên lầu
+words:
+- live|v
+- room|n
+- anymore|r
+- bed|n
+- mind|v
+- beat|v
+- light|n
+- chair|n
+- million|m
+- clean|v
+- embarrass|v
+- jacket|n
+- shower|n
+- hero|n
+- asshole|n
+- shake|v
+- neighbor|n
+theme_title_en: Home & Daily Living (2)
+theme_title_vi: Nhà cửa & Sinh hoạt (2)
+intro_vi: 'Tập 38: Có người mới chuyển lên tầng trên — và anh ta mở nhạc lúc 2 giờ
+  sáng. Jake nổi điên, Boy giữ bình tĩnh. Nhưng ngày hôm sau, anh hàng xóm lại làm
+  một việc khiến cả hai bất ngờ. Học cách phàn nàn lịch sự và nói về việc nhà.'
+authored: true
+chunks:
+- where do you live?
+- live alone
+- live with…
+- my room
+- living room
+- make room for…
+- no room
+- not anymore
+- I can't take it anymore
+- go to bed
+- in bed
+- make the bed
+- bed and breakfast
+- do you mind…?
+- I don't mind
+- never mind
+- mind your head
+- beat someone at…
+- I'm beat
+- beat it!
+- turn on the light
+- turn off the lights
+- traffic light
+- sit on a chair
+- pull up a chair
+- an old chair
+- a million dollars
+- millions of…
+- one in a million
+- clean the house
+- clean up
+- clean your room
+- embarrass someone
+- I'm so embarrassed
+- embarrassing
+- put on your jacket
+- a warm jacket
+- leather jacket
+- take a shower
+- in the shower
+- hot shower
+- my hero
+- a real hero
+- be a hero
+- 'nhẹ hơn: jerk'
+- shake hands
+- shake your head
+- the floor is shaking
+- next-door neighbor
+- my neighbor
+- good neighbors
+model_sentences:
+- I live with a roommate.
+- My room is small, but it's warm.
+- I can't take it anymore!
+- I go to bed at eleven.
+- Do you mind turning the music down?
+- I'm beat. I need to sleep.
+- Can you turn off the light?
+- Pull up a chair and join us.
+- You fixed it? Thanks a million!
+- Let's clean the apartment on Saturday.
+- Please don't embarrass me in front of my friends.
+- Take a jacket. It's cold outside.
+- I'm in the shower! Wait a minute.
+- You saved my cat. You're my hero!
+- In American movies, 'asshole' is a very rude word.
+- Nice to meet you. Let's shake hands.
+- Our new neighbor seems nice.
+model_sentences_vi:
+- Mình sống với một bạn cùng phòng.
+- Phòng mình nhỏ nhưng ấm áp.
+- Mình chịu hết nổi rồi!
+- Mình đi ngủ lúc mười một giờ.
+- Anh có phiền vặn nhỏ nhạc xuống không?
+- Mình mệt rã rời. Mình cần ngủ.
+- Bạn tắt đèn giúp được không?
+- Kéo ghế lại ngồi cùng tụi mình đi.
+- Bạn sửa được rồi à? Cảm ơn nhiều lắm!
+- Thứ Bảy mình dọn nhà nhé.
+- Làm ơn đừng làm mình xấu hổ trước mặt bạn bè.
+- Mang theo áo khoác. Ngoài trời lạnh.
+- Mình đang tắm! Chờ một phút.
+- Anh cứu con mèo của tôi. Anh là người hùng của tôi!
+- Trong phim Mỹ, đây là một từ rất thô tục.
+- Rất vui được gặp anh. Bắt tay nào.
+- Hàng xóm mới của tụi mình có vẻ dễ thương.
+conversations:
+- title: Nhạc lúc 2 giờ sáng
+  title_en: Music at 2 a.m.
+  situation_vi: 2 giờ sáng. Trần nhà rung lên vì nhạc to. Jake bật đèn, đi ra phòng
+    khách, Boy cũng thức dậy.
+  lines:
+  - speaker: Jake
+    text: I can't take it anymore. The whole room is shaking! Even the light is moving!
+    vi: Mình chịu hết nổi rồi. Cả căn phòng rung lên! Cả cái đèn cũng lắc!
+  - speaker: Boy
+    text: It's the new neighbor upstairs. He moved in on Monday.
+    vi: Là anh hàng xóm mới tầng trên. Anh ta chuyển đến hôm thứ Hai.
+  - speaker: Jake
+    text: This guy is a real asshole. I have work at eight!
+    vi: Gã này đúng là đồ khó ưa. Tám giờ mình phải đi làm rồi!
+  - speaker: Boy
+    text: Jake! Is that word okay to say?
+    vi: Jake! Nói từ đó có được không vậy?
+  - speaker: Jake
+    text: Ha, no. It's very rude. Don't say it. Okay, he's a jerk.
+    vi: Ha, không. Rất thô lỗ. Đừng nói nhé. Thôi, anh ta là đồ đáng ghét.
+  - speaker: Boy
+    text: Let's be nice first. Put on a jacket. Let's go up together.
+    vi: Mình lịch sự trước đã. Mặc áo khoác vào. Cùng lên đi.
+  - speaker: Jake
+    text: (knocking) Hi. Sorry to bother you. Do you mind turning the music down?
+    vi: (gõ cửa) Chào anh. Xin lỗi làm phiền. Anh có phiền vặn nhỏ nhạc xuống không?
+  - speaker: Ryan
+    text: Oh no, is it that loud? I'm so sorry. I didn't know the walls were so thin.
+    vi: Ôi không, to thế à? Tôi xin lỗi. Tôi không biết tường mỏng vậy.
+  - speaker: Ryan
+    text: I just got back from work. I'm a nurse, I work nights.
+    vi: Tôi vừa đi làm về. Tôi là y tá, làm ca đêm.
+  - speaker: Jake
+    text: Oh. Okay. No problem. I'm beat, so… good night.
+    vi: Ồ. Vậy à. Không sao. Tôi mệt rã rời rồi, nên… chúc ngủ ngon.
+- title: Người hùng bất ngờ
+  title_en: An unexpected hero
+  situation_vi: Thứ Bảy, ngày dọn nhà. Boy đang lau sàn thì nghe tiếng ông Walter
+    gọi ầm ĩ ở hành lang.
+  lines:
+  - speaker: Boy
+    text: Jake, get out of bed! We have to clean the apartment today.
+    vi: Jake, dậy đi! Hôm nay phải dọn nhà.
+  - speaker: Jake
+    text: Five more minutes… Wait, is that Walter yelling?
+    vi: Năm phút nữa thôi… Khoan, có phải bác Walter đang hét không?
+  - speaker: Walter
+    text: Elvis is on the roof! He can't get down!
+    vi: Elvis trèo lên mái nhà! Nó không xuống được!
+  - speaker: Ryan
+    text: Don't worry, sir. I'll get him. Can someone hold this chair?
+    vi: Đừng lo bác ơi. Để cháu bắt nó xuống. Ai giữ cái ghế này giúp tôi được không?
+  - speaker: Boy
+    text: I've got it! Be careful!
+    vi: Để tôi giữ! Cẩn thận nhé!
+  - speaker: Ryan
+    text: Got him! Here you go, sir. One cat, safe and sound.
+    vi: Bắt được rồi! Của bác đây. Một chú mèo an toàn tuyệt đối.
+  - speaker: Walter
+    text: Thanks a million, young man. You're a hero! Let's shake hands.
+    vi: Cảm ơn cháu nhiều lắm, chàng trai. Cháu là người hùng! Bắt tay nào.
+  - speaker: Ryan
+    text: I'm Ryan. I live upstairs. Sorry about the music the other night.
+    vi: Cháu là Ryan. Cháu ở tầng trên. Xin lỗi vụ nhạc to đêm hôm trước.
+  - speaker: Jake
+    text: Ha, it's okay. Now I feel bad. I said some things… never mind.
+    vi: Ha, không sao. Giờ mình thấy áy náy. Mình đã nói vài câu… thôi bỏ đi.
+  - speaker: Boy
+    text: Don't embarrass him, Jake. Ryan, want to come in? There's coffee, after
+      my shower.
+    vi: Đừng làm anh ấy ngại, Jake. Ryan, vào nhà chơi không? Có cà phê, đợi mình
+      tắm xong nhé.
+missions:
+- prompt_vi: Phàn nàn lịch sự với hàng xóm ồn ào. Dùng 'Sorry to bother you' và 'Do
+    you mind…?'.
+  prompt_en: Politely ask a noisy neighbor to be quieter.
+  targets:
+  - neighbor|n
+  - mind|v
+  - anymore|r
+  - beat|v
+  - room|n
+  sample: Hi, sorry to bother you. I live downstairs. Do you mind turning the music
+    down? I can hear it in my room, and I'm beat. I can't sleep anymore. Thank you!
+- prompt_vi: 'Kể về việc nhà bạn làm cuối tuần: dọn phòng, tắm, giặt… Bạn ghét việc
+    nào nhất?'
+  prompt_en: Talk about your chores at home. Which do you hate most?
+  targets:
+  - clean|v
+  - bed|n
+  - shower|n
+  - light|n
+  - chair|n
+  - live|v
+  sample: I live with my sister. On Saturday we clean the house. I make my bed, clean
+    the chairs and turn off all the lights. I hate cleaning the shower!
+- prompt_vi: 'Kể về một ''người hùng'' trong đời thường mà bạn biết: họ đã làm gì?
+    Lúc gặp họ bạn có bắt tay, cảm ơn không?'
+  prompt_en: Tell me about an everyday hero you know.
+  targets:
+  - hero|n
+  - shake|v
+  - million|m
+  - jacket|n
+  - embarrass|v
+  sample: My hero is a bus driver. One day I left my jacket on the bus, and he brought
+    it to my house. I shook his hand and said, 'Thanks a million!' He was embarrassed.
+extra_vocab: {}
+word_notes:
+  live|v:
+    gloss_vi: sống, ở
+    chunks:
+    - where do you live?
+    - live alone
+    - live with…
+    example: I live with a roommate.
+    example_vi: Mình sống với một bạn cùng phòng.
+  room|n:
+    gloss_vi: phòng; chỗ trống
+    chunks:
+    - my room
+    - living room
+    - make room for…
+    - no room
+    example: My room is small, but it's warm.
+    example_vi: Phòng mình nhỏ nhưng ấm áp.
+  anymore|r:
+    gloss_vi: không… nữa (dùng trong câu phủ định)
+    chunks:
+    - not anymore
+    - I can't take it anymore
+    example: I can't take it anymore!
+    example_vi: Mình chịu hết nổi rồi!
+  bed|n:
+    gloss_vi: giường
+    chunks:
+    - go to bed
+    - in bed
+    - make the bed
+    - bed and breakfast
+    example: I go to bed at eleven.
+    example_vi: Mình đi ngủ lúc mười một giờ.
+  mind|v:
+    gloss_vi: phiền, ngại; (Do you mind…?) bạn có phiền…?
+    note_vi: Trả lời 'Do you mind…?' bằng 'No, not at all' nghĩa là ĐỒNG Ý (không
+      phiền). Rất dễ nhầm!
+    chunks:
+    - do you mind…?
+    - I don't mind
+    - never mind
+    - mind your head
+    example: Do you mind turning the music down?
+    example_vi: Anh có phiền vặn nhỏ nhạc xuống không?
+  beat|v:
+    gloss_vi: đánh bại; đập; (I'm beat) mệt rã rời
+    chunks:
+    - beat someone at…
+    - I'm beat
+    - beat it!
+    example: I'm beat. I need to sleep.
+    example_vi: Mình mệt rã rời. Mình cần ngủ.
+  light|n:
+    gloss_vi: ánh sáng; đèn
+    chunks:
+    - turn on the light
+    - turn off the lights
+    - traffic light
+    example: Can you turn off the light?
+    example_vi: Bạn tắt đèn giúp được không?
+  chair|n:
+    gloss_vi: cái ghế
+    chunks:
+    - sit on a chair
+    - pull up a chair
+    - an old chair
+    example: Pull up a chair and join us.
+    example_vi: Kéo ghế lại ngồi cùng tụi mình đi.
+  million|m:
+    gloss_vi: triệu
+    chunks:
+    - a million dollars
+    - millions of…
+    - one in a million
+    example: You fixed it? Thanks a million!
+    example_vi: Bạn sửa được rồi à? Cảm ơn nhiều lắm!
+  clean|v:
+    gloss_vi: dọn dẹp, lau chùi
+    chunks:
+    - clean the house
+    - clean up
+    - clean your room
+    example: Let's clean the apartment on Saturday.
+    example_vi: Thứ Bảy mình dọn nhà nhé.
+  embarrass|v:
+    gloss_vi: làm (ai) xấu hổ
+    note_vi: 'Dạng hay dùng: ''embarrassed'' (thấy xấu hổ), ''embarrassing'' (gây
+      xấu hổ).'
+    chunks:
+    - embarrass someone
+    - I'm so embarrassed
+    - embarrassing
+    example: Please don't embarrass me in front of my friends.
+    example_vi: Làm ơn đừng làm mình xấu hổ trước mặt bạn bè.
+  jacket|n:
+    gloss_vi: áo khoác
+    chunks:
+    - put on your jacket
+    - a warm jacket
+    - leather jacket
+    example: Take a jacket. It's cold outside.
+    example_vi: Mang theo áo khoác. Ngoài trời lạnh.
+  shower|n:
+    gloss_vi: vòi sen; tắm vòi sen
+    chunks:
+    - take a shower
+    - in the shower
+    - hot shower
+    example: I'm in the shower! Wait a minute.
+    example_vi: Mình đang tắm! Chờ một phút.
+  hero|n:
+    gloss_vi: anh hùng, người hùng
+    chunks:
+    - my hero
+    - a real hero
+    - be a hero
+    example: You saved my cat. You're my hero!
+    example_vi: Anh cứu con mèo của tôi. Anh là người hùng của tôi!
+  asshole|n:
+    gloss_vi: (từ tục) đồ khốn, kẻ khó ưa
+    note_vi: Từ tục, xúc phạm. Rất hay nghe trong phim và đời thường khi người Mỹ
+      bực bội, nhưng ĐỪNG dùng ở trường, chỗ làm hay với người lạ. Thay bằng 'jerk'
+      (nhẹ hơn) hoặc 'rude'.
+    chunks:
+    - (chỉ cần nghe hiểu)
+    - 'nhẹ hơn: jerk'
+    example: In American movies, 'asshole' is a very rude word.
+    example_vi: Trong phim Mỹ, đây là một từ rất thô tục.
+  shake|v:
+    gloss_vi: lắc, rung; (shake hands) bắt tay
+    chunks:
+    - shake hands
+    - shake your head
+    - the floor is shaking
+    example: Nice to meet you. Let's shake hands.
+    example_vi: Rất vui được gặp anh. Bắt tay nào.
+  neighbor|n:
+    gloss_vi: hàng xóm
+    chunks:
+    - next-door neighbor
+    - my neighbor
+    - good neighbors
+    example: Our new neighbor seems nice.
+    example_vi: Hàng xóm mới của tụi mình có vẻ dễ thương.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hàng xóm ồn ào trên lầu'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

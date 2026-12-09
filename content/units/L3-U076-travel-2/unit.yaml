@@ -1,0 +1,66 @@
+id: L3-U076-travel-2
+level: L3
+theme: travel
+title_en: Travel & Transportation (2)
+title_vi: Đi lại & Du lịch (2)
+words:
+- lemonade|n
+- fireman|n
+- darkness|n
+- frame|v
+- rod|n
+- scenario|n
+- tunnel|v
+- depression|n
+- tow|v
+- rescue|n
+- drive|n
+- urge|n
+- assemble|v
+- brakes|n
+- runway|n
+- delay|v
+- overdue|j
+- sexually|r
+- chamber|n
+- ski|n
+authored: false
+chunks:
+- a good lemonade
+- about this lemonade
+- a good fireman
+- about this fireman
+- a good darkness
+- about this darkness
+- a good rod
+- about this rod
+- a good scenario
+- about this scenario
+- a good depression
+- about this depression
+model_sentences:
+- We drank cold lemonade after the long walk.
+- The fireman checked the engine before the trip.
+- The darkness made the road hard to follow.
+- They need to frame a plan for the trip.
+- He used a rod to point at the map.
+- In one scenario, the train arrives late.
+- They plan to tunnel a hill for the road.
+- A small depression in the road caught the water.
+- They need to tow the broken car away now.
+- She ran to go to his rescue.
+- Would you like to go for a drive?
+- She felt a strong urge to run.
+- We assemble here before the trip begins.
+- The car brakes slowly on wet roads.
+- The plane rolled down the runway.
+- Fog can delay the train.
+- The train is overdue by twenty minutes now.
+- He left sexually after lunch.
+- He left his coat in the chamber.
+- He packed his ski before the trip.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (2)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

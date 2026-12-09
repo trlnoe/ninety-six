@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The client asked for a later appointment.
+  target_ids:
+  - client|n
+  answer: The client asked for a later appointment.
+- type: shadowing
+  prompt: We can glasses the result quickly.
+  target_ids:
+  - glasses|n
+  answer: We can glasses the result quickly.
+- type: shadowing
+  prompt: Mars is a rocky planet in our solar system.
+  target_ids:
+  - planet|n
+  answer: Mars is a rocky planet in our solar system.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'event' (Sự việc, sự kiện; Sự kiện quan trọng).
+  target_ids:
+  - event|n
+  accept:
+  - event
+  - event
+  - events
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'plant' ((thực vật học) Sinh vật có khả năng
+    tạo cho mình chất dinh dưỡng từ những hợp chất vô cơ đơn giản và xây dựng thành
+    nhữn).
+  target_ids:
+  - plant|n
+  accept:
+  - plant
+  - plant
+  - plants
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'peanut' (Đậu phộng, đậu phụng, đậu lạc, củ
+    lạc; Cây lạc).
+  target_ids:
+  - peanut|n
+  accept:
+  - peanut
+  - peanut
+  - peanuts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''track''
+    (Dấu, vết; dấu chân, vết chân).'
+  target_ids:
+  - track|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'belt' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'belt'.
+  target_ids:
+  - belt|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (5)'' (dùng các từ: client, glasses, planet,
+    event, plant) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - client|n
+  - glasses|n
+  - planet|n
+  - event|n
+  - plant|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - client|n
+  - glasses|n
+  - planet|n
+  time_limit_s: 60

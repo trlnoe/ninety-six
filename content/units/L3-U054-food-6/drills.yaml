@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Would you like some gravy on your meat?
+  target_ids:
+  - gravy|n
+  answer: Would you like some gravy on your meat?
+- type: shadowing
+  prompt: I would like to eat a fresh orange.
+  target_ids:
+  - orange|n
+  answer: I would like to eat a fresh orange.
+- type: shadowing
+  prompt: I would like to drink some fresh coconut milk.
+  target_ids:
+  - coconut|n
+  answer: I would like to drink some fresh coconut milk.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sip' (Hớp, nhắp, ít).
+  target_ids:
+  - sip|n
+  accept:
+  - sip
+  - sip
+  - sips
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cherry' (Quả anh đào; Cây anh đào).
+  target_ids:
+  - cherry|n
+  accept:
+  - cherry
+  - cherry
+  - cherries
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'flatter' (Tâng bốc, xu nịnh, bợ đỡ; làm cho
+    hãnh diện, làm cho thoả mãn tính hư danh; Tôn lên).
+  target_ids:
+  - flatter|v
+  accept:
+  - flatter
+  - flatter
+  - flatters
+  - flattered
+  - flattering
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''yogurt''
+    (Sữa chua, da ua).'
+  target_ids:
+  - yogurt|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'waffle' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'waffle'.
+  target_ids:
+  - waffle|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (6)'' (dùng các từ: gravy, orange, coconut,
+    sip, cherry) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - gravy|n
+  - orange|n
+  - coconut|n
+  - sip|n
+  - cherry|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (6)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - gravy|n
+  - orange|n
+  - coconut|n
+  time_limit_s: 60

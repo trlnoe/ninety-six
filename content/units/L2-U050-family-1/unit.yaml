@@ -1,0 +1,64 @@
+id: L2-U050-family-1
+level: L2
+theme: family
+title_en: Family & Relationships (1)
+title_vi: Gia đình & Mối quan hệ (1)
+words:
+- charge|n
+- sake|n
+- cousin|n
+- Indian|K
+- farm|n
+- license|n
+- hug|n
+- eighteen|m
+- lazy|j
+- male|j
+- cupcake|n
+- album|n
+- crawl|v
+- puppet|n
+- pork|n
+- popular|j
+- common|j
+- female|j
+- racist|j
+authored: false
+chunks:
+- a good charge
+- about this charge
+- a good sake
+- about this sake
+- a good cousin
+- about this cousin
+- a good farm
+- about this farm
+- a good license
+- about this license
+- a good hug
+- about this hug
+model_sentences:
+- The old man is a heavy charge on his children.
+- She did it for the sake of her family.
+- My cousin visited us last weekend.
+- The plan looked indian in practice.
+- The family works on a small farm.
+- They need a marriage license before the wedding.
+- She gave her brother a quick hug.
+- My sister is eighteen years old now.
+- My lazy brother sleeps too late.
+- He is a very kind male friend.
+- She baked a cupcake for each child.
+- She kept old photos in a family album.
+- The baby began to crawl across the carpet.
+- The child held a puppet above the stage.
+- She bought pork for the family meal.
+- That famous singer is very popular with teenagers.
+- Is there a common language for all these people?
+- The female dog barked at the stranger.
+- The racist made unfair comments about others.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Gia đình & Mối quan hệ (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

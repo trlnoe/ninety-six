@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: He is about one hundred eighty centimeters in height.
+  target_ids:
+  - height|n
+  answer: He is about one hundred eighty centimeters in height.
+- type: shadowing
+  prompt: A sudden change in weather surprised all the hikers.
+  target_ids:
+  - sudden|n
+  answer: A sudden change in weather surprised all the hikers.
+- type: shadowing
+  prompt: We talked about that toothbrush for a long time at home.
+  target_ids:
+  - toothbrush|n
+  answer: We talked about that toothbrush for a long time at home.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'temperature' (Nhiệt độ).
+  target_ids:
+  - temperature|n
+  accept:
+  - temperature
+  - temperature
+  - temperatures
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rabbi' (Giáo sĩ Do thái).
+  target_ids:
+  - rabbi|n
+  accept:
+  - rabbi
+  - rabbi
+  - rabbis
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'meth' (meth (danh từ)).
+  target_ids:
+  - meth|n
+  accept:
+  - meth
+  - meth
+  - meths
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''classroom''
+    (Phòng đọc).'
+  target_ids:
+  - classroom|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'rainforest' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'rainforest'.
+  target_ids:
+  - rainforest|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (3)'' (dùng các từ: height, sudden,
+    toothbrush, temperature, rabbi) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - height|n
+  - sudden|n
+  - toothbrush|n
+  - temperature|n
+  - rabbi|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (3)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - height|n
+  - sudden|n
+  - toothbrush|n
+  time_limit_s: 60

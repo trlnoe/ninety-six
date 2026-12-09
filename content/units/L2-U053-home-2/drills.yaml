@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: They are studying human sexual health in school.
+  target_ids:
+  - sexual|j
+  answer: They are studying human sexual health in school.
+- type: shadowing
+  prompt: The children played in the court behind the house.
+  target_ids:
+  - court|n
+  answer: The children played in the court behind the house.
+- type: shadowing
+  prompt: We can replace the broken chair with a new one.
+  target_ids:
+  - replace|v
+  answer: We can replace the broken chair with a new one.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sneak' (Trốn, lén; , (từ lóng) mách lẻo).
+  target_ids:
+  - sneak|v
+  accept:
+  - sneak
+  - sneak
+  - sneaks
+  - sneaking
+  - sneaked
+  - snuck
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bell' (Cái chuông; nhạc (ở cổ ngựa... );
+    Tiếng chuông).
+  target_ids:
+  - bell|n
+  accept:
+  - bell
+  - bell
+  - bells
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cross' (Qua, đi qua, vượt, đi ngang qua;
+    đưa (ai cái gì... ) đi ngang qua).
+  target_ids:
+  - cross|v
+  accept:
+  - cross
+  - cross
+  - crosses
+  - crossing
+  - crossed
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lonely''
+    (cô đơn; Vắng vẻ, hiu quạnh).'
+  target_ids:
+  - lonely|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'force' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'force'.
+  target_ids:
+  - force|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (2)'' (dùng các từ: sexual, court,
+    replace, sneak, bell) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - sexual|j
+  - court|n
+  - replace|v
+  - sneak|v
+  - bell|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - sexual|j
+  - court|n
+  - replace|v
+  time_limit_s: 60

@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: What did you say? I didn't hear you.
+  target_ids:
+  - say|v
+  answer: What did you say? I didn't hear you.
+- type: shadowing
+  prompt: Can we talk for a minute?
+  target_ids:
+  - talk|v
+  answer: Can we talk for a minute?
+- type: shadowing
+  prompt: Can I ask you something?
+  target_ids:
+  - ask|v
+  answer: Can I ask you something?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sound' (nghe có vẻ).
+  target_ids:
+  - sound|v
+  accept:
+  - sound
+  - sound
+  - sounded
+  - sounding
+  - sounds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'story' (câu chuyện).
+  target_ids:
+  - story|n
+  accept:
+  - story
+  - story
+  - stories
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lie' (nói dối; nằm).
+  target_ids:
+  - lie|v
+  accept:
+  - lie
+  - lie
+  - lay
+  - lied
+  - lies
+  - lying
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''joke''
+    (câu chuyện cười, trò đùa).'
+  target_ids:
+  - joke|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'truth' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'truth'.
+  target_ids:
+  - truth|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Two Truths and a Lie'' (dùng các từ: say, talk, ask, sound,
+    story) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - say|v
+  - talk|v
+  - ask|v
+  - sound|v
+  - story|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Two Truths and a Lie' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - say|v
+  - talk|v
+  - ask|v
+  time_limit_s: 60

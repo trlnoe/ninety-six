@@ -1,0 +1,154 @@
+unit: L1-U040-home-4
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Halloween và bảo tàng"
+title_en: "Halloween and the Museum"
+intro_vi: "Tập 40: Lần đầu Boy đón Halloween! Cả nhóm chọn trang phục, xếp hàng dài ở cửa hàng, rồi đi bảo tàng khoa học và bảo tàng nghệ thuật — nơi Boy đặt một câu hỏi 'khó đỡ' trước tượng cổ. Học cách nói về sở thích, giấc mơ và mô tả đồ vật."
+cast: [Boy, Jake, Emma]
+names: [Greeks]
+extra_vocab:
+  statue: "bức tượng"
+  statues: "những bức tượng"
+words:
+  line|n:
+    gloss_vi: "hàng (người xếp hàng); dòng; đường kẻ"
+    chunks: ["wait in line", "a long line", "cut in line", "drop me a line"]
+    example: "The line is so long!"
+    example_vi: "Hàng dài quá!"
+  birthday|n:
+    gloss_vi: "sinh nhật"
+    chunks: ["happy birthday", "birthday party", "birthday cake"]
+    example: "When is your birthday?"
+    example_vi: "Sinh nhật bạn là khi nào?"
+  dream|n:
+    gloss_vi: "giấc mơ; ước mơ"
+    chunks: ["have a dream", "dream job", "a bad dream", "my dream is…"]
+    example: "My dream is to work at a museum."
+    example_vi: "Ước mơ của mình là làm việc ở bảo tàng."
+  girlfriend|n:
+    gloss_vi: "bạn gái (người yêu); bạn nữ thân (phụ nữ dùng)"
+    note_vi: "Phụ nữ Mỹ cũng gọi bạn nữ thân là 'girlfriends' — không phải người yêu."
+    chunks: ["my girlfriend", "new girlfriend", "girlfriends' night"]
+    example: "This is Emma, my girlfriend."
+    example_vi: "Đây là Emma, bạn gái mình."
+  shoe|n:
+    gloss_vi: "chiếc giày"
+    chunks: ["a pair of shoes", "put on your shoes", "in my shoes"]
+    example: "Take off your shoes, please."
+    example_vi: "Làm ơn cởi giày ra."
+  war|n:
+    gloss_vi: "chiến tranh"
+    chunks: ["the war", "Star Wars", "a war movie"]
+    example: "My grandpa never talks about the war."
+    example_vi: "Ông mình không bao giờ nói về chiến tranh."
+  air|n:
+    gloss_vi: "không khí"
+    chunks: ["fresh air", "in the air", "by air"]
+    example: "Let's get some fresh air."
+    example_vi: "Ra ngoài hít thở không khí trong lành đi."
+  cake|n:
+    gloss_vi: "bánh ngọt, bánh kem"
+    chunks: ["birthday cake", "a piece of cake (dễ ợt)", "chocolate cake"]
+    example: "That test was a piece of cake!"
+    example_vi: "Bài kiểm tra đó dễ ợt!"
+  sandwich|n:
+    gloss_vi: "bánh mì kẹp"
+    chunks: ["a cheese sandwich", "make a sandwich", "sandwich shop"]
+    example: "I'll just have a sandwich for lunch."
+    example_vi: "Trưa nay mình chỉ ăn bánh mì kẹp thôi."
+  penis|n:
+    gloss_vi: "dương vật (từ y học, trung tính)"
+    note_vi: "Từ y học, không thô tục — dùng khi nói về cơ thể, y tế, nghệ thuật. Trong giao tiếp thường ngày người ta ít nhắc đến."
+    chunks: ["(từ y học)"]
+    example: "In science class, we learned the word 'penis' and other body parts."
+    example_vi: "Trong giờ khoa học, tụi mình học từ này và các bộ phận cơ thể khác."
+  fan|n:
+    gloss_vi: "người hâm mộ, fan; cái quạt"
+    chunks: ["a big fan of…", "turn on the fan", "fan club"]
+    example: "I'm a big fan of Star Wars."
+    example_vi: "Mình là fan cuồng của Star Wars."
+  cheese|n:
+    gloss_vi: "phô mai"
+    chunks: ["a cheese sandwich", "say cheese!", "mac and cheese"]
+    example: "Everyone, look at the camera and say cheese!"
+    example_vi: "Mọi người nhìn máy ảnh và cười lên nào!"
+  desk|n:
+    gloss_vi: "bàn làm việc; quầy"
+    chunks: ["front desk", "at my desk", "information desk"]
+    example: "Ask at the front desk."
+    example_vi: "Hỏi ở quầy lễ tân nhé."
+  costume|n:
+    gloss_vi: "trang phục hoá trang"
+    chunks: ["Halloween costume", "wear a costume", "costume party"]
+    example: "What's your costume this year?"
+    example_vi: "Năm nay bạn hoá trang thành gì?"
+  bedroom|n:
+    gloss_vi: "phòng ngủ"
+    chunks: ["my bedroom", "two-bedroom apartment", "master bedroom"]
+    example: "Our apartment has two bedrooms."
+    example_vi: "Căn hộ tụi mình có hai phòng ngủ."
+  science|n:
+    gloss_vi: "khoa học"
+    chunks: ["science museum", "computer science", "science fiction"]
+    example: "The science museum is great for kids."
+    example_vi: "Bảo tàng khoa học rất hợp cho trẻ con."
+dialogues:
+  - title_vi: "Chọn trang phục Halloween"
+    title_en: "Costume shopping"
+    situation_vi: "Cửa hàng đồ hoá trang, ba ngày trước Halloween. Hàng người xếp dài tới tận cửa."
+    lines:
+      - {speaker: Boy, en: "Wow, look at this line. Is everyone buying a costume?", vi: "Ồ, nhìn hàng người này. Ai cũng mua đồ hoá trang à?"}
+      - {speaker: Jake, en: "Yep. In America, Halloween is a big deal. Even adults dress up.", vi: "Ừ. Ở Mỹ, Halloween là dịp lớn. Người lớn cũng hoá trang."}
+      - {speaker: Emma, en: "Jake wants to be a Star Wars character. He's a huge fan.", vi: "Jake muốn hoá trang thành nhân vật Star Wars. Anh ấy là fan cuồng."}
+      - {speaker: Jake, en: "It's my dream since I was six. My mom made my costume every birthday.", vi: "Đó là ước mơ của mình từ năm sáu tuổi. Sinh nhật nào mẹ mình cũng may đồ cho mình."}
+      - {speaker: Boy, en: "What about you, Emma?", vi: "Còn bạn thì sao, Emma?"}
+      - {speaker: Emma, en: "Me and my girlfriends are going as cakes. Very sweet costumes!", vi: "Mình và mấy đứa bạn gái sẽ hoá trang thành bánh kem. Trang phục rất ngọt ngào!"}
+      - {speaker: Boy, en: "Ha! Then I'll be a cheese sandwich. We can be a whole lunch.", vi: "Ha! Vậy mình làm bánh mì kẹp phô mai. Tụi mình thành cả một bữa trưa."}
+      - {speaker: Jake, en: "Don't forget the shoes. You need yellow shoes for that.", vi: "Đừng quên giày. Hoá trang thế thì phải có giày màu vàng."}
+      - {speaker: Boy, en: "My bedroom will be full of costumes. I love this holiday already.", vi: "Phòng ngủ của mình sẽ toàn đồ hoá trang. Mình đã mê ngày lễ này rồi."}
+  - title_vi: "Ở bảo tàng"
+    title_en: "At the museums"
+    situation_vi: "Chủ nhật. Sáng đi bảo tàng khoa học, chiều sang bảo tàng nghệ thuật. Họ đứng trước một bức tượng cổ Hy Lạp."
+    lines:
+      - {speaker: Jake, en: "The science museum was awesome. I loved the old war planes in the air room.", vi: "Bảo tàng khoa học đỉnh thật. Mình thích mấy chiếc máy bay chiến tranh cũ ở phòng hàng không."}
+      - {speaker: Emma, en: "Me too. Okay, art time. Let's ask at the front desk for a map.", vi: "Em cũng vậy. Rồi, giờ đến nghệ thuật. Hỏi quầy lễ tân lấy bản đồ đi."}
+      - {speaker: Boy, en: "This statue is beautiful. But can I ask a strange question?", vi: "Bức tượng này đẹp thật. Nhưng mình hỏi một câu hơi kỳ được không?"}
+      - {speaker: Emma, en: "Sure. I studied art history. Ask me anything.", vi: "Được chứ. Mình học lịch sử nghệ thuật. Hỏi gì cũng được."}
+      - {speaker: Boy, en: "Why is the penis on these old statues always so small?", vi: "Tại sao dương vật trên mấy bức tượng cổ này lúc nào cũng nhỏ thế?"}
+      - {speaker: Jake, en: "Ha! Boy! We're in a museum!", vi: "Ha! Boy! Mình đang ở bảo tàng đấy!"}
+      - {speaker: Emma, en: "No, it's a good question! The Greeks thought small was smart and calm. Big was for monsters.", vi: "Không, câu hỏi hay mà! Người Hy Lạp nghĩ nhỏ là thông minh và điềm tĩnh. To là dành cho quái vật."}
+      - {speaker: Boy, en: "Really? I learn something new every day.", vi: "Thật hả? Ngày nào mình cũng học được điều mới."}
+      - {speaker: Jake, en: "Okay, I need fresh air and a sandwich. Let's go.", vi: "Thôi, mình cần không khí trong lành và một cái bánh mì kẹp. Đi thôi."}
+      - {speaker: Emma, en: "Wait, one photo first. Say cheese!", vi: "Khoan, chụp một tấm đã. Cười lên nào!"}
+missions:
+  - prompt_vi: "Bạn sẽ hoá trang thành gì cho bữa tiệc Halloween? Mô tả trang phục, giày, và lý do bạn chọn."
+    prompt_en: "What costume would you wear for Halloween? Describe it."
+    targets: [costume|n, shoe|n, fan|n, dream|n, cake|n]
+    sample: "My costume would be a cake! I'd wear a big pink dress and white shoes. I'm a big fan of sweet things. It's a dream costume for me."
+  - prompt_vi: "Kể về một lần bạn đi bảo tàng (khoa học, lịch sử, nghệ thuật…). Bạn thấy gì thú vị?"
+    prompt_en: "Tell me about a museum you visited."
+    targets: [science|n, war|n, desk|n, line|n, air|n]
+    sample: "I went to the War Museum in Saigon. The line was long, so we asked at the front desk for tickets. It was sad but important. After that, I needed some fresh air. Next time, I want to see a science museum."
+  - prompt_vi: "Mô tả phòng ngủ của bạn và nói bạn hay làm gì ở đó. Bạn có ước mơ về một phòng ngủ khác không?"
+    prompt_en: "Describe your bedroom and your dream bedroom."
+    targets: [bedroom|n, desk|n, dream|n, birthday|n, girlfriend|n, sandwich|n]
+    sample: "My bedroom is small. There's a bed, a desk and a big window. My dream bedroom has a TV and a small kitchen for sandwiches. My girlfriend gave me a lamp for my birthday."
+resources:
+  - title: "Video: Halloween in America explained"
+    url: "https://www.youtube.com/results?search_query=halloween+in+america+explained+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Kể lại 3 điều người Mỹ làm vào Halloween (costume, trick-or-treat…)."
+    targets: [costume|n]
+  - title: "Halloween — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Halloween"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. So sánh Halloween với Trung thu ở Việt Nam bằng 3 câu nói."
+    targets: [costume|n, birthday|n]
+  - title: "Nghe người Mỹ nói “I'm a big fan of”"
+    url: "https://youglish.com/pronounce/i%27m%20a%20big%20fan%20of/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Nói 3 câu: 'I'm a big fan of…' về ca sĩ, đội bóng, món ăn bạn thích."
+    targets: [fan|n]

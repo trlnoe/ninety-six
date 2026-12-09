@@ -1,0 +1,54 @@
+id: L3-U097-weather-2
+level: L3
+theme: weather
+title_en: Weather & Nature (2)
+title_vi: Thời tiết & Thiên nhiên (2)
+words:
+- cool|v
+- bark|v
+- mustard|n
+- curtain|n
+- grill|v
+- relief|n
+- evolution|n
+- kitten|n
+- torture|v
+- snuggle|v
+- narrow|v
+- leap|v
+- flap|v
+- hostile|j
+authored: false
+chunks:
+- a good mustard
+- about this mustard
+- a good curtain
+- about this curtain
+- a good relief
+- about this relief
+- a good evolution
+- about this evolution
+- a good kitten
+- about this kitten
+- really hostile
+- feel hostile
+model_sentences:
+- We let the metal cool in air before measuring its length again.
+- The dog began to bark at the moon.
+- Mustard plants grow well in warm fields.
+- She pulled the curtain to block out the sun.
+- The sun will grill the field by noon.
+- This new medicine gives relief from chronic pain.
+- The town's evolution was slow but steady.
+- The kitten slept in a warm basket.
+- He never wanted to torture the animal.
+- The kitten likes to snuggle against my warm legs.
+- The river began to narrow after the bridge.
+- The cat tried to leap a high wall.
+- The bird began to flap its wings.
+- The cat became hostile when I touched its bowl.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (2)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

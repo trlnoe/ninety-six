@@ -1,0 +1,64 @@
+id: L3-U102-actions-1
+level: L3
+theme: actions
+title_en: Everyday Actions (1)
+title_vi: Hành động thường ngày (1)
+words:
+- alcoholic|n
+- load|n
+- suspect|v
+- figure|n
+- coaster|n
+- grateful|j
+- July|K
+- use|n
+- fist|n
+- expire|v
+- pee|n
+- sting|v
+- shrink|v
+- undo|v
+- rhyme|v
+- consult|v
+- giggle|v
+- whistle|v
+- isolate|v
+authored: false
+chunks:
+- a good alcoholic
+- about this alcoholic
+- a good load
+- about this load
+- a good figure
+- about this figure
+- a good coaster
+- about this coaster
+- really grateful
+- feel grateful
+- a good use
+- about this use
+model_sentences:
+- The alcoholic asked for help.
+- The truck can carry a heavy load easily.
+- I suspect that he is hiding something from us.
+- She exercises every day to keep her figure.
+- The coaster carried goods near the shore.
+- I am grateful to you for your help.
+- We leave for vacation in July.
+- We should put these tools to use.
+- He clenched his fist in anger at the news.
+- The candle flame seemed to expire slowly.
+- The child asked to use the pee.
+- A bee may sting when disturbed.
+- She did shrink into herself when she felt very embarrassed.
+- Fortunately, we can undo most of the damage to the system.
+- Do these two words rhyme with each other?
+- You should consult a lawyer before signing this contract.
+- The giggle appeared in the report.
+- Please whistle when you need help.
+- Please isolate the noisy machine.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

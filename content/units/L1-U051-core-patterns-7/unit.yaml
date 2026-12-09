@@ -1,0 +1,430 @@
+id: L1-U051-core-patterns-7
+level: L1
+theme: core-patterns
+title_en: Boy's First Presentation
+title_vi: Bài thuyết trình đầu tiên
+words:
+- themselves|fw
+- herself|fw
+- upon|fw
+- whoever|fw
+- past|fw
+- near|fw
+- according|fw
+- whether|fw
+- onto|fw
+- others|fw
+- when|fw
+- above|fw
+- within|fw
+- itself|fw
+- ours|fw
+- several|fw
+- however|fw
+- per|fw
+- otherwise|fw
+- beyond|fw
+theme_title_en: Core Sentence Patterns (7)
+theme_title_vi: Mẫu câu nền tảng (7)
+intro_vi: 'Tập 51: Bà Rivera nhờ Boy trình bày kết quả Ngày hội gia đình trước ban
+  giám đốc. Boy tập với Jake ở nhà, rồi đứng trước cả phòng họp. Bài này luyện các
+  từ trang trọng hay dùng khi thuyết trình, báo cáo: according to, however, per, within,
+  several, whether…'
+authored: true
+chunks:
+- by themselves
+- enjoy themselves
+- for themselves
+- by herself
+- she did it herself
+- talk to herself
+- once upon a time
+- upon arrival
+- based upon
+- whoever you are
+- whoever wins
+- whoever did this
+- half past ten
+- walk past
+- in the past
+- near here
+- near the door
+- in the near future
+- according to…
+- according to the news
+- whether or not
+- I don't know whether…
+- whether you like it or not
+- get onto
+- jump onto
+- hold onto
+- help others
+- some… others…
+- the others
+- when I was…
+- when you're ready
+- since when?
+- above all
+- above the door
+- the picture above
+- within a week
+- within ten minutes
+- within the museum
+- by itself
+- the room itself
+- in itself
+- it's ours
+- a friend of ours
+- yours and ours
+- several times
+- several people
+- several days
+- however, …
+- however hard
+- however you like
+- per day
+- per person
+- per hour
+- miles per hour
+- otherwise
+- unless otherwise…
+- beyond my dreams
+- beyond that
+- go beyond
+model_sentences:
+- The kids made the lanterns themselves.
+- She made the slides herself.
+- Once upon a time, there was a small museum.
+- Whoever finishes first can go home early.
+- The meeting starts at half past ten.
+- Is there a coffee shop near here?
+- According to our numbers, Family Day was a big success.
+- I don't know whether I'm ready.
+- Let's move onto the next slide.
+- Some families came early. Others came after lunch.
+- Tell me when you're ready.
+- Look at the picture above.
+- Please send it within a week.
+- The room itself was small, but it was full.
+- This idea is ours, not the other team's.
+- I practiced several times last night.
+- It rained. However, many families still came.
+- It costs five dollars per person.
+- Leave now. Otherwise, you'll be late.
+- The results were beyond our dreams.
+model_sentences_vi:
+- Bọn trẻ tự tay làm đèn lồng.
+- Cô ấy tự làm các trang chiếu.
+- Ngày xửa ngày xưa, có một bảo tàng nhỏ.
+- Ai xong trước thì được về sớm.
+- Cuộc họp bắt đầu lúc mười giờ rưỡi.
+- Gần đây có quán cà phê nào không?
+- Theo số liệu của chúng tôi, Ngày hội gia đình rất thành công.
+- Mình không biết mình đã sẵn sàng chưa.
+- Chúng ta chuyển sang trang chiếu tiếp theo.
+- Vài gia đình đến sớm. Những gia đình khác đến sau bữa trưa.
+- Sẵn sàng thì bảo mình nhé.
+- Hãy nhìn bức hình phía trên.
+- Vui lòng gửi trong vòng một tuần.
+- Bản thân căn phòng thì nhỏ, nhưng lúc nào cũng đầy người.
+- Ý tưởng này là của chúng tôi, không phải của nhóm kia.
+- Tối qua mình đã luyện tập nhiều lần.
+- Trời mưa. Tuy nhiên, nhiều gia đình vẫn đến.
+- Giá năm đô mỗi người.
+- Đi ngay đi. Không thì bạn sẽ muộn.
+- Kết quả vượt xa mong đợi của chúng tôi.
+conversations:
+- title: Tập thuyết trình
+  title_en: Practice at home
+  situation_vi: Tối trước buổi thuyết trình. Boy đứng giữa phòng khách, Jake ngồi
+    trên sofa làm khán giả.
+  lines:
+  - speaker: Boy
+    text: Ms. Rivera wants me to present our Family Day results. Tomorrow, at half
+      past ten.
+    vi: Bà Rivera muốn mình trình bày kết quả Ngày hội gia đình. Mai, lúc mười giờ
+      rưỡi.
+  - speaker: Jake
+    text: That's huge! Okay, I'm the audience. Start when you're ready.
+    vi: Chuyện lớn đấy! Rồi, mình làm khán giả. Sẵn sàng thì bắt đầu đi.
+  - speaker: Boy
+    text: Good morning. According to our numbers, six hundred people came. That's
+      more than last year.
+    vi: Chào buổi sáng. Theo số liệu của chúng tôi, sáu trăm người đã đến. Nhiều hơn
+      năm ngoái.
+  - speaker: Boy
+    text: It rained all day. However, families still came. Some came early. Others
+      came after lunch.
+    vi: Trời mưa cả ngày. Tuy nhiên, các gia đình vẫn đến. Vài gia đình đến sớm. Những
+      gia đình khác đến sau bữa trưa.
+  - speaker: Jake
+    text: Good. Slow down a little. And look at us, not at the floor.
+    vi: Tốt. Nói chậm lại chút. Và nhìn khán giả, đừng nhìn sàn nhà.
+  - speaker: Boy
+    text: Sorry. I don't know whether I'm ready. I've practiced several times.
+    vi: Xin lỗi. Mình không biết mình sẵn sàng chưa. Mình tập nhiều lần rồi.
+  - speaker: Jake
+    text: You're ready. Just go to bed early. Otherwise, you'll be tired tomorrow.
+    vi: Bạn sẵn sàng rồi. Chỉ cần ngủ sớm. Không thì mai sẽ mệt.
+  - speaker: Boy
+    text: Okay. Wait, did Priya make the slides herself? They're so good.
+    vi: Được. Khoan, Priya tự làm mấy trang chiếu này à? Đẹp quá.
+  - speaker: Jake
+    text: Whoever made them, they're great. Now, sleep!
+    vi: Ai làm thì làm, chúng đẹp thật. Giờ thì đi ngủ!
+- title: Trước ban giám đốc
+  title_en: In front of the board
+  situation_vi: Phòng họp lớn của bảo tàng. Mười người ngồi quanh bàn, trong đó có
+    ông Lee, giám đốc.
+  lines:
+  - speaker: Boy
+    text: Once upon a time, there was a rainy Saturday. And six hundred people came
+      to a museum.
+    vi: Ngày xửa ngày xưa, có một ngày thứ Bảy mưa tầm tã. Và sáu trăm người đã đến
+      một bảo tàng.
+  - speaker: Mr. Lee
+    text: Ha! I like this start. Go on.
+    vi: Ha! Tôi thích cách mở đầu này. Tiếp tục đi.
+  - speaker: Boy
+    text: Look at the picture above. This is the lantern room. The room itself was
+      small, but it was always full.
+    vi: Xin mời nhìn bức hình phía trên. Đây là phòng đèn lồng. Bản thân căn phòng
+      thì nhỏ, nhưng lúc nào cũng kín người.
+  - speaker: Boy
+    text: The kids made the lanterns themselves. It cost us only two dollars per family.
+    vi: Bọn trẻ tự tay làm đèn lồng. Chi phí chỉ hai đô mỗi gia đình.
+  - speaker: Boy
+    text: Let's move onto the next part. Our plan for next year.
+    vi: Chúng ta chuyển sang phần tiếp theo. Kế hoạch cho năm sau.
+  - speaker: Mr. Lee
+    text: Can you send us the full plan within a week?
+    vi: Em gửi chúng tôi kế hoạch đầy đủ trong vòng một tuần được không?
+  - speaker: Boy
+    text: Of course. And please remember, this idea is ours, the whole team's. Not
+      only mine.
+    vi: Tất nhiên ạ. Và xin nhớ cho, ý tưởng này là của chúng tôi, của cả nhóm. Không
+      chỉ của riêng tôi.
+  - speaker: Ms. Rivera
+    text: (later) Boy, that was beyond our dreams. Mr. Lee wants to see you again.
+    vi: (lát sau) Boy, buổi đó vượt xa mong đợi. Ông Lee muốn gặp lại em.
+  - speaker: Kevin
+    text: See? I told you. Let's get coffee. There's a good place near here.
+    vi: Thấy chưa? Mình đã bảo mà. Đi uống cà phê đi. Gần đây có một quán ngon.
+missions:
+- prompt_vi: Trình bày một kết quả bằng số liệu (điểm lớp, doanh số, số người tham
+    gia…). Dùng according to, however, per, several, others.
+  prompt_en: Present some results with numbers.
+  targets:
+  - according|fw
+  - however|fw
+  - per|fw
+  - several|fw
+  - others|fw
+  - within|fw
+  sample: According to our survey, forty students joined the club. Several came every
+    week. Others came only once. It cost three dollars per person. However, we need
+    more members within a month.
+- prompt_vi: Mở đầu bài thuyết trình bằng một câu chuyện ('Once upon a time…'), rồi
+    dẫn vào nội dung chính.
+  prompt_en: Start a presentation with a short story.
+  targets:
+  - upon|fw
+  - when|fw
+  - above|fw
+  - onto|fw
+  - itself|fw
+  - beyond|fw
+  sample: Once upon a time, when I was ten, I found an old book. The book itself was
+    small, but it changed my life. Look at the picture above. Now, let's move onto
+    my topic. It was beyond my dreams.
+- prompt_vi: Bạn lo trước một việc quan trọng. Một người bạn động viên. Dùng whether,
+    otherwise, whoever, herself/themselves, near, past, ours.
+  prompt_en: You're nervous before something big. A friend encourages you.
+  targets:
+  - whether|fw
+  - otherwise|fw
+  - whoever|fw
+  - herself|fw
+  - themselves|fw
+  - near|fw
+  - past|fw
+  - ours|fw
+  sample: I don't know whether I can do it. — You can! Go to bed early, otherwise
+    you'll be tired. Whoever is in the room, just smile. My sister did it herself
+    last year. The others enjoyed themselves. The room is near here; be there at half
+    past nine. This project is ours. We can do it!
+extra_vocab:
+  museum: bảo tàng
+  lantern: đèn lồng
+  lanterns: những chiếc đèn lồng
+  rained: đã mưa
+  percent: phần trăm
+  slide: trang chiếu
+  slides: các trang chiếu
+  rainy: có mưa
+word_notes:
+  themselves|fw:
+    gloss_vi: chính họ
+    chunks:
+    - by themselves
+    - enjoy themselves
+    - for themselves
+    example: The kids made the lanterns themselves.
+    example_vi: Bọn trẻ tự tay làm đèn lồng.
+  herself|fw:
+    gloss_vi: chính cô ấy
+    chunks:
+    - by herself
+    - she did it herself
+    - talk to herself
+    example: She made the slides herself.
+    example_vi: Cô ấy tự làm các trang chiếu.
+  upon|fw:
+    gloss_vi: trên, vào lúc (trang trọng hơn 'on'); (once upon a time) ngày xửa ngày
+      xưa
+    chunks:
+    - once upon a time
+    - upon arrival
+    - based upon
+    example: Once upon a time, there was a small museum.
+    example_vi: Ngày xửa ngày xưa, có một bảo tàng nhỏ.
+  whoever|fw:
+    gloss_vi: bất cứ ai, người nào
+    chunks:
+    - whoever you are
+    - whoever wins
+    - whoever did this
+    example: Whoever finishes first can go home early.
+    example_vi: Ai xong trước thì được về sớm.
+  past|fw:
+    gloss_vi: qua, ngang qua; (giờ) quá
+    chunks:
+    - half past ten
+    - walk past
+    - in the past
+    example: The meeting starts at half past ten.
+    example_vi: Cuộc họp bắt đầu lúc mười giờ rưỡi.
+  near|fw:
+    gloss_vi: gần
+    chunks:
+    - near here
+    - near the door
+    - in the near future
+    example: Is there a coffee shop near here?
+    example_vi: Gần đây có quán cà phê nào không?
+  according|fw:
+    gloss_vi: (according to) theo (như)
+    chunks:
+    - according to…
+    - according to the news
+    example: According to our numbers, Family Day was a big success.
+    example_vi: Theo số liệu của chúng tôi, Ngày hội gia đình rất thành công.
+  whether|fw:
+    gloss_vi: liệu… hay không
+    chunks:
+    - whether or not
+    - I don't know whether…
+    - whether you like it or not
+    example: I don't know whether I'm ready.
+    example_vi: Mình không biết mình đã sẵn sàng chưa.
+  onto|fw:
+    gloss_vi: lên trên (chuyển động)
+    chunks:
+    - get onto
+    - jump onto
+    - hold onto
+    example: Let's move onto the next slide.
+    example_vi: Chúng ta chuyển sang trang chiếu tiếp theo.
+  others|fw:
+    gloss_vi: những người khác, những cái khác
+    chunks:
+    - help others
+    - some… others…
+    - the others
+    example: Some families came early. Others came after lunch.
+    example_vi: Vài gia đình đến sớm. Những gia đình khác đến sau bữa trưa.
+  when|fw:
+    gloss_vi: khi
+    chunks:
+    - when I was…
+    - when you're ready
+    - since when?
+    example: Tell me when you're ready.
+    example_vi: Sẵn sàng thì bảo mình nhé.
+  above|fw:
+    gloss_vi: ở trên, trên
+    chunks:
+    - above all
+    - above the door
+    - the picture above
+    example: Look at the picture above.
+    example_vi: Hãy nhìn bức hình phía trên.
+  within|fw:
+    gloss_vi: trong vòng, bên trong
+    chunks:
+    - within a week
+    - within ten minutes
+    - within the museum
+    example: Please send it within a week.
+    example_vi: Vui lòng gửi trong vòng một tuần.
+  itself|fw:
+    gloss_vi: chính nó
+    chunks:
+    - by itself
+    - the room itself
+    - in itself
+    example: The room itself was small, but it was full.
+    example_vi: Bản thân căn phòng thì nhỏ, nhưng lúc nào cũng đầy người.
+  ours|fw:
+    gloss_vi: của chúng tôi
+    chunks:
+    - it's ours
+    - a friend of ours
+    - yours and ours
+    example: This idea is ours, not the other team's.
+    example_vi: Ý tưởng này là của chúng tôi, không phải của nhóm kia.
+  several|fw:
+    gloss_vi: một vài, nhiều (hơn 2)
+    chunks:
+    - several times
+    - several people
+    - several days
+    example: I practiced several times last night.
+    example_vi: Tối qua mình đã luyện tập nhiều lần.
+  however|fw:
+    gloss_vi: tuy nhiên
+    note_vi: '''However'' trang trọng hơn ''but'', hay đứng đầu câu và theo sau là
+      dấu phẩy: ''However, …''.'
+    chunks:
+    - however, …
+    - however hard
+    - however you like
+    example: It rained. However, many families still came.
+    example_vi: Trời mưa. Tuy nhiên, nhiều gia đình vẫn đến.
+  per|fw:
+    gloss_vi: mỗi (trên một đơn vị)
+    chunks:
+    - per day
+    - per person
+    - per hour
+    - miles per hour
+    example: It costs five dollars per person.
+    example_vi: Giá năm đô mỗi người.
+  otherwise|fw:
+    gloss_vi: nếu không thì; mặt khác
+    chunks:
+    - otherwise
+    - unless otherwise…
+    example: Leave now. Otherwise, you'll be late.
+    example_vi: Đi ngay đi. Không thì bạn sẽ muộn.
+  beyond|fw:
+    gloss_vi: vượt quá, xa hơn
+    chunks:
+    - beyond my dreams
+    - beyond that
+    - go beyond
+    example: The results were beyond our dreams.
+    example_vi: Kết quả vượt xa mong đợi của chúng tôi.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Bài thuyết trình đầu tiên'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

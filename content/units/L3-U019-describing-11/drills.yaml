@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: The roller smoothed the paper flat.
+  target_ids:
+  - roller|n
+  answer: The roller smoothed the paper flat.
+- type: shadowing
+  prompt: The data argue for a simple solution.
+  target_ids:
+  - argue|v
+  answer: The data argue for a simple solution.
+- type: shadowing
+  prompt: Hard labor made him stronger.
+  target_ids:
+  - labor|n
+  answer: Hard labor made him stronger.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wander' (Đi thơ thẩn, đi lang thang; Đi lạc
+    đường, lầm đường, chệch đường ((nghĩa đen) & (nghĩa bóng))).
+  target_ids:
+  - wander|v
+  accept:
+  - wander
+  - wander
+  - wandered
+  - wandering
+  - wanders
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scale' (Vảy (cá, rắn, cánh sâu bọ); Vảy bắc).
+  target_ids:
+  - scale|n
+  accept:
+  - scale
+  - scale
+  - scales
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whistle' (Sự huýt sáo; sự huýt còi; sự thổi
+    còi; tiếng huýt gió; tiếng còi; Tiếng hót (chim); tiếng rít (gió); tiếng réo (đạn)).
+  target_ids:
+  - whistle|n
+  accept:
+  - whistle
+  - whistle
+  - whistles
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''promotion''
+    (Sự thăng chức, sự thăng cấp, sự đề bạt; sự cho lên lớp; Sự đẩy mạnh, sự xúc tiến;
+    sự khuyến khích).'
+  target_ids:
+  - promotion|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'switch' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'switch'.
+  target_ids:
+  - switch|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (11)'' (dùng các từ: roller, argue, labor,
+    wander, scale) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - roller|n
+  - argue|v
+  - labor|n
+  - wander|v
+  - scale|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (11)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - roller|n
+  - argue|v
+  - labor|n
+  time_limit_s: 60

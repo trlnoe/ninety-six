@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Oh, man! I forgot my keys again.
+  target_ids:
+  - man|n
+  answer: Oh, man! I forgot my keys again.
+- type: shadowing
+  prompt: As a kid, I wanted to be a pilot.
+  target_ids:
+  - kid|n
+  answer: As a kid, I wanted to be a pilot.
+- type: shadowing
+  prompt: Is this your first time in Chicago?
+  target_ids:
+  - first|m
+  answer: Is this your first time in Chicago?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'girl' (cô gái, bé gái).
+  target_ids:
+  - girl|n
+  accept:
+  - girl
+  - girl
+  - girls
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'person' (người (một người)).
+  target_ids:
+  - person|n
+  accept:
+  - person
+  - person
+  - people
+  - persons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'town' (thị trấn, phố (nhỏ)).
+  target_ids:
+  - town|n
+  accept:
+  - town
+  - town
+  - towns
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''young''
+    (trẻ).'
+  target_ids:
+  - young|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'serious' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'serious'.
+  target_ids:
+  - serious|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Grandma Asks Questions'' (dùng các từ: man, kid, first,
+    girl, person) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - man|n
+  - kid|n
+  - first|m
+  - girl|n
+  - person|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Grandma Asks Questions' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - man|n
+  - kid|n
+  - first|m
+  time_limit_s: 60

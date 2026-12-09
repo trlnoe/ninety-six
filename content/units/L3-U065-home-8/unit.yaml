@@ -1,0 +1,64 @@
+id: L3-U065-home-8
+level: L3
+theme: home
+title_en: Home & Daily Living (8)
+title_vi: Nhà cửa & Sinh hoạt (8)
+words:
+- yoga|n
+- twist|n
+- portrait|n
+- spot|v
+- burglar|n
+- maiden|n
+- principal|n
+- butterfly|n
+- bitch|v
+- windshield|n
+- caller|n
+- housekeeper|n
+- opener|n
+- sponge|n
+- living|n
+- surface|n
+- bid|v
+- loosen|v
+- screwdriver|n
+authored: false
+chunks:
+- a good yoga
+- about this yoga
+- a good twist
+- about this twist
+- a good portrait
+- about this portrait
+- a good burglar
+- about this burglar
+- a good maiden
+- about this maiden
+- a good principal
+- about this principal
+model_sentences:
+- He kept the yoga on the desk.
+- He kept the twist on the desk.
+- He kept the portrait on the desk.
+- Rain spots the window in minutes.
+- The burglar entered through the window.
+- The maiden stood by the window and smiled.
+- The principal played a key role.
+- The butterfly played a key role.
+- The bitch played a key role.
+- The windshield played a key role.
+- A caller asked for directions at the door.
+- The housekeeper kept everything neat and tidy.
+- The opener stood at the door.
+- She used a sponge to clean the table.
+- We need to consider the high cost of living.
+- The smooth surface of the table is clean.
+- He bid ten dollars for the old chair.
+- Please loosen the screw on the chair.
+- Use a screwdriver to fix the chair.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (8)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

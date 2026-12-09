@@ -1,0 +1,345 @@
+id: L1-U030-time-4
+level: L1
+theme: time
+title_en: Mom's Last Day
+title_vi: Ngày cuối của mẹ
+words:
+- honey|n
+- lady|n
+- tomorrow|n
+- moment|n
+- bitch|n
+- machine|n
+- college|n
+- fault|n
+- brain|n
+- list|n
+- egg|n
+- drug|n
+- mayor|n
+- monster|n
+- accident|n
+theme_title_en: Time & Schedule (4)
+theme_title_vi: Thời gian & Lịch trình (4)
+intro_vi: 'Tập 30: Ngày mai mẹ Boy về Việt Nam. Buổi sáng rối tung: máy pha cà phê
+  hỏng, Jake làm đổ trứng, mẹ phải ra hiệu thuốc… Rồi đến lúc chia tay. Học cách nói
+  về sự cố, lỗi của ai, danh sách việc cần làm và lời dặn dò.'
+authored: true
+chunks:
+- honey
+- thanks, honey
+- tea with honey
+- the lady at the desk
+- an old lady
+- ladies and gentlemen
+- tomorrow morning
+- see you tomorrow
+- until tomorrow
+- one moment
+- at the moment
+- in a moment
+- the best moment
+- coffee machine
+- washing machine
+- the machine is broken
+- go to college
+- in college
+- college student
+- my fault
+- not your fault
+- whose fault?
+- use your brain
+- my brain is tired
+- brain food
+- make a list
+- shopping list
+- to-do list
+- on the list
+- fried eggs
+- a dozen eggs
+- boiled egg
+- drugstore
+- drug store
+- do drugs
+- the mayor of Chicago
+- the new mayor
+- a little monster
+- cookie monster
+- a monster of a…
+- an accident
+- by accident
+- a car accident
+model_sentences:
+- Honey, did you eat breakfast?
+- The lady at the store was very kind.
+- My mom flies home tomorrow.
+- One moment, please. I'll check.
+- In movies you often hear 'bitch', but it's very rude.
+- The coffee machine is broken again.
+- What do you want to study in college?
+- It's not your fault. Don't worry.
+- My brain doesn't work before coffee.
+- I made a list of things to buy.
+- How do you like your eggs?
+- Is there a drug store near here?
+- The mayor was on the news this morning.
+- My little brother is a monster in the morning.
+- Sorry, it was an accident!
+model_sentences_vi:
+- Con yêu, con ăn sáng chưa?
+- Cô ở cửa hàng tốt bụng lắm.
+- Ngày mai mẹ mình bay về nhà.
+- Xin chờ một lát. Tôi kiểm tra đã.
+- Trong phim bạn hay nghe từ này, nhưng nó rất thô lỗ.
+- Máy pha cà phê lại hỏng rồi.
+- Bạn muốn học ngành gì ở đại học?
+- Không phải lỗi của bạn. Đừng lo.
+- Chưa có cà phê là não mình không chạy.
+- Mình đã lập danh sách đồ cần mua.
+- Bạn thích ăn trứng kiểu gì?
+- Gần đây có hiệu thuốc nào không?
+- Sáng nay thị trưởng lên bản tin.
+- Em trai mình buổi sáng như quái vật.
+- Xin lỗi, mình không cố ý!
+conversations:
+- title: Buổi sáng rối tung
+  title_en: A messy morning
+  situation_vi: 7 giờ sáng, ngày cuối của mẹ. Jake muốn làm bữa sáng thật ngon để
+    tiễn mẹ Boy.
+  lines:
+  - speaker: Jake
+    text: Good morning! Today I'm making eggs. How do you like them, Mrs. Nguyen?
+    vi: Chào buổi sáng! Hôm nay cháu làm món trứng. Cô thích ăn trứng kiểu gì ạ?
+  - speaker: Mom
+    text: Any way is fine, honey. Thank you.
+    vi: Kiểu nào cũng được cháu. Cảm ơn cháu.
+  - speaker: Boy
+    text: Jake, the coffee machine is broken again. My brain doesn't work without
+      coffee.
+    vi: Jake, máy pha cà phê lại hỏng rồi. Không có cà phê là não mình không chạy.
+  - speaker: Jake
+    text: One moment, I can fix it… Oops!
+    vi: Chờ chút, mình sửa được… Ối!
+  - speaker: Mom
+    text: Oh no, the eggs! Are you okay?
+    vi: Ôi không, trứng! Cháu có sao không?
+  - speaker: Jake
+    text: I'm fine. Sorry, it was an accident. It's all my fault.
+    vi: Cháu không sao. Xin lỗi, cháu lỡ tay. Tất cả là lỗi của cháu.
+  - speaker: Mom
+    text: It's not your fault, Jake. The floor is wet.
+    vi: Không phải lỗi của cháu đâu Jake. Sàn ướt mà.
+  - speaker: Boy
+    text: Ha! Jake, you're a monster in the kitchen. Let's just eat out.
+    vi: Ha! Jake, bạn đúng là quái vật trong bếp. Thôi ra ngoài ăn đi.
+  - speaker: Mom
+    text: Good. I have a list of things to do before tomorrow anyway.
+    vi: Được. Dù sao mẹ cũng có danh sách việc phải làm trước ngày mai.
+  - speaker: Jake
+    text: Look, the mayor is on TV. He says it will snow all day.
+    vi: Nhìn kìa, thị trưởng lên TV. Ông ấy bảo tuyết sẽ rơi cả ngày.
+- title: Ở hiệu thuốc và lời dặn dò
+  title_en: At the drug store, and good-bye
+  situation_vi: Buổi chiều, Boy đưa mẹ đến hiệu thuốc mua ít thuốc cảm mang về cho
+    bố.
+  lines:
+  - speaker: Mom
+    text: Boy, can you ask the lady where the cold medicine is?
+    vi: Boy, con hỏi cô kia thuốc cảm để ở đâu được không?
+  - speaker: Boy
+    text: Excuse me, where can I find medicine for a cold?
+    vi: Xin lỗi cô, thuốc cảm để ở đâu ạ?
+  - speaker: Lady
+    text: Aisle three, honey. Is it for you?
+    vi: Dãy số ba nhé cháu. Mua cho cháu à?
+  - speaker: Boy
+    text: No, for my dad in Vietnam. Some American drugs are hard to find there.
+    vi: Không ạ, cho bố cháu ở Việt Nam. Vài loại thuốc Mỹ ở bên đó khó tìm.
+  - speaker: Lady
+    text: That's sweet. Have a nice day, ladies!
+    vi: Dễ thương ghê. Chúc hai mẹ con một ngày tốt lành!
+  - speaker: Mom
+    text: (outside) Honey, I'm so proud of you. You speak like an American now.
+    vi: (ra ngoài) Con yêu, mẹ tự hào về con lắm. Giờ con nói như người Mỹ rồi.
+  - speaker: Boy
+    text: Not yet, Mom. But college is going well.
+    vi: Chưa đâu mẹ. Nhưng việc học đại học đang ổn ạ.
+  - speaker: Mom
+    text: Eat well, sleep well, and call me every Sunday. Promise?
+    vi: Ăn uống đầy đủ, ngủ đủ giấc, và Chủ nhật nào cũng gọi cho mẹ. Hứa nhé?
+  - speaker: Boy
+    text: I promise. This week was the best moment of my year.
+    vi: Con hứa. Tuần này là khoảnh khắc đẹp nhất trong năm của con.
+  - speaker: Mom
+    text: Mine too. Now, let's go home before Jake breaks something else.
+    vi: Của mẹ cũng vậy. Giờ về nhà thôi, trước khi Jake làm vỡ thêm thứ gì nữa.
+missions:
+- prompt_vi: Kể về một tai nạn nhỏ hằng ngày (làm đổ, làm vỡ…). Lỗi của ai? Mọi người
+    nói gì?
+  prompt_en: Tell me about a small accident. Whose fault was it?
+  targets:
+  - accident|n
+  - fault|n
+  - egg|n
+  - machine|n
+  - moment|n
+  sample: Yesterday I broke an egg on the floor. It was an accident! At that moment,
+    the washing machine started making noise. My sister said, 'It's not your fault,
+    it's a bad day.'
+- prompt_vi: Đọc to danh sách việc cần làm của bạn cho ngày mai, rồi nói việc nào
+    quan trọng nhất.
+  prompt_en: Read your to-do list for tomorrow. What's most important?
+  targets:
+  - list|n
+  - tomorrow|n
+  - college|n
+  - brain|n
+  - drug|n
+  sample: 'Here''s my list for tomorrow. One: finish my college homework. Two: go
+    to the drug store. Three: call Mom. My brain is tired, so the most important thing
+    is sleep!'
+- prompt_vi: 'Đóng vai: bạn hỏi một người bán hàng (một quý bà lịch sự) nơi để một
+    món đồ. Cảm ơn và chào tạm biệt.'
+  prompt_en: 'Role-play: ask a lady at a store where something is.'
+  targets:
+  - lady|n
+  - honey|n
+  - mayor|n
+  - monster|n
+  sample: Excuse me, where's the honey? — Aisle five. — Thank you! Oh, is that the
+    mayor on the TV? — Yes, he's talking about the snow monster this weekend! — Ha,
+    thanks, have a nice day, ma'am.
+extra_vocab:
+  medicine: thuốc
+  aisle: dãy kệ (trong cửa hàng)
+word_notes:
+  honey|n:
+    gloss_vi: mật ong; cưng, con yêu (cách gọi thân mật)
+    chunks:
+    - honey
+    - thanks, honey
+    - tea with honey
+    example: Honey, did you eat breakfast?
+    example_vi: Con yêu, con ăn sáng chưa?
+  lady|n:
+    gloss_vi: quý bà, người phụ nữ (lịch sự)
+    chunks:
+    - the lady at the desk
+    - an old lady
+    - ladies and gentlemen
+    example: The lady at the store was very kind.
+    example_vi: Cô ở cửa hàng tốt bụng lắm.
+  tomorrow|n:
+    gloss_vi: ngày mai
+    chunks:
+    - tomorrow morning
+    - see you tomorrow
+    - until tomorrow
+    example: My mom flies home tomorrow.
+    example_vi: Ngày mai mẹ mình bay về nhà.
+  moment|n:
+    gloss_vi: khoảnh khắc, lúc
+    chunks:
+    - one moment
+    - at the moment
+    - in a moment
+    - the best moment
+    example: One moment, please. I'll check.
+    example_vi: Xin chờ một lát. Tôi kiểm tra đã.
+  bitch|n:
+    gloss_vi: (từ tục) con khốn; (nghĩa gốc) chó cái
+    note_vi: Từ xúc phạm nặng, nhất là với phụ nữ. Bạn sẽ nghe trong phim, nhạc rap
+      — chỉ cần hiểu, ĐỪNG dùng. Ngoài ra 'Life's a bitch' = 'Đời khốn nạn thật' (than
+      thở, vẫn thô).
+    dialogue_exempt: true
+    chunks:
+    - (chỉ cần nghe hiểu)
+    example: In movies you often hear 'bitch', but it's very rude.
+    example_vi: Trong phim bạn hay nghe từ này, nhưng nó rất thô lỗ.
+  machine|n:
+    gloss_vi: cái máy
+    chunks:
+    - coffee machine
+    - washing machine
+    - the machine is broken
+    example: The coffee machine is broken again.
+    example_vi: Máy pha cà phê lại hỏng rồi.
+  college|n:
+    gloss_vi: đại học, cao đẳng
+    note_vi: 'Người Mỹ gọi chung việc học đại học là ''college'': ''go to college'',
+      ''in college''.'
+    chunks:
+    - go to college
+    - in college
+    - college student
+    example: What do you want to study in college?
+    example_vi: Bạn muốn học ngành gì ở đại học?
+  fault|n:
+    gloss_vi: lỗi (trách nhiệm)
+    chunks:
+    - my fault
+    - not your fault
+    - whose fault?
+    example: It's not your fault. Don't worry.
+    example_vi: Không phải lỗi của bạn. Đừng lo.
+  brain|n:
+    gloss_vi: não, đầu óc
+    chunks:
+    - use your brain
+    - my brain is tired
+    - brain food
+    example: My brain doesn't work before coffee.
+    example_vi: Chưa có cà phê là não mình không chạy.
+  list|n:
+    gloss_vi: danh sách
+    chunks:
+    - make a list
+    - shopping list
+    - to-do list
+    - on the list
+    example: I made a list of things to buy.
+    example_vi: Mình đã lập danh sách đồ cần mua.
+  egg|n:
+    gloss_vi: quả trứng
+    chunks:
+    - fried eggs
+    - a dozen eggs
+    - boiled egg
+    example: How do you like your eggs?
+    example_vi: Bạn thích ăn trứng kiểu gì?
+  drug|n:
+    gloss_vi: thuốc (chữa bệnh); ma tuý
+    note_vi: '''Drugstore'' = hiệu thuốc (có bán cả đồ dùng). Nhưng ''do drugs'' /
+      ''take drugs'' = dùng ma tuý. Muốn nói ''uống thuốc'' hãy dùng ''take medicine''.'
+    chunks:
+    - drugstore
+    - drug store
+    - do drugs
+    example: Is there a drug store near here?
+    example_vi: Gần đây có hiệu thuốc nào không?
+  mayor|n:
+    gloss_vi: thị trưởng
+    chunks:
+    - the mayor of Chicago
+    - the new mayor
+    example: The mayor was on the news this morning.
+    example_vi: Sáng nay thị trưởng lên bản tin.
+  monster|n:
+    gloss_vi: quái vật
+    chunks:
+    - a little monster
+    - cookie monster
+    - a monster of a…
+    example: My little brother is a monster in the morning.
+    example_vi: Em trai mình buổi sáng như quái vật.
+  accident|n:
+    gloss_vi: tai nạn; sự tình cờ
+    chunks:
+    - an accident
+    - by accident
+    - a car accident
+    example: Sorry, it was an accident!
+    example_vi: Xin lỗi, mình không cố ý!
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ngày cuối của mẹ'. Hãy dùng ít
+  nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

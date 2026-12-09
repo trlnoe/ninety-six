@@ -1,0 +1,52 @@
+id: L2-U067-food-4
+level: L2
+theme: food
+title_en: Food & Eating (4)
+title_vi: Ăn uống (4)
+words:
+- mall|n
+- banana|n
+- garden|n
+- punish|v
+- grape|n
+- hamburger|n
+- comedy|n
+- ring|v
+- basketball|n
+- beef|n
+- slap|v
+- spill|v
+- place|v
+authored: false
+chunks:
+- a good mall
+- about this mall
+- a good banana
+- about this banana
+- a good garden
+- about this garden
+- a good grape
+- about this grape
+- a good hamburger
+- about this hamburger
+- a good comedy
+- about this comedy
+model_sentences:
+- He swung the mall with both hands.
+- I ate a banana after breakfast.
+- They planted many vegetables in the small garden.
+- Teachers should punish cheating fairly.
+- She ate a sweet grape after lunch.
+- I ate a hamburger for lunch.
+- We watched a comedy after dinner.
+- They ring the bell for dinner.
+- They watched basketball after dinner.
+- She bought beef for dinner tonight.
+- He gave the table a quick slap.
+- Don't spill the milk on the table.
+- Please place the keys on the kitchen table.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (4)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

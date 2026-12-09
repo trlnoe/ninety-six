@@ -1,0 +1,48 @@
+id: L3-U074-people-8
+level: L3
+theme: people
+title_en: People & Society (8)
+title_vi: Con người & Xã hội (8)
+words:
+- howdy|u
+- whee|u
+- yuck|u
+- yum|u
+- ta-da|u
+- alrighty|u
+- ninety|m
+- eighth|m
+- oho|u
+- CD|abbr
+- Muslim|K
+- FYI|abbr
+- African-American|K
+- one thousand|m
+- one hundred fifty|m
+- nine hundred|m
+- twenty-nine|m
+authored: false
+chunks: []
+model_sentences:
+- He called out a cheerful howdy.
+- Whee, Tom!
+- Yuck, this soup tastes too salty!
+- Yum, Tom!
+- Ta-da, Tom!
+- Alrighty, Tom!
+- He finished the race in ninety seconds exactly.
+- She finished eighth in the race.
+- Oho, you finished it already!
+- It is CD.
+- A muslim fasted during the holy month.
+- It is FYI.
+- It is African-American.
+- I saw one thousand people at the meeting today.
+- I saw one hundred fifty people at the meeting today.
+- I saw nine hundred people at the meeting today.
+- I saw twenty-nine people at the meeting today.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Con người & Xã hội (8)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

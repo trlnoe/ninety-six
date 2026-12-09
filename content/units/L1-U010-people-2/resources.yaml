@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “mm-hmm”
+  url: https://youglish.com/pronounce/mm-hmm/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'Mm-hmm' (lên giọng ở 'hmm') = có / đang nghe. Thử dùng nó
+    5 lần khi xem video tiếng Anh hôm nay.
+  targets:
+  - mm-hmm|u
+- title: 'Video: How to congratulate someone in English'
+  url: https://www.youtube.com/results?search_query=how+to+congratulate+someone+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Chọn 3 câu chúc mừng bạn thích nhất. Gửi một tin nhắn thoại
+    tiếng Anh chúc mừng một người bạn thật.
+  targets:
+  - congratulations|u
+- title: Interjection — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Interjection
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc bài ngắn này. Thán từ nào trong tiếng Việt tương đương 'ugh', 'aw',
+    'shh'? Nói to cả hai phiên bản.
+  targets:
+  - ugh|u
+  - aw|u
+  - shh|u

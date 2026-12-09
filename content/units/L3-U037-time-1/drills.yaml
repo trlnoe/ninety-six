@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: His shirt was shitti after the long hike.
+  target_ids:
+  - shitty|j
+  answer: His shirt was shitti after the long hike.
+- type: shadowing
+  prompt: The view from the hill was fascinating.
+  target_ids:
+  - fascinating|j
+  answer: The view from the hill was fascinating.
+- type: shadowing
+  prompt: Everyone here thinks that this place looks really shy today.
+  target_ids:
+  - shy|j
+  answer: Everyone here thinks that this place looks really shy today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ironic' (Trớ trêu).
+  target_ids:
+  - ironic|j
+  accept:
+  - ironic
+  - ironic
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stinky' (stinky (tính từ)).
+  target_ids:
+  - stinky|j
+  accept:
+  - stinky
+  - stinky
+  - stinkier
+  - stinkiest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'financial' (Tài chính, về tài chính).
+  target_ids:
+  - financial|j
+  accept:
+  - financial
+  - financial
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''teenage''
+    (teenage (tính từ)).'
+  target_ids:
+  - teenage|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'twin' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'twin'.
+  target_ids:
+  - twin|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (1)'' (dùng các từ: shitty, fascinating,
+    shy, ironic, stinky) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - shitty|j
+  - fascinating|j
+  - shy|j
+  - ironic|j
+  - stinky|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - shitty|j
+  - fascinating|j
+  - shy|j
+  time_limit_s: 60

@@ -1,0 +1,54 @@
+id: L3-U133-money-1
+level: L3
+theme: money
+title_en: Money & Finance (1)
+title_vi: Tiền bạc & Tài chính (1)
+words:
+- cheek|n
+- identity|n
+- loan|v
+- lend|v
+- rush|n
+- cash|v
+- pity|n
+- abuse|v
+- deposit|n
+- bah|u
+- investor|n
+- recorder|n
+- membership|n
+- reckon|v
+authored: false
+chunks:
+- a good cheek
+- about this cheek
+- a good identity
+- about this identity
+- a good rush
+- about this rush
+- a good pity
+- about this pity
+- a good deposit
+- about this deposit
+- a good investor
+- about this investor
+model_sentences:
+- She has a rosy cheek from the cold weather.
+- Before I can give you money from your bank account, you have to prove your identity.
+- The bank will loan you some money now.
+- Can you lend me your pen for a moment?
+- The rush was useful in class.
+- They cashed the check at the bank.
+- I feel great pity for the poor man.
+- Do not abuse your office for money.
+- There is a large deposit in my bank account.
+- Bah, this is not worth my time!
+- The investor put money into the small shop.
+- She used a recorder to save the interview.
+- You need a membership card to enter here.
+- I reckon the total cost will be high.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Tiền bạc & Tài chính (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Do you need anything from the store?
+  target_ids:
+  - need|v
+  answer: Do you need anything from the store?
+- type: shadowing
+  prompt: Can you stop by my place later?
+  target_ids:
+  - stop|v
+  answer: Can you stop by my place later?
+- type: shadowing
+  prompt: Can I bring a friend to the party?
+  target_ids:
+  - bring|v
+  answer: Can I bring a friend to the party?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fresh' (tươi; mới; trong lành).
+  target_ids:
+  - fresh|j
+  accept:
+  - fresh
+  - fresh
+  - fresher
+  - freshest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'keep' (giữ; tiếp tục (keep + V-ing)).
+  target_ids:
+  - keep|v
+  accept:
+  - keep
+  - keep
+  - keeping
+  - keeps
+  - kept
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'start' (bắt đầu; khởi động).
+  target_ids:
+  - start|v
+  accept:
+  - start
+  - start
+  - started
+  - starting
+  - starts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''move''
+    (di chuyển; chuyển nhà).'
+  target_ids:
+  - move|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hold' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'hold'.
+  target_ids:
+  - hold|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Moving Day and Captain the Dog'' (dùng các từ: need, stop,
+    bring, fresh, keep) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - need|v
+  - stop|v
+  - bring|v
+  - fresh|j
+  - keep|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Moving Day and Captain the Dog' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - need|v
+  - stop|v
+  - bring|v
+  time_limit_s: 60

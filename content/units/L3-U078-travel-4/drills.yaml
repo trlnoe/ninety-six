@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: We paid the travel expense ourselves.
+  target_ids:
+  - expense|n
+  answer: We paid the travel expense ourselves.
+- type: shadowing
+  prompt: The travel agent booked our tickets quickly.
+  target_ids:
+  - agent|n
+  answer: The travel agent booked our tickets quickly.
+- type: shadowing
+  prompt: Her travel across Asia was very exciting.
+  target_ids:
+  - travel|n
+  answer: Her travel across Asia was very exciting.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'desire' (Sự thèm muốn; sự mong muốn, sự ao
+    ước, sự khát khao, sự mơ ước, lòng thèm muốn, lòng khát khao).
+  target_ids:
+  - desire|n
+  accept:
+  - desire
+  - desire
+  - desires
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'frustrate' (Làm thất bại, làm hỏng; Chống
+    lại, làm cho mất tác dụng; làm cho vô hiệu).
+  target_ids:
+  - frustrate|v
+  accept:
+  - frustrate
+  - frustrate
+  - frustrated
+  - frustrates
+  - frustrating
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'April' (Tháng tư; Một tên dành cho nữ từ
+    tên tháng [in turn từ tiếng Anh]; được sử dụng từ đầu thế kỷ 20).
+  target_ids:
+  - April|K
+  accept:
+  - April
+  - April
+  - Aprils
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cripple''
+    (Làm què, làm tàn tật; Làm hỏng, phá hỏng; làm lụn bại).'
+  target_ids:
+  - cripple|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'psst' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'psst'.
+  target_ids:
+  - psst|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (4)'' (dùng các từ: expense, agent,
+    travel, desire, frustrate) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - expense|n
+  - agent|n
+  - travel|n
+  - desire|n
+  - frustrate|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (4)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - expense|n
+  - agent|n
+  - travel|n
+  time_limit_s: 60

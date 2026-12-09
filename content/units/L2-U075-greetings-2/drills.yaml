@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The knight cleaned his heavy mail.
+  target_ids:
+  - mail|n
+  answer: The knight cleaned his heavy mail.
+- type: shadowing
+  prompt: The farmer used a switch to guide the horse.
+  target_ids:
+  - switch|v
+  answer: The farmer used a switch to guide the horse.
+- type: shadowing
+  prompt: Please welcome your friend into the house.
+  target_ids:
+  - welcome|v
+  answer: Please welcome your friend into the house.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'judge' (Quan toà, thẩm phán; Người phân xử,
+    trọng tài).
+  target_ids:
+  - judge|n
+  accept:
+  - judge
+  - judge
+  - judges
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bye-bye' (Huây roen cái giường; Chào tạm
+    biệt).
+  target_ids:
+  - bye-bye|u
+  accept:
+  - bye-bye
+  - bye-bye
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Thursday' (Ngày thứ năm (trong tuần lễ)).
+  target_ids:
+  - Thursday|K
+  accept:
+  - Thursday
+  - Thursday
+  - Thursdays
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''clear''
+    (Làm trong sạch, lọc trong; làm đăng quang, làm sáng sủa, làm sáng tỏ; Tự bào
+    chữa, thanh minh, minh oan).'
+  target_ids:
+  - clear|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'legal' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'legal'.
+  target_ids:
+  - legal|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Greetings & Socializing (2)'' (dùng các từ: mail, switch,
+    welcome, judge, bye-bye) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - mail|n
+  - switch|v
+  - welcome|v
+  - judge|n
+  - bye-bye|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Greetings & Socializing (2)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - mail|n
+  - switch|v
+  - welcome|v
+  time_limit_s: 60

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: She often thinks about her past.
+  target_ids:
+  - past|n
+  answer: She often thinks about her past.
+- type: shadowing
+  prompt: They decided to engage in a long marriage.
+  target_ids:
+  - engage|v
+  answer: They decided to engage in a long marriage.
+- type: shadowing
+  prompt: The truth of the matter is beyond contest.
+  target_ids:
+  - contest|n
+  answer: The truth of the matter is beyond contest.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'leader' (Lãnh tụ, người lãnh đạo, người chỉ
+    huy, người hướng dẫn, người chỉ đạo; Luật sư chính (trong một vụ kiện)).
+  target_ids:
+  - leader|n
+  accept:
+  - leader
+  - leader
+  - leaders
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'league' (Dặm, lý (đơn vị chiều dài, quãng
+    4 km); Đồng minh, liên minh).
+  target_ids:
+  - league|n
+  accept:
+  - league
+  - league
+  - leagues
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'darling' (người thân yêu; người rất được
+    yêu mến; vật rất được yêu thích; Người yêu).
+  target_ids:
+  - darling|n
+  accept:
+  - darling
+  - darling
+  - darlings
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''stick''
+    (Cái gậy; Que củi).'
+  target_ids:
+  - stick|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'view' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'view'.
+  target_ids:
+  - view|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (4)'' (dùng các từ: past, engage, contest,
+    leader, league) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - past|n
+  - engage|v
+  - contest|n
+  - leader|n
+  - league|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - past|n
+  - engage|v
+  - contest|n
+  time_limit_s: 60

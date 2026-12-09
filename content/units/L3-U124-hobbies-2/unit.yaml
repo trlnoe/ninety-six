@@ -1,0 +1,55 @@
+id: L3-U124-hobbies-2
+level: L3
+theme: hobbies
+title_en: Hobbies & Entertainment (2)
+title_vi: Sở thích & Giải trí (2)
+words:
+- ski|v
+- grand|n
+- launch|v
+- tragedy|n
+- timing|n
+- hobby|n
+- psycho|n
+- gallery|n
+- clap|v
+- p.m.|abbr
+- hearing|n
+- enthusiasm|n
+- shallow|j
+- rhythm|n
+authored: false
+chunks:
+- a good grand
+- about this grand
+- a good tragedy
+- about this tragedy
+- a good timing
+- about this timing
+- a good hobby
+- about this hobby
+- a good psycho
+- about this psycho
+- a good gallery
+- about this gallery
+model_sentences:
+- They ski every winter on the hill.
+- She played a beautiful song on the grand.
+- They will launch the boat at dawn.
+- The play ended in tragedy.
+- Her timing was perfect in the game.
+- Gardening is his favorite hobby.
+- The film showed a psycho in the hallway.
+- We spent an hour in the art gallery.
+- Please clap your hands for the performer.
+- The movie starts at 7 p.m. tonight.
+- The soundproofing reduced street noise before it reached the listener's eardrum,
+  improving conditions for hearing tests.
+- Her enthusiasm made the lesson more fun.
+- We can swim safely in the shallow water.
+- The song had a strong rhythm.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sở thích & Giải trí (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

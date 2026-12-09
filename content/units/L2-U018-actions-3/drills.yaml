@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: The thief was sent to prison for three years.
+  target_ids:
+  - prison|n
+  answer: The thief was sent to prison for three years.
+- type: shadowing
+  prompt: He grabbed a towel after swimming.
+  target_ids:
+  - towel|n
+  answer: He grabbed a towel after swimming.
+- type: shadowing
+  prompt: Always wear a helmet for your personal safety on bikes.
+  target_ids:
+  - safety|n
+  answer: Always wear a helmet for your personal safety on bikes.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'program' (Chương trình (công tác, biểu diễn
+    văn nghệ... ); Cương lĩnh (của tổ chức, đảng phái)).
+  target_ids:
+  - program|n
+  accept:
+  - program
+  - program
+  - programs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'theory' (Thuyết, học thuyết; Thuyết riêng).
+  target_ids:
+  - theory|n
+  accept:
+  - theory
+  - theory
+  - theories
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'knife' (Con dao; Dao mổ).
+  target_ids:
+  - knife|n
+  accept:
+  - knife
+  - knife
+  - knives
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''battle''
+    (Trận đánh; cuộc chiến đấu; Chiến thuật).'
+  target_ids:
+  - battle|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'conference' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'conference'.
+  target_ids:
+  - conference|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (3)'' (dùng các từ: prison, towel, safety,
+    program, theory) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - prison|n
+  - towel|n
+  - safety|n
+  - program|n
+  - theory|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - prison|n
+  - towel|n
+  - safety|n
+  time_limit_s: 60

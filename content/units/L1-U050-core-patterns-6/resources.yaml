@@ -1,0 +1,29 @@
+- title: 'Video: although, unless, during — linking words'
+  url: https://www.youtube.com/results?search_query=linking+words+although+unless+during+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Đặt 1 câu với mỗi từ: although, unless, during, besides —
+    về cuộc sống của bạn.'
+  targets:
+  - although|fw
+  - unless|fw
+  - during|fw
+  - besides|fw
+- title: Nghe người Mỹ nói “me neither”
+  url: https://youglish.com/pronounce/me%20neither/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Người Mỹ đọc 'neither' /ˈniːðər/. Đáp lại 3 câu phủ định của
+    bạn bè bằng 'Me neither.'
+  targets:
+  - neither|fw
+- title: 'Video: How to make a paper lantern'
+  url: https://www.youtube.com/results?search_query=how+to+make+a+paper+lantern+easy+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem video hướng dẫn bằng tiếng Anh. Làm theo, rồi tự hướng dẫn lại bằng
+    tiếng Anh trong 1 phút.
+  targets:
+  - like|fw
+  - along|fw
+  - half|fw

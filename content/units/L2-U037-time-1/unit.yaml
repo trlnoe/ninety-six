@@ -1,0 +1,68 @@
+id: L2-U037-time-1
+level: L2
+theme: time
+title_en: Time & Schedule (1)
+title_vi: Thời gian & Lịch trình (1)
+words:
+- appear|v
+- theater|n
+- beach|n
+- interview|n
+- disappoint|v
+- term|n
+- lousy|j
+- bake|v
+- enemy|n
+- contract|n
+- junior|j
+- newspaper|n
+- citizen|n
+- delivery|n
+- positive|j
+- crew|n
+- back|j
+- attend|v
+- jazz|n
+- heal|v
+- experience|v
+authored: false
+chunks:
+- a good theater
+- about this theater
+- a good beach
+- about this beach
+- a good interview
+- about this interview
+- a good term
+- about this term
+- really lousy
+- feel lousy
+- a good enemy
+- about this enemy
+model_sentences:
+- Stars appear after the sun goes down.
+- We went to the theater last night.
+- The beach was covered with soft sand.
+- She has a job interview tomorrow morning.
+- The news disappointed her after a long wait.
+- They set a strict term for all future expenses.
+- The lousy bed kept me awake.
+- She will bake bread this afternoon.
+- You should never be your own enemy.
+- They signed a marriage contract during the ceremony.
+- John Brown Junior started his first job last year.
+- I read the daily newspaper every morning.
+- The citizen paid taxes on time.
+- I received the early delivery this morning.
+- She provided a positive proof for her theory.
+- The crew cleaned the deck together.
+- They are playing in the back yard today.
+- I will attend the meeting tomorrow morning.
+- The band played jazz all night.
+- Time will help heal your broken heart soon.
+- He will experience winter here for the first time.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

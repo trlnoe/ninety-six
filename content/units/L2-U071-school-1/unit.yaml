@@ -1,0 +1,70 @@
+id: L2-U071-school-1
+level: L2
+theme: school
+title_en: School & Learning (1)
+title_vi: Học tập & Trường lớp (1)
+words:
+- coat|n
+- belong|v
+- baseball|n
+- assistant|n
+- study|n
+- friendship|n
+- language|n
+- salesman|n
+- behavior|n
+- medical|j
+- brilliant|j
+- prank|n
+- focus|v
+- book|v
+- Wednesday|K
+- commitment|n
+- appropriate|j
+- uniform|n
+- rumor|n
+- grand|j
+- soccer|n
+- e-mail|v
+authored: false
+chunks:
+- a good coat
+- about this coat
+- a good baseball
+- about this baseball
+- a good assistant
+- about this assistant
+- a good study
+- about this study
+- a good friendship
+- about this friendship
+- a good language
+- about this language
+model_sentences:
+- He wore a dark coat to school.
+- This book belongs to me.
+- They play baseball after school.
+- The assistant organized the books on the shelf.
+- Her daily study helps her improve quickly.
+- Their friendships lasted through many school years.
+- She can speak three different language options.
+- The salesman answered every question.
+- Good behavior matters in class.
+- She wants to study at a medical school.
+- The brilliant sunshine woke me up early this morning.
+- They played a prank on their teacher yesterday.
+- You should focus the light on the small object.
+- Please book the number in your notebook.
+- We have a test on Wednesday.
+- Her commitment to study was impressive.
+- This bag is appropriate for school.
+- She wore a blue uniform to school.
+- A rumor spread quickly through the school.
+- This is a very grand question for us.
+- We played soccer after school yesterday.
+- She sent an e-mail to her teacher.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Học tập & Trường lớp (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

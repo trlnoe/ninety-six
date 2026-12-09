@@ -1,0 +1,62 @@
+id: L3-U082-opinions-2
+level: L3
+theme: opinions
+title_en: Opinions & Decisions (2)
+title_vi: Quan điểm & Quyết định (2)
+words:
+- location|n
+- disagree|v
+- possibility|n
+- rap|n
+- weakness|n
+- objection|n
+- slight|j
+- development|n
+- privilege|n
+- notebook|n
+- marketing|n
+- vicious|j
+- guidance|n
+- accomplishment|n
+- edge|n
+- pro|n
+- gene|n
+- shell|n
+authored: false
+chunks:
+- a good location
+- about this location
+- a good possibility
+- about this possibility
+- a good rap
+- about this rap
+- a good weakness
+- about this weakness
+- a good objection
+- about this objection
+- really slight
+- feel slight
+model_sentences:
+- Please choose a quiet location for study.
+- Do these two accounts disagree on the price?
+- There is a real possibility of war.
+- She bought a rap of yarn.
+- Fatigue is his main weakness after long workdays.
+- He raised an objection during the important meeting.
+- The building has a slight framework of steel.
+- Her development of the idea was clear.
+- Quiet time after lunch is a real privilege.
+- She wrote the idea in her notebook.
+- Marketing is important for small shops.
+- She was shocked by his vicious and mean behavior.
+- Her guidance helped me choose well.
+- Finishing the report was a real accomplishment.
+- The edge was important at work.
+- The pro was important at work.
+- The gene was important at work.
+- The shell was important at work.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Quan điểm & Quyết định (2)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: I bought a beautiful yellow flower for my mother.
+  target_ids:
+  - flower|n
+  answer: I bought a beautiful yellow flower for my mother.
+- type: shadowing
+  prompt: The deer took flight when it saw us.
+  target_ids:
+  - flight|n
+  answer: The deer took flight when it saw us.
+- type: shadowing
+  prompt: He was cold to the bone this morning.
+  target_ids:
+  - bone|n
+  answer: He was cold to the bone this morning.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gum' (Chất gôm; Kẹo gôm).
+  target_ids:
+  - gum|n
+  accept:
+  - gum
+  - gum
+  - gums
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bath' (Sự tắm; Chậu tắm, bồn tắm, nhà tắm).
+  target_ids:
+  - bath|n
+  accept:
+  - bath
+  - bath
+  - baths
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sky' (bầu trời).
+  target_ids:
+  - sky|n
+  accept:
+  - sky
+  - sky
+  - skies
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''corn''
+    (Chai (chân); Hạt ngũ cốc).'
+  target_ids:
+  - corn|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'snow' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'snow'.
+  target_ids:
+  - snow|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (2)'' (dùng các từ: flower, flight, bone,
+    gum, bath) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - flower|n
+  - flight|n
+  - bone|n
+  - gum|n
+  - bath|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - flower|n
+  - flight|n
+  - bone|n
+  time_limit_s: 60

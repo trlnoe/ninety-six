@@ -1,0 +1,60 @@
+id: L2-U075-greetings-2
+level: L2
+theme: greetings
+title_en: Greetings & Socializing (2)
+title_vi: Chào hỏi & Giao tiếp (2)
+words:
+- mail|n
+- switch|v
+- welcome|v
+- judge|n
+- bye-bye|u
+- Thursday|K
+- clear|v
+- legal|j
+- include|v
+- coincidence|n
+- develop|v
+- path|n
+- compliment|n
+- rip|v
+- spell|v
+- escape|v
+- napkin|n
+authored: false
+chunks:
+- a good mail
+- about this mail
+- a good judge
+- about this judge
+- really legal
+- feel legal
+- a good coincidence
+- about this coincidence
+- a good path
+- about this path
+- a good compliment
+- about this compliment
+model_sentences:
+- The knight cleaned his heavy mail.
+- The farmer used a switch to guide the horse.
+- Please welcome your friend into the house.
+- The judge listened carefully before making a decision.
+- The baby is ready to go to bye-bye.
+- We meet again on Thursday.
+- Please clear the dust from the table.
+- They signed a legal contract yesterday.
+- Please include your name on the form.
+- It was a strange coincidence to meet there.
+- Please develop your ideas during the presentation.
+- Please follow the path through the dark forest.
+- He gave her a nice compliment on her dress.
+- Please rip the note for me.
+- Can you please spell your name for me?
+- The thief managed to escape from prison.
+- Please pass me a napkin.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Chào hỏi & Giao tiếp (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

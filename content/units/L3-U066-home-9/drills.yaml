@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: He kept the straw on the desk.
+  target_ids:
+  - straw|n
+  answer: He kept the straw on the desk.
+- type: shadowing
+  prompt: He kept the tin on the desk.
+  target_ids:
+  - tin|n
+  answer: He kept the tin on the desk.
+- type: shadowing
+  prompt: He kept the virginity on the desk.
+  target_ids:
+  - virginity|n
+  answer: He kept the virginity on the desk.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mansion' (Lâu đài; Khu nhà lớn).
+  target_ids:
+  - mansion|n
+  accept:
+  - mansion
+  - mansion
+  - mansions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cricket' (Động con dế; Thể môn crikê).
+  target_ids:
+  - cricket|n
+  accept:
+  - cricket
+  - cricket
+  - crickets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'live' (Sống, hoạt động; Thực (không phải
+    ở trong tranh hay là đồ chơi)).
+  target_ids:
+  - live|j
+  accept:
+  - live
+  - live
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''helicopter''
+    (Máy bay lên thẳng, trực thăng, máy bay trực thăng).'
+  target_ids:
+  - helicopter|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'confession' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'confession'.
+  target_ids:
+  - confession|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (9)'' (dùng các từ: straw, tin, virginity,
+    mansion, cricket) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - straw|n
+  - tin|n
+  - virginity|n
+  - mansion|n
+  - cricket|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (9)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - straw|n
+  - tin|n
+  - virginity|n
+  time_limit_s: 60

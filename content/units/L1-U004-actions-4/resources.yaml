@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “freak out”
+  url: https://youglish.com/pronounce/freak%20out/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý âm /k/ của 'freak' nối vào 'out' thành 'frea-kout'. Nhại
+    lại 3 lần.
+  targets:
+  - freak|v
+- title: 'Video: How to make pho (bằng tiếng Anh)'
+  url: https://www.youtube.com/results?search_query=how+to+make+pho+easy+recipe
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video nấu phở do người Mỹ làm. Ghi lại các động từ họ dùng (cut,
+    add, put…). Sau đó tự thuyết minh 30 giây cách nấu món bạn thích.
+  targets:
+  - cut|v
+  - smell|v
+  - begin|v
+- title: Phở — Wikipedia
+  url: https://en.wikipedia.org/wiki/Ph%E1%BB%9F
+  kind: article
+  source: Wikipedia
+  task_vi: Chỉ đọc đoạn đầu tiên (hơi khó — đừng tra hết từ!). Tìm 2 thông tin bạn
+    chưa biết, kể lại bằng câu đơn giản.
+  targets: []

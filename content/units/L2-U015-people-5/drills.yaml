@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: Yo Paulie! How's it going?
+  target_ids:
+  - yo|u
+  answer: Yo Paulie! How's it going?
+- type: shadowing
+  prompt: He shouted jeez after the fall.
+  target_ids:
+  - jeez|u
+  answer: He shouted jeez after the fall.
+- type: shadowing
+  prompt: Jesus is named in many old texts.
+  target_ids:
+  - Jesus|u
+  answer: Jesus is named in many old texts.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hehe' (hehe (thán từ)).
+  target_ids:
+  - hehe|u
+  accept:
+  - hehe
+  - hehe
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'heh' (heh (thán từ)).
+  target_ids:
+  - heh|u
+  accept:
+  - heh
+  - heh
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whoo' (Ồ! à! ôi! (chỉ ngạc nhiên hoặc đau
+    buồn)).
+  target_ids:
+  - whoo|u
+  accept:
+  - whoo
+  - whoo
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''two
+    hundred'' (two hundred (số từ)).'
+  target_ids:
+  - two hundred|m
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'one hundred' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'one hundred'.
+  target_ids:
+  - one hundred|m
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (5)'' (dùng các từ: yo, jeez, Jesus, hehe,
+    heh) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - yo|u
+  - jeez|u
+  - Jesus|u
+  - hehe|u
+  - heh|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - yo|u
+  - jeez|u
+  - Jesus|u
+  time_limit_s: 60

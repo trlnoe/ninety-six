@@ -1,0 +1,60 @@
+id: L2-U052-home-1
+level: L2
+theme: home
+title_en: Home & Daily Living (1)
+title_vi: Nhà cửa & Sinh hoạt (1)
+words:
+- wash|v
+- lock|v
+- control|v
+- roommate|n
+- block|n
+- dish|n
+- sue|v
+- liar|n
+- bride|n
+- nail|v
+- light|v
+- bullet|n
+- maid|n
+- copy|v
+- aye|r
+- producer|n
+- journey|n
+authored: false
+chunks:
+- a good roommate
+- about this roommate
+- a good block
+- about this block
+- a good dish
+- about this dish
+- a good liar
+- about this liar
+- a good bride
+- about this bride
+- a good bullet
+- about this bullet
+model_sentences:
+- You must wash your hands before dinner.
+- Please lock the door before you leave.
+- The police officer will control the traffic at the corner.
+- My roommate keeps the kitchen clean.
+- We moved a heavy block into the corner.
+- Please wash the dish after dinner.
+- You should sue them for the broken window.
+- No one trusted the liar in the room.
+- The bride smiled as she entered the room.
+- They will nail the door shut tonight.
+- Please light the candle for the dinner.
+- The soldier found a single bullet in the sand.
+- The maid cleaned the guest room very quickly.
+- Do not copy a letter from my desk.
+- They will stay together for aye and ever.
+- The producer checked every detail before filming began.
+- The journey home took all day.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

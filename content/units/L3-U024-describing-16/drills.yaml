@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: She found a small piece of gold dust.
+  target_ids:
+  - dust|n
+  answer: She found a small piece of gold dust.
+- type: shadowing
+  prompt: The count visited the village in spring.
+  target_ids:
+  - count|n
+  answer: The count visited the village in spring.
+- type: shadowing
+  prompt: He kept the rack in a drawer.
+  target_ids:
+  - rack|n
+  answer: He kept the rack in a drawer.
+- type: cue_to_sentence
+  prompt: 'Nói một câu tiếng Anh dùng từ ''marijuana'' (Cách viết khác : marihuana).'
+  target_ids:
+  - marijuana|n
+  accept:
+  - marijuana
+  - marijuana
+  - marihuana
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dibs' (Trò chơi bằng đốt xương cừu; Thẻ (thế
+    tiền khi đánh bài... )).
+  target_ids:
+  - dibs|n
+  accept:
+  - dibs
+  - dibs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'foundation' (Sự thành lập, sự sáng lập, sự
+    thiết lập; Tổ chức (học viện, nhà thương... do một quỹ tư cấp tiền)).
+  target_ids:
+  - foundation|n
+  accept:
+  - foundation
+  - foundation
+  - foundations
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''medal''
+    (Huy chương, mề đay).'
+  target_ids:
+  - medal|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'seed' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'seed'.
+  target_ids:
+  - seed|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (16)'' (dùng các từ: dust, count, rack,
+    marijuana, dibs) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - dust|n
+  - count|n
+  - rack|n
+  - marijuana|n
+  - dibs|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (16)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - dust|n
+  - count|n
+  - rack|n
+  time_limit_s: 60

@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: We pay rent for the apartment each month.
+  target_ids:
+  - rent|n
+  answer: We pay rent for the apartment each month.
+- type: shadowing
+  prompt: He studied irish history all year.
+  target_ids:
+  - Irish|K
+  answer: He studied irish history all year.
+- type: shadowing
+  prompt: The boy has a slightly built and athletic body.
+  target_ids:
+  - slightly|r
+  answer: The boy has a slightly built and athletic body.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fever' (Cơn sốt; Bệnh sốt).
+  target_ids:
+  - fever|n
+  accept:
+  - fever
+  - fever
+  - fevers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pleasant' (Vui vẻ, dễ thương (người... );
+    Dễ chịu, thú vị, làm thích ý, vừa ý, đẹp hay, vui, êm đềm, dịu dàng).
+  target_ids:
+  - pleasant|j
+  accept:
+  - pleasant
+  - pleasant
+  - pleasanter
+  - pleasantest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'certain' (Chắc, chắc chắn; Nào đó).
+  target_ids:
+  - certain|j
+  accept:
+  - certain
+  - certain
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''audition''
+    (Thử giọng (trước khi nhận vào làm diễn viên hát); Tổ chức một buổi hát thử giọng).'
+  target_ids:
+  - audition|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hideous' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'hideous'.
+  target_ids:
+  - hideous|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (4)'' (dùng các từ: rent, Irish, slightly,
+    fever, pleasant) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - rent|n
+  - Irish|K
+  - slightly|r
+  - fever|n
+  - pleasant|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - rent|n
+  - Irish|K
+  - slightly|r
+  time_limit_s: 60

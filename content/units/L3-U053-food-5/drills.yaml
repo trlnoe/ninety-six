@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: The cleaner washed the windows before lunch.
+  target_ids:
+  - cleaner|n
+  answer: The cleaner washed the windows before lunch.
+- type: shadowing
+  prompt: Steam rose from the hot cup.
+  target_ids:
+  - steam|n
+  answer: Steam rose from the hot cup.
+- type: shadowing
+  prompt: Please straighten the iron bar on the table.
+  target_ids:
+  - straighten|v
+  answer: Please straighten the iron bar on the table.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'conditioner' (Air-conditioner; Người thử,
+    người kiểm tra phẩm chất (hàng hoá)).
+  target_ids:
+  - conditioner|n
+  accept:
+  - conditioner
+  - conditioner
+  - conditioners
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'download' (Nạp xuống; viễn nạp).
+  target_ids:
+  - download|v
+  accept:
+  - download
+  - download
+  - downloaded
+  - downloading
+  - downloads
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'spray' (Bơm, phun (thuốc trừ sâu... )).
+  target_ids:
+  - spray|v
+  accept:
+  - spray
+  - spray
+  - sprayed
+  - spraying
+  - sprays
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''scrub''
+    (Lau, chùi, cọ; Lọc hơi đốt).'
+  target_ids:
+  - scrub|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'businessman' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'businessman'.
+  target_ids:
+  - businessman|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (5)'' (dùng các từ: cleaner, steam, straighten,
+    conditioner, download) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cleaner|n
+  - steam|n
+  - straighten|v
+  - conditioner|n
+  - download|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (5)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - cleaner|n
+  - steam|n
+  - straighten|v
+  time_limit_s: 60

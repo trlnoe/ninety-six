@@ -1,0 +1,58 @@
+id: L3-U129-health-4
+level: L3
+theme: health
+title_en: Health & Body (4)
+title_vi: Sức khoẻ & Cơ thể (4)
+words:
+- rib|n
+- testicle|n
+- thigh|n
+- chin|n
+- spine|n
+- groin|n
+- approach|v
+- herpes|n
+- anus|n
+- clinic|n
+- tumor|n
+- uterus|n
+- poisoning|n
+- scrotum|n
+- steroid|n
+- genitals|n
+authored: false
+chunks:
+- a good rib
+- about this rib
+- a good testicle
+- about this testicle
+- a good thigh
+- about this thigh
+- a good chin
+- about this chin
+- a good spine
+- about this spine
+- a good groin
+- about this groin
+model_sentences:
+- He felt a sharp pain in his rib.
+- He hurt his testicle while playing.
+- He hurt his thigh while running outside.
+- He rested his chin on his hand while thinking.
+- He hurt his spine while lifting boxes.
+- He felt a sharp pain in his groin.
+- They approach the station on foot.
+- The doctor treated his herpes quickly.
+- The doctor checked the anus carefully.
+- She visited the clinic for a checkup.
+- The doctor found a small tumor.
+- The doctor checked her uterus carefully.
+- The doctor treated the poisoning quickly.
+- The doctor examined his scrotum carefully.
+- The doctor explained how steroid works in the body.
+- The doctor explained the genitals clearly.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (4)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

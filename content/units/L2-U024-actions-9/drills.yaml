@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The vet checked the animal's garbage carefully.
+  target_ids:
+  - garbage|n
+  answer: The vet checked the animal's garbage carefully.
+- type: shadowing
+  prompt: Use a tie to hold the boxes shut.
+  target_ids:
+  - tie|n
+  answer: Use a tie to hold the boxes shut.
+- type: shadowing
+  prompt: They went out to make merry after the party.
+  target_ids:
+  - merry|j
+  answer: They went out to make merry after the party.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hilarious' (Vui vẻ, vui nhộn).
+  target_ids:
+  - hilarious|j
+  accept:
+  - hilarious
+  - hilarious
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'flip' (Búng; Đánh nhẹ).
+  target_ids:
+  - flip|v
+  accept:
+  - flip
+  - flip
+  - flips
+  - flipping
+  - flipped
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'quickly' (nhanh chóng).
+  target_ids:
+  - quickly|r
+  accept:
+  - quickly
+  - quickly
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''arrest''
+    (Bắt giữ; Làm ngừng lại, chặn lại, ngăn lại, hãm lại (máy đang chạy... )).'
+  target_ids:
+  - arrest|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mystery' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'mystery'.
+  target_ids:
+  - mystery|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (9)'' (dùng các từ: garbage, tie, merry,
+    hilarious, flip) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - garbage|n
+  - tie|n
+  - merry|j
+  - hilarious|j
+  - flip|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (9)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - garbage|n
+  - tie|n
+  - merry|j
+  time_limit_s: 60

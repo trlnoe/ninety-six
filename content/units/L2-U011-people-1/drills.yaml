@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: She has always been a very romantic girl.
+  target_ids:
+  - romantic|j
+  answer: She has always been a very romantic girl.
+- type: shadowing
+  prompt: The police officer helped the old lady.
+  target_ids:
+  - officer|n
+  answer: The police officer helped the old lady.
+- type: shadowing
+  prompt: We all want peace in our beautiful world.
+  target_ids:
+  - peace|n
+  answer: We all want peace in our beautiful world.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fourth' (Thứ tư, thứ bốn; Một phần tư).
+  target_ids:
+  - fourth|m
+  accept:
+  - fourth
+  - fourth
+  - fourths
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'exist' (Tồn tại, sống; Hiện có).
+  target_ids:
+  - exist|v
+  accept:
+  - exist
+  - exist
+  - exists
+  - existing
+  - existed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'suffer' (Chịu, bị; Cho phép; dung thứ, chịu
+    đựng).
+  target_ids:
+  - suffer|v
+  accept:
+  - suffer
+  - suffer
+  - suffers
+  - suffering
+  - suffered
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''natural''
+    (Tự nhiên, (thuộc) thiên nhiên; Thiên tính; bẩm sinh, trời sinh).'
+  target_ids:
+  - natural|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'shit' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'shit'.
+  target_ids:
+  - shit|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (1)'' (dùng các từ: romantic, officer,
+    peace, fourth, exist) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - romantic|j
+  - officer|n
+  - peace|n
+  - fourth|m
+  - exist|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - romantic|j
+  - officer|n
+  - peace|n
+  time_limit_s: 60

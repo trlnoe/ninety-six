@@ -1,0 +1,375 @@
+id: L1-U010-people-2
+level: L1
+theme: people
+title_en: Hmm, Shh, Aw! Reacting Like an American (2)
+title_vi: Hmm, Shh, Aw! — Phản ứng như người Mỹ (2)
+words:
+- one|m
+- two|m
+- hmm|u
+- three|m
+- ah|u
+- God|K
+- aw|u
+- ha|u
+- mm-hmm|u
+- shh|u
+- ugh|u
+- congratulations|u
+- gosh|u
+- ten|m
+- zero|m
+- twenty|m
+- group|n
+- law|n
+theme_title_en: People & Society (2)
+theme_title_vi: Con người & Xã hội (2)
+intro_vi: 'Tập 10: Boy ôn thi cùng nhóm học ở thư viện (Chloe học luật nên giải thích
+  siêu dễ hiểu). Rồi ngày có điểm đến… Học các âm thanh ''nhỏ mà có võ'' (hmm, mm-hmm,
+  shh, ugh, aw) và cách chúc mừng.'
+authored: true
+chunks:
+- one more
+- this one
+- one day
+- the red one
+- two of us
+- a minute or two
+- at two
+- hmm, let me think
+- hmm, I'm not sure
+- three times
+- number three
+- at three
+- ah, I see
+- ah, okay
+- ah, there you are
+- thank God
+- God knows
+- for God's sake
+- aw, so cute!
+- aw, that's sweet
+- aw, too bad
+- ha!
+- ha ha
+- ha, I told you!
+- mm-hmm
+- mm-hmm, go on
+- shh!
+- shh, the baby is sleeping
+- ugh!
+- ugh, Monday again
+- ugh, I hate this
+- congratulations on…
+- congrats!
+- oh my gosh
+- gosh, I'm tired
+- ten minutes
+- ten out of ten
+- top ten
+- zero degrees
+- zero chance
+- from zero
+- twenty dollars
+- in my twenties
+- twenty minutes
+- study group
+- group chat
+- in a group
+- study law
+- against the law
+- law school
+model_sentences:
+- I like this one, not that one.
+- Can I have two coffees, please?
+- Hmm, I'm not sure that's right.
+- I've seen this movie three times.
+- Ah, now I understand!
+- Thank God it's Friday!
+- Aw, look at that baby! So cute!
+- Ha! I told you I would win!
+- Are you listening? — Mm-hmm.
+- Shh! The baby is sleeping.
+- Ugh, it's Monday again.
+- Congratulations on your new job!
+- Oh my gosh, I'm so late!
+- The food here is ten out of ten.
+- It's zero degrees outside today.
+- The bus comes every twenty minutes.
+- I'll send it to the group chat.
+- She wants to go to law school.
+model_sentences_vi:
+- Mình thích cái này, không phải cái kia.
+- Cho tôi hai ly cà phê nhé?
+- Hmm, mình không chắc thế là đúng.
+- Mình đã xem phim này ba lần rồi.
+- À, giờ thì mình hiểu rồi!
+- Ơn trời, thứ Sáu rồi!
+- Ôi, nhìn em bé kìa! Dễ thương quá!
+- Ha! Đã bảo là mình thắng mà!
+- Bạn có đang nghe không đấy? — Ừm.
+- Suỵt! Em bé đang ngủ.
+- Chán quá, lại thứ Hai rồi.
+- Chúc mừng bạn có việc mới!
+- Trời ơi, mình trễ quá rồi!
+- Đồ ăn ở đây mười điểm không có nhưng.
+- Hôm nay ngoài trời không độ.
+- Cứ hai mươi phút có một chuyến xe buýt.
+- Mình sẽ gửi vào nhóm chat.
+- Cô ấy muốn học trường luật.
+conversations:
+- title: Ôn thi ở thư viện
+  title_en: Study time
+  situation_vi: Thư viện trường, tối trước ngày thi. Boy ngồi cạnh Chloe.
+  lines:
+  - speaker: Boy
+    text: Ugh, I still have ten questions to do!
+    vi: Chán quá, mình còn mười câu nữa!
+  - speaker: Chloe
+    text: Shh! We're in the library.
+    vi: Suỵt! Tụi mình đang ở thư viện.
+  - speaker: Boy
+    text: Sorry. Hmm, I don't understand question three.
+    vi: Xin lỗi. Hmm, mình không hiểu câu ba.
+  - speaker: Chloe
+    text: Let me see. Ah, it's about the law. That's easy, I study law.
+    vi: Để mình xem. À, câu này về luật. Dễ mà, mình học luật.
+  - speaker: Chloe
+    text: So, there are two answers. This one is right, and that one is wrong.
+    vi: Thế này, có hai đáp án. Cái này đúng, cái kia sai.
+  - speaker: Boy
+    text: Mm-hmm.
+    vi: Ừm.
+  - speaker: Chloe
+    text: Because the law changed twenty years ago. Got it?
+    vi: Vì luật đã thay đổi từ hai mươi năm trước. Hiểu chưa?
+  - speaker: Boy
+    text: Got it! You explain it better than my professor.
+    vi: Hiểu rồi! Bạn giảng dễ hiểu hơn cả giảng viên của mình.
+  - speaker: Chloe
+    text: Ha! Our study group meets again tomorrow at two. Want to come?
+    vi: Ha! Nhóm học của mình mai họp lúc hai giờ. Muốn đến không?
+  - speaker: Boy
+    text: Yes, please. I need all the help I can get.
+    vi: Có chứ. Mình cần mọi sự giúp đỡ có thể.
+- title: Ngày có điểm
+  title_en: The big score
+  situation_vi: Một tuần sau. Boy, Chloe và Jake ở phòng khách. Điểm thi vừa được
+    gửi qua email.
+  lines:
+  - speaker: Boy
+    text: My score is here. I'm too scared to look.
+    vi: Có điểm rồi. Mình sợ không dám xem.
+  - speaker: Jake
+    text: Come on! On three. One, two, three!
+    vi: Thôi nào! Đếm đến ba nhé. Một, hai, ba!
+  - speaker: Boy
+    text: Ninety-eight! I thought I would get a zero!
+    vi: Chín mươi tám! Mình tưởng mình được điểm không!
+  - speaker: Chloe
+    text: Congratulations! I knew you could do it!
+    vi: Chúc mừng! Mình biết là bạn làm được mà!
+  - speaker: Jake
+    text: Oh my gosh, that's amazing!
+    vi: Trời ơi, đỉnh quá!
+  - speaker: Boy
+    text: Thank God. I studied so hard for this.
+    vi: Ơn trời. Mình đã học rất chăm cho kỳ thi này.
+  - speaker: Jake
+    text: Aw, are you crying?
+    vi: Ôi, bạn khóc à?
+  - speaker: Boy
+    text: Ha! Just happy tears. Dinner is on me tonight!
+    vi: Ha! Khóc vì vui thôi. Tối nay mình bao!
+missions:
+- prompt_vi: 'Luyện ''nghe tích cực'': nhờ ai đó kể một câu chuyện ngắn. Bạn chỉ được
+    đáp bằng mm-hmm, ah, aw, ha, hmm, wow… Ghi âm lại.'
+  prompt_en: 'Active listening: let someone tell you a story. Respond only with small
+    sounds.'
+  targets:
+  - mm-hmm|u
+  - ah|u
+  - aw|u
+  - ha|u
+  - hmm|u
+  sample: Mm-hmm… Ah, I see… Aw, poor you! … Ha! … Hmm, really?
+- prompt_vi: Chúc mừng một người bạn vừa đạt được điều gì đó (thi đỗ, có việc, có
+    người yêu…). Nói ít nhất 3 câu.
+  prompt_en: Congratulate a friend on something great.
+  targets:
+  - congratulations|u
+  - gosh|u
+  - God|K
+  - ten|m
+  sample: Oh my gosh, congratulations on your new job! Thank God, you worked so hard.
+    This is ten out of ten news!
+- prompt_vi: Đọc to số điện thoại, giá tiền và giờ giấc trong ngày của bạn (dùng zero/oh,
+    twenty, ten, three…).
+  prompt_en: Say your schedule today with times and prices.
+  targets:
+  - zero|m
+  - twenty|m
+  - three|m
+  - one|m
+  - two|m
+  - group|n
+  sample: I wake up at six twenty. At ten I have class. At two I meet my study group.
+    Lunch is three dollars. My number is oh nine one…
+extra_vocab:
+  library: thư viện
+  ninety: chín mươi
+  score: điểm số
+  chat: trò chuyện, nhắn tin (group chat = nhóm chat)
+word_notes:
+  one|m:
+    gloss_vi: một; (one) cái, người (thay cho danh từ)
+    note_vi: '''This one / that one / the red one'' = ''cái này / cái kia / cái màu
+      đỏ''.'
+    chunks:
+    - one more
+    - this one
+    - one day
+    - the red one
+    example: I like this one, not that one.
+    example_vi: Mình thích cái này, không phải cái kia.
+  two|m:
+    gloss_vi: hai, số 2
+    chunks:
+    - two of us
+    - a minute or two
+    - at two
+    example: Can I have two coffees, please?
+    example_vi: Cho tôi hai ly cà phê nhé?
+  hmm|u:
+    gloss_vi: Hmm… (đang suy nghĩ, nghi ngờ)
+    chunks:
+    - hmm, let me think
+    - hmm, I'm not sure
+    example: Hmm, I'm not sure that's right.
+    example_vi: Hmm, mình không chắc thế là đúng.
+  three|m:
+    gloss_vi: ba, số 3
+    chunks:
+    - three times
+    - number three
+    - at three
+    example: I've seen this movie three times.
+    example_vi: Mình đã xem phim này ba lần rồi.
+  ah|u:
+    gloss_vi: À! A! (chợt hiểu, nhẹ nhõm)
+    chunks:
+    - ah, I see
+    - ah, okay
+    - ah, there you are
+    example: Ah, now I understand!
+    example_vi: À, giờ thì mình hiểu rồi!
+  God|K:
+    gloss_vi: Chúa, Thượng đế (thank God = ơn trời)
+    chunks:
+    - thank God
+    - God knows
+    - for God's sake
+    example: Thank God it's Friday!
+    example_vi: Ơn trời, thứ Sáu rồi!
+  aw|u:
+    gloss_vi: Ôi… (thấy dễ thương, cảm động, tiếc)
+    chunks:
+    - aw, so cute!
+    - aw, that's sweet
+    - aw, too bad
+    example: Aw, look at that baby! So cute!
+    example_vi: Ôi, nhìn em bé kìa! Dễ thương quá!
+  ha|u:
+    gloss_vi: Ha! (cười, đắc thắng)
+    chunks:
+    - ha!
+    - ha ha
+    - ha, I told you!
+    example: Ha! I told you I would win!
+    example_vi: Ha! Đã bảo là mình thắng mà!
+  mm-hmm|u:
+    gloss_vi: Ừm, ừ (đồng ý, đang nghe)
+    note_vi: Khi nghe ai kể chuyện, người Mỹ nói 'mm-hmm' để báo 'mình đang nghe nè'.
+      Rất tự nhiên!
+    chunks:
+    - mm-hmm
+    - mm-hmm, go on
+    example: Are you listening? — Mm-hmm.
+    example_vi: Bạn có đang nghe không đấy? — Ừm.
+  shh|u:
+    gloss_vi: Suỵt! (giữ im lặng)
+    chunks:
+    - shh!
+    - shh, the baby is sleeping
+    example: Shh! The baby is sleeping.
+    example_vi: Suỵt! Em bé đang ngủ.
+  ugh|u:
+    gloss_vi: Ugh! Ớn quá! Chán quá! (khó chịu)
+    chunks:
+    - ugh!
+    - ugh, Monday again
+    - ugh, I hate this
+    example: Ugh, it's Monday again.
+    example_vi: Chán quá, lại thứ Hai rồi.
+  congratulations|u:
+    gloss_vi: Chúc mừng!
+    note_vi: 'Văn nói thân mật hay rút gọn: ''Congrats!''. Đi với ''on'': ''Congratulations
+      on your new job!'''
+    chunks:
+    - congratulations on…
+    - congrats!
+    example: Congratulations on your new job!
+    example_vi: Chúc mừng bạn có việc mới!
+  gosh|u:
+    gloss_vi: Trời ơi! Chà! (nhẹ nhàng hơn 'God')
+    chunks:
+    - oh my gosh
+    - gosh, I'm tired
+    example: Oh my gosh, I'm so late!
+    example_vi: Trời ơi, mình trễ quá rồi!
+  ten|m:
+    gloss_vi: mười, số 10
+    chunks:
+    - ten minutes
+    - ten out of ten
+    - top ten
+    example: The food here is ten out of ten.
+    example_vi: Đồ ăn ở đây mười điểm không có nhưng.
+  zero|m:
+    gloss_vi: số không
+    note_vi: 'Khi đọc số điện thoại, người Mỹ hay nói ''oh'' thay cho ''zero'': 555-0102
+      = ''five five five, oh one oh two''.'
+    chunks:
+    - zero degrees
+    - zero chance
+    - from zero
+    example: It's zero degrees outside today.
+    example_vi: Hôm nay ngoài trời không độ.
+  twenty|m:
+    gloss_vi: hai mươi
+    chunks:
+    - twenty dollars
+    - in my twenties
+    - twenty minutes
+    example: The bus comes every twenty minutes.
+    example_vi: Cứ hai mươi phút có một chuyến xe buýt.
+  group|n:
+    gloss_vi: nhóm
+    chunks:
+    - study group
+    - group chat
+    - in a group
+    example: I'll send it to the group chat.
+    example_vi: Mình sẽ gửi vào nhóm chat.
+  law|n:
+    gloss_vi: luật, pháp luật
+    chunks:
+    - study law
+    - against the law
+    - law school
+    example: She wants to go to law school.
+    example_vi: Cô ấy muốn học trường luật.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hmm, Shh, Aw! — Phản ứng như
+  người Mỹ (2)'. Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của
+  bản thân.
+reviewed: false

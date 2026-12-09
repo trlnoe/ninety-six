@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Students crossed the campus between classes.
+  target_ids:
+  - campus|n
+  answer: Students crossed the campus between classes.
+- type: shadowing
+  prompt: Their intercourse was friendly and useful.
+  target_ids:
+  - intercourse|n
+  answer: Their intercourse was friendly and useful.
+- type: shadowing
+  prompt: The exchange of gifts made the holiday very special.
+  target_ids:
+  - exchange|n
+  answer: The exchange of gifts made the holiday very special.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'exchange' (Đổi, đổi chác, trao đổi; Đổi ra
+    được, ngang với (tiền)).
+  target_ids:
+  - exchange|v
+  accept:
+  - exchange
+  - exchange
+  - exchanged
+  - exchanges
+  - exchanging
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'karma' (Nghiệp).
+  target_ids:
+  - karma|n
+  accept:
+  - karma
+  - karma
+  - karmas
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cycle' (Chu kỳ, chu trình; Vòng).
+  target_ids:
+  - cycle|n
+  accept:
+  - cycle
+  - cycle
+  - cycles
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''struggle''
+    (Đấu tranh, chống lại; Vùng vẫy, vật lộn, gặp khó khăn).'
+  target_ids:
+  - struggle|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'consequence' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'consequence'.
+  target_ids:
+  - consequence|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (13)'' (dùng các từ: campus, intercourse,
+    exchange, exchange, karma) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - campus|n
+  - intercourse|n
+  - exchange|n
+  - exchange|v
+  - karma|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (13)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - campus|n
+  - intercourse|n
+  - exchange|n
+  time_limit_s: 60

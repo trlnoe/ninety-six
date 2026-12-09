@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: The soup tasted niceli warm and fresh.
+  target_ids:
+  - nicely|r
+  answer: The soup tasted niceli warm and fresh.
+- type: shadowing
+  prompt: Please answer specificalli and keep it short.
+  target_ids:
+  - specifically|r
+  answer: Please answer specificalli and keep it short.
+- type: shadowing
+  prompt: I am particularly fond of spicy Italian food.
+  target_ids:
+  - particularly|r
+  answer: I am particularly fond of spicy Italian food.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'precisely' (Đúng, chính xác; Đúng thế, hoàn
+    toàn đúng (dùng trong câu trả lời tán tỉnh... )).
+  target_ids:
+  - precisely|r
+  accept:
+  - precisely
+  - precisely
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fully' (Đầy đủ, hoàn toàn).
+  target_ids:
+  - fully|r
+  accept:
+  - fully
+  - fully
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'motor' (Động cơ mô tô; Ô tô).
+  target_ids:
+  - motor|n
+  accept:
+  - motor
+  - motor
+  - motors
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''semen''
+    (Tinh dịch).'
+  target_ids:
+  - semen|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'cocaine' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'cocaine'.
+  target_ids:
+  - cocaine|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (8)'' (dùng các từ: nicely, specifically,
+    particularly, precisely, fully) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - nicely|r
+  - specifically|r
+  - particularly|r
+  - precisely|r
+  - fully|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (8)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - nicely|r
+  - specifically|r
+  - particularly|r
+  time_limit_s: 60

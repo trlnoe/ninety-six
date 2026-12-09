@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: A local helped us find the station.
+  target_ids:
+  - local|n
+  answer: A local helped us find the station.
+- type: shadowing
+  prompt: The sailors stood on the deck of the ship.
+  target_ids:
+  - deck|n
+  answer: The sailors stood on the deck of the ship.
+- type: shadowing
+  prompt: A mob gathered outside the station.
+  target_ids:
+  - mob|n
+  answer: A mob gathered outside the station.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hobo' (Thợ đi làm rong; Ma cà bông, kẻ sống
+    lang thang).
+  target_ids:
+  - hobo|n
+  accept:
+  - hobo
+  - hobo
+  - hoboes
+  - hobos
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mole' (Đê chắn sóng; Nốt ruồi).
+  target_ids:
+  - mole|n
+  accept:
+  - mole
+  - mole
+  - moles
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'male' (Con trai, đàn ông; con đực, con trống).
+  target_ids:
+  - male|n
+  accept:
+  - male
+  - male
+  - males
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tribe''
+    (Bộ lạc; Lũ, bọn, tụi).'
+  target_ids:
+  - tribe|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'indicate' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'indicate'.
+  target_ids:
+  - indicate|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (5)'' (dùng các từ: local, deck,
+    mob, hobo, mole) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - local|n
+  - deck|n
+  - mob|n
+  - hobo|n
+  - mole|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (5)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - local|n
+  - deck|n
+  - mob|n
+  time_limit_s: 60

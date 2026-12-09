@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: She packed a ham sandwich for lunch.
+  target_ids:
+  - ham|n
+  answer: She packed a ham sandwich for lunch.
+- type: shadowing
+  prompt: The new medicine can cure your cough quickly.
+  target_ids:
+  - cure|v
+  answer: The new medicine can cure your cough quickly.
+- type: shadowing
+  prompt: She has a catholic taste in music.
+  target_ids:
+  - Catholic|K
+  answer: She has a catholic taste in music.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lack' (Sự thiếu).
+  target_ids:
+  - lack|n
+  accept:
+  - lack
+  - lack
+  - lacks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rice' (Lúa; gạo; cơm; Cây lúa).
+  target_ids:
+  - rice|n
+  accept:
+  - rice
+  - rice
+  - rices
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dozen' (Tá (mười hai); Nhiều).
+  target_ids:
+  - dozen|m
+  accept:
+  - dozen
+  - dozen
+  - dozens
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''butler''
+    (Quản gia; Người hầu (giữ hầm rượu, bát đĩa, cốc chén)).'
+  target_ids:
+  - butler|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'resource' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'resource'.
+  target_ids:
+  - resource|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (2)'' (dùng các từ: ham, cure, Catholic,
+    lack, rice) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ham|n
+  - cure|v
+  - Catholic|K
+  - lack|n
+  - rice|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (2)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - ham|n
+  - cure|v
+  - Catholic|K
+  time_limit_s: 60

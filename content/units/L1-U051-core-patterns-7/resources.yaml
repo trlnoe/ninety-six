@@ -1,0 +1,27 @@
+- title: 'Video: Useful phrases for presentations'
+  url: https://www.youtube.com/results?search_query=useful+phrases+for+presentations+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi 5 cụm từ (According to…, Let's move on to…). Thuyết trình
+    1 phút về chủ đề bạn thích.
+  targets:
+  - according|fw
+  - however|fw
+  - onto|fw
+- title: Nghe người Mỹ nói “according to”
+  url: https://youglish.com/pronounce/according%20to/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Trọng âm ở ''COR'': /əˈkɔːrdɪŋ tə/. Đặt 3 câu bắt đầu bằng
+    ''According to…''.'
+  targets:
+  - according|fw
+- title: 'Video: How to stop being nervous before a presentation'
+  url: https://www.youtube.com/results?search_query=how+to+not+be+nervous+before+presentation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Chọn 2 mẹo và giải thích bằng tiếng Anh: ''Otherwise, …'',
+    ''whether or not…''.'
+  targets:
+  - whether|fw
+  - otherwise|fw

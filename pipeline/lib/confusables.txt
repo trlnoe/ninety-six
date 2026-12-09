@@ -1,0 +1,16 @@
+# Confusable pairs that must not share a first-exposure lesson
+affect|v	effect|n
+borrow|v	lend|v
+bring|v	take|v
+say|v	tell|v
+hear|v	listen|v
+see|v	watch|v
+make|v	do|v
+lose|v	miss|v
+advice|n	advise|v
+loose|j	lose|v
+accept|v	except|fw
+desert|n	dessert|n
+quiet|j	quite|r
+lie|v	lay|v
+rise|v	raise|v

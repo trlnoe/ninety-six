@@ -1,0 +1,67 @@
+id: L2-U056-home-5
+level: L2
+theme: home
+title_en: Home & Daily Living (5)
+title_vi: Nhà cửa & Sinh hoạt (5)
+words:
+- model|n
+- driver|n
+- underwear|n
+- type|n
+- pressure|n
+- attack|n
+- airplane|n
+- army|n
+- grandmother|n
+- cause|n
+- bug|n
+- fantasy|n
+- glove|n
+- advantage|n
+- pumpkin|n
+- village|n
+- physics|n
+- committee|n
+- therapist|n
+- trophy|n
+authored: false
+chunks:
+- a good model
+- about this model
+- a good driver
+- about this driver
+- a good underwear
+- about this underwear
+- a good type
+- about this type
+- a good pressure
+- about this pressure
+- a good attack
+- about this attack
+model_sentences:
+- The drag model can predict a skydiver's speed, and we checked its prediction against
+  the data.
+- The driver parked the car in the garage.
+- Pack extra underwear for the long trip.
+- This is a fine type of patriotism for us.
+- A pressure of one atmosphere corresponds to about 760 millimetre of mercury.
+- The soldiers launched an attack on the fort.
+- The airplane circled above the valley.
+- The army fought in Iraq.
+- The grandmother played a key role.
+- We must study the cause and effect of this problem.
+- The bug was useful in class.
+- The film ended with a quiet fantasi.
+- He wore gloves in the cold wind.
+- Having a large garden is a great advantage.
+- We carved a pumpkin for the porch.
+- The village is small and peaceful.
+- In physics class, we used classical physics to predict the path of a falling ball.
+- The committee will meet next week to discuss the budget.
+- The therapist listened carefully and took notes.
+- He kept the old trophi on a shelf.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (5)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

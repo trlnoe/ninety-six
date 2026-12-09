@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: Can you take a photo of us?
+  target_ids:
+  - photo|n
+  answer: Can you take a photo of us?
+- type: shadowing
+  prompt: The whole room was in a mess after the party.
+  target_ids:
+  - mess|n
+  answer: The whole room was in a mess after the party.
+- type: shadowing
+  prompt: That is a very handsome man in the photo.
+  target_ids:
+  - handsome|j
+  answer: That is a very handsome man in the photo.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'swim' (Bơi; Nổi).
+  target_ids:
+  - swim|v
+  accept:
+  - swim
+  - swim
+  - swims
+  - swimming
+  - swam
+  - swum
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fake' (Cuộn (dây cáp); Làm giống như thật).
+  target_ids:
+  - fake|v
+  accept:
+  - fake
+  - fake
+  - fakes
+  - faking
+  - faked
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'radio' (Radio, ra-đi-ô, truyền thanh, truyền
+    thanh vô tuyến; Máy thu thanh, máy radio, máy ra-đi-ô).
+  target_ids:
+  - radio|n
+  accept:
+  - radio
+  - radio
+  - radios
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''chase''
+    (Săn, săn đuổi; Đuổi, xua đuổi).'
+  target_ids:
+  - chase|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'over' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'over'.
+  target_ids:
+  - over|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Hobbies & Entertainment'' (dùng các từ: photo, mess, handsome,
+    swim, fake) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - photo|n
+  - mess|n
+  - handsome|j
+  - swim|v
+  - fake|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Hobbies & Entertainment' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - photo|n
+  - mess|n
+  - handsome|j
+  time_limit_s: 60

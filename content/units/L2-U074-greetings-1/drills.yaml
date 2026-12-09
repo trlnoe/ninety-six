@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: You should always treat your neighbors with respect.
+  target_ids:
+  - treat|v
+  answer: You should always treat your neighbors with respect.
+- type: shadowing
+  prompt: You are a welcome guest in our home.
+  target_ids:
+  - welcome|u
+  answer: You are a welcome guest in our home.
+- type: shadowing
+  prompt: Please meet me at the center of town.
+  target_ids:
+  - center|n
+  answer: Please meet me at the center of town.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'corner' (Góc (tường, nhà, phố... ); Nơi kín
+    đáo, xó xỉnh; chỗ ẩn náu, chỗ giấu giếm).
+  target_ids:
+  - corner|n
+  accept:
+  - corner
+  - corner
+  - corners
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pack' (Gói, bọc lại, buộc lại; đóng gói,
+    đóng hộp, đóng kiện; Tập hợp lại thành bầy (chó); sắp thành bộ, sắp thành cỗ (bài)).
+  target_ids:
+  - pack|v
+  accept:
+  - pack
+  - pack
+  - packs
+  - packing
+  - packed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'appointment' (Được bổ nhiệm, chức vụ được
+    bổ nhiệm; Sự hẹn gặp; giấy mời, giấy triệu tập).
+  target_ids:
+  - appointment|n
+  accept:
+  - appointment
+  - appointment
+  - appointments
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''Tuesday''
+    (Ngày thứ ba (trong tuần)).'
+  target_ids:
+  - Tuesday|K
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'wipe' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'wipe'.
+  target_ids:
+  - wipe|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Greetings & Socializing (1)'' (dùng các từ: treat, welcome,
+    center, corner, pack) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - treat|v
+  - welcome|u
+  - center|n
+  - corner|n
+  - pack|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Greetings & Socializing (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - treat|v
+  - welcome|u
+  - center|n
+  time_limit_s: 60

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Please do not terrify the little dog.
+  target_ids:
+  - terrify|v
+  answer: Please do not terrify the little dog.
+- type: shadowing
+  prompt: Do not trouble the water with your large hands.
+  target_ids:
+  - trouble|v
+  answer: Do not trouble the water with your large hands.
+- type: shadowing
+  prompt: The casting of the mold took an hour.
+  target_ids:
+  - casting|n
+  answer: The casting of the mold took an hour.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bait' (Bate; Mồi, bả ((nghĩa đen) & (nghĩa
+    bóng))).
+  target_ids:
+  - bait|n
+  accept:
+  - bait
+  - bait
+  - baits
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'spice' (Gia vị; (Nghĩa bóng) Hương vị, thi
+    vị).
+  target_ids:
+  - spice|n
+  accept:
+  - spice
+  - spice
+  - spices
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'quest' (Sự truy tìm, sự truy lùng; Cái đang
+    tìm kiếm, cái đang truy lùng).
+  target_ids:
+  - quest|n
+  accept:
+  - quest
+  - quest
+  - quests
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''consultant''
+    (Người hỏi ý kiến; Thầy thuốc chỉ đạo chuyên môn; thầy thuốc tư vấn).'
+  target_ids:
+  - consultant|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'novel' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'novel'.
+  target_ids:
+  - novel|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (25)'' (dùng các từ: terrify, trouble,
+    casting, bait, spice) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - terrify|v
+  - trouble|v
+  - casting|n
+  - bait|n
+  - spice|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (25)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - terrify|v
+  - trouble|v
+  - casting|n
+  time_limit_s: 60

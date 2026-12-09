@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: A violent wind blew down several old trees.
+  target_ids:
+  - violent|j
+  answer: A violent wind blew down several old trees.
+- type: shadowing
+  prompt: The mountain side is made of solid rock.
+  target_ids:
+  - rock|j
+  answer: The mountain side is made of solid rock.
+- type: shadowing
+  prompt: The mighti horse pulled the cart easily.
+  target_ids:
+  - mighty|j
+  answer: The mighti horse pulled the cart easily.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'unusual' (Không thường, không thông thường,
+    không thường dùng, không quen; Tuyệt vời).
+  target_ids:
+  - unusual|j
+  accept:
+  - unusual
+  - unusual
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cinnamon' (Cây quế; Màu nâu vàng).
+  target_ids:
+  - cinnamon|n
+  accept:
+  - cinnamon
+  - cinnamon
+  - cinnamons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bud' (Chồi, nụ, lộc; Bông hoa mới hé).
+  target_ids:
+  - bud|n
+  accept:
+  - bud
+  - bud
+  - buds
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''swell''
+    (Phồng lên, sưng lên, to lên, căng ra; Làm phình lên, làm phồng lên, làm sưng
+    lên, làm nở ra, làm to ra).'
+  target_ids:
+  - swell|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'patch' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'patch'.
+  target_ids:
+  - patch|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (5)'' (dùng các từ: violent, rock, mighty,
+    unusual, cinnamon) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - violent|j
+  - rock|j
+  - mighty|j
+  - unusual|j
+  - cinnamon|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - violent|j
+  - rock|j
+  - mighty|j
+  time_limit_s: 60

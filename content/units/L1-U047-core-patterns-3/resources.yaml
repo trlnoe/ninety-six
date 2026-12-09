@@ -1,0 +1,26 @@
+- title: 'Video: than vs then'
+  url: https://www.youtube.com/results?search_query=than+vs+then+english+grammar
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Nói 3 câu so sánh có 'than' và 3 câu kể chuyện có 'then'.
+  targets:
+  - than|fw
+- title: Nghe người Mỹ nói “more than”
+  url: https://youglish.com/pronounce/more%20than/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'than' đọc nhẹ /ðən/. Luyện 'more than ten', 'better than
+    me'.
+  targets:
+  - more|fw
+  - than|fw
+- title: 'Video: Kids museum tour (English)'
+  url: https://www.youtube.com/results?search_query=museum+tour+for+kids+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 3 câu hướng dẫn viên nói với trẻ con. Đóng vai hướng
+    dẫn viên 1 phút.
+  targets:
+  - around|fw
+  - these|fw
+  - any|fw

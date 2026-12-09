@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: You must wash your hands before dinner.
+  target_ids:
+  - wash|v
+  answer: You must wash your hands before dinner.
+- type: shadowing
+  prompt: Please lock the door before you leave.
+  target_ids:
+  - lock|v
+  answer: Please lock the door before you leave.
+- type: shadowing
+  prompt: The police officer will control the traffic at the corner.
+  target_ids:
+  - control|v
+  answer: The police officer will control the traffic at the corner.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'roommate' (Bạn chung phòng).
+  target_ids:
+  - roommate|n
+  accept:
+  - roommate
+  - roommate
+  - roommates
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'block' (Khối, tảng, súc (đá, gỗ...); Cái
+    thớt, đon kê, tấm gỗ kê để chặt đầu (người bị tử hình)).
+  target_ids:
+  - block|n
+  accept:
+  - block
+  - block
+  - blocks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dish' (Đĩa (đựng thức ăn); Món ăn (đựng trong
+    đĩa)).
+  target_ids:
+  - dish|n
+  accept:
+  - dish
+  - dish
+  - dishes
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''sue''
+    (Kiện; Đi kiện, kiện).'
+  target_ids:
+  - sue|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'liar' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'liar'.
+  target_ids:
+  - liar|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (1)'' (dùng các từ: wash, lock, control,
+    roommate, block) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - wash|v
+  - lock|v
+  - control|v
+  - roommate|n
+  - block|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - wash|v
+  - lock|v
+  - control|v
+  time_limit_s: 60

@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: In old plays, 'thou art' means 'you are'.
+  target_ids:
+  - thou|fw
+  answer: In old plays, 'thou art' means 'you are'.
+- type: shadowing
+  prompt: You helped me throughout the year.
+  target_ids:
+  - throughout|fw
+  answer: You helped me throughout the year.
+- type: shadowing
+  prompt: I had no idea whatsoever about American life.
+  target_ids:
+  - whatsoever|fw
+  answer: I had no idea whatsoever about American life.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'theirs' (của họ).
+  target_ids:
+  - theirs|fw
+  accept:
+  - theirs
+  - theirs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'no-one' (không ai (cách viết kiểu Anh; Mỹ
+    viết 'no one')).
+  target_ids:
+  - no-one|fw
+  accept:
+  - no-one
+  - no-one
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'non' ((tiền tố non-) không, phi).
+  target_ids:
+  - non|fw
+  accept:
+  - non
+  - non
+  - non-
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''beside''
+    (bên cạnh).'
+  target_ids:
+  - beside|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'beside' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'beside'.
+  target_ids:
+  - beside|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''One Year Later'' (dùng các từ: thou, throughout, whatsoever,
+    theirs, no-one) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - thou|fw
+  - throughout|fw
+  - whatsoever|fw
+  - theirs|fw
+  - no-one|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'One Year Later' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - thou|fw
+  - throughout|fw
+  - whatsoever|fw
+  time_limit_s: 60

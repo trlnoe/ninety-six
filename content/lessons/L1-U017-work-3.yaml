@@ -1,0 +1,178 @@
+unit: L1-U017-work-3
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Jake xin tăng lương"
+title_en: "Jake Asks for a Raise"
+intro_vi: "Tập 17: Jake làm bán thời gian ở một công ty nhỏ trong toà nhà cao tầng ở trung tâm. Sếp nhờ làm thêm cuối tuần — lại nữa! Jake quyết định nói chuyện về lương. Học cách nhờ vả, từ chối khéo và nêu vấn đề một cách lịch sự."
+cast: [Jake, Boy, Mr. Davis, Karen]
+names: []
+extra_vocab: {}
+words:
+  up|r:
+    gloss_vi: "lên; (What's up?) có chuyện gì thế?"
+    chunks: ["what's up?", "get up", "stay up", "come up with"]
+    example: "What's up? You look tired."
+    example_vi: "Sao thế? Trông bạn mệt vậy."
+  call|v:
+    gloss_vi: "gọi (điện); gọi là"
+    chunks: ["call me", "call back", "what do you call…?"]
+    example: "I'll call you after work."
+    example_vi: "Tan làm mình gọi cho bạn."
+  ever|r:
+    gloss_vi: "từng, bao giờ"
+    chunks: ["have you ever…?", "best… ever", "never ever"]
+    example: "Have you ever asked for a raise?"
+    example_vi: "Bạn đã bao giờ xin tăng lương chưa?"
+  pay|v:
+    gloss_vi: "trả (tiền), trả lương"
+    chunks: ["pay for", "pay me back", "pay well", "get paid"]
+    example: "They pay me fifteen dollars an hour."
+    example_vi: "Họ trả mình mười lăm đô một giờ."
+  anyway|r:
+    gloss_vi: "dù sao thì; mà thôi (đổi chủ đề)"
+    note_vi: "Dùng để quay về chuyện chính: 'Anyway, how was your day?' = 'Mà thôi, hôm nay bạn thế nào?'"
+    chunks: ["anyway, …", "thanks anyway"]
+    example: "Anyway, let's talk about something else."
+    example_vi: "Mà thôi, nói chuyện khác đi."
+  work|n:
+    gloss_vi: "công việc; chỗ làm"
+    chunks: ["at work", "after work", "go to work", "hard work"]
+    example: "I'm still at work. I'll be home late."
+    example_vi: "Mình vẫn đang ở chỗ làm. Mình sẽ về muộn."
+  company|n:
+    gloss_vi: "công ty; sự bầu bạn"
+    chunks: ["a small company", "work for a company", "keep someone company"]
+    example: "I work for a small company downtown."
+    example_vi: "Mình làm cho một công ty nhỏ ở trung tâm."
+  finish|v:
+    gloss_vi: "làm xong, hoàn thành"
+    chunks: ["finish work", "finish up", "finish on time"]
+    example: "I need to finish this by Monday."
+    example_vi: "Mình phải làm xong cái này trước thứ Hai."
+  plan|n:
+    gloss_vi: "kế hoạch"
+    chunks: ["make plans", "have plans", "what's the plan?", "change of plans"]
+    example: "Sorry, I already have plans this weekend."
+    example_vi: "Xin lỗi, cuối tuần này mình có kế hoạch rồi."
+  boss|n:
+    gloss_vi: "sếp"
+    chunks: ["my boss", "the big boss", "you're the boss"]
+    example: "My boss is nice, but he works too much."
+    example_vi: "Sếp mình tốt, nhưng ông ấy làm việc nhiều quá."
+  suit|n:
+    gloss_vi: "bộ com-lê, bộ vest"
+    chunks: ["wear a suit", "suit and tie", "a new suit"]
+    example: "Do I need to wear a suit to work?"
+    example_vi: "Mình có phải mặc vest đi làm không?"
+  busy|j:
+    gloss_vi: "bận"
+    chunks: ["busy day", "keep busy", "I'm busy", "busy with…"]
+    example: "Sorry, I'm really busy right now."
+    example_vi: "Xin lỗi, giờ mình đang bận lắm."
+  raise|v:
+    gloss_vi: "nâng lên, tăng; nêu (vấn đề)"
+    note_vi: "'Raise your hand' = giơ tay. Danh từ 'a raise' = sự tăng lương: 'ask for a raise'."
+    chunks: ["raise your hand", "raise money", "raise a question"]
+    example: "Raise your hand if you have a question."
+    example_vi: "Ai có câu hỏi thì giơ tay nhé."
+  favor|n:
+    gloss_vi: "ân huệ, việc nhờ vả"
+    chunks: ["do me a favor", "ask a favor", "can I ask you a favor?"]
+    example: "Can you do me a favor?"
+    example_vi: "Bạn giúp mình một việc được không?"
+  knock|v:
+    gloss_vi: "gõ (cửa)"
+    chunks: ["knock on the door", "knock knock", "knock it off"]
+    example: "Please knock before you come in."
+    example_vi: "Làm ơn gõ cửa trước khi vào."
+  bother|v:
+    gloss_vi: "làm phiền; làm (ai) khó chịu"
+    chunks: ["sorry to bother you", "don't bother", "it bothers me"]
+    example: "Sorry to bother you, but do you have a minute?"
+    example_vi: "Xin lỗi làm phiền anh, anh có rảnh một phút không?"
+  consider|v:
+    gloss_vi: "cân nhắc, xem xét"
+    chunks: ["consider it", "I'll consider…", "consider doing…"]
+    example: "I'll consider it and let you know tomorrow."
+    example_vi: "Tôi sẽ cân nhắc và báo cậu ngày mai."
+  manager|n:
+    gloss_vi: "quản lý"
+    chunks: ["the manager", "store manager", "talk to the manager"]
+    example: "Can I talk to the manager, please?"
+    example_vi: "Cho tôi nói chuyện với quản lý được không?"
+  issue|n:
+    gloss_vi: "vấn đề"
+    chunks: ["no issue", "the issue is…", "an issue with…"]
+    example: "The issue is that I have no time to study."
+    example_vi: "Vấn đề là mình không có thời gian học."
+  building|n:
+    gloss_vi: "toà nhà"
+    chunks: ["tall building", "in the building", "office building"]
+    example: "Our office is in that tall building."
+    example_vi: "Văn phòng tụi mình ở toà nhà cao kia."
+  insane|j:
+    gloss_vi: "điên rồ; (văn nói) quá đáng, kinh khủng"
+    chunks: ["that's insane", "insane amount of…", "go insane"]
+    example: "Three hundred dollars for a suit? That's insane!"
+    example_vi: "Ba trăm đô một bộ vest á? Điên rồ thật!"
+dialogues:
+  - title_vi: "Lại làm thêm cuối tuần?"
+    title_en: "Another weekend at work?"
+    situation_vi: "Chiều thứ Sáu, tầng 12 một toà nhà văn phòng. Sếp của Jake, ông Davis, đến bàn Jake."
+    lines:
+      - {speaker: Mr. Davis, en: "Jake, can you do me a favor?", vi: "Jake, cậu giúp tôi một việc được không?"}
+      - {speaker: Jake, en: "Sure, what's up?", vi: "Được ạ, có chuyện gì vậy?"}
+      - {speaker: Mr. Davis, en: "The client report. I need someone to finish it this weekend.", vi: "Bản báo cáo cho khách hàng. Tôi cần người làm xong nó trong cuối tuần này."}
+      - {speaker: Jake, en: "This weekend? Well, I had plans with my family.", vi: "Cuối tuần này ạ? À, cháu có kế hoạch với gia đình rồi."}
+      - {speaker: Mr. Davis, en: "I know, I know. Everyone's busy. But you're the best we have.", vi: "Tôi biết, tôi biết. Ai cũng bận. Nhưng cậu là người giỏi nhất ở đây."}
+      - {speaker: Jake, en: "Okay. I'll do it. But can we talk on Monday?", vi: "Vâng. Cháu sẽ làm. Nhưng thứ Hai mình nói chuyện được không ạ?"}
+      - {speaker: Mr. Davis, en: "Of course. Thanks, Jake. I'll call you if anything changes.", vi: "Tất nhiên. Cảm ơn cậu. Có gì thay đổi tôi sẽ gọi."}
+      - {speaker: Karen, en: "That's the third weekend this month. That's insane.", vi: "Đây là cuối tuần thứ ba trong tháng rồi đấy. Quá đáng thật."}
+      - {speaker: Jake, en: "I know. And they still pay me fifteen dollars an hour.", vi: "Biết rồi. Mà họ vẫn trả mình mười lăm đô một giờ."}
+      - {speaker: Karen, en: "Have you ever asked for a raise? You should raise the issue.", vi: "Cậu đã bao giờ xin tăng lương chưa? Cậu nên nêu vấn đề ra đi."}
+  - title_vi: "Nói chuyện với sếp"
+    title_en: "The talk"
+    situation_vi: "Sáng thứ Hai. Jake mặc vest, đứng trước cửa phòng ông Davis. Tối qua cậu đã tập với Boy."
+    lines:
+      - {speaker: Boy, en: "Wow, a suit! You look like a manager. Everyone in this building will be jealous.", vi: "Ồ, mặc vest kìa! Trông như quản lý ấy. Cả toà nhà này sẽ ghen tị cho xem."}
+      - {speaker: Jake, en: "Thanks. My plan is to be nice but clear. Okay, here I go.", vi: "Cảm ơn. Kế hoạch của mình là lịch sự nhưng rõ ràng. Rồi, đi đây."}
+      - {speaker: Jake, en: "(knocks) Hi, Mr. Davis. Sorry to bother you. Do you have a minute?", vi: "(gõ cửa) Chào ông Davis. Xin lỗi làm phiền ông. Ông có rảnh một phút không ạ?"}
+      - {speaker: Mr. Davis, en: "Come in, Jake. Great work on the report, by the way.", vi: "Vào đi Jake. À mà bản báo cáo cậu làm tốt lắm."}
+      - {speaker: Jake, en: "Thank you. Actually, that's why I'm here. I've worked here for a year now.", vi: "Cảm ơn ông. Thật ra, cháu đến vì chuyện đó. Cháu làm ở đây được một năm rồi."}
+      - {speaker: Jake, en: "I do a lot of work for the company, and I'd like you to consider a raise.", vi: "Cháu làm nhiều việc cho công ty, và cháu mong ông cân nhắc tăng lương cho cháu."}
+      - {speaker: Mr. Davis, en: "That's fair. Let me talk to the big boss. I'll consider it.", vi: "Hợp lý. Để tôi nói chuyện với sếp lớn. Tôi sẽ xem xét."}
+      - {speaker: Jake, en: "Thank you. That means a lot.", vi: "Cảm ơn ông. Điều đó rất có ý nghĩa với cháu."}
+      - {speaker: Boy, en: "So? How did it go?", vi: "Sao rồi? Thế nào?"}
+      - {speaker: Jake, en: "He'll think about it. Anyway, I did it! Let's get lunch. I'm hungry.", vi: "Ông ấy sẽ suy nghĩ. Dù sao thì mình đã làm được! Đi ăn trưa đi. Đói quá."}
+missions:
+  - prompt_vi: "Nhờ một người giúp một việc thật lịch sự: bắt đầu bằng 'Sorry to bother you…' và 'Can you do me a favor?'."
+    prompt_en: "Ask someone for a favor politely."
+    targets: [bother|v, favor|n, busy|j, finish|v]
+    sample: "Sorry to bother you. I know you're busy, but can you do me a favor? I need to finish my homework. Can you look at it for five minutes?"
+  - prompt_vi: "Bạn bị nhờ làm thêm vào cuối tuần mà đã có kế hoạch. Từ chối khéo léo bằng 3–4 câu."
+    prompt_en: "Your boss asks you to work this weekend, but you have plans. Say no politely."
+    targets: [plan|n, boss|n, work|n, call|v, anyway|r]
+    sample: "I'm really sorry, but I already have plans with my family. I can work late on Monday instead. Call me if it's important. Anyway, thanks for asking."
+  - prompt_vi: "Nêu một vấn đề ở trường/chỗ làm và đề nghị cách giải quyết: 'The issue is… Could you consider…?'"
+    prompt_en: "Raise an issue at school or work and suggest a solution."
+    targets: [issue|n, raise|v, consider|v, manager|n, insane|j]
+    sample: "I want to raise an issue with the manager. The issue is that we have too much homework. Ten hours a week is insane! Could you consider giving us less?"
+resources:
+  - title: "Nghe người Mỹ nói “do me a favor”"
+    url: "https://youglish.com/pronounce/do%20me%20a%20favor/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Để ý 'do me a' đọc dính thành /duːmiə/. Nhại lại và dùng câu này để nhờ người thân 1 việc hôm nay."
+    targets: [favor|n]
+  - title: "Video: How to ask for a raise (English conversation)"
+    url: "https://www.youtube.com/results?search_query=how+to+ask+for+a+raise+english+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 3 câu lịch sự để xin tăng lương. So sánh với câu Jake nói trong bài."
+    targets: [raise|v, boss|n, consider|v]
+  - title: "Nghe người Mỹ nói “sorry to bother you”"
+    url: "https://youglish.com/pronounce/sorry%20to%20bother%20you/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Luyện đến khi nói trôi trong 1 hơi. Dùng thật khi hỏi thầy cô hoặc người lạ."
+    targets: [bother|v]

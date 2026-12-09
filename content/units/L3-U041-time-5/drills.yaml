@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The museum has a huge dinosaur skeleton.
+  target_ids:
+  - dinosaur|n
+  answer: The museum has a huge dinosaur skeleton.
+- type: shadowing
+  prompt: Last night, my friend told me a lot about this motherfucker.
+  target_ids:
+  - motherfucker|n
+  answer: Last night, my friend told me a lot about this motherfucker.
+- type: shadowing
+  prompt: He trimmed his moustache before the trip.
+  target_ids:
+  - moustache|n
+  answer: He trimmed his moustache before the trip.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'louse' (Rận; chấy).
+  target_ids:
+  - louse|n
+  accept:
+  - louse
+  - louse
+  - lice
+  - louses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sushi' (sushi (danh từ)).
+  target_ids:
+  - sushi|n
+  accept:
+  - sushi
+  - sushi
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'electricity' (điện; điện năng; Điện, điện
+    lực).
+  target_ids:
+  - electricity|n
+  accept:
+  - electricity
+  - electricity
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''coin''
+    (Đồng tiền (tiền đồng, tiền kim loại); tiền).'
+  target_ids:
+  - coin|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'babysitter' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'babysitter'.
+  target_ids:
+  - babysitter|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (5)'' (dùng các từ: dinosaur, motherfucker,
+    moustache, louse, sushi) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - dinosaur|n
+  - motherfucker|n
+  - moustache|n
+  - louse|n
+  - sushi|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - dinosaur|n
+  - motherfucker|n
+  - moustache|n
+  time_limit_s: 60

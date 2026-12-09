@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: The entry suddenly points to sudden.
+  target_ids:
+  - suddenly|r
+  answer: The entry suddenly points to sudden.
+- type: shadowing
+  prompt: I somehow never liked his rude attitude.
+  target_ids:
+  - somehow|r
+  answer: I somehow never liked his rude attitude.
+- type: shadowing
+  prompt: The rules were officialli announced this morning.
+  target_ids:
+  - officially|r
+  answer: The rules were officialli announced this morning.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'backwards' (Backward).
+  target_ids:
+  - backwards|r
+  accept:
+  - backwards
+  - backwards
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'meeting' (Cuộc mít tinh, cuộc biểu tình;
+    Cuộc gặp gỡ, cuộc hội họp, hội nghị).
+  target_ids:
+  - meeting|n
+  accept:
+  - meeting
+  - meeting
+  - meetings
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lately' (Cách đây không lâu, mới gần đây).
+  target_ids:
+  - lately|r
+  accept:
+  - lately
+  - lately
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''honestly''
+    (Lương thiện; Trung thực; chân thật, thành thật).'
+  target_ids:
+  - honestly|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'shape' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'shape'.
+  target_ids:
+  - shape|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (5)'' (dùng các từ: suddenly, somehow, officially,
+    backwards, meeting) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - suddenly|r
+  - somehow|r
+  - officially|r
+  - backwards|r
+  - meeting|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (5)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - suddenly|r
+  - somehow|r
+  - officially|r
+  time_limit_s: 60

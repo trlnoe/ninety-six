@@ -1,0 +1,65 @@
+id: L3-U058-home-1
+level: L3
+theme: home
+title_en: Home & Daily Living (1)
+title_vi: Nhà cửa & Sinh hoạt (1)
+words:
+- earring|n
+- fence|n
+- hostage|n
+- syndrome|n
+- blowjob|n
+- cheerleader|n
+- wrestler|n
+- ingredient|n
+- eyebrow|n
+- sitcom|n
+- lava|n
+- margarita|n
+- fluid|n
+- poo|n
+- sprinkles|n
+- boogie|n
+- affairs|n
+- mermaid|n
+- majesty|n
+authored: false
+chunks:
+- a good earring
+- about this earring
+- a good fence
+- about this fence
+- a good hostage
+- about this hostage
+- a good syndrome
+- about this syndrome
+- a good blowjob
+- about this blowjob
+- a good cheerleader
+- about this cheerleader
+model_sentences:
+- She wore a small earring made of silver.
+- A tall wooden fence surrounds the garden.
+- The rebels took the mayor as a hostage.
+- The syndrome caused him constant fatigue.
+- The word blowjob is rude and crude.
+- The cheerleader led the crowd in a loud chant.
+- The wrestler bowed to the crowd.
+- Flour is an ingredient in this bread.
+- A small scar sat above her left eyebrow.
+- We talked about that sitcom for a long time at home.
+- Hot lava flowed down the mountain side.
+- We talked about that margarita for a long time at home.
+- In fluid mechanics, hydrostatics and fluid statics describe a resting fluid, while
+  hydrodynamics studies liquids in motion.
+- We talked about that poo for a long time at home.
+- We talked about that sprinkles for a long time at home.
+- We talked about that boogie for a long time at home.
+- We talked about that affairs for a long time at home.
+- A mermaid smiled from the storybook cover.
+- The hall had a quiet majesti.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

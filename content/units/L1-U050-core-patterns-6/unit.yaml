@@ -1,0 +1,415 @@
+id: L1-U050-core-patterns-6
+level: L1
+theme: core-patterns
+title_en: Family Day
+title_vi: Ngày hội gia đình
+words:
+- along|fw
+- till|fw
+- except|fw
+- unless|fw
+- half|fw
+- less|fw
+- none|fw
+- himself|fw
+- during|fw
+- plus|fw
+- across|fw
+- although|fw
+- neither|fw
+- inside|fw
+- whose|fw
+- besides|fw
+- ourselves|fw
+- like|fw
+- whenever|fw
+- thanks|fw
+theme_title_en: Core Sentence Patterns (6)
+theme_title_vi: Mẫu câu nền tảng (6)
+intro_vi: 'Tập 50: Ngày hội gia đình đến rồi! Trời mưa nên phải chuyển hết vào trong
+  nhà, Kevin tự làm mình bị thương, nhưng phòng đèn lồng của Boy đông nghịt. Bài này
+  luyện các từ nối và giới từ nâng cao: unless, although, during, across, whose, besides,
+  neither…'
+authored: true
+chunks:
+- come along
+- along the river
+- get along (hoà thuận)
+- till then
+- wait till…
+- from nine till five
+- except for
+- everyone except me
+- every day except Sunday
+- unless you want…
+- not unless
+- half an hour
+- half of…
+- half past ten
+- less than
+- more or less
+- less time
+- none of…
+- none at all
+- none of your business
+- by himself
+- hurt himself
+- he did it himself
+- during the day
+- during lunch
+- during the event
+- plus
+- one plus one
+- a plus
+- across the street
+- across the room
+- come across
+- although it's late
+- although I tried
+- me neither
+- neither of us
+- neither… nor…
+- inside the room
+- come inside
+- inside out
+- whose is this?
+- whose turn is it?
+- the girl whose…
+- besides that
+- besides, …
+- who else besides…?
+- by ourselves
+- we did it ourselves
+- enjoy ourselves
+- like this
+- look like
+- like you
+- whenever you want
+- whenever I can
+- come whenever
+- thanks to you
+- thanks to the rain
+- no, thanks
+model_sentences:
+- Do you want to come along?
+- We're open till five today.
+- Everyone is here except Kevin.
+- We'll be outside, unless it rains.
+- Half of the kids are in my room!
+- We have less than an hour.
+- None of us knew it would rain.
+- Kevin hurt himself, but he's okay.
+- Please don't use phones during the show.
+- It's free for kids. Plus, there's free food!
+- The music room is across the hall.
+- Although it rained, many families came.
+- I didn't sleep last night. — Me neither.
+- Let's move everything inside.
+- Whose idea was the lantern room?
+- Besides lanterns, what else can kids make?
+- We did it all ourselves!
+- Fold the paper like this.
+- Come back whenever you want.
+- Thanks to you, the day was a success.
+model_sentences_vi:
+- Bạn có muốn đi cùng không?
+- Hôm nay chúng tôi mở cửa đến năm giờ.
+- Mọi người đến đủ rồi, trừ Kevin.
+- Mình sẽ tổ chức ngoài trời, trừ khi trời mưa.
+- Một nửa số trẻ con đang ở phòng mình!
+- Chúng ta còn chưa đầy một tiếng.
+- Không ai trong chúng mình biết trời sẽ mưa.
+- Kevin bị thương, nhưng anh ấy ổn.
+- Vui lòng không dùng điện thoại trong buổi biểu diễn.
+- Trẻ em miễn phí. Thêm nữa, còn có đồ ăn miễn phí!
+- Phòng âm nhạc ở bên kia hành lang.
+- Mặc dù trời mưa, nhiều gia đình vẫn đến.
+- Tối qua mình không ngủ được. — Mình cũng vậy.
+- Chuyển hết mọi thứ vào trong nhà đi.
+- Phòng đèn lồng là ý tưởng của ai?
+- Ngoài đèn lồng, trẻ con còn làm được gì nữa?
+- Tụi mình tự làm hết đấy!
+- Gấp giấy như thế này.
+- Quay lại bất cứ khi nào bạn muốn.
+- Nhờ có bạn mà ngày hội thành công.
+conversations:
+- title: Trời mưa!
+  title_en: Plan B
+  situation_vi: 7 giờ sáng ngày hội. Trời mưa như trút. Cả đội đứng ở sảnh bảo tàng.
+  lines:
+  - speaker: Ms. Rivera
+    text: None of us knew it would rain. We planned to be outside, unless it rained.
+      And it's raining.
+    vi: Không ai biết trời sẽ mưa. Ta định tổ chức ngoài trời, trừ khi mưa. Và giờ
+      thì mưa thật.
+  - speaker: Priya
+    text: So we move everything inside?
+    vi: Vậy mình chuyển hết vào trong à?
+  - speaker: Ms. Rivera
+    text: Yes. We have less than two hours. Everyone is here except Kevin.
+    vi: Đúng. Còn chưa đầy hai tiếng. Mọi người có mặt đủ trừ Kevin.
+  - speaker: Boy
+    text: He texted me. He hurt himself on his bike. Just his hand. He's coming.
+    vi: Anh ấy nhắn em. Anh ấy bị ngã xe đạp. Chỉ bị tay thôi. Anh ấy đang tới.
+  - speaker: Ms. Rivera
+    text: Poor Kevin. Okay, Priya, the music room is across the hall. Boy, you take
+      the big room.
+    vi: Tội Kevin. Được rồi, Priya, phòng âm nhạc ở bên kia hành lang. Boy, em lấy
+      phòng lớn.
+  - speaker: Boy
+    text: The big room? Although I'm only an intern?
+    vi: Phòng lớn ạ? Dù em chỉ là thực tập sinh ư?
+  - speaker: Ms. Rivera
+    text: Whose idea was the lantern room? Yours. Plus, kids love it.
+    vi: Phòng đèn lồng là ý tưởng của ai? Của em. Thêm nữa, trẻ con rất thích.
+  - speaker: Kevin
+    text: (arriving) Sorry I'm late! I can't use my right hand, but I can talk. Like
+      always.
+    vi: (vừa tới) Xin lỗi tôi đến muộn! Tay phải không dùng được, nhưng vẫn nói được.
+      Như mọi khi.
+- title: Phòng đèn lồng
+  title_en: The lantern room
+  situation_vi: 11 giờ trưa. Phòng của Boy chật kín trẻ em và bố mẹ. Jake cũng đến
+    giúp.
+  lines:
+  - speaker: Boy
+    text: Okay, everyone! Fold the paper like this. Then cut along the line.
+    vi: Rồi, mọi người ơi! Gấp giấy như thế này. Rồi cắt dọc theo đường kẻ.
+  - speaker: Dad
+    text: Excuse me, how long are you open? My son wants to make another one.
+    vi: Xin lỗi, phòng mở đến mấy giờ? Con trai tôi muốn làm thêm một cái.
+  - speaker: Boy
+    text: We're open till five. Come back whenever you want.
+    vi: Chúng tôi mở đến năm giờ. Anh quay lại lúc nào cũng được.
+  - speaker: Jake
+    text: Boy, half of the kids in the museum are in your room!
+    vi: Boy, một nửa số trẻ con trong bảo tàng đang ở phòng bạn!
+  - speaker: Boy
+    text: I know! I didn't eat during the morning. Neither did you, right?
+    vi: Biết mà! Cả buổi sáng mình chưa ăn gì. Bạn cũng vậy nhỉ?
+  - speaker: Jake
+    text: Me neither. Besides, who needs food? This is fun.
+    vi: Mình cũng chưa. Mà cần gì ăn? Vui thế này cơ mà.
+  - speaker: Kevin
+    text: Want to come along to the music room later? Priya is doing a show.
+    vi: Lát nữa đi cùng sang phòng âm nhạc không? Priya có buổi biểu diễn.
+  - speaker: Ms. Rivera
+    text: (at five) Team, thanks to you, more families came than last year. Although
+      it rained!
+    vi: (lúc năm giờ) Cả đội ơi, nhờ các bạn mà năm nay có nhiều gia đình đến hơn
+      năm ngoái. Dù trời mưa!
+  - speaker: Priya
+    text: And we did it all ourselves. Even Kevin, with one hand.
+    vi: Và tụi mình tự làm hết. Kể cả Kevin, với một tay.
+missions:
+- prompt_vi: Kể về một sự kiện bị thay đổi vào phút chót (mưa, mất điện…). Dùng unless,
+    although, less than, none of, inside.
+  prompt_en: Tell me about an event that changed at the last minute.
+  targets:
+  - unless|fw
+  - although|fw
+  - less|fw
+  - none|fw
+  - inside|fw
+  - during|fw
+  sample: We planned a picnic, unless it rained. None of us checked the weather. Less
+    than an hour before, it started raining. So we moved inside. Although it was small,
+    during lunch everyone laughed.
+- prompt_vi: Hướng dẫn ai đó làm một món đồ thủ công từng bước. Dùng like this, along,
+    across, half, plus.
+  prompt_en: Teach someone to make something, step by step.
+  targets:
+  - like|fw
+  - along|fw
+  - across|fw
+  - half|fw
+  - plus|fw
+  - besides|fw
+  sample: First, fold the paper in half, like this. Then cut along the line. Put tape
+    across the top. Plus, you can draw on it. Besides paper, you need some string.
+- prompt_vi: Cảm ơn cả nhóm sau một ngày làm việc thành công. Dùng thanks to, ourselves,
+    except, whose, whenever, himself/herself.
+  prompt_en: Thank your team after a successful day.
+  targets:
+  - thanks|fw
+  - ourselves|fw
+  - except|fw
+  - whose|fw
+  - whenever|fw
+  - himself|fw
+  - till|fw
+  - neither|fw
+  sample: Thanks to all of you, today was great. We did it ourselves! Everyone worked
+    hard, except maybe the coffee machine. Whose idea was the music? Minh's. He did
+    it himself. We stayed till nine, and neither of us complained. Call me whenever
+    you need help!
+extra_vocab:
+  museum: bảo tàng
+  lantern: đèn lồng
+  lanterns: những chiếc đèn lồng
+  rained: 'đã mưa (rain: mưa)'
+  raining: đang mưa
+  fold: gấp
+  intern: thực tập sinh
+word_notes:
+  along|fw:
+    gloss_vi: dọc theo; (come along) đi cùng
+    chunks:
+    - come along
+    - along the river
+    - get along (hoà thuận)
+    example: Do you want to come along?
+    example_vi: Bạn có muốn đi cùng không?
+  till|fw:
+    gloss_vi: cho đến khi (= until, thân mật)
+    chunks:
+    - till then
+    - wait till…
+    - from nine till five
+    example: We're open till five today.
+    example_vi: Hôm nay chúng tôi mở cửa đến năm giờ.
+  except|fw:
+    gloss_vi: ngoại trừ
+    chunks:
+    - except for
+    - everyone except me
+    - every day except Sunday
+    example: Everyone is here except Kevin.
+    example_vi: Mọi người đến đủ rồi, trừ Kevin.
+  unless|fw:
+    gloss_vi: trừ khi
+    chunks:
+    - unless you want…
+    - not unless
+    example: We'll be outside, unless it rains.
+    example_vi: Mình sẽ tổ chức ngoài trời, trừ khi trời mưa.
+  half|fw:
+    gloss_vi: một nửa
+    chunks:
+    - half an hour
+    - half of…
+    - half past ten
+    example: Half of the kids are in my room!
+    example_vi: Một nửa số trẻ con đang ở phòng mình!
+  less|fw:
+    gloss_vi: ít hơn
+    chunks:
+    - less than
+    - more or less
+    - less time
+    example: We have less than an hour.
+    example_vi: Chúng ta còn chưa đầy một tiếng.
+  none|fw:
+    gloss_vi: không cái nào, không ai
+    chunks:
+    - none of…
+    - none at all
+    - none of your business
+    example: None of us knew it would rain.
+    example_vi: Không ai trong chúng mình biết trời sẽ mưa.
+  himself|fw:
+    gloss_vi: chính anh ấy
+    chunks:
+    - by himself
+    - hurt himself
+    - he did it himself
+    example: Kevin hurt himself, but he's okay.
+    example_vi: Kevin bị thương, nhưng anh ấy ổn.
+  during|fw:
+    gloss_vi: trong suốt (khoảng thời gian)
+    chunks:
+    - during the day
+    - during lunch
+    - during the event
+    example: Please don't use phones during the show.
+    example_vi: Vui lòng không dùng điện thoại trong buổi biểu diễn.
+  plus|fw:
+    gloss_vi: cộng; thêm vào đó
+    chunks:
+    - plus
+    - one plus one
+    - a plus
+    example: It's free for kids. Plus, there's free food!
+    example_vi: Trẻ em miễn phí. Thêm nữa, còn có đồ ăn miễn phí!
+  across|fw:
+    gloss_vi: băng qua; phía bên kia
+    chunks:
+    - across the street
+    - across the room
+    - come across
+    example: The music room is across the hall.
+    example_vi: Phòng âm nhạc ở bên kia hành lang.
+  although|fw:
+    gloss_vi: mặc dù
+    chunks:
+    - although it's late
+    - although I tried
+    example: Although it rained, many families came.
+    example_vi: Mặc dù trời mưa, nhiều gia đình vẫn đến.
+  neither|fw:
+    gloss_vi: không cái nào (trong hai); (me neither) mình cũng không
+    chunks:
+    - me neither
+    - neither of us
+    - neither… nor…
+    example: I didn't sleep last night. — Me neither.
+    example_vi: Tối qua mình không ngủ được. — Mình cũng vậy.
+  inside|fw:
+    gloss_vi: bên trong
+    chunks:
+    - inside the room
+    - come inside
+    - inside out
+    example: Let's move everything inside.
+    example_vi: Chuyển hết mọi thứ vào trong nhà đi.
+  whose|fw:
+    gloss_vi: của ai; (đại từ quan hệ) mà… của người đó
+    chunks:
+    - whose is this?
+    - whose turn is it?
+    - the girl whose…
+    example: Whose idea was the lantern room?
+    example_vi: Phòng đèn lồng là ý tưởng của ai?
+  besides|fw:
+    gloss_vi: ngoài ra, bên cạnh đó
+    chunks:
+    - besides that
+    - besides, …
+    - who else besides…?
+    example: Besides lanterns, what else can kids make?
+    example_vi: Ngoài đèn lồng, trẻ con còn làm được gì nữa?
+  ourselves|fw:
+    gloss_vi: chính chúng tôi
+    chunks:
+    - by ourselves
+    - we did it ourselves
+    - enjoy ourselves
+    example: We did it all ourselves!
+    example_vi: Tụi mình tự làm hết đấy!
+  like|fw:
+    gloss_vi: như, giống như
+    chunks:
+    - like this
+    - look like
+    - like you
+    example: Fold the paper like this.
+    example_vi: Gấp giấy như thế này.
+  whenever|fw:
+    gloss_vi: bất cứ khi nào
+    chunks:
+    - whenever you want
+    - whenever I can
+    - come whenever
+    example: Come back whenever you want.
+    example_vi: Quay lại bất cứ khi nào bạn muốn.
+  thanks|fw:
+    gloss_vi: (thanks to) nhờ có
+    chunks:
+    - thanks to you
+    - thanks to the rain
+    - no, thanks
+    example: Thanks to you, the day was a success.
+    example_vi: Nhờ có bạn mà ngày hội thành công.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ngày hội gia đình'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

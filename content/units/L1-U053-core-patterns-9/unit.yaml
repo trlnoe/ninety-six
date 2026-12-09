@@ -1,0 +1,233 @@
+id: L1-U053-core-patterns-9
+level: L1
+theme: core-patterns
+title_en: One Year Later
+title_vi: Một năm nhìn lại
+words:
+- thou|fw
+- throughout|fw
+- whatsoever|fw
+- theirs|fw
+- no-one|fw
+- non|fw
+- beside|fw
+theme_title_en: Core Sentence Patterns (9)
+theme_title_vi: Mẫu câu nền tảng (9)
+intro_vi: 'Tập 53 — kết thúc Cấp độ 1: Tiệc chia tay Kevin, và đúng một năm Boy sống
+  ở Chicago. Cả nhóm ngồi bên nhau nhìn lại mọi chuyện. Bài cuối luyện 7 từ chức năng
+  còn lại — trong đó có ''thou'' cổ kính và ''no-one'' kiểu Anh. Chúc mừng bạn đã
+  hoàn thành Cấp độ 1!'
+authored: true
+chunks:
+- thou art
+- where art thou?
+- thou shalt not
+- throughout the year
+- throughout the day
+- throughout the city
+- no idea whatsoever
+- nothing whatsoever
+- none whatsoever
+- it's theirs
+- a friend of theirs
+- ours and theirs
+- no-one knows
+- no-one else
+- no-one at all
+- non-stop
+- non-smoking
+- non-profit
+- sit beside me
+- beside the window
+- beside yourself
+model_sentences:
+- In old plays, 'thou art' means 'you are'.
+- You helped me throughout the year.
+- I had no idea whatsoever about American life.
+- That table isn't ours. It's theirs.
+- In British books, you may see 'no-one' with a dash.
+- It was a non-stop flight from Chicago to Seoul.
+- Come sit beside me.
+model_sentences_vi:
+- Trong kịch cổ, 'thou art' nghĩa là 'you are'.
+- Bạn đã giúp mình suốt cả năm.
+- Mình chẳng biết chút gì về cuộc sống ở Mỹ cả.
+- Cái bàn đó không phải của tụi mình. Của họ.
+- Trong sách Anh, bạn có thể thấy 'no-one' có gạch nối.
+- Đó là chuyến bay thẳng từ Chicago đến Seoul.
+- Lại ngồi cạnh mình đi.
+conversations:
+- title: Tiệc chia tay Kevin
+  title_en: Kevin's goodbye party
+  situation_vi: Tối thứ Sáu, một nhà hàng nhỏ gần bảo tàng. Cả đội ngồi quanh một
+    bàn dài.
+  lines:
+  - speaker: Priya
+    text: Kevin, come sit beside me. This is your night.
+    vi: Kevin, lại ngồi cạnh mình đi. Tối nay là của bạn mà.
+  - speaker: Kevin
+    text: Thanks. That table by the window was ours, but those people took it. Now
+      it's theirs.
+    vi: Cảm ơn. Cái bàn cạnh cửa sổ là của tụi mình, nhưng mấy người kia lấy mất rồi.
+      Giờ là của họ.
+  - speaker: Boy
+    text: Ha! When do you leave for New York?
+    vi: Ha! Khi nào bạn đi New York?
+  - speaker: Kevin
+    text: Monday. Non-stop flight, two hours. No-one will talk this much in your office.
+    vi: Thứ Hai. Bay thẳng, hai tiếng. Văn phòng các bạn sẽ chẳng còn ai nói nhiều
+      thế này nữa.
+  - speaker: Priya
+    text: Is that 'no one' or 'no-one'? You wrote 'no-one' on your card.
+    vi: Là 'no one' hay 'no-one'? Bạn viết 'no-one' trên tấm thiệp đấy.
+  - speaker: Kevin
+    text: My mom is British! Okay, a toast. Boy, thou art the best intern ever.
+    vi: Mẹ mình người Anh mà! Thôi, nâng ly nào. Boy, ngươi là thực tập sinh tuyệt
+      nhất từ trước tới nay.
+  - speaker: Boy
+    text: '''Thou art''? You learned that from Shakespeare in the Park, right?'
+    vi: '''Thou art'' à? Bạn học từ buổi Shakespeare trong công viên đúng không?'
+  - speaker: Kevin
+    text: Of course. Seriously, though, you helped me throughout these months. Thank
+      you.
+    vi: Đương nhiên. Nhưng nói thật, bạn đã giúp mình suốt mấy tháng qua. Cảm ơn bạn.
+- title: Một năm ở Chicago
+  title_en: Looking back
+  situation_vi: Tối khuya, sân thượng toà nhà. Boy, Jake và ông Walter ngắm thành
+    phố. Đúng một năm Boy đến Chicago.
+  lines:
+  - speaker: Walter
+    text: One year today, Boy. Do you remember your first day?
+    vi: Hôm nay tròn một năm rồi đấy, Boy. Cháu còn nhớ ngày đầu tiên không?
+  - speaker: Boy
+    text: Yes. I had no idea whatsoever about American life. I was so scared.
+    vi: Dạ nhớ. Hồi đó cháu chẳng biết chút gì về cuộc sống ở Mỹ cả. Cháu sợ lắm.
+  - speaker: Jake
+    text: And now you have a job, a bike, a cat next door, and a roommate who can't
+      cook.
+    vi: Còn giờ bạn có việc làm, có xe đạp, có con mèo hàng xóm, và một bạn cùng phòng
+      không biết nấu ăn.
+  - speaker: Boy
+    text: Ha! You helped me throughout the whole year. Both of you.
+    vi: Ha! Hai người đã giúp cháu suốt cả năm. Cả hai.
+  - speaker: Walter
+    text: You did it yourself. We just sat beside you.
+    vi: Cháu tự làm được đấy. Tụi ta chỉ ngồi bên cạnh cháu thôi.
+  - speaker: Boy
+    text: When I came, I knew the words. Now I can say them. That's the difference.
+    vi: Lúc mới đến, cháu biết các từ. Giờ cháu nói được chúng. Đó là sự khác biệt.
+  - speaker: Jake
+    text: So, what's next? Year two?
+    vi: Vậy tiếp theo là gì? Năm thứ hai?
+  - speaker: Boy
+    text: Year two. More words, more stories. And maybe, one day, I'll teach thou
+      how to cook.
+    vi: Năm thứ hai. Thêm từ mới, thêm chuyện mới. Và có lẽ một ngày nào đó, ta sẽ
+      dạy ngươi nấu ăn.
+  - speaker: Jake
+    text: Ha! Deal. To year two!
+    vi: Ha! Chốt. Vì năm thứ hai!
+missions:
+- prompt_vi: 'Nhìn lại một năm vừa qua của bạn: điều gì đã thay đổi? Ai đã giúp bạn
+    suốt năm?'
+  prompt_en: Look back on your past year. What changed? Who helped you?
+  targets:
+  - throughout|fw
+  - whatsoever|fw
+  - beside|fw
+  - no-one|fw
+  sample: A year ago, I had no confidence whatsoever in English. Throughout the year,
+    my friend sat beside me every day and we practiced. Now I can speak. I think no-one
+    believed I could do it, not even me!
+- prompt_vi: Chia tay một người bạn sắp đi xa. Nói lời cảm ơn, nhắc lại kỷ niệm. Thử
+    một câu kiểu Shakespeare cho vui (thou art…).
+  prompt_en: Say goodbye to a friend who is leaving.
+  targets:
+  - thou|fw
+  - beside|fw
+  - theirs|fw
+  - non|fw
+  sample: I'll miss you. You sat beside me in every class. Our coffee shop will be
+    theirs now, those new students! Take a non-stop flight and call me. Thou art my
+    best friend, forever!
+- prompt_vi: 'Tự đánh giá Cấp độ 1: bạn đã học được gì, nói được gì? Mục tiêu cho
+    cấp độ tiếp theo là gì?'
+  prompt_en: Review Level 1. What can you say now? What's your next goal?
+  targets:
+  - throughout|fw
+  - whatsoever|fw
+  - no-one|fw
+  - non|fw
+  sample: 'Throughout Level 1, I learned two thousand words. At the start, I had no
+    idea whatsoever how to order food. Now no-one needs to help me. My next goal:
+    speak non-stop for two minutes!'
+extra_vocab:
+  museum: bảo tàng
+  intern: thực tập sinh
+  british: thuộc về nước Anh
+  dash: dấu gạch ngang
+word_notes:
+  thou|fw:
+    gloss_vi: (cổ) ngươi, người, em (chủ ngữ = you)
+    note_vi: 'Tiếng Anh cổ: ''thou art'' = ''you are''. Chỉ gặp trong Shakespeare,
+      kinh thánh, hoặc khi người ta nói đùa cho ''sang''.'
+    chunks:
+    - thou art
+    - where art thou?
+    - thou shalt not
+    example: In old plays, 'thou art' means 'you are'.
+    example_vi: Trong kịch cổ, 'thou art' nghĩa là 'you are'.
+  throughout|fw:
+    gloss_vi: suốt, khắp
+    chunks:
+    - throughout the year
+    - throughout the day
+    - throughout the city
+    example: You helped me throughout the year.
+    example_vi: Bạn đã giúp mình suốt cả năm.
+  whatsoever|fw:
+    gloss_vi: (nhấn mạnh phủ định) chút nào, gì cả
+    chunks:
+    - no idea whatsoever
+    - nothing whatsoever
+    - none whatsoever
+    example: I had no idea whatsoever about American life.
+    example_vi: Mình chẳng biết chút gì về cuộc sống ở Mỹ cả.
+  theirs|fw:
+    gloss_vi: của họ
+    chunks:
+    - it's theirs
+    - a friend of theirs
+    - ours and theirs
+    example: That table isn't ours. It's theirs.
+    example_vi: Cái bàn đó không phải của tụi mình. Của họ.
+  no-one|fw:
+    gloss_vi: không ai (cách viết kiểu Anh; Mỹ viết 'no one')
+    note_vi: 'Người Mỹ viết ''no one'' (tách rời), người Anh đôi khi viết ''no-one''.
+      Đọc giống nhau: /ˈnoʊ wʌn/.'
+    chunks:
+    - no-one knows
+    - no-one else
+    - no-one at all
+    example: In British books, you may see 'no-one' with a dash.
+    example_vi: Trong sách Anh, bạn có thể thấy 'no-one' có gạch nối.
+  non|fw:
+    gloss_vi: (tiền tố non-) không, phi
+    chunks:
+    - non-stop
+    - non-smoking
+    - non-profit
+    example: It was a non-stop flight from Chicago to Seoul.
+    example_vi: Đó là chuyến bay thẳng từ Chicago đến Seoul.
+  beside|fw:
+    gloss_vi: bên cạnh
+    note_vi: Đừng nhầm 'beside' (bên cạnh) với 'besides' (ngoài ra).
+    chunks:
+    - sit beside me
+    - beside the window
+    - beside yourself
+    example: Come sit beside me.
+    example_vi: Lại ngồi cạnh mình đi.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Một năm nhìn lại'. Hãy dùng ít
+  nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

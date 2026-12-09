@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “how much do I owe you”
+  url: https://youglish.com/pronounce/how%20much%20do%20i%20owe%20you/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'owe' đọc /oʊ/ như 'oh'. Dùng câu này lần tới khi bạn bè trả
+    hộ bạn.
+  targets:
+  - owe|v
+- title: 'Video: Money idioms in English'
+  url: https://www.youtube.com/results?search_query=money+idioms+english+everyday
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Chọn 3 thành ngữ về tiền, đặt câu về cuộc sống của bạn.
+  targets:
+  - money|n
+  - worth|j
+- title: VOA Learning English
+  url: https://learningenglish.voanews.com/
+  kind: podcast
+  source: VOA Learning English
+  task_vi: Tìm bài về 'scams' hoặc 'saving money'. Ghi lại 3 lời khuyên và kể lại
+    cho bạn cùng học.
+  targets:
+  - save|v
+  - cheat|v

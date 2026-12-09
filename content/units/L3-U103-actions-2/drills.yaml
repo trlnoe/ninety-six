@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: You should dry your tears with a towel.
+  target_ids:
+  - dry|v
+  answer: You should dry your tears with a towel.
+- type: shadowing
+  prompt: Please help me chop some wood for the fire.
+  target_ids:
+  - chop|v
+  answer: Please help me chop some wood for the fire.
+- type: shadowing
+  prompt: The situation seems hopeless without some outside help.
+  target_ids:
+  - hopeless|j
+  answer: The situation seems hopeless without some outside help.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'harm' (Hại, tai hại, tổn hao, thiệt hại;
+    Ý muốn hại người; điều gây tai hại).
+  target_ids:
+  - harm|n
+  accept:
+  - harm
+  - harm
+  - harms
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'object' (Đồ vật, vật thể; Đối tượng; khách
+    thể).
+  target_ids:
+  - object|n
+  accept:
+  - object
+  - object
+  - objects
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'handle' (Cán, tay cầm, móc quai; Điểm người
+    ta có thể lợi dụng được).
+  target_ids:
+  - handle|n
+  accept:
+  - handle
+  - handle
+  - handles
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''increase''
+    (Tăng lên, tăng thêm, lớn thêm).'
+  target_ids:
+  - increase|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'addition' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'addition'.
+  target_ids:
+  - addition|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (2)'' (dùng các từ: dry, chop, hopeless,
+    harm, object) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - dry|v
+  - chop|v
+  - hopeless|j
+  - harm|n
+  - object|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - dry|v
+  - chop|v
+  - hopeless|j
+  time_limit_s: 60

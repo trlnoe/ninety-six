@@ -1,0 +1,66 @@
+id: L2-U065-food-2
+level: L2
+theme: food
+title_en: Food & Eating (2)
+title_vi: Ăn uống (2)
+words:
+- freeze|v
+- salad|n
+- skin|n
+- taste|n
+- beg|v
+- chip|n
+- knee|n
+- round|n
+- can|n
+- sucker|n
+- basket|n
+- pour|v
+- lick|v
+- collect|v
+- muffin|n
+- mint|n
+- battery|n
+- pure|j
+- British|K
+- highly|r
+authored: false
+chunks:
+- a good salad
+- about this salad
+- a good skin
+- about this skin
+- a good taste
+- about this taste
+- a good chip
+- about this chip
+- a good knee
+- about this knee
+- a good round
+- about this round
+model_sentences:
+- Water will freeze in the cold air.
+- She made a fresh salad for lunch.
+- The snake has smooth skin on its body.
+- This apple has a very sweet taste.
+- The hungry man had to beg for a meal.
+- A chip fell off the old plate.
+- The water reached up to my knee in the pool.
+- She served a round of toast for breakfast.
+- He filled the can with cold water.
+- He used a sucker to drink the juice.
+- She put the fresh fruit in a basket.
+- Please pour some water into my glass.
+- The dog began to lick the plate.
+- Please collect the toys before dinner.
+- She ate a muffin with tea.
+- She added mint to the cold tea.
+- The battery fired three shells.
+- This mountain stream has pure water.
+- They enjoyed a British breakfast.
+- I highly recommend this new restaurant.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (2)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

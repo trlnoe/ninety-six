@@ -1,0 +1,64 @@
+id: L3-U070-people-4
+level: L3
+theme: people
+title_en: People & Society (4)
+title_vi: Con người & Xã hội (4)
+words:
+- expose|v
+- gig|n
+- flat|j
+- risk|v
+- alert|n
+- woo|u
+- plot|n
+- ahoy|u
+- navy|n
+- average|j
+- radiation|n
+- unfortunate|j
+- conspiracy|n
+- tricky|j
+- homeless|n
+- pursuit|n
+- mass|j
+- chase|n
+- age|v
+authored: false
+chunks:
+- a good gig
+- about this gig
+- really flat
+- feel flat
+- a good alert
+- about this alert
+- a good plot
+- about this plot
+- a good navy
+- about this navy
+- really average
+- feel average
+model_sentences:
+- The window will expose the room to sunlight.
+- He rode to town in a small gig.
+- We walked past a flat in the city.
+- Do not risk your life for such a small prize.
+- The police put the town on high alert today.
+- He tried to woo her with kind words.
+- They bought a small plot of land nearby.
+- The sailor shouted ahoy to the other ship.
+- He joined the navy to serve his country.
+- The factory maintains an average output of 100 units.
+- Scientists study radiation to keep people safe.
+- It was an unfortunate man who lost everything in fire.
+- The police discovered they were in the conspiracy together.
+- He is a tricky man who loves to cheat.
+- Many homeless people need safe shelter.
+- The police stayed in pursuit of the thief.
+- The mass began at sunrise.
+- The police were in chase of the thief.
+- What is your current age in years?
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Con người & Xã hội (4)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

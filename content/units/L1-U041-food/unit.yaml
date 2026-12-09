@@ -1,0 +1,548 @@
+id: L1-U041-food
+level: L1
+theme: food
+title_en: Vietnamese Dinner Night
+title_vi: Bữa tối Việt Nam
+words:
+- eat|v
+- drink|v
+- sweet|j
+- coffee|n
+- lunch|n
+- table|n
+- invite|v
+- chicken|n
+- drink|n
+- pizza|n
+- fish|n
+- nose|n
+- bear|n
+- milk|n
+- hungry|j
+- bottle|n
+- cup|n
+- breakfast|n
+- pig|n
+- kitchen|n
+- extra|j
+- neck|n
+- draw|v
+- cook|v
+- dinner|n
+- food|n
+- water|n
+- restaurant|n
+theme_title_en: Food & Eating
+theme_title_vi: Ăn uống
+intro_vi: 'Tập 41: Boy mời cả nhóm đến ăn tối kiểu Việt Nam. Jake phụ bếp (lần này
+  không cháy!), ông Walter mang theo chai rượu, và một cuộc cãi nhau vui về gà chiên.
+  Học cách mời ăn, nấu nướng, gọi món và khen đồ ăn.'
+authored: true
+chunks:
+- eat out
+- something to eat
+- eat healthy
+- drink water
+- something to drink
+- drink and drive
+- sweet tooth
+- that's so sweet
+- too sweet
+- a cup of coffee
+- iced coffee
+- coffee break
+- have lunch
+- lunch break
+- out for lunch
+- set the table
+- a table for two
+- at the table
+- invite someone to…
+- thanks for inviting me
+- fried chicken
+- chicken soup
+- chicken wings
+- a drink
+- get a drink
+- drinks on me
+- order pizza
+- a slice of pizza
+- pizza night
+- fish sauce
+- fresh fish
+- like a fish out of water
+- hold your nose
+- runny nose
+- under your nose
+- teddy bear
+- hungry as a bear
+- the Chicago Bears
+- a glass of milk
+- milk and sugar
+- out of milk
+- I'm hungry
+- starving (rất đói)
+- hungry for…
+- a bottle of wine
+- water bottle
+- bottle of…
+- a cup of tea
+- coffee cup
+- not my cup of tea
+- have breakfast
+- breakfast in bed
+- skip breakfast
+- eat like a pig
+- pig out
+- guinea pig
+- in the kitchen
+- kitchen table
+- a small kitchen
+- extra money
+- an extra chair
+- extra spicy
+- a pain in the neck
+- neck and neck
+- draw a picture
+- draw a map
+- draw the line
+- cook dinner
+- learn to cook
+- cook for someone
+- have dinner
+- dinner party
+- what's for dinner?
+- Vietnamese food
+- fast food
+- food truck
+- a glass of water
+- hot water
+- in hot water (gặp rắc rối)
+- a nice restaurant
+- Vietnamese restaurant
+- go to a restaurant
+model_sentences:
+- Let's eat out tonight.
+- What would you like to drink?
+- That's so sweet of you!
+- Vietnamese coffee is very strong.
+- What did you have for lunch?
+- A table for four, please.
+- Thanks for inviting me!
+- Do you like fried chicken?
+- Let's get a drink after work.
+- Let's order pizza tonight.
+- Fish sauce is in almost every Vietnamese dish.
+- The smell hit my nose as soon as I opened the door.
+- I'm as hungry as a bear!
+- Do you want milk in your coffee?
+- I'm so hungry. When do we eat?
+- He brought a bottle of wine.
+- Would you like a cup of tea?
+- I never skip breakfast.
+- I ate like a pig at the party.
+- Everyone is in the kitchen.
+- Can I get extra cheese?
+- Cooking for ten people is a pain in the neck.
+- Can you draw me a map?
+- Who taught you how to cook?
+- Mom, what's for dinner tonight?
+- Vietnamese food is healthy and fresh.
+- Can I have a glass of water, please?
+- There's a great Vietnamese restaurant downtown.
+model_sentences_vi:
+- Tối nay ra ngoài ăn đi.
+- Bạn muốn uống gì?
+- Bạn tốt quá!
+- Cà phê Việt Nam rất đậm.
+- Trưa nay bạn ăn gì?
+- Cho một bàn bốn người.
+- Cảm ơn đã mời mình!
+- Bạn có thích gà rán không?
+- Tan làm đi uống gì đó đi.
+- Tối nay gọi pizza đi.
+- Nước mắm có trong gần như mọi món Việt.
+- Vừa mở cửa, mùi thơm đã xộc vào mũi.
+- Mình đói như con gấu!
+- Bạn có muốn cho sữa vào cà phê không?
+- Mình đói quá. Khi nào ăn?
+- Ông ấy mang theo một chai rượu.
+- Bạn uống một tách trà nhé?
+- Mình không bao giờ bỏ bữa sáng.
+- Ở bữa tiệc mình ăn như heo.
+- Mọi người đều ở trong bếp.
+- Cho tôi thêm phô mai được không?
+- Nấu cho mười người đúng là cực hình.
+- Bạn vẽ bản đồ cho mình được không?
+- Ai dạy bạn nấu ăn vậy?
+- Mẹ ơi, tối nay ăn gì ạ?
+- Đồ ăn Việt Nam lành mạnh và tươi.
+- Cho tôi xin một cốc nước nhé.
+- Ở trung tâm có một nhà hàng Việt rất ngon.
+conversations:
+- title: Trong bếp
+  title_en: In the kitchen
+  situation_vi: Chiều thứ Bảy. Boy đang nấu cho bữa tối, Jake phụ bếp. Mùi nước mắm
+    bay khắp căn hộ.
+  lines:
+  - speaker: Jake
+    text: Something in the kitchen smells amazing. And… something smells strange.
+      Is that fish?
+    vi: Trong bếp có gì thơm quá. Và… có gì đó mùi lạ. Cá à?
+  - speaker: Boy
+    text: It's fish sauce. It hits your nose first, but it tastes great. Trust me.
+    vi: Nước mắm đấy. Lúc đầu mùi xộc vào mũi, nhưng ăn thì ngon lắm. Tin mình đi.
+  - speaker: Jake
+    text: Okay, chef. What can I do?
+    vi: Được rồi, bếp trưởng. Mình làm gì đây?
+  - speaker: Boy
+    text: Can you cook the rice? And put an extra chair at the table. I invited six
+      people.
+    vi: Bạn nấu cơm được không? Và kê thêm một cái ghế vào bàn. Mình mời sáu người.
+  - speaker: Jake
+    text: Six? Cooking for that many is a pain in the neck.
+    vi: Sáu người á? Nấu cho từng ấy người đúng là cực hình.
+  - speaker: Boy
+    text: Not for Vietnamese moms. My mom cooks for twenty at Tet.
+    vi: Với mẹ Việt thì không. Tết mẹ mình nấu cho hai mươi người.
+  - speaker: Jake
+    text: Wow. What are we having for dinner?
+    vi: Trời. Tối nay mình ăn gì?
+  - speaker: Boy
+    text: Spring rolls, chicken soup, and fish with rice. And Vietnamese coffee for
+      later.
+    vi: Nem cuốn, canh gà, cá và cơm. Và cà phê Việt Nam để uống sau.
+  - speaker: Jake
+    text: With milk? I like it sweet.
+    vi: Có sữa không? Mình thích ngọt.
+  - speaker: Boy
+    text: With sweet milk from a can. You'll love it.
+    vi: Có sữa đặc. Bạn sẽ thích cho xem.
+- title: Bữa tối
+  title_en: Dinner is served
+  situation_vi: 7 giờ tối. Khách đến đông đủ, bàn ăn đầy món.
+  lines:
+  - speaker: Walter
+    text: Thanks for inviting me, Boy. I brought a bottle of wine. Who wants a drink?
+    vi: Cảm ơn cháu đã mời, Boy. Bác mang một chai rượu này. Ai muốn uống một ly không?
+  - speaker: Boy
+    text: That's so sweet of you! Please sit down. Is anyone hungry?
+    vi: Bác tốt quá! Mời mọi người ngồi. Có ai đói không ạ?
+  - speaker: Emma
+    text: I'm as hungry as a bear. I didn't even eat lunch.
+    vi: Mình đói như gấu. Trưa nay mình còn chưa ăn.
+  - speaker: Walter
+    text: This food is wonderful. Who taught you to cook?
+    vi: Đồ ăn tuyệt quá. Ai dạy cháu nấu vậy?
+  - speaker: Boy
+    text: My mom. I called her every day this week. She even drew me a picture of
+      the spring rolls.
+    vi: Mẹ cháu ạ. Tuần này ngày nào cháu cũng gọi cho mẹ. Mẹ còn vẽ cả hình nem cuốn
+      cho cháu.
+  - speaker: Jake
+    text: Better than pizza. Better than fried chicken. I can't believe I'm saying
+      this.
+    vi: Ngon hơn pizza. Ngon hơn gà rán. Không thể tin là mình nói câu này.
+  - speaker: Emma
+    text: Can I have more soup? Sorry, I'm eating like a pig.
+    vi: Cho mình thêm canh được không? Xin lỗi, mình ăn như heo.
+  - speaker: Boy
+    text: Please! In Vietnam, that's the best thing a guest can do.
+    vi: Cứ ăn đi! Ở Việt Nam, đó là điều tuyệt nhất một vị khách có thể làm.
+  - speaker: Walter
+    text: Can I have a glass of water? This sauce is a little spicy.
+    vi: Cho bác xin cốc nước nhé? Nước chấm hơi cay.
+  - speaker: Jake
+    text: Here you go. Drink this. And coffee is next. Boy, you should open a restaurant!
+    vi: Của bác đây. Bác uống đi. Và tiếp theo là cà phê. Boy, bạn nên mở nhà hàng
+      đi!
+  - speaker: Boy
+    text: Ha! Maybe one day. For now, just breakfast for Jake. In one cup.
+    vi: Ha! Có lẽ một ngày nào đó. Bây giờ thì chỉ bữa sáng cho Jake thôi. Trong một
+      cái cốc.
+missions:
+- prompt_vi: 'Mời bạn bè đến nhà ăn tối: hẹn giờ, nói sẽ nấu món gì, hỏi họ có ăn
+    kiêng gì không.'
+  prompt_en: Invite friends to dinner. What will you cook?
+  targets:
+  - invite|v
+  - dinner|n
+  - cook|v
+  - chicken|n
+  - fish|n
+  - food|n
+  sample: 'I''d like to invite you to dinner on Saturday. I''ll cook Vietnamese food:
+    chicken soup and fish with rice. Do you eat everything? Come at seven!'
+- prompt_vi: 'Kể về các bữa ăn trong một ngày của bạn: sáng, trưa, tối ăn gì, uống
+    gì?'
+  prompt_en: Tell me about your meals in a day.
+  targets:
+  - breakfast|n
+  - lunch|n
+  - coffee|n
+  - drink|v
+  - eat|v
+  - milk|n
+  sample: For breakfast I eat bread and drink coffee with milk. For lunch I usually
+    eat rice with my friends. I drink a lot of water. Dinner is with my family.
+- prompt_vi: 'Đóng vai ở nhà hàng: gọi bàn, gọi món, xin thêm, khen món ăn.'
+  prompt_en: Role-play at a restaurant.
+  targets:
+  - restaurant|n
+  - table|n
+  - water|n
+  - extra|j
+  - hungry|j
+  - bottle|n
+  sample: Hi, a table for two, please. We're very hungry! Can I have the chicken with
+    extra rice? And a bottle of water, please. This restaurant is great!
+- prompt_vi: 'Kể chuyện vui về ăn uống: lần bạn ăn ''như heo'', đói ''như gấu'', hay
+    một mùi lạ ''xộc vào mũi''.'
+  prompt_en: Tell a funny food story.
+  targets:
+  - pig|n
+  - bear|n
+  - nose|n
+  - sweet|j
+  - kitchen|n
+  - cup|n
+  - pizza|n
+  - drink|n
+  - neck|n
+  - draw|v
+  sample: At my cousin's wedding, I was as hungry as a bear. I ate like a pig! Later,
+    a strange smell from the kitchen hit my nose. It was durian! My friend drew a
+    funny picture of my face.
+extra_vocab:
+  rice: cơm, gạo
+  soup: súp, canh
+  spring: mùa xuân; (spring rolls) nem cuốn
+  rolls: cuộn; (spring rolls) nem, chả giò
+  fried: chiên, rán
+  spicy: cay
+word_notes:
+  eat|v:
+    gloss_vi: ăn
+    chunks:
+    - eat out
+    - something to eat
+    - eat healthy
+    example: Let's eat out tonight.
+    example_vi: Tối nay ra ngoài ăn đi.
+  drink|v:
+    gloss_vi: uống
+    chunks:
+    - drink water
+    - something to drink
+    - drink and drive
+    example: What would you like to drink?
+    example_vi: Bạn muốn uống gì?
+  sweet|j:
+    gloss_vi: ngọt; dễ thương, tốt bụng
+    chunks:
+    - sweet tooth
+    - that's so sweet
+    - too sweet
+    example: That's so sweet of you!
+    example_vi: Bạn tốt quá!
+  coffee|n:
+    gloss_vi: cà phê
+    chunks:
+    - a cup of coffee
+    - iced coffee
+    - coffee break
+    example: Vietnamese coffee is very strong.
+    example_vi: Cà phê Việt Nam rất đậm.
+  lunch|n:
+    gloss_vi: bữa trưa
+    chunks:
+    - have lunch
+    - lunch break
+    - out for lunch
+    example: What did you have for lunch?
+    example_vi: Trưa nay bạn ăn gì?
+  table|n:
+    gloss_vi: cái bàn
+    chunks:
+    - set the table
+    - a table for two
+    - at the table
+    example: A table for four, please.
+    example_vi: Cho một bàn bốn người.
+  invite|v:
+    gloss_vi: mời
+    chunks:
+    - invite someone to…
+    - thanks for inviting me
+    example: Thanks for inviting me!
+    example_vi: Cảm ơn đã mời mình!
+  chicken|n:
+    gloss_vi: gà, thịt gà
+    chunks:
+    - fried chicken
+    - chicken soup
+    - chicken wings
+    example: Do you like fried chicken?
+    example_vi: Bạn có thích gà rán không?
+  drink|n:
+    gloss_vi: đồ uống; ly rượu
+    chunks:
+    - a drink
+    - get a drink
+    - drinks on me
+    example: Let's get a drink after work.
+    example_vi: Tan làm đi uống gì đó đi.
+  pizza|n:
+    gloss_vi: bánh pizza
+    chunks:
+    - order pizza
+    - a slice of pizza
+    - pizza night
+    example: Let's order pizza tonight.
+    example_vi: Tối nay gọi pizza đi.
+  fish|n:
+    gloss_vi: cá
+    chunks:
+    - fish sauce
+    - fresh fish
+    - like a fish out of water
+    example: Fish sauce is in almost every Vietnamese dish.
+    example_vi: Nước mắm có trong gần như mọi món Việt.
+  nose|n:
+    gloss_vi: cái mũi
+    chunks:
+    - hold your nose
+    - runny nose
+    - under your nose
+    example: The smell hit my nose as soon as I opened the door.
+    example_vi: Vừa mở cửa, mùi thơm đã xộc vào mũi.
+  bear|n:
+    gloss_vi: con gấu
+    chunks:
+    - teddy bear
+    - hungry as a bear
+    - the Chicago Bears
+    example: I'm as hungry as a bear!
+    example_vi: Mình đói như con gấu!
+  milk|n:
+    gloss_vi: sữa
+    chunks:
+    - a glass of milk
+    - milk and sugar
+    - out of milk
+    example: Do you want milk in your coffee?
+    example_vi: Bạn có muốn cho sữa vào cà phê không?
+  hungry|j:
+    gloss_vi: đói
+    chunks:
+    - I'm hungry
+    - starving (rất đói)
+    - hungry for…
+    example: I'm so hungry. When do we eat?
+    example_vi: Mình đói quá. Khi nào ăn?
+  bottle|n:
+    gloss_vi: cái chai
+    chunks:
+    - a bottle of wine
+    - water bottle
+    - bottle of…
+    example: He brought a bottle of wine.
+    example_vi: Ông ấy mang theo một chai rượu.
+  cup|n:
+    gloss_vi: cái cốc, tách
+    chunks:
+    - a cup of tea
+    - coffee cup
+    - not my cup of tea
+    example: Would you like a cup of tea?
+    example_vi: Bạn uống một tách trà nhé?
+  breakfast|n:
+    gloss_vi: bữa sáng
+    chunks:
+    - have breakfast
+    - breakfast in bed
+    - skip breakfast
+    example: I never skip breakfast.
+    example_vi: Mình không bao giờ bỏ bữa sáng.
+  pig|n:
+    gloss_vi: con lợn; (đùa) người ăn nhiều
+    chunks:
+    - eat like a pig
+    - pig out
+    - guinea pig
+    example: I ate like a pig at the party.
+    example_vi: Ở bữa tiệc mình ăn như heo.
+  kitchen|n:
+    gloss_vi: nhà bếp
+    chunks:
+    - in the kitchen
+    - kitchen table
+    - a small kitchen
+    example: Everyone is in the kitchen.
+    example_vi: Mọi người đều ở trong bếp.
+  extra|j:
+    gloss_vi: thêm, dư
+    chunks:
+    - extra money
+    - an extra chair
+    - extra spicy
+    example: Can I get extra cheese?
+    example_vi: Cho tôi thêm phô mai được không?
+  neck|n:
+    gloss_vi: cổ
+    chunks:
+    - a pain in the neck
+    - neck and neck
+    example: Cooking for ten people is a pain in the neck.
+    example_vi: Nấu cho mười người đúng là cực hình.
+  draw|v:
+    gloss_vi: vẽ; kéo (rèm)
+    chunks:
+    - draw a picture
+    - draw a map
+    - draw the line
+    example: Can you draw me a map?
+    example_vi: Bạn vẽ bản đồ cho mình được không?
+  cook|v:
+    gloss_vi: nấu ăn
+    chunks:
+    - cook dinner
+    - learn to cook
+    - cook for someone
+    example: Who taught you how to cook?
+    example_vi: Ai dạy bạn nấu ăn vậy?
+  dinner|n:
+    gloss_vi: bữa tối
+    chunks:
+    - have dinner
+    - dinner party
+    - what's for dinner?
+    example: Mom, what's for dinner tonight?
+    example_vi: Mẹ ơi, tối nay ăn gì ạ?
+  food|n:
+    gloss_vi: đồ ăn, thức ăn
+    chunks:
+    - Vietnamese food
+    - fast food
+    - food truck
+    example: Vietnamese food is healthy and fresh.
+    example_vi: Đồ ăn Việt Nam lành mạnh và tươi.
+  water|n:
+    gloss_vi: nước
+    chunks:
+    - a glass of water
+    - hot water
+    - in hot water (gặp rắc rối)
+    example: Can I have a glass of water, please?
+    example_vi: Cho tôi xin một cốc nước nhé.
+  restaurant|n:
+    gloss_vi: nhà hàng
+    chunks:
+    - a nice restaurant
+    - Vietnamese restaurant
+    - go to a restaurant
+    example: There's a great Vietnamese restaurant downtown.
+    example_vi: Ở trung tâm có một nhà hàng Việt rất ngon.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Bữa tối Việt Nam'. Hãy dùng ít
+  nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

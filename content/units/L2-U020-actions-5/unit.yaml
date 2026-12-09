@@ -1,0 +1,60 @@
+id: L2-U020-actions-5
+level: L2
+theme: actions
+title_en: Everyday Actions (5)
+title_vi: Hành động thường ngày (5)
+words:
+- meal|n
+- actor|n
+- cigarette|n
+- roof|n
+- apology|n
+- research|n
+- traffic|n
+- freak|n
+- candle|n
+- pencil|n
+- tank|n
+- soap|n
+- festival|n
+- beard|n
+- makeup|n
+- opera|n
+- doggie|n
+authored: false
+chunks:
+- a good meal
+- about this meal
+- a good actor
+- about this actor
+- a good cigarette
+- about this cigarette
+- a good roof
+- about this roof
+- a good apology
+- about this apology
+- a good research
+- about this research
+model_sentences:
+- She bought meal for the bread recipe.
+- The famous actor played a very difficult role.
+- He dropped his cigarette in the ashtray.
+- The workers are repairing the old tiled roof.
+- She accepted his apology with a nod.
+- The university funds important research on climate change.
+- Heavy rain caused a lot of traffic this morning.
+- His behavior was a total freak of habit.
+- She lit a candle on the table.
+- He sharpened his pencil before class.
+- Water filled the tank before dawn.
+- Please pass the soap near the sink.
+- We attended a famous film festival last year.
+- His beard was thick and dark.
+- Do you know where I can find a good makeup around here?
+- Do you know where I can find a good opera around here?
+- The doggie slept beside the warm stove.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (5)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

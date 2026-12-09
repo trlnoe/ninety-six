@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: One unit is enough for this lesson.
+  target_ids:
+  - unit|n
+  answer: One unit is enough for this lesson.
+- type: shadowing
+  prompt: She packed a ripe peach in her bag.
+  target_ids:
+  - peach|n
+  answer: She packed a ripe peach in her bag.
+- type: shadowing
+  prompt: I have a very good reading ability.
+  target_ids:
+  - ability|n
+  answer: I have a very good reading ability.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dip' (Sự nhúng, sự ngâm vào, sự dìm xuống
+    (nước...); Sự đầm mình, sự tắm (ở biển)).
+  target_ids:
+  - dip|n
+  accept:
+  - dip
+  - dip
+  - dips
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'log' (Khúc gỗ mới đốn, khúc gỗ mới xẻ; Máy
+    đo tốc độ (tàu)).
+  target_ids:
+  - log|n
+  accept:
+  - log
+  - log
+  - logs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'economy' (nền kinh tế; sự tiết kiệm; Sự quản
+    lý kinh tế; nền kinh tế; tổ chức kinh tế).
+  target_ids:
+  - economy|n
+  accept:
+  - economy
+  - economy
+  - economies
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''catch''
+    (Sự bắt, sự nắm lấy; cái bắt, cái vồ, cái chộp; Sự đánh cá; mẻ cá).'
+  target_ids:
+  - catch|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'vehicle' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'vehicle'.
+  target_ids:
+  - vehicle|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (8)'' (dùng các từ: unit, peach, ability,
+    dip, log) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - unit|n
+  - peach|n
+  - ability|n
+  - dip|n
+  - log|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (8)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - unit|n
+  - peach|n
+  - ability|n
+  time_limit_s: 60

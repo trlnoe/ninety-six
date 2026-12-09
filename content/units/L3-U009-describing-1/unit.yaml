@@ -1,0 +1,62 @@
+id: L3-U009-describing-1
+level: L3
+theme: describing
+title_en: Describing Things (1)
+title_vi: Mô tả sự vật & Tính chất (1)
+words:
+- contain|v
+- liquor|n
+- flame|n
+- barn|n
+- medication|n
+- bladder|n
+- power|v
+- guinea|j
+- hamster|n
+- midget|n
+- leak|n
+- tent|n
+- hen|n
+- smoker|n
+- shack|n
+- vase|n
+- dimension|n
+- facial|j
+authored: false
+chunks:
+- a good liquor
+- about this liquor
+- a good flame
+- about this flame
+- a good barn
+- about this barn
+- a good medication
+- about this medication
+- a good bladder
+- about this bladder
+- really guinea
+- feel guinea
+model_sentences:
+- This box can contain many small items.
+- The bottle held a dark liquor.
+- A small flame danced on the candle.
+- The farmer stored wheat in the barn.
+- The doctor adjusted my medication this morning.
+- A small bladder held the air inside.
+- The battery powers the small fan.
+- She found an old guinea in the box.
+- The hamster hid seeds in its cage.
+- The dollhouse was made for a midget.
+- A small leak in the pipe wasted much water.
+- We slept in a small tent by the lake.
+- The hen hid her chicks under the box.
+- The smoker stepped outside for fresh air.
+- They slept in a small shack by the lake.
+- A small vase held fresh flowers.
+- The box has a small dimension.
+- She has a small facial scar.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mô tả sự vật & Tính chất (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

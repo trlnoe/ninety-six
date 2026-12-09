@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Her response came after a long pause.
+  target_ids:
+  - response|n
+  answer: Her response came after a long pause.
+- type: shadowing
+  prompt: The failure to finish on time was disappointing.
+  target_ids:
+  - failure|n
+  answer: The failure to finish on time was disappointing.
+- type: shadowing
+  prompt: I had a casual meeting with my old boss.
+  target_ids:
+  - casual|j
+  answer: I had a casual meeting with my old boss.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'attempt' (Cố gắng; thử, toan; Mưu hại; xâm
+    phạm, phạm đến).
+  target_ids:
+  - attempt|v
+  accept:
+  - attempt
+  - attempt
+  - attempted
+  - attempting
+  - attempts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'offer' (Đề nghị; Sự đưa tay ra, sự tỏ ra
+    sẵn sàng cho, sự tỏ ra sẵn sàng làm).
+  target_ids:
+  - offer|n
+  accept:
+  - offer
+  - offer
+  - offers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dental' ((Thuộc) răng; (Thuộc) nha khoa).
+  target_ids:
+  - dental|j
+  accept:
+  - dental
+  - dental
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''bonus''
+    (Tiền thưởng; Tiền các).'
+  target_ids:
+  - bonus|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'knight' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'knight'.
+  target_ids:
+  - knight|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (3)'' (dùng các từ: response, failure, casual,
+    attempt, offer) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - response|n
+  - failure|n
+  - casual|j
+  - attempt|v
+  - offer|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (3)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - response|n
+  - failure|n
+  - casual|j
+  time_limit_s: 60

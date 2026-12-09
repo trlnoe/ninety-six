@@ -1,0 +1,59 @@
+id: L3-U116-actions-15
+level: L3
+theme: actions
+title_en: Everyday Actions (15)
+title_vi: Hành động thường ngày (15)
+words:
+- top|v
+- poison|v
+- guard|v
+- predict|v
+- force|n
+- wicked|j
+- fold|v
+- testify|v
+- conscience|n
+- occupy|v
+- recall|v
+- mortgage|n
+- mail|v
+- loan|n
+- edit|v
+- skate|v
+- overwhelm|v
+authored: false
+chunks:
+- a good force
+- about this force
+- really wicked
+- feel wicked
+- a good conscience
+- about this conscience
+- a good mortgage
+- about this mortgage
+- a good loan
+- about this loan
+model_sentences:
+- Put the book on the top shelf.
+- They poison the data carefully.
+- Dogs can guard the house from intruders.
+- The drag model can predict a skydiver's speed, and we checked its prediction against
+  the data.
+- He used physical force to open the heavy door.
+- It was a wicked mistake to leave the door open.
+- Please fold back your sleeves before you start working.
+- He learned to testify the tool.
+- He has a clear conscience about his past actions.
+- He learned to occupy the tool.
+- The government decided to recall the ambassador from the country.
+- They had to take out a mortgage for the home.
+- He mail wore out after years of use.
+- I need to take out a loan for my new car.
+- We can edit the result quickly.
+- They skate every winter on the pond.
+- Heavy rain can overwhelm the small drain.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (15)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

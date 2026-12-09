@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: We meet every Monday at nine.
+  target_ids:
+  - every|fw
+  answer: We meet every Monday at nine.
+- type: shadowing
+  prompt: Is everything ready for tomorrow?
+  target_ids:
+  - everything|fw
+  answer: Is everything ready for tomorrow?
+- type: shadowing
+  prompt: Good morning, everyone. Let's start.
+  target_ids:
+  - everyone|fw
+  answer: Good morning, everyone. Let's start.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'another' (một cái khác, thêm một).
+  target_ids:
+  - another|fw
+  accept:
+  - another
+  - another
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'someone' (ai đó).
+  target_ids:
+  - someone|fw
+  accept:
+  - someone
+  - someone
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'which' (cái nào; (đại từ quan hệ) mà, cái
+    mà).
+  target_ids:
+  - which|fw
+  accept:
+  - which
+  - which
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''through''
+    (qua, xuyên qua; từ đầu đến cuối).'
+  target_ids:
+  - through|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'everybody' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'everybody'.
+  target_ids:
+  - everybody|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''The Planning Meeting'' (dùng các từ: every, everything,
+    everyone, another, someone) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - every|fw
+  - everything|fw
+  - everyone|fw
+  - another|fw
+  - someone|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'The Planning Meeting' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - every|fw
+  - everything|fw
+  - everyone|fw
+  time_limit_s: 60

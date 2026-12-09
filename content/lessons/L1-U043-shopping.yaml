@@ -1,0 +1,205 @@
+unit: L1-U043-shopping
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Mua đồ đi phỏng vấn"
+title_en: "Shopping for an Interview"
+intro_vi: "Tập 43: Boy có buổi phỏng vấn thực tập và cần một bộ đồ tử tế. Emma dẫn cô đi mua sắm: thử đồ, chọn màu, hỏi size, săn giảm giá… và một chiếc váy 'hơi quá' cho buổi phỏng vấn. Học cách mua sắm, hỏi giá và trả hàng."
+cast: [Boy, Emma, Clerk]
+names: []
+extra_vocab:
+  skirt: "chân váy"
+  jeans: "quần bò"
+words:
+  buy|v:
+    gloss_vi: "mua"
+    chunks: ["buy something", "buy online", "I'll buy you a coffee"]
+    example: "I need to buy new clothes."
+    example_vi: "Mình cần mua quần áo mới."
+  wear|v:
+    gloss_vi: "mặc, đội, đeo"
+    chunks: ["wear a suit", "what to wear", "wear glasses"]
+    example: "What should I wear to the interview?"
+    example_vi: "Mình nên mặc gì đi phỏng vấn?"
+  sell|v:
+    gloss_vi: "bán"
+    chunks: ["sell something", "sell out", "for sale"]
+    example: "Do you sell shoes here?"
+    example_vi: "Ở đây có bán giày không?"
+  black|j:
+    gloss_vi: "đen"
+    chunks: ["black coffee", "black and white", "a black suit"]
+    example: "Black goes with everything."
+    example_vi: "Màu đen hợp với mọi thứ."
+  store|n:
+    gloss_vi: "cửa hàng"
+    chunks: ["go to the store", "store hours", "online store"]
+    example: "The store opens at ten."
+    example_vi: "Cửa hàng mở cửa lúc mười giờ."
+  pants|n:
+    gloss_vi: "quần dài (tiếng Mỹ)"
+    note_vi: "Ở Mỹ 'pants' = quần dài. Ở Anh 'pants' = quần lót! Người Anh nói 'trousers'."
+    chunks: ["a pair of pants", "black pants", "put on your pants"]
+    example: "These pants are too long."
+    example_vi: "Cái quần này dài quá."
+  gift|n:
+    gloss_vi: "món quà"
+    chunks: ["a birthday gift", "gift card", "gift shop"]
+    example: "It's a gift for my sister."
+    example_vi: "Đây là quà cho chị mình."
+  white|j:
+    gloss_vi: "trắng"
+    chunks: ["a white shirt", "white wine", "black and white"]
+    example: "A white shirt looks very clean."
+    example_vi: "Áo sơ mi trắng trông rất gọn gàng."
+  bag|n:
+    gloss_vi: "cái túi"
+    chunks: ["a shopping bag", "paper or plastic bag?", "my bag"]
+    example: "Do you need a bag?"
+    example_vi: "Bạn có cần túi không?"
+  dress|v:
+    gloss_vi: "mặc đồ; (dress up) ăn diện"
+    chunks: ["get dressed", "dress up", "dress well"]
+    example: "You don't need to dress up. It's just a small party."
+    example_vi: "Không cần diện đâu. Chỉ là tiệc nhỏ thôi."
+  red|j:
+    gloss_vi: "đỏ"
+    chunks: ["a red dress", "red wine", "turn red"]
+    example: "She looks great in red."
+    example_vi: "Cô ấy mặc đồ đỏ đẹp lắm."
+  shirt|n:
+    gloss_vi: "áo sơ mi, áo"
+    chunks: ["a white shirt", "T-shirt", "button your shirt"]
+    example: "This shirt is on sale."
+    example_vi: "Cái áo này đang giảm giá."
+  clothes|n:
+    gloss_vi: "quần áo"
+    note_vi: "Đọc /kloʊz/ — gần như 'close'. Không đọc thành 2 âm tiết."
+    chunks: ["new clothes", "change clothes", "work clothes"]
+    example: "I spend too much on clothes."
+    example_vi: "Mình tiêu quá nhiều tiền vào quần áo."
+  sale|n:
+    gloss_vi: "đợt giảm giá; việc bán"
+    chunks: ["on sale", "for sale", "a big sale"]
+    example: "Everything is fifty percent off. It's a big sale!"
+    example_vi: "Mọi thứ giảm năm mươi phần trăm. Đợt giảm giá lớn!"
+  choose|v:
+    gloss_vi: "chọn"
+    chunks: ["choose between", "you choose", "hard to choose"]
+    example: "I can't choose. You choose for me."
+    example_vi: "Mình không chọn được. Bạn chọn giúp mình."
+  blue|j:
+    gloss_vi: "xanh dương; (feel blue) buồn"
+    chunks: ["dark blue", "blue jeans", "feel blue"]
+    example: "Dark blue is good for an interview."
+    example_vi: "Xanh đậm hợp đi phỏng vấn."
+  simple|j:
+    gloss_vi: "đơn giản"
+    chunks: ["keep it simple", "simple and clean", "a simple question"]
+    example: "Keep it simple. Less is more."
+    example_vi: "Đơn giản thôi. Càng ít càng đẹp."
+  candy|n:
+    gloss_vi: "kẹo (tiếng Mỹ)"
+    chunks: ["a piece of candy", "candy bar", "like a kid in a candy store"]
+    example: "She was like a kid in a candy store."
+    example_vi: "Cô ấy như đứa trẻ vào cửa hàng kẹo (vui sướng)."
+  sexy|j:
+    gloss_vi: "gợi cảm, quyến rũ"
+    note_vi: "Bạn bè thân hay khen nhau 'You look sexy!' cho vui. Nhưng nói với đồng nghiệp hay người lạ thì không phù hợp."
+    chunks: ["too sexy", "look sexy", "a sexy dress"]
+    example: "That dress is too sexy for work."
+    example_vi: "Váy đó quá gợi cảm để đi làm."
+  anywhere|r:
+    gloss_vi: "bất cứ đâu"
+    chunks: ["anywhere you want", "not anywhere", "can't find it anywhere"]
+    example: "I can't find my size anywhere."
+    example_vi: "Mình tìm khắp nơi không thấy size của mình."
+  tape|n:
+    gloss_vi: "băng dính; băng (ghi âm)"
+    chunks: ["a piece of tape", "tape measure", "red tape (thủ tục rườm rà)"]
+    example: "Can I have some tape for this gift?"
+    example_vi: "Cho tôi ít băng dính để gói quà nhé?"
+  fake|j:
+    gloss_vi: "giả"
+    chunks: ["fake news", "a fake bag", "fake smile"]
+    example: "Is this bag real or fake?"
+    example_vi: "Cái túi này thật hay giả?"
+  cancel|v:
+    gloss_vi: "huỷ"
+    chunks: ["cancel an order", "cancel a meeting", "the class was canceled"]
+    example: "I want to cancel my order."
+    example_vi: "Tôi muốn huỷ đơn hàng."
+  fit|v:
+    gloss_vi: "vừa (kích cỡ)"
+    chunks: ["it fits", "it doesn't fit", "fit well"]
+    example: "These shoes don't fit. They're too small."
+    example_vi: "Giày này không vừa. Nhỏ quá."
+  size|n:
+    gloss_vi: "cỡ, kích thước"
+    chunks: ["what size?", "a size smaller", "the right size"]
+    example: "Do you have this in a smaller size?"
+    example_vi: "Cái này có size nhỏ hơn không?"
+dialogues:
+  - title_vi: "Ở cửa hàng quần áo"
+    title_en: "At the clothing store"
+    situation_vi: "Thứ Bảy, một cửa hàng quần áo lớn ở trung tâm. Biển 'Big Sale' treo khắp nơi."
+    lines:
+      - {speaker: Boy, en: "I have an interview on Monday, and I have nothing to wear.", vi: "Thứ Hai mình có buổi phỏng vấn, mà chẳng có gì để mặc."}
+      - {speaker: Emma, en: "Don't worry, there's a big sale. Look at you, like a kid in a candy store!", vi: "Đừng lo, đang giảm giá lớn. Nhìn bạn kìa, như đứa trẻ vào cửa hàng kẹo!"}
+      - {speaker: Boy, en: "Ha! What about this red dress?", vi: "Ha! Còn cái váy đỏ này thì sao?"}
+      - {speaker: Emma, en: "It's beautiful, but it's a little sexy for an interview.", vi: "Đẹp đấy, nhưng hơi gợi cảm để đi phỏng vấn."}
+      - {speaker: Boy, en: "Okay. What should I wear, then?", vi: "Được. Vậy mình nên mặc gì?"}
+      - {speaker: Emma, en: "Keep it simple. Black pants, a white shirt, and a dark blue jacket.", vi: "Đơn giản thôi. Quần đen, áo sơ mi trắng, và áo khoác xanh đậm."}
+      - {speaker: Boy, en: "Excuse me, do you have these pants in a smaller size?", vi: "Xin lỗi, quần này có size nhỏ hơn không ạ?"}
+      - {speaker: Clerk, en: "Let me check. Yes, here's a size four. The fitting room is over there.", vi: "Để tôi xem. Có, đây là size bốn. Phòng thử đồ ở đằng kia."}
+      - {speaker: Boy, en: "(later) They fit! And the shirt is on sale too.", vi: "(lát sau) Vừa rồi! Và áo sơ mi cũng đang giảm giá."}
+      - {speaker: Emma, en: "Perfect. You look like a real business woman. Buy it!", vi: "Hoàn hảo. Trông bạn như một nữ doanh nhân thật sự. Mua đi!"}
+  - title_vi: "Ở quầy thanh toán"
+    title_en: "At the checkout"
+    situation_vi: "Quầy thanh toán. Boy cầm quần áo và một chiếc túi xách nhỏ làm quà cho chị gái."
+    lines:
+      - {speaker: Clerk, en: "Did you find everything okay?", vi: "Chị tìm được đủ đồ chưa ạ?"}
+      - {speaker: Boy, en: "Yes, thanks. And this bag is a gift for my sister. Can I have some tape and paper?", vi: "Rồi, cảm ơn. Và cái túi xách này là quà cho chị tôi. Cho tôi xin ít băng dính và giấy được không?"}
+      - {speaker: Clerk, en: "Of course. We also sell gift boxes. Do you need a shopping bag?", vi: "Tất nhiên. Chúng tôi cũng bán hộp quà. Chị có cần túi đựng không?"}
+      - {speaker: Boy, en: "Yes, please. Oh, one more thing. I want to cancel an order I made online.", vi: "Có, cảm ơn. À, còn một việc. Tôi muốn huỷ một đơn hàng tôi đặt trên mạng."}
+      - {speaker: Clerk, en: "No problem. What's the order for?", vi: "Không sao. Đơn hàng đó là gì ạ?"}
+      - {speaker: Boy, en: "Blue jeans and a skirt. I don't need them anymore.", vi: "Quần bò xanh và một cái chân váy. Tôi không cần nữa."}
+      - {speaker: Emma, en: "(in a low voice) Good choice. You can choose clothes anywhere, but this store is real.", vi: "(nói nhỏ) Lựa chọn đúng. Mua quần áo ở đâu cũng được, nhưng cửa hàng này là hàng thật."}
+      - {speaker: Boy, en: "Real? What do you mean?", vi: "Hàng thật? Ý bạn là sao?"}
+      - {speaker: Emma, en: "Online, many expensive-looking bags are fake. Your sister deserves the real thing.", vi: "Trên mạng, nhiều túi trông đắt tiền là hàng giả. Chị bạn xứng đáng với đồ thật."}
+      - {speaker: Boy, en: "Thanks, Emma. Now I'm ready to dress for success!", vi: "Cảm ơn Emma. Giờ thì mình sẵn sàng ăn mặc để thành công rồi!"}
+missions:
+  - prompt_vi: "Mô tả bộ đồ bạn sẽ mặc đi phỏng vấn hoặc đi tiệc: màu gì, kiểu gì, vì sao?"
+    prompt_en: "Describe what you'd wear to an interview or a party."
+    targets: [wear|v, black|j, white|j, blue|j, red|j, shirt|n, pants|n]
+    sample: "For an interview, I'd wear black pants and a white shirt with a dark blue jacket. For a party, I'd wear a red dress. I like to look clean and simple."
+  - prompt_vi: "Đóng vai ở cửa hàng: hỏi size, thử đồ, hỏi giá giảm, mua hoặc không mua."
+    prompt_en: "Role-play shopping for clothes."
+    targets: [size|n, fit|v, sale|n, store|n, buy|v, bag|n, clothes|n]
+    sample: "Excuse me, do you have this shirt in a medium size? Where's the fitting room? It fits! Is it on sale? Great, I'll buy it. Do you have a bag? I love this store's clothes."
+  - prompt_vi: "Kể về một lần bạn mua phải đồ giả hoặc phải huỷ đơn hàng online. Chuyện gì xảy ra?"
+    prompt_en: "Tell me about a time you bought something fake or canceled an order."
+    targets: [fake|j, cancel|v, sell|v, choose|v, anywhere|r, simple|j]
+    sample: "Once I bought shoes online. They were fake! The site sells cheap things, but I couldn't find my size anywhere else. Now I choose simple stores. Last month I canceled an order because it was too slow."
+  - prompt_vi: "Chọn quà cho người thân: bạn mua gì, gói bằng gì? Dùng gift, candy, tape, dress up, sexy (đùa)."
+    prompt_en: "Choose a gift for someone you love."
+    targets: [gift|n, candy|n, tape|n, dress|v, sexy|j]
+    sample: "For my mom's birthday, I bought a gift: a nice scarf and some candy. I used pretty paper and tape. She dressed up for dinner and my dad said, 'You look sexy!' We all laughed."
+resources:
+  - title: "Nghe người Mỹ nói “clothes”"
+    url: "https://youglish.com/pronounce/clothes/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. 'clothes' /kloʊz/ chỉ 1 âm tiết. Nhại câu 'I need new clothes'."
+    targets: [clothes|n]
+  - title: "Video: Shopping for clothes — English conversation"
+    url: "https://www.youtube.com/results?search_query=shopping+for+clothes+english+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 5 câu hỏi khi mua quần áo. Đóng vai khách – nhân viên với bạn cùng học."
+    targets: [size|n, fit|v, store|n]
+  - title: "Video: What to wear to a job interview"
+    url: "https://www.youtube.com/results?search_query=what+to+wear+to+a+job+interview"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Nói 3 lời khuyên về trang phục phỏng vấn bằng tiếng Anh."
+    targets: [wear|v, simple|j]

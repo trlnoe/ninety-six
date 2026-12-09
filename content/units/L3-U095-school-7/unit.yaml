@@ -1,0 +1,56 @@
+id: L3-U095-school-7
+level: L3
+theme: school
+title_en: School & Learning (7)
+title_vi: Học tập & Trường lớp (7)
+words:
+- personality|n
+- exam|n
+- somewhat|r
+- mug|v
+- classmate|n
+- anxious|j
+- noodle|n
+- umbrella|n
+- goose|n
+- hopefully|r
+- recent|j
+- quietly|r
+- surprisingly|r
+- occasionally|r
+- pamphlet|n
+authored: false
+chunks:
+- a good personality
+- about this personality
+- a good exam
+- about this exam
+- work somewhat
+- speak somewhat
+- a good classmate
+- about this classmate
+- really anxious
+- feel anxious
+- a good noodle
+- about this noodle
+model_sentences:
+- My teacher complained to me about my personality.
+- I need to study hard for my final exam.
+- The final exam was somewhat difficult for everyone.
+- She had to mug for the final test.
+- My classmate helped me study for the test.
+- I am anxious about my final exam results.
+- Don't be a noodle and forget your keys.
+- Don't forget to take your umbrella in the rain.
+- The goose hissed when we walked past it.
+- I read the note hopefully.
+- I read a recent news report about the storm.
+- I read the note quietly.
+- I read the note surprisingly.
+- I read the note occasionally.
+- He read a pamphlet about savings.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Học tập & Trường lớp (7)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

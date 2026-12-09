@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The best part of the day is breakfast.
+  target_ids:
+  - part|n
+  answer: The best part of the day is breakfast.
+- type: shadowing
+  prompt: I run every morning before class.
+  target_ids:
+  - morning|n
+  answer: I run every morning before class.
+- type: shadowing
+  prompt: Hey, buddy! How was your weekend?
+  target_ids:
+  - buddy|n
+  answer: Hey, buddy! How was your weekend?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Mrs' (bà (trước họ của phụ nữ đã có chồng)).
+  target_ids:
+  - Mrs|n
+  accept:
+  - Mrs
+  - Mrs.
+  - Mmes.
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hat' (cái mũ).
+  target_ids:
+  - hat|n
+  accept:
+  - hat
+  - hat
+  - hats
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'boyfriend' (bạn trai).
+  target_ids:
+  - boyfriend|n
+  accept:
+  - boyfriend
+  - boyfriend
+  - boyfriends
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''president''
+    (tổng thống; chủ tịch).'
+  target_ids:
+  - president|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'attention' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'attention'.
+  target_ids:
+  - attention|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Meeting Emma''s Mom'' (dùng các từ: part, morning, buddy,
+    Mrs, hat) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - part|n
+  - morning|n
+  - buddy|n
+  - Mrs|n
+  - hat|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Meeting Emma's Mom' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - part|n
+  - morning|n
+  - buddy|n
+  time_limit_s: 60

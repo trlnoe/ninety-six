@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: The fuck was useful in class.
+  target_ids:
+  - fuck|n
+  answer: The fuck was useful in class.
+- type: shadowing
+  prompt: Please do not dump your trash on the grass.
+  target_ids:
+  - dump|v
+  answer: Please do not dump your trash on the grass.
+- type: shadowing
+  prompt: Please lay the books on the desk.
+  target_ids:
+  - lay|v
+  answer: Please lay the books on the desk.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'community' (cộng đồng; Dân, dân chúng, nhân
+    dân (cùng ở một địa phương, quận, huyện, khu phố, tỉnh... )).
+  target_ids:
+  - community|n
+  accept:
+  - community
+  - community
+  - communities
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sheet' (Khăn trải giường; Lá, tấm, phiến,
+    tờ).
+  target_ids:
+  - sheet|n
+  accept:
+  - sheet
+  - sheet
+  - sheets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Valentine' (Thiệp chúc mừng (có tính tình
+    cảm hoặc đùa vui gửi cho người khác giới mà mình yêu quý, thường không đề tên,
+    vào ngày th).
+  target_ids:
+  - Valentine|K
+  accept:
+  - Valentine
+  - Valentine
+  - valentine
+  - valentines
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''painting''
+    (Sự sơn; Hội hoạ).'
+  target_ids:
+  - painting|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'pirate' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'pirate'.
+  target_ids:
+  - pirate|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (6)'' (dùng các từ: fuck, dump, lay,
+    community, sheet) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - fuck|n
+  - dump|v
+  - lay|v
+  - community|n
+  - sheet|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (6)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - fuck|n
+  - dump|v
+  - lay|v
+  time_limit_s: 60

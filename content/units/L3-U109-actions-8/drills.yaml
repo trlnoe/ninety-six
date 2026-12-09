@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Do not spy on your neighbors' private lives.
+  target_ids:
+  - spy|v
+  answer: Do not spy on your neighbors' private lives.
+- type: shadowing
+  prompt: Please put your signature to this official letter.
+  target_ids:
+  - signature|n
+  answer: Please put your signature to this official letter.
+- type: shadowing
+  prompt: Please put a stop to that loud noise now.
+  target_ids:
+  - stop|n
+  answer: Please put a stop to that loud noise now.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'envelope' (Bao, bọc bì; phong bì; Hình bao,
+    bao).
+  target_ids:
+  - envelope|n
+  accept:
+  - envelope
+  - envelope
+  - envelopes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hint' (Lời gợi ý; lời nói bóng gió, lời nói
+    ám chỉ; Chút xíu, tí ti, dấu vết).
+  target_ids:
+  - hint|n
+  accept:
+  - hint
+  - hint
+  - hints
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wreck' (Làm hỏng, phá hoại, làm tan vỡ, làm
+    sụp đổ (hy vọng); làm thất bại ((nghĩa đen) & (nghĩa bóng)); Làm đắm (tàu)).
+  target_ids:
+  - wreck|v
+  accept:
+  - wreck
+  - wreck
+  - wrecked
+  - wrecking
+  - wrecks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''nag''
+    (Mè nheo, rầy la).'
+  target_ids:
+  - nag|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'fry' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'fry'.
+  target_ids:
+  - fry|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (8)'' (dùng các từ: spy, signature, stop,
+    envelope, hint) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - spy|v
+  - signature|n
+  - stop|n
+  - envelope|n
+  - hint|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (8)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - spy|v
+  - signature|n
+  - stop|n
+  time_limit_s: 60

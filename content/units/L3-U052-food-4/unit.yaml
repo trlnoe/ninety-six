@@ -1,0 +1,58 @@
+id: L3-U052-food-4
+level: L3
+theme: food
+title_en: Food & Eating (4)
+title_vi: Ăn uống (4)
+words:
+- chili|n
+- discussion|n
+- dice|n
+- bowl|v
+- sofa|n
+- mop|v
+- roast|n
+- melon|n
+- charade|n
+- karaoke|n
+- sundae|n
+- cappuccino|n
+- veal|n
+- schnapps|n
+- appetizer|n
+- cabbage|n
+authored: false
+chunks:
+- a good chili
+- about this chili
+- a good discussion
+- about this discussion
+- a good dice
+- about this dice
+- a good sofa
+- about this sofa
+- a good roast
+- about this roast
+- a good melon
+- about this melon
+model_sentences:
+- The farmers' market had a wide variety of chilis, from anchor to jalepeños to habaneros.
+- The topic is currently under discussion by the board.
+- The entry dice points to die.
+- He will bowl after dinner.
+- We relaxed on the sofa after dinner.
+- He mopped the kitchen floor after dinner.
+- We shared a roast for dinner.
+- We ate melon after dinner.
+- We played charade after dinner with friends.
+- We sang karaoke after dinner.
+- She ordered a strawberry sundae after dinner.
+- I ordered a cappuccino after lunch.
+- We had roast veal for dinner.
+- He ordered schnapps after dinner.
+- We had an appetizer before dinner.
+- We ate cabbage with rice for dinner.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (4)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

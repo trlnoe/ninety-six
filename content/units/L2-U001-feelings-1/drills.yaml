@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: The nervous system controls all our body functions.
+  target_ids:
+  - nervous|j
+  answer: The nervous system controls all our body functions.
+- type: shadowing
+  prompt: Use a book as a weight for the map.
+  target_ids:
+  - weight|n
+  answer: Use a book as a weight for the map.
+- type: shadowing
+  prompt: The meal was terrific and fresh.
+  target_ids:
+  - terrific|j
+  answer: The meal was terrific and fresh.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cartoon' (Tranh đả kích, tranh biếm hoạ ((thường)
+    về chính trị); Trang tranh đả kích; trang tranh vui).
+  target_ids:
+  - cartoon|n
+  accept:
+  - cartoon
+  - cartoon
+  - cartoons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wish' (Lòng mong muốn, lòng ao ước; lòng
+    thèm muốn; Ý muốn; lệnh).
+  target_ids:
+  - wish|n
+  accept:
+  - wish
+  - wish
+  - wishes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'yellow' (Vàng; Ghen ghét, ghen tị, đố kỵ,
+    ngờ vực).
+  target_ids:
+  - yellow|j
+  accept:
+  - yellow
+  - yellow
+  - yellower
+  - yellowest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''innocent''
+    (Vô tội; không có tội; Còn trong trắng; còn trinh).'
+  target_ids:
+  - innocent|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'dry' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'dry'.
+  target_ids:
+  - dry|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (1)'' (dùng các từ: nervous, weight,
+    terrific, cartoon, wish) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - nervous|j
+  - weight|n
+  - terrific|j
+  - cartoon|n
+  - wish|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - nervous|j
+  - weight|n
+  - terrific|j
+  time_limit_s: 60

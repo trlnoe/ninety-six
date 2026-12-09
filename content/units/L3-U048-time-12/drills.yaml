@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: It is important to rise early for work.
+  target_ids:
+  - early|r
+  answer: It is important to rise early for work.
+- type: shadowing
+  prompt: They discussed the abortion today.
+  target_ids:
+  - abortion|n
+  answer: They discussed the abortion today.
+- type: shadowing
+  prompt: They discussed the silver today.
+  target_ids:
+  - silver|n
+  answer: They discussed the silver today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ash' (Tro; Tàn (thuốc lá)).
+  target_ids:
+  - ash|n
+  accept:
+  - ash
+  - ash
+  - ashes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'generous' (Rộng lượng, khoan hồng; Rộng rãi,
+    hào phóng).
+  target_ids:
+  - generous|j
+  accept:
+  - generous
+  - generous
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ordinary' (Thường, thông thường, bình thường,
+    tầm thường).
+  target_ids:
+  - ordinary|j
+  accept:
+  - ordinary
+  - ordinary
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''extraordinary''
+    (Lạ thường, khác thường; to lớn lạ thường; Đặc biệt).'
+  target_ids:
+  - extraordinary|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'orientation' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'orientation'.
+  target_ids:
+  - orientation|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (12)'' (dùng các từ: early, abortion, silver,
+    ash, generous) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - early|r
+  - abortion|n
+  - silver|n
+  - ash|n
+  - generous|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (12)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - early|r
+  - abortion|n
+  - silver|n
+  time_limit_s: 60

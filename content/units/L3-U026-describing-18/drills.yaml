@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: She peeled a carrot for the salad.
+  target_ids:
+  - carrot|n
+  answer: She peeled a carrot for the salad.
+- type: shadowing
+  prompt: to be in the habit of...
+  target_ids:
+  - habit|n
+  answer: to be in the habit of...
+- type: shadowing
+  prompt: The cast landed far from shore.
+  target_ids:
+  - cast|n
+  answer: The cast landed far from shore.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'surely' (Chắc chắn; Rõ ràng, không ngờ gì
+    nữa).
+  target_ids:
+  - surely|r
+  accept:
+  - surely
+  - surely
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pageant' (Đám rước lộng lẫy; Hoạt cảnh lịch
+    sử biểu diễn người trời).
+  target_ids:
+  - pageant|n
+  accept:
+  - pageant
+  - pageant
+  - pageants
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'jaw' (Hàm, quai hàm; Mồm, miệng).
+  target_ids:
+  - jaw|n
+  accept:
+  - jaw
+  - jaw
+  - jaws
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''phony''
+    (Giả vờ (ốm... ); Giả, giả mạo (tiền, đồ nữ trang... )).'
+  target_ids:
+  - phony|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'remark' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'remark'.
+  target_ids:
+  - remark|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (18)'' (dùng các từ: carrot, habit, cast,
+    surely, pageant) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - carrot|n
+  - habit|n
+  - cast|n
+  - surely|r
+  - pageant|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (18)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - carrot|n
+  - habit|n
+  - cast|n
+  time_limit_s: 60

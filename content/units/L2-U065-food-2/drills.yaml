@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: Water will freeze in the cold air.
+  target_ids:
+  - freeze|v
+  answer: Water will freeze in the cold air.
+- type: shadowing
+  prompt: She made a fresh salad for lunch.
+  target_ids:
+  - salad|n
+  answer: She made a fresh salad for lunch.
+- type: shadowing
+  prompt: The snake has smooth skin on its body.
+  target_ids:
+  - skin|n
+  answer: The snake has smooth skin on its body.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'taste' (Vị; Vị giác).
+  target_ids:
+  - taste|n
+  accept:
+  - taste
+  - taste
+  - tastes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'beg' (Ăn xin, xin; Cầu xin; đề nghi thiết
+    tha, khẩn cầu).
+  target_ids:
+  - beg|v
+  accept:
+  - beg
+  - beg
+  - begs
+  - begging
+  - begged
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'chip' (Vỏ bào, vỏ tiện, mạt giũa; Chỗ sức,
+    chỗ mẻ).
+  target_ids:
+  - chip|n
+  accept:
+  - chip
+  - chip
+  - chips
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''knee''
+    (Đầu gối; Chỗ đầu gối quần).'
+  target_ids:
+  - knee|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'round' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'round'.
+  target_ids:
+  - round|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (2)'' (dùng các từ: freeze, salad, skin,
+    taste, beg) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - freeze|v
+  - salad|n
+  - skin|n
+  - taste|n
+  - beg|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (2)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - freeze|v
+  - salad|n
+  - skin|n
+  time_limit_s: 60

@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: They bought a condo near the river.
+  target_ids:
+  - condo|n
+  answer: They bought a condo near the river.
+- type: shadowing
+  prompt: The bird stayed quiet inside the cage.
+  target_ids:
+  - cage|n
+  answer: The bird stayed quiet inside the cage.
+- type: shadowing
+  prompt: Stars shine in the clear night sky.
+  target_ids:
+  - shine|v
+  answer: Stars shine in the clear night sky.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dragon' (Con rồng; Người canh giữ nghiêm
+    ngặt (kho của báu... ); bà đứng tuổi đi kèm trông nom các cô gái).
+  target_ids:
+  - dragon|n
+  accept:
+  - dragon
+  - dragon
+  - dragons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nest' (Tổ, ổ (chim, chuột... ); Nơi ẩn náu,
+    sào huyệt (trộm cướp... )).
+  target_ids:
+  - nest|n
+  accept:
+  - nest
+  - nest
+  - nests
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'steer' (Lái (tàu thuỷ, ô tô); Hướng (bước...
+    ) về).
+  target_ids:
+  - steer|v
+  accept:
+  - steer
+  - steer
+  - steered
+  - steering
+  - steers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''meteor''
+    (Sao sa, sao băng; Hiện tượng khí tượng).'
+  target_ids:
+  - meteor|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ancestor' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'ancestor'.
+  target_ids:
+  - ancestor|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (3)'' (dùng các từ: condo, cage, shine,
+    dragon, nest) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - condo|n
+  - cage|n
+  - shine|v
+  - dragon|n
+  - nest|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - condo|n
+  - cage|n
+  - shine|v
+  time_limit_s: 60

@@ -1,0 +1,339 @@
+id: L1-U031-time-5
+level: L1
+theme: time
+title_en: Meeting Emma's Mom
+title_vi: Gặp mẹ của bạn gái
+words:
+- part|n
+- morning|n
+- buddy|n
+- Mrs|n
+- hat|n
+- boyfriend|n
+- president|n
+- attention|n
+- sort|n
+- pie|n
+- king|n
+- soul|n
+- lawyer|n
+- Ms|n
+- toy|n
+theme_title_en: Time & Schedule (5)
+theme_title_vi: Thời gian & Lịch trình (5)
+intro_vi: 'Tập 31: Jake được mời ăn sáng với mẹ của Emma — bà Taylor, một luật sư
+  rất nghiêm. Trong khi đó, ông Walter dự thi làm bánh pie ở nhà thờ. Học cách xưng
+  hô lịch sự (Mr, Mrs, Ms), gây ấn tượng tốt và nói chuyện với người lớn.'
+authored: true
+chunks:
+- part of…
+- the best part
+- take part in
+- good morning
+- this morning
+- in the morning
+- every morning
+- hey, buddy
+- my buddy
+- old buddy
+- Mrs. Green
+- Mr. and Mrs.…
+- wear a hat
+- a nice hat
+- take off your hat
+- my boyfriend
+- new boyfriend
+- ex-boyfriend
+- the president
+- president of the club
+- vice president
+- pay attention
+- attention, please
+- get attention
+- sort of
+- all sorts of…
+- that sort of thing
+- apple pie
+- a piece of pie
+- as easy as pie
+- the king of…
+- king and queen
+- live like a king
+- soul food
+- with all my soul
+- a kind soul
+- a lawyer
+- talk to a lawyer
+- my lawyer
+- Ms. Taylor
+- Dear Ms.…
+- a toy
+- toy store
+- favorite toy
+model_sentences:
+- The best part of the day is breakfast.
+- I run every morning before class.
+- Hey, buddy! How was your weekend?
+- Mrs. Green lives on the second floor.
+- Take off your hat inside, please.
+- This is Jake, my boyfriend.
+- She's the president of her law club.
+- Please pay attention. This is important.
+- I'm sort of nervous about tomorrow.
+- My grandma makes the best apple pie.
+- He thinks he's the king of pies.
+- Good food is good for the soul.
+- Her mom is a lawyer in Chicago.
+- Nice to meet you, Ms. Taylor.
+- The dog has a new toy.
+model_sentences_vi:
+- Phần tuyệt nhất trong ngày là bữa sáng.
+- Sáng nào mình cũng chạy bộ trước giờ học.
+- Này anh bạn! Cuối tuần thế nào?
+- Bà Green sống ở tầng hai.
+- Vào trong nhà thì bỏ mũ ra nhé.
+- Đây là Jake, bạn trai con.
+- Cô ấy là chủ tịch câu lạc bộ luật.
+- Hãy chú ý. Điều này quan trọng.
+- Mình hơi hồi hộp về ngày mai.
+- Bà mình làm bánh táo ngon nhất.
+- Ông ấy nghĩ mình là vua bánh pie.
+- Đồ ăn ngon tốt cho tâm hồn.
+- Mẹ cô ấy là luật sư ở Chicago.
+- Rất vui được gặp cô, cô Taylor.
+- Con chó có đồ chơi mới.
+conversations:
+- title: Bữa sáng với mẹ Emma
+  title_en: Breakfast with Ms. Taylor
+  situation_vi: Sáng Chủ nhật, một quán ăn sáng sang trọng. Jake mặc áo sơ mi đẹp,
+    rất hồi hộp.
+  lines:
+  - speaker: Emma
+    text: Mom, this is Jake, my boyfriend.
+    vi: Mẹ, đây là Jake, bạn trai con.
+  - speaker: Jake
+    text: Good morning, Ms. Taylor. It's a pleasure to meet you.
+    vi: Chào buổi sáng cô Taylor. Rất hân hạnh được gặp cô.
+  - speaker: Ms. Taylor
+    text: Good morning, Jake. Please, take off your hat and sit down.
+    vi: Chào cháu Jake. Bỏ mũ ra và ngồi đi.
+  - speaker: Jake
+    text: Oh, sorry! Of course.
+    vi: Ôi, xin lỗi cô! Dạ vâng.
+  - speaker: Ms. Taylor
+    text: Emma says you work at a company downtown. What sort of work?
+    vi: Emma bảo cháu làm ở một công ty trung tâm. Làm loại công việc gì?
+  - speaker: Jake
+    text: Part-time, for now. I help with reports. I'm still in school.
+    vi: Hiện tại là bán thời gian ạ. Cháu làm báo cáo. Cháu vẫn đang đi học.
+  - speaker: Ms. Taylor
+    text: I see. I'm a lawyer, so I like clear answers. Do you pay attention to details?
+    vi: Ra vậy. Cô là luật sư, nên cô thích câu trả lời rõ ràng. Cháu có để ý đến
+      chi tiết không?
+  - speaker: Jake
+    text: Yes. Well… sort of. I'm trying.
+    vi: Có ạ. À… cũng tạm. Cháu đang cố gắng.
+  - speaker: Ms. Taylor
+    text: Ha! An honest answer. I like that. That's the best part of this breakfast.
+    vi: Ha! Trả lời thật lòng. Cô thích vậy. Đó là phần hay nhất của bữa sáng này.
+  - speaker: Emma
+    text: See? I told you she doesn't bite.
+    vi: Thấy chưa? Em đã bảo mẹ em không cắn đâu mà.
+- title: Cuộc thi bánh pie
+  title_en: The pie contest
+  situation_vi: Cùng lúc đó, ở nhà thờ gần nhà. Boy đi cùng ông Walter đến cuộc thi
+    bánh pie.
+  lines:
+  - speaker: Walter
+    text: Boy, this is Mrs. Green. She's the president of the pie club.
+    vi: Boy, đây là bà Green. Bà ấy là chủ tịch câu lạc bộ bánh pie.
+  - speaker: Mrs. Green
+    text: Hello, dear. Walter, you look like a king in that hat!
+    vi: Chào cháu. Walter, đội cái mũ đó trông ông như vua ấy!
+  - speaker: Walter
+    text: Thank you. Boy gave it to me. Today, I'm the king of apple pie.
+    vi: Cảm ơn bà. Boy tặng tôi đấy. Hôm nay tôi là vua bánh táo.
+  - speaker: Mrs. Green
+    text: We'll see, buddy. My pie won three years in a row.
+    vi: Để xem nhé ông bạn. Bánh của tôi thắng ba năm liền đấy.
+  - speaker: Boy
+    text: Walter, what's your secret?
+    vi: Bác Walter, bí quyết của bác là gì ạ?
+  - speaker: Walter
+    text: Love. You put your whole soul into it. Pie is food for the soul.
+    vi: Tình yêu. Cháu đặt cả tâm hồn vào đó. Bánh pie là món ăn cho tâm hồn.
+  - speaker: Mrs. Green
+    text: Attention, everyone! The winner is… Walter!
+    vi: Mọi người chú ý! Người chiến thắng là… Walter!
+  - speaker: Walter
+    text: I won? Boy, I won! What's the prize?
+    vi: Tôi thắng à? Boy ơi, bác thắng rồi! Giải thưởng là gì vậy?
+  - speaker: Mrs. Green
+    text: A toy pie. And you can talk about it for a whole year.
+    vi: Một cái bánh pie đồ chơi. Và ông được khoe suốt cả năm.
+  - speaker: Walter
+    text: Ha! That's the best prize in the world.
+    vi: Ha! Đó là giải thưởng tuyệt nhất thế giới.
+missions:
+- prompt_vi: Bạn gặp bố/mẹ của người yêu (hoặc bạn thân) lần đầu. Chào hỏi lịch sự
+    (Mr/Mrs/Ms) và trả lời câu hỏi về công việc.
+  prompt_en: Meet your partner's parent for the first time. Be polite.
+  targets:
+  - Ms|n
+  - Mrs|n
+  - morning|n
+  - boyfriend|n
+  - sort|n
+  - lawyer|n
+  sample: Good morning, Mrs. Lee. I'm Nam, Lan's boyfriend. I study law, so I want
+    to be a lawyer. My work? Sort of part-time, at a cafe. It's nice to meet you,
+    Ms. Lee.
+- prompt_vi: Kể về món ăn 'cho tâm hồn' của bạn — món gì làm bạn thấy như ở nhà?
+  prompt_en: What's your 'soul food'? What food feels like home?
+  targets:
+  - soul|n
+  - pie|n
+  - part|n
+  - king|n
+  sample: My soul food is my mom's chicken soup. Pie is nice, but soup is the king
+    for me. The best part is the smell in the morning.
+- prompt_vi: 'Kể về một cuộc thi bạn từng tham gia hoặc xem: ai thắng, giải là gì?'
+  prompt_en: Tell me about a contest you joined or watched. Who won? What was the
+    prize?
+  targets:
+  - attention|n
+  - president|n
+  - toy|n
+  - hat|n
+  - buddy|n
+  sample: In high school I joined a singing contest. The class president said, 'Attention,
+    please!' My buddy won. The prize was a toy and a funny hat.
+extra_vocab: {}
+word_notes:
+  part|n:
+    gloss_vi: phần, bộ phận
+    chunks:
+    - part of…
+    - the best part
+    - take part in
+    example: The best part of the day is breakfast.
+    example_vi: Phần tuyệt nhất trong ngày là bữa sáng.
+  morning|n:
+    gloss_vi: buổi sáng
+    chunks:
+    - good morning
+    - this morning
+    - in the morning
+    - every morning
+    example: I run every morning before class.
+    example_vi: Sáng nào mình cũng chạy bộ trước giờ học.
+  buddy|n:
+    gloss_vi: bạn, anh bạn (thân mật)
+    note_vi: 'Đàn ông Mỹ hay gọi nhau là ''buddy'' — cũng dùng với trẻ con hoặc chó:
+      ''Hey, buddy!'''
+    chunks:
+    - hey, buddy
+    - my buddy
+    - old buddy
+    example: Hey, buddy! How was your weekend?
+    example_vi: Này anh bạn! Cuối tuần thế nào?
+  Mrs|n:
+    gloss_vi: bà (trước họ của phụ nữ đã có chồng)
+    chunks:
+    - Mrs. Green
+    - Mr. and Mrs.…
+    example: Mrs. Green lives on the second floor.
+    example_vi: Bà Green sống ở tầng hai.
+  hat|n:
+    gloss_vi: cái mũ
+    chunks:
+    - wear a hat
+    - a nice hat
+    - take off your hat
+    example: Take off your hat inside, please.
+    example_vi: Vào trong nhà thì bỏ mũ ra nhé.
+  boyfriend|n:
+    gloss_vi: bạn trai
+    chunks:
+    - my boyfriend
+    - new boyfriend
+    - ex-boyfriend
+    example: This is Jake, my boyfriend.
+    example_vi: Đây là Jake, bạn trai con.
+  president|n:
+    gloss_vi: tổng thống; chủ tịch
+    chunks:
+    - the president
+    - president of the club
+    - vice president
+    example: She's the president of her law club.
+    example_vi: Cô ấy là chủ tịch câu lạc bộ luật.
+  attention|n:
+    gloss_vi: sự chú ý
+    chunks:
+    - pay attention
+    - attention, please
+    - get attention
+    example: Please pay attention. This is important.
+    example_vi: Hãy chú ý. Điều này quan trọng.
+  sort|n:
+    gloss_vi: loại; (sort of) hơi, kiểu như
+    note_vi: '''Sort of'' = ''kind of'' = hơi hơi, kiểu như: ''I''m sort of nervous.'''
+    chunks:
+    - sort of
+    - all sorts of…
+    - that sort of thing
+    example: I'm sort of nervous about tomorrow.
+    example_vi: Mình hơi hồi hộp về ngày mai.
+  pie|n:
+    gloss_vi: bánh nướng có nhân (pie)
+    chunks:
+    - apple pie
+    - a piece of pie
+    - as easy as pie
+    example: My grandma makes the best apple pie.
+    example_vi: Bà mình làm bánh táo ngon nhất.
+  king|n:
+    gloss_vi: vua
+    chunks:
+    - the king of…
+    - king and queen
+    - live like a king
+    example: He thinks he's the king of pies.
+    example_vi: Ông ấy nghĩ mình là vua bánh pie.
+  soul|n:
+    gloss_vi: linh hồn, tâm hồn
+    chunks:
+    - soul food
+    - with all my soul
+    - a kind soul
+    example: Good food is good for the soul.
+    example_vi: Đồ ăn ngon tốt cho tâm hồn.
+  lawyer|n:
+    gloss_vi: luật sư
+    chunks:
+    - a lawyer
+    - talk to a lawyer
+    - my lawyer
+    example: Her mom is a lawyer in Chicago.
+    example_vi: Mẹ cô ấy là luật sư ở Chicago.
+  Ms|n:
+    gloss_vi: bà/cô (trước họ phụ nữ, không nói rõ có chồng hay chưa)
+    note_vi: '''Ms.'' (đọc /mɪz/) là cách an toàn và phổ biến nhất khi gọi phụ nữ
+      ở nơi làm việc.'
+    chunks:
+    - Ms. Taylor
+    - Dear Ms.…
+    example: Nice to meet you, Ms. Taylor.
+    example_vi: Rất vui được gặp cô, cô Taylor.
+  toy|n:
+    gloss_vi: đồ chơi
+    chunks:
+    - a toy
+    - toy store
+    - favorite toy
+    example: The dog has a new toy.
+    example_vi: Con chó có đồ chơi mới.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Gặp mẹ của bạn gái'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

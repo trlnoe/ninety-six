@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “it's not your fault”
+  url: https://youglish.com/pronounce/it%27s%20not%20your%20fault/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. ''fault'' có âm /l/ nhẹ trước /t/: /fɔːlt/. Dùng câu này
+    để an ủi một người bạn.'
+  targets:
+  - fault|n
+- title: 'Video: At the pharmacy — English conversation'
+  url: https://www.youtube.com/results?search_query=at+the+pharmacy+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi 3 câu hỏi hay dùng ở hiệu thuốc. Đóng vai mua thuốc cảm
+    với bạn cùng học.
+  targets:
+  - drug|n
+  - lady|n
+- title: College — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/College
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Nói 3 câu về trường đại học của bạn (hoặc trường bạn muốn
+    học) dùng 'college'.
+  targets:
+  - college|n

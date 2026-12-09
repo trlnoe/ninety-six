@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: She found a tiny gold ring on the floor.
+  target_ids:
+  - tiny|j
+  answer: She found a tiny gold ring on the floor.
+- type: shadowing
+  prompt: Each player warmed up before the match.
+  target_ids:
+  - player|n
+  answer: Each player warmed up before the match.
+- type: shadowing
+  prompt: I have visited that museum twice before.
+  target_ids:
+  - twice|r
+  answer: I have visited that museum twice before.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scary' (Làm sợ hãi, làm kinh hãi, làm khiếp
+    sợ, nhát như cáy).
+  target_ids:
+  - scary|j
+  accept:
+  - scary
+  - scary
+  - scarier
+  - scariest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bank' (Đê, gờ, ụ (đất, đá); Bờ (sông, hồ,
+    kênh, lạch, ruộng... )).
+  target_ids:
+  - bank|n
+  accept:
+  - bank
+  - bank
+  - banks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'protect' (Bảo vệ, bảo hộ, che chở; Bảo vệ
+    (nền công nghiệp trong nước chống lại sự cạnh tranh của hàng nước ngoài)).
+  target_ids:
+  - protect|v
+  accept:
+  - protect
+  - protect
+  - protects
+  - protecting
+  - protected
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cash''
+    (Tiền, tiền mặt).'
+  target_ids:
+  - cash|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'borrow' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'borrow'.
+  target_ids:
+  - borrow|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Money & Finance'' (dùng các từ: tiny, player, twice, scary,
+    bank) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tiny|j
+  - player|n
+  - twice|r
+  - scary|j
+  - bank|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Money & Finance' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - tiny|j
+  - player|n
+  - twice|r
+  time_limit_s: 60

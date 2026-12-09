@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: They plan to invest capital in the new tech startup.
+  target_ids:
+  - invest|v
+  answer: They plan to invest capital in the new tech startup.
+- type: shadowing
+  prompt: The corporation opened a new office downtown.
+  target_ids:
+  - corporation|n
+  answer: The corporation opened a new office downtown.
+- type: shadowing
+  prompt: She works hard to earn a good monthly salary.
+  target_ids:
+  - salary|n
+  answer: She works hard to earn a good monthly salary.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'extra' (Thêm, phụ, ngoại; Hơn thường lệ,
+    đặc biệt).
+  target_ids:
+  - extra|r
+  accept:
+  - extra
+  - extra
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'currently' (hiện nay; hiện tại; Hiện thời,
+    hiện nay).
+  target_ids:
+  - currently|r
+  accept:
+  - currently
+  - currently
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'praise' (Khen ngợi, ca ngợi, ca tụng, tán
+    tụng, tán dương).
+  target_ids:
+  - praise|v
+  accept:
+  - praise
+  - praise
+  - praised
+  - praises
+  - praising
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''direct''
+    (Gửi, viết để gửi cho (ai), viết cho (ai); nói với (ai), nói để nhắn (ai); Hướng
+    nhắm (về phía... )).'
+  target_ids:
+  - direct|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'request' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'request'.
+  target_ids:
+  - request|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (5)'' (dùng các từ: invest, corporation,
+    salary, extra, currently) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - invest|v
+  - corporation|n
+  - salary|n
+  - extra|r
+  - currently|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (5)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - invest|v
+  - corporation|n
+  - salary|n
+  time_limit_s: 60

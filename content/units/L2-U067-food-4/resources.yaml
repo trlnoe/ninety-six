@@ -1,0 +1,29 @@
+- url: https://learningenglish.voanews.com/a/what-do-you-eat-for-breakfast/4752100.html
+  title: What Do You Eat for Breakfast?
+  kind: article
+  source: VOA Learning English
+  coverage:
+    L1: 0.96
+    L2: 0.98
+    L3: 0.99
+  target_hits:
+  - eat|v
+  - food|n
+  - breakfast|n
+  - drink|v
+  - water|n
+  checked_at: '2026-12-07'
+- url: https://simple.wikipedia.org/wiki/Meal
+  title: Meal — Simple English Wikipedia
+  kind: article
+  source: Simple English Wikipedia
+  coverage:
+    L1: 0.95
+    L2: 0.98
+    L3: 0.99
+  target_hits:
+  - eat|v
+  - breakfast|n
+  - lunch|n
+  - dinner|n
+  checked_at: '2026-12-07'

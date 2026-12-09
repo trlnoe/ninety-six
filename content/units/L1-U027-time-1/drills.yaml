@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: I have to go now. See you!
+  target_ids:
+  - now|r
+  answer: I have to go now. See you!
+- type: shadowing
+  prompt: Wait for me! I'm coming.
+  target_ids:
+  - wait|v
+  answer: Wait for me! I'm coming.
+- type: shadowing
+  prompt: He didn't show up for class today.
+  target_ids:
+  - show|v
+  answer: He didn't show up for class today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'late' (muộn, trễ).
+  target_ids:
+  - late|j
+  accept:
+  - late
+  - late
+  - later
+  - latest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'must' (phải; chắc hẳn là).
+  target_ids:
+  - must|v
+  accept:
+  - must
+  - must
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'second' (thứ hai).
+  target_ids:
+  - second|m
+  accept:
+  - second
+  - second
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hour''
+    (giờ, tiếng đồng hồ).'
+  target_ids:
+  - hour|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sometimes' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sometimes'.
+  target_ids:
+  - sometimes|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Late for the Second Date'' (dùng các từ: now, wait, show,
+    late, must) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - now|r
+  - wait|v
+  - show|v
+  - late|j
+  - must|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Late for the Second Date' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - now|r
+  - wait|v
+  - show|v
+  time_limit_s: 60

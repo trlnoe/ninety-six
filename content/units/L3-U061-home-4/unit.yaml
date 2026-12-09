@@ -1,0 +1,62 @@
+id: L3-U061-home-4
+level: L3
+theme: home
+title_en: Home & Daily Living (4)
+title_vi: Nhà cửa & Sinh hoạt (4)
+words:
+- chaos|n
+- taxi|n
+- lean|v
+- sense|v
+- intense|j
+- lighting|n
+- sweaty|j
+- grace|n
+- rap|v
+- decorate|v
+- tension|n
+- sticky|j
+- urban|j
+- fortunately|r
+- odor|n
+- orphan|n
+- freshen|v
+- unconscious|j
+authored: false
+chunks:
+- a good chaos
+- about this chaos
+- a good taxi
+- about this taxi
+- really intense
+- feel intense
+- a good lighting
+- about this lighting
+- really sweaty
+- feel sweaty
+- a good grace
+- about this grace
+model_sentences:
+- The room fell into chaos after the alarm.
+- I took a taxi home after dark.
+- She leaned against the wall.
+- I sense a change in the room.
+- She felt an intense heat in the room.
+- The room needs better lighting for reading.
+- The room felt sweaty after cleaning.
+- She moved across the room with such grace.
+- She gave the door a quick rap.
+- We decorate the room with lights and flowers.
+- There was tension in the room.
+- The room felt sticky after cleaning.
+- Many people prefer living in an urban environment.
+- Fortunately, I found my lost keys in the living room.
+- There was a strange odor in the room.
+- The orphan found a safe home.
+- The flowers freshen the room.
+- She was unconscious of his presence in the room.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (4)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

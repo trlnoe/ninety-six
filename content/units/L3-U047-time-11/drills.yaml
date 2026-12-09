@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: A volunteer arrived early to help.
+  target_ids:
+  - volunteer|n
+  answer: A volunteer arrived early to help.
+- type: shadowing
+  prompt: I resolve to finish my homework early.
+  target_ids:
+  - resolve|v
+  answer: I resolve to finish my homework early.
+- type: shadowing
+  prompt: They discussed the pit today.
+  target_ids:
+  - pit|n
+  answer: They discussed the pit today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'vet' ((viết tắt) của veteran; Thầy thuốc
+    thú y).
+  target_ids:
+  - vet|n
+  accept:
+  - vet
+  - vet
+  - vets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'foul' (Vật bẩn, vật hôi thối).
+  target_ids:
+  - foul|n
+  accept:
+  - foul
+  - foul
+  - fouls
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'meantime' (Trong lúc ấy, trong khi ấy).
+  target_ids:
+  - meantime|n
+  accept:
+  - meantime
+  - meantime
+  - meantimes
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''liberal''
+    (Rộng rãi, hào phóng; Không hẹp hòi, không thành kiến).'
+  target_ids:
+  - liberal|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'wait' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'wait'.
+  target_ids:
+  - wait|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (11)'' (dùng các từ: volunteer, resolve,
+    pit, vet, foul) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - volunteer|n
+  - resolve|v
+  - pit|n
+  - vet|n
+  - foul|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (11)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - volunteer|n
+  - resolve|v
+  - pit|n
+  time_limit_s: 60

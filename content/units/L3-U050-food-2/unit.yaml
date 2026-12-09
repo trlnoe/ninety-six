@@ -1,0 +1,72 @@
+id: L3-U050-food-2
+level: L3
+theme: food
+title_en: Food & Eating (2)
+title_vi: Ăn uống (2)
+words:
+- ham|n
+- cure|v
+- Catholic|K
+- lack|n
+- rice|n
+- dozen|m
+- butler|n
+- resource|n
+- refresh|v
+- supermarket|n
+- juicy|j
+- marshmallow|n
+- entrance|n
+- vegetarian|n
+- raw|j
+- dunk|v
+- Dutch|K
+- contact|v
+- waist|n
+- cook|n
+- drain|v
+- scent|n
+- drip|v
+authored: false
+chunks:
+- a good ham
+- about this ham
+- a good lack
+- about this lack
+- a good rice
+- about this rice
+- a good butler
+- about this butler
+- a good resource
+- about this resource
+- a good supermarket
+- about this supermarket
+model_sentences:
+- She packed a ham sandwich for lunch.
+- The new medicine can cure your cough quickly.
+- She has a catholic taste in music.
+- The plant died for lack of water.
+- We bought some white rice at the market.
+- I need a dozen eggs for breakfast.
+- The butler served tea to the guests.
+- We found a good resource in the guidebook.
+- I will refresh myself with a cup of tea.
+- We bought milk at the supermarket.
+- The peaches are juicy and sweet.
+- The marshmallow melted in the hot drink.
+- The entrance was crowded after lunch.
+- The vegetarian chose beans and rice.
+- Do not eat raw meat from the market.
+- Please dunk the cookie in warm milk.
+- I really enjoy eating some delicious dutch cheese.
+- Do not contact the metal plate with wet hands.
+- The water reached up to the waist level.
+- The cook prepared rice for the whole team.
+- You should drain off the water from the pot.
+- The sweet scent of roses filled the room.
+- Water began to drip from the roof.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (2)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

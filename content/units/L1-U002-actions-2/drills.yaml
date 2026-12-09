@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: Can I sit here?
+  target_ids:
+  - can|v
+  answer: Can I sit here?
+- type: shadowing
+  prompt: I'll make dinner tonight.
+  target_ids:
+  - make|v
+  answer: I'll make dinner tonight.
+- type: shadowing
+  prompt: Don't worry, it'll be fine.
+  target_ids:
+  - will|v
+  answer: Don't worry, it'll be fine.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'try' (thử, cố gắng).
+  target_ids:
+  - try|v
+  accept:
+  - try
+  - try
+  - tried
+  - tries
+  - trying
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'leave' (rời đi; để lại).
+  target_ids:
+  - leave|v
+  accept:
+  - leave
+  - leave
+  - leaves
+  - leaving
+  - left
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'place' (nơi, chỗ; quán, nhà (văn nói)).
+  target_ids:
+  - place|n
+  accept:
+  - place
+  - place
+  - places
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lose''
+    (làm mất; thua).'
+  target_ids:
+  - lose|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hot' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'hot'.
+  target_ids:
+  - hot|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Jake''s First Date'' (dùng các từ: can, make, will, try,
+    leave) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - can|v
+  - make|v
+  - will|v
+  - try|v
+  - leave|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Jake's First Date' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - can|v
+  - make|v
+  - will|v
+  time_limit_s: 60

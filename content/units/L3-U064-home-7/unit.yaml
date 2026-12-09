@@ -1,0 +1,64 @@
+id: L3-U064-home-7
+level: L3
+theme: home
+title_en: Home & Daily Living (7)
+title_vi: Nhà cửa & Sinh hoạt (7)
+words:
+- billion|m
+- vacuum|n
+- racket|n
+- gal|n
+- retirement|n
+- view|v
+- text|n
+- cube|n
+- virus|n
+- diversity|n
+- flow|n
+- stool|n
+- blow|n
+- sitter|n
+- volunteer|v
+- existence|n
+- rag|n
+- antique|n
+- screw|n
+authored: false
+chunks:
+- a good vacuum
+- about this vacuum
+- a good racket
+- about this racket
+- a good gal
+- about this gal
+- a good retirement
+- about this retirement
+- a good text
+- about this text
+- a good cube
+- about this cube
+model_sentences:
+- He kept the billion on the desk.
+- Sound cannot travel through a vacuum because there are no particles to carry it.
+- He kept the racket on the desk.
+- The gal smiled and waved from the window.
+- He chose to live in retirement by the sea.
+- I view the sky from my window.
+- The text played a key role.
+- The box was shaped like a cube.
+- The scientist studied the virus under a microscope.
+- Racial diversity is very low in Japan and very high in Toronto.
+- In steady flow, the mass flow rate is the flow rate measured in kilograms per second.
+- She saw the stool near the door.
+- He dealt a heavy blow to the wooden door.
+- The sitter waited quietly by the door.
+- I volunteer to clean the room.
+- We must ensure our existence in this harsh world.
+- Use a rag to clean the table.
+- My grandmother owns a beautiful antique chair.
+- He found a loose screw on the chair.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (7)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

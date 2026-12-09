@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: We must protect our civil rights in this country.
+  target_ids:
+  - civil|j
+  answer: We must protect our civil rights in this country.
+- type: shadowing
+  prompt: Every person has an inherent sense of dignity.
+  target_ids:
+  - dignity|n
+  answer: Every person has an inherent sense of dignity.
+- type: shadowing
+  prompt: A special directed traffic near the station.
+  target_ids:
+  - special|n
+  answer: A special directed traffic near the station.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'council' (Hội đồng).
+  target_ids:
+  - council|n
+  accept:
+  - council
+  - council
+  - councils
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'tire' (Tyre; Đồ trang sức trên đầu (của đàn
+    bà); đồ trang sức).
+  target_ids:
+  - tire|n
+  accept:
+  - tire
+  - tire
+  - tires
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'suspect' (Người khả nghi; người bị tình nghi,
+    nghi can, nghi phạm).
+  target_ids:
+  - suspect|n
+  accept:
+  - suspect
+  - suspect
+  - suspects
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''musician''
+    (Nhạc sĩ; Nhà soạn nhạc).'
+  target_ids:
+  - musician|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ouch' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ouch'.
+  target_ids:
+  - ouch|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (3)'' (dùng các từ: civil, dignity, special,
+    council, tire) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - civil|j
+  - dignity|n
+  - special|n
+  - council|n
+  - tire|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - civil|j
+  - dignity|n
+  - special|n
+  time_limit_s: 60

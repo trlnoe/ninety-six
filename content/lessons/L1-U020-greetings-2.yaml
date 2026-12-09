@@ -1,0 +1,155 @@
+unit: L1-U020-greetings-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Bữa tiệc nhà ông Walter"
+title_en: "Party at Walter's"
+intro_vi: "Tập 20: Tối thứ Sáu, bữa tiệc nhỏ ở nhà ông Walter. Boy gặp nhiều người mới — và quên tên ngay lập tức! Học cách làm quen ở tiệc, hỏi lại tên, mời người khác tham gia và nói chuyện xã giao."
+cast: [Boy, Jake, Walter, Ben, Sarah]
+names: [Elvis]
+extra_vocab: {}
+words:
+  hey|u:
+    gloss_vi: "này, chào (rất thân mật)"
+    chunks: ["hey!", "hey, guys", "hey, what's up?"]
+    example: "Hey! Long time no see."
+    example_vi: "Ê! Lâu rồi không gặp."
+  okay|j:
+    gloss_vi: "ổn, được"
+    chunks: ["are you okay?", "it's okay", "that's okay"]
+    example: "Are you okay? You look tired."
+    example_vi: "Bạn ổn không? Trông bạn mệt thế."
+  thank|v:
+    gloss_vi: "cảm ơn"
+    chunks: ["thank you", "thank you so much", "thank you for…"]
+    example: "Thank you so much for coming!"
+    example_vi: "Cảm ơn bạn nhiều vì đã đến!"
+  please|r:
+    gloss_vi: "làm ơn, xin mời"
+    chunks: ["please", "yes, please", "please come in"]
+    example: "Please, come in and sit down."
+    example_vi: "Mời vào ngồi đi."
+  nice|j:
+    gloss_vi: "tốt, đẹp, dễ chịu"
+    chunks: ["nice to meet you", "that's nice", "nice and…"]
+    example: "What a nice place! I love it."
+    example_vi: "Chỗ này đẹp quá! Mình thích lắm."
+  hello|u:
+    gloss_vi: "xin chào"
+    note_vi: "'Hello?' khi nghe điện thoại. 'Hello!' với ngữ điệu cao còn có nghĩa 'Này, tỉnh lại đi!'"
+    chunks: ["hello", "say hello to…", "hello?"]
+    example: "Say hello to your mom for me."
+    example_vi: "Cho mình gửi lời chào mẹ bạn nhé."
+  name|n:
+    gloss_vi: "tên"
+    chunks: ["my name is…", "what's your name?", "first name", "last name"]
+    example: "Sorry, what was your name again?"
+    example_vi: "Xin lỗi, bạn tên gì nhỉ?"
+  hang|v:
+    gloss_vi: "treo; (hang out) đi chơi; (hang on) chờ chút"
+    chunks: ["hang out", "hang on", "hang up"]
+    example: "Do you want to hang out this weekend?"
+    example_vi: "Cuối tuần này đi chơi không?"
+  true|j:
+    gloss_vi: "đúng, thật"
+    chunks: ["that's true", "is it true?", "come true"]
+    example: "Is it true you can speak three languages?"
+    example_vi: "Bạn nói được ba thứ tiếng thật hả?"
+  sorry|u:
+    gloss_vi: "xin lỗi; (Sorry?) bạn nói gì cơ?"
+    note_vi: "'Sorry?' với ngữ điệu lên = 'Bạn nói gì cơ?' — lịch sự khi không nghe rõ."
+    chunks: ["sorry!", "sorry?", "oh, sorry"]
+    example: "Sorry? I didn't hear you."
+    example_vi: "Bạn nói gì cơ? Mình không nghe rõ."
+  join|v:
+    gloss_vi: "tham gia, nhập hội"
+    chunks: ["join us", "join a club", "mind if I join you?"]
+    example: "Do you want to join us?"
+    example_vi: "Bạn có muốn tham gia cùng tụi mình không?"
+  sure|r:
+    gloss_vi: "chắc chắn rồi, được thôi"
+    note_vi: "Cách đồng ý cực phổ biến: 'Can you help?' — 'Sure!'. Cũng dùng để đáp lời cảm ơn."
+    chunks: ["sure!", "sure thing", "for sure"]
+    example: "Can I sit here? — Sure!"
+    example_vi: "Mình ngồi đây được không? — Được chứ!"
+  alright|r:
+    gloss_vi: "được rồi, ổn (cách viết khác của 'all right')"
+    chunks: ["alright", "is that alright?", "alright, let's go"]
+    example: "Alright, let's get started."
+    example_vi: "Rồi, bắt đầu thôi."
+  crap|u:
+    gloss_vi: "Chết tiệt! Toi rồi! (thô nhẹ)"
+    note_vi: "Từ lóng hơi thô — bạn bè nói với nhau khi gặp chuyện xui. Tránh dùng với thầy cô, sếp, người lớn tuổi. Thay bằng 'Oh no!' cho an toàn."
+    chunks: ["oh, crap!"]
+    example: "Oh, crap! I forgot the cake."
+    example_vi: "Toi rồi! Mình quên cái bánh."
+  pop|v:
+    gloss_vi: "nổ bốp; (pop in/over/by) ghé qua"
+    chunks: ["pop in", "pop over", "pop up"]
+    example: "I'll pop over later with some cookies."
+    example_vi: "Lát mình ghé qua với ít bánh quy."
+  next|j:
+    gloss_vi: "tiếp theo, sau"
+    chunks: ["next week", "next time", "the next day"]
+    example: "Next time, I'll bring my guitar."
+    example_vi: "Lần sau mình sẽ mang đàn ghi-ta."
+dialogues:
+  - title_vi: "Quên tên ngay lập tức"
+    title_en: "What was your name again?"
+    situation_vi: "Tối thứ Sáu, phòng khách nhà ông Walter. Nhạc nhẹ, đồ ăn, khoảng mười người khách. Boy đứng gần bàn đồ ăn."
+    lines:
+      - {speaker: Walter, en: "Boy! Jake! Please, come in. Thank you for coming.", vi: "Boy! Jake! Mời vào, mời vào. Cảm ơn hai đứa đã đến."}
+      - {speaker: Boy, en: "Hello, Walter! What a nice place. We brought food for Elvis.", vi: "Chào bác Walter! Nhà bác đẹp quá. Tụi cháu mang đồ ăn cho Elvis đây."}
+      - {speaker: Walter, en: "Ha! He'll love you forever. Come, meet my brother's son, Ben.", vi: "Ha! Nó sẽ yêu cháu mãi mãi. Lại đây, gặp cháu trai tôi, Ben."}
+      - {speaker: Ben, en: "Hey! Nice to meet you. I'm Ben.", vi: "Chào! Rất vui được gặp bạn. Mình là Ben."}
+      - {speaker: Boy, en: "Hi, I'm Boy. I live next door to your uncle.", vi: "Chào, mình là Boy. Mình ở cạnh nhà chú bạn."}
+      - {speaker: Ben, en: "Oh, so you're the one who found Elvis! Is it true he got out three times?", vi: "À, vậy bạn là người tìm được Elvis! Nghe nói nó trốn ra ba lần, thật hả?"}
+      - {speaker: Boy, en: "Four, actually. He likes to pop in and say hello.", vi: "Thật ra là bốn lần. Nó thích ghé qua chào mình."}
+      - {speaker: Sarah, en: "Hi, I'm Sarah, Ben's girlfriend.", vi: "Chào, mình là Sarah, bạn gái của Ben."}
+      - {speaker: Boy, en: "Hi! Sorry, what was your name again? I'm terrible with names.", vi: "Chào! Xin lỗi, bạn tên gì nhỉ? Mình nhớ tên kém lắm."}
+      - {speaker: Sarah, en: "It's okay, it's Sarah. Don't worry, I forget names all the time.", vi: "Không sao, Sarah. Đừng lo, mình cũng quên tên suốt."}
+  - title_vi: "Mời nhau tham gia"
+    title_en: "Join us!"
+    situation_vi: "Cuối buổi tiệc. Mọi người ngồi quanh bàn chơi bài. Jake vừa quay lại từ bếp."
+    lines:
+      - {speaker: Ben, en: "Hey, Jake, we're playing cards. Want to join us?", vi: "Này Jake, tụi mình đang chơi bài. Tham gia không?"}
+      - {speaker: Jake, en: "Sure! Hang on, let me get a drink.", vi: "Được chứ! Chờ chút, để mình lấy đồ uống."}
+      - {speaker: Sarah, en: "Boy, do you play?", vi: "Boy, bạn có chơi không?"}
+      - {speaker: Boy, en: "Sorry? Oh, cards? Not really, but I can learn.", vi: "Gì cơ? À, chơi bài á? Không giỏi lắm, nhưng mình học được."}
+      - {speaker: Jake, en: "Oh, crap! I dropped the chips all over the floor.", vi: "Ôi toi rồi! Mình làm đổ hết bim bim xuống sàn."}
+      - {speaker: Walter, en: "That's alright, Elvis will clean it up!", vi: "Không sao, Elvis sẽ dọn sạch cho!"}
+      - {speaker: Sarah, en: "Ha! This was fun. We should hang out more.", vi: "Ha! Vui ghê. Tụi mình nên đi chơi với nhau nhiều hơn."}
+      - {speaker: Boy, en: "Definitely! Next time, you guys can come to our place.", vi: "Chắc chắn rồi! Lần sau mọi người qua nhà tụi mình nhé."}
+      - {speaker: Ben, en: "Alright, it's a plan. Thank you for tonight, Uncle Walter.", vi: "Được, chốt vậy. Cảm ơn chú Walter về tối nay."}
+      - {speaker: Walter, en: "Thank you all. Now go home, it's way past time for bed!", vi: "Cảm ơn tất cả. Giờ về đi, quá giờ đi ngủ của tôi lâu rồi!"}
+missions:
+  - prompt_vi: "Bạn ở một bữa tiệc và gặp người mới: chào, giới thiệu tên, hỏi họ quen chủ nhà thế nào."
+    prompt_en: "At a party, meet someone new. Introduce yourself and ask how they know the host."
+    targets: [hey|u, hello|u, name|n, nice|j, true|j]
+    sample: "Hey! Hello, I'm Lan. What's your name? Nice to meet you, Tom. How do you know Boy? Is it true you study together?"
+  - prompt_vi: "Bạn quên tên người vừa gặp. Hỏi lại thật lịch sự, rồi rủ họ tham gia hoạt động với nhóm bạn."
+    prompt_en: "You forgot someone's name. Ask again politely, then invite them to join you."
+    targets: [sorry|u, name|n, join|v, please|r, okay|j]
+    sample: "Sorry, what was your name again? Oh, Linh! Okay, Linh, we're playing a game. Do you want to join us? Please, sit here."
+  - prompt_vi: "Kết thúc buổi gặp: cảm ơn chủ nhà, hẹn lần sau đi chơi, mời họ ghé nhà bạn."
+    prompt_en: "End the evening: thank the host and make plans to hang out."
+    targets: [thank|v, hang|v, next|j, pop|v, sure|r, alright|r]
+    sample: "Thank you for tonight! We should hang out again next week. Sure, pop over any time. Alright, good night!"
+resources:
+  - title: "Nghe người Mỹ nói “hang out”"
+    url: "https://youglish.com/pronounce/hang%20out/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Nối âm: 'hang out' → /hæŋ aʊt/ liền một hơi. Rủ một bạn đi chơi bằng câu 'Do you want to hang out…?'."
+    targets: [hang|v]
+  - title: "Video: Small talk at a party in English"
+    url: "https://www.youtube.com/results?search_query=small+talk+at+a+party+english+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 3 câu mở đầu câu chuyện. Đóng vai với bạn: 2 phút nói chuyện xã giao."
+    targets: [nice|j, name|n, join|v]
+  - title: "Video: How to remember people's names"
+    url: "https://www.youtube.com/results?search_query=how+to+remember+names+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video ngắn. Thử mẹo: nhắc lại tên người ta ngay khi gặp ('Nice to meet you, Sarah!')."
+    targets: [name|n]

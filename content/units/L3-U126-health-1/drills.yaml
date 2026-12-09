@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: There is no cause of complaint regarding this service.
+  target_ids:
+  - complaint|n
+  answer: There is no cause of complaint regarding this service.
+- type: shadowing
+  prompt: The heart is a vital organ in humans.
+  target_ids:
+  - organ|n
+  answer: The heart is a vital organ in humans.
+- type: shadowing
+  prompt: Please put the medicine in the cabinet.
+  target_ids:
+  - cabinet|n
+  answer: Please put the medicine in the cabinet.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'knock' (Cú đánh, cú va chạm; Tiếng gõ (cửa)).
+  target_ids:
+  - knock|u
+  accept:
+  - knock
+  - knock
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'relieve' (Làm an tâm, làm yên lòng, làm dịu,
+    làm khuây khoả, an ủi; Làm nhẹ bớt, giảm bớt (gánh nặng, lo âu, phiền muộn...
+    )).
+  target_ids:
+  - relieve|v
+  accept:
+  - relieve
+  - relieve
+  - relieved
+  - relieves
+  - relieving
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'deaf' (Điếc; Làm thinh, làm ngơ).
+  target_ids:
+  - deaf|j
+  accept:
+  - deaf
+  - deaf
+  - deafer
+  - deafest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''physical''
+    (Vật chất; Khoa học tự nhiên; theo quy luật khoa học tự nhiên).'
+  target_ids:
+  - physical|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'nerve' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'nerve'.
+  target_ids:
+  - nerve|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Health & Body (1)'' (dùng các từ: complaint, organ, cabinet,
+    knock, relieve) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - complaint|n
+  - organ|n
+  - cabinet|n
+  - knock|u
+  - relieve|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Health & Body (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - complaint|n
+  - organ|n
+  - cabinet|n
+  time_limit_s: 60

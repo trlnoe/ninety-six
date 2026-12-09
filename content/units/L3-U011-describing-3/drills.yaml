@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: He ate a sausage with mustard.
+  target_ids:
+  - sausage|n
+  answer: He ate a sausage with mustard.
+- type: shadowing
+  prompt: The statue remained perfectly still without any movement.
+  target_ids:
+  - movement|n
+  answer: The statue remained perfectly still without any movement.
+- type: shadowing
+  prompt: The solution contained a strong acid.
+  target_ids:
+  - acid|n
+  answer: The solution contained a strong acid.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'injury' (Sự làm hại, sự làm tổn hại, sự làm
+    hỏng; Điều hại, điều tổn hại; chỗ hỏng; chỗ bị thương).
+  target_ids:
+  - injury|n
+  accept:
+  - injury
+  - injury
+  - injuries
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sergeant' (Trung sĩ; Hạ sĩ cảnh sát).
+  target_ids:
+  - sergeant|n
+  accept:
+  - sergeant
+  - sergeant
+  - sergeants
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fund' (Kho; Quỹ).
+  target_ids:
+  - fund|n
+  accept:
+  - fund
+  - fund
+  - funds
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tray''
+    (Khay, mâm; Ngăn hòm).'
+  target_ids:
+  - tray|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'disorder' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'disorder'.
+  target_ids:
+  - disorder|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (3)'' (dùng các từ: sausage, movement,
+    acid, injury, sergeant) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - sausage|n
+  - movement|n
+  - acid|n
+  - injury|n
+  - sergeant|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - sausage|n
+  - movement|n
+  - acid|n
+  time_limit_s: 60

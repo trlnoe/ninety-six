@@ -1,0 +1,54 @@
+id: L3-U096-weather-1
+level: L3
+theme: weather
+title_en: Weather & Nature (1)
+title_vi: Thời tiết & Thiên nhiên (1)
+words:
+- miserable|j
+- sweat|v
+- shower|v
+- backyard|n
+- outside|n
+- chill|v
+- sniff|v
+- vanilla|n
+- moist|j
+- claw|n
+- hairy|j
+- tweet|v
+- topless|j
+- drain|n
+authored: false
+chunks:
+- really miserable
+- feel miserable
+- a good backyard
+- about this backyard
+- a good outside
+- about this outside
+- a good vanilla
+- about this vanilla
+- really moist
+- feel moist
+- a good claw
+- about this claw
+model_sentences:
+- He felt miserable after the long rain.
+- I sweat when the room feels too warm.
+- Rain began to shower after lunch.
+- The dog slept in the backyard.
+- The kids are playing outside in the sun.
+- The cold rain began to chill him.
+- The dog will sniff at the flower in the garden.
+- The vanilla plant grew well in the warm garden.
+- The soil must be moist before we plant seeds.
+- The cat raised one sharp claw.
+- The hairy dog slept by the fire.
+- A bird began to tweet outside.
+- The topless tree stood after the storm.
+- Water flowed into the drain after the rain.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

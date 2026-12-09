@@ -1,0 +1,72 @@
+id: L3-U055-shopping-1
+level: L3
+theme: shopping
+title_en: Shopping & Clothes (1)
+title_vi: Mua sắm & Trang phục (1)
+words:
+- attach|v
+- tuck|v
+- border|n
+- corpse|n
+- bind|v
+- soak|v
+- cocoa|n
+- auto|n
+- line|v
+- blazer|n
+- ink|n
+- sewer|n
+- stall|v
+- cram|v
+- detector|n
+- robber|n
+- guide|v
+- stripe|n
+- sweat|n
+- vest|n
+- harsh|j
+- tease|v
+- clay|n
+authored: false
+chunks:
+- a good border
+- about this border
+- a good corpse
+- about this corpse
+- a good cocoa
+- about this cocoa
+- a good auto
+- about this auto
+- a good blazer
+- about this blazer
+- a good ink
+- about this ink
+model_sentences:
+- Please attach a label to every bag.
+- Please tuck the shirt into your trousers.
+- There is a white border around the page.
+- A corpse lay under the white sheet.
+- They had to bind his hands and feet tightly.
+- You should soak the beans in water overnight.
+- A cocoa grew beside the small path.
+- We parked the auto near the shop.
+- Please hang your wet clothes on the line outside.
+- The cow had a white blazer on its face.
+- Ink spilled across the white page.
+- The sewer fixed the torn shirt by noon.
+- They stall the cattle before winter.
+- Please cram the clothes into the bag.
+- The detector found metal in the bag.
+- The robber ran away with the bag.
+- Please guide me to the nearest shop.
+- The tiger has a black stripe on its side.
+- His shirt was wet with sweat after running.
+- He wore a vest under his shirt.
+- The rocks felt harsh under his shoes.
+- Don't tease your brother about his shoes.
+- Wet clay stuck to his shoes.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mua sắm & Trang phục (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

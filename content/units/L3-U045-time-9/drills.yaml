@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: She saw the priest yesterday.
+  target_ids:
+  - priest|n
+  answer: She saw the priest yesterday.
+- type: shadowing
+  prompt: She saw the firework yesterday.
+  target_ids:
+  - firework|n
+  answer: She saw the firework yesterday.
+- type: shadowing
+  prompt: We measured the angle between the ray and the plane of the mirror.
+  target_ids:
+  - angle|n
+  answer: We measured the angle between the ray and the plane of the mirror.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'eternity' (Tính vĩnh viễn, tính bất diệt;
+    Ngàn xưa, thời gian vô tận (trong tương lai)).
+  target_ids:
+  - eternity|n
+  accept:
+  - eternity
+  - eternity
+  - eternities
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'goddamn' (Như damn; Như damn).
+  target_ids:
+  - goddamn|u
+  accept:
+  - goddamn
+  - goddamn
+  - goddam
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'banner' (Một lá cờ hay tiêu chuẩn dùng bởi
+    chỉ huy quân sự, quốc vương hay quốc gia).
+  target_ids:
+  - banner|n
+  accept:
+  - banner
+  - banner
+  - banners
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''giant''
+    (Người khổng lồ; cây khổng lồ; thú vật khổng lồ; Người phi thường).'
+  target_ids:
+  - giant|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ID' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ID'.
+  target_ids:
+  - ID|abbr
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (9)'' (dùng các từ: priest, firework, angle,
+    eternity, goddamn) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - priest|n
+  - firework|n
+  - angle|n
+  - eternity|n
+  - goddamn|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (9)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - priest|n
+  - firework|n
+  - angle|n
+  time_limit_s: 60

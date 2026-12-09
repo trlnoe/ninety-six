@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: We are going to watch a movie tonight.
+  target_ids:
+  - tonight|n
+  answer: We are going to watch a movie tonight.
+- type: shadowing
+  prompt: The ball will bounce off the wall.
+  target_ids:
+  - bounce|v
+  answer: The ball will bounce off the wall.
+- type: shadowing
+  prompt: Hot weather can react quickly to metal tools.
+  target_ids:
+  - react|v
+  answer: Hot weather can react quickly to metal tools.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'film' (Phủ một lớp màng, che bằng một lớp
+    màng; Che đi, làm mờ đi).
+  target_ids:
+  - film|v
+  accept:
+  - film
+  - film
+  - filmed
+  - filming
+  - films
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'troll' (Quỷ khổng lồ; quỷ lùn (trong truyện
+    cổ tích Đan Mạch, Na Uy); Người xấu như quỷ).
+  target_ids:
+  - troll|n
+  accept:
+  - troll
+  - troll
+  - trolls
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gorilla' (Con khỉ đột, con gôrila; Kẻ giết
+    người, cướp của).
+  target_ids:
+  - gorilla|n
+  accept:
+  - gorilla
+  - gorilla
+  - gorillas
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''amuse''
+    (Làm vui, làm thích thú, làm buồn cười; giải trí, tiêu khiển; Lừa phỉnh, phỉnh
+    phờ ai bằng những lời hứa hão).'
+  target_ids:
+  - amuse|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'critic' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'critic'.
+  target_ids:
+  - critic|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Hobbies & Entertainment (1)'' (dùng các từ: tonight, bounce,
+    react, film, troll) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tonight|n
+  - bounce|v
+  - react|v
+  - film|v
+  - troll|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Hobbies & Entertainment (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - tonight|n
+  - bounce|v
+  - react|v
+  time_limit_s: 60

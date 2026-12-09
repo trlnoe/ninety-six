@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The old man is a heavy charge on his children.
+  target_ids:
+  - charge|n
+  answer: The old man is a heavy charge on his children.
+- type: shadowing
+  prompt: She did it for the sake of her family.
+  target_ids:
+  - sake|n
+  answer: She did it for the sake of her family.
+- type: shadowing
+  prompt: My cousin visited us last weekend.
+  target_ids:
+  - cousin|n
+  answer: My cousin visited us last weekend.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Indian' (Ấn Độ; Người ấn Độ).
+  target_ids:
+  - Indian|K
+  accept:
+  - Indian
+  - Indian
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'farm' (Trại, trang trại, đồn điền; Nông trường).
+  target_ids:
+  - farm|n
+  accept:
+  - farm
+  - farm
+  - farms
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'license' (Sự cho phép; giấy phép, môn bài,
+    đăng ký; Bằng, chứng chỉ).
+  target_ids:
+  - license|n
+  accept:
+  - license
+  - license
+  - licenses
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hug''
+    (Cái ôm chặt; Miếng ghì chặt (đánh vật)).'
+  target_ids:
+  - hug|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'eighteen' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'eighteen'.
+  target_ids:
+  - eighteen|m
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Family & Relationships (1)'' (dùng các từ: charge, sake,
+    cousin, Indian, farm) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - charge|n
+  - sake|n
+  - cousin|n
+  - Indian|K
+  - farm|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Family & Relationships (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - charge|n
+  - sake|n
+  - cousin|n
+  time_limit_s: 60

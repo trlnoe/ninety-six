@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “clothes”
+  url: https://youglish.com/pronounce/clothes/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'clothes' /kloʊz/ chỉ 1 âm tiết. Nhại câu 'I need new clothes'.
+  targets:
+  - clothes|n
+- title: 'Video: Shopping for clothes — English conversation'
+  url: https://www.youtube.com/results?search_query=shopping+for+clothes+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 5 câu hỏi khi mua quần áo. Đóng vai khách – nhân viên
+    với bạn cùng học.
+  targets:
+  - size|n
+  - fit|v
+  - store|n
+- title: 'Video: What to wear to a job interview'
+  url: https://www.youtube.com/results?search_query=what+to+wear+to+a+job+interview
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Nói 3 lời khuyên về trang phục phỏng vấn bằng tiếng Anh.
+  targets:
+  - wear|v
+  - simple|j

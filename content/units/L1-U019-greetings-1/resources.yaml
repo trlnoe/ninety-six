@@ -1,0 +1,25 @@
+- title: Nghe người Mỹ nói “nice to meet you”
+  url: https://youglish.com/pronounce/nice%20to%20meet%20you/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'meet you' thường đọc dính thành /miːtʃuː/. Nhại lại 5 lần.
+  targets:
+  - meet|v
+- title: 'Video: Excuse me vs. Sorry — what''s the difference?'
+  url: https://www.youtube.com/results?search_query=excuse+me+vs+sorry+difference+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Viết 2 tình huống dùng 'Excuse me' và 2 tình huống dùng 'Sorry',
+    rồi nói to.
+  targets:
+  - excuse|v
+  - sorry|j
+- title: Nghe người Mỹ nói “you're welcome”
+  url: https://youglish.com/pronounce/you%27re%20welcome/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý người Mỹ còn đáp lại 'thanks' bằng 'No problem' hay 'Sure'.
+    Ghi lại các cách bạn nghe được.
+  targets:
+  - welcome|j
+  - thanks|u

@@ -1,0 +1,451 @@
+id: L1-U005-actions-5
+level: L1
+theme: actions
+title_en: History Class and a Rock Show
+title_vi: Giờ lịch sử và đêm nhạc rock
+words:
+- hell|n
+- stuff|n
+- television|n
+- ass|n
+- other|n
+- back|n
+- front|n
+- club|n
+- seat|n
+- god|n
+- secret|n
+- gun|n
+- crap|n
+- bunch|n
+- band|n
+- history|n
+- wine|n
+- professor|n
+- robot|n
+- shot|n
+- folks|n
+- cow|n
+- rock|n
+theme_title_en: Everyday Actions (5)
+theme_title_vi: Hành động thường ngày (5)
+intro_vi: 'Tập 5: Boy kể cho Jake về giờ học lịch sử thú vị, rồi Chloe có vé đi xem
+  ban nhạc rock. Học cách kể về lớp học, rủ rê, khuyến khích ai đó ''thử xem'', và
+  than phiền kiểu người Mỹ.'
+authored: true
+chunks:
+- like hell
+- what the hell
+- hell of a…
+- my stuff
+- and stuff
+- a lot of stuff
+- on television
+- watch television
+- television show
+- the others
+- each other
+- some others
+- in the back
+- my back hurts
+- at the back of
+- in front of
+- in the front
+- front door
+- join a club
+- book club
+- go to a club
+- have a seat
+- is this seat taken?
+- good seats
+- oh my god
+- thank god
+- god knows
+- keep a secret
+- tell you a secret
+- it's a secret
+- a real gun
+- toy gun
+- what a bunch of crap
+- this is crap
+- a bunch of
+- thanks a bunch
+- a bunch of flowers
+- rock band
+- favorite band
+- in a band
+- history class
+- in history
+- make history
+- a glass of wine
+- red wine
+- white wine
+- my professor
+- Professor Brown
+- ask the professor
+- a robot
+- robot vacuum
+- give it a shot
+- a flu shot
+- good shot!
+- my folks
+- hi, folks
+- your folks
+- a cow
+- holy cow!
+- rock music
+- a big rock
+model_sentences:
+- My head hurts like hell.
+- Put your stuff in my room.
+- I saw her on television last night.
+- In movies, people say 'pain in the ass' for something very annoying.
+- Where are the others?
+- Let's sit in the back.
+- I'll meet you in front of the station.
+- I joined a book club last month.
+- Excuse me, is this seat taken?
+- Oh my god, I forgot my homework!
+- Can you keep a secret?
+- The police officer had a gun on his belt.
+- The food there was crap.
+- I have a bunch of homework tonight.
+- What's your favorite band?
+- History was my favorite class in school.
+- Would you like a glass of red wine?
+- I need to email my professor.
+- One day, robots will do our homework.
+- I've never tried it, but I'll give it a shot.
+- I'm visiting my folks this weekend.
+- My uncle has ten cows on his farm.
+- My dad still listens to old rock music.
+model_sentences_vi:
+- Đầu mình đau kinh khủng.
+- Để đồ của bạn trong phòng mình đi.
+- Tối qua mình thấy cô ấy trên tivi.
+- Trong phim, người ta nói 'pain in the ass' để chỉ thứ rất phiền.
+- Mấy người kia đâu rồi?
+- Mình ngồi ở phía sau đi.
+- Mình gặp bạn trước cửa nhà ga nhé.
+- Tháng trước mình tham gia một câu lạc bộ đọc sách.
+- Xin lỗi, ghế này có ai ngồi chưa?
+- Trời ơi, mình quên bài tập về nhà rồi!
+- Bạn giữ bí mật được không?
+- Viên cảnh sát đeo súng ở thắt lưng.
+- Đồ ăn ở đó dở tệ.
+- Tối nay mình có cả đống bài tập.
+- Ban nhạc yêu thích của bạn là gì?
+- Lịch sử là môn mình thích nhất hồi đi học.
+- Bạn có muốn một ly vang đỏ không?
+- Mình cần gửi email cho giảng viên.
+- Một ngày nào đó, rô-bốt sẽ làm bài tập hộ chúng ta.
+- Mình chưa thử bao giờ, nhưng mình sẽ thử xem.
+- Cuối tuần này mình về thăm bố mẹ.
+- Chú mình có mười con bò ở trang trại.
+- Bố mình vẫn nghe nhạc rock cũ.
+conversations:
+- title: Hôm nay học gì?
+  title_en: How was class?
+  situation_vi: Boy đi học về. Jake đang xem tivi trên ghế sofa.
+  lines:
+  - speaker: Jake
+    text: Hey, how was your history class?
+    vi: Này, giờ lịch sử hôm nay thế nào?
+  - speaker: Boy
+    text: So interesting! The professor talked about the first television in America.
+    vi: Hay lắm! Giảng viên nói về chiếc tivi đầu tiên ở Mỹ.
+  - speaker: Jake
+    text: Cool. My folks still have a really old TV.
+    vi: Hay đấy. Bố mẹ mình vẫn còn một cái tivi cũ xì.
+  - speaker: Boy
+    text: Ha! He also showed us an old robot from the sixties.
+    vi: Ha! Thầy còn cho xem một con rô-bốt cũ từ thập niên 60.
+  - speaker: Jake
+    text: Robots? That's my kind of stuff!
+    vi: Rô-bốt á? Đúng gu mình luôn!
+  - speaker: Boy
+    text: And a real cowboy gun, in a glass box.
+    vi: Và cả một khẩu súng thật của cao bồi, đặt trong hộp kính.
+  - speaker: Jake
+    text: Can I come next time? I'll sit in the back.
+    vi: Lần sau cho mình đi theo được không? Mình sẽ ngồi phía sau.
+  - speaker: Boy
+    text: Only if you stay quiet. Last time you sat in the front and asked a bunch
+      of questions.
+    vi: Chỉ khi bạn ngồi im. Lần trước bạn ngồi bàn đầu rồi hỏi cả đống câu.
+  - speaker: Jake
+    text: Hey, there's no such thing as a stupid question!
+    vi: Này, không có câu hỏi nào là ngốc cả!
+- title: Đi xem nhạc rock
+  title_en: Rock show tonight!
+  situation_vi: Chloe chạy vào nhà, tay cầm điện thoại, cực kỳ phấn khích.
+  lines:
+  - speaker: Chloe
+    text: Guys, I have a secret. I got tickets to a rock show tonight!
+    vi: Mọi người ơi, mình có bí mật này. Mình có vé xem nhạc rock tối nay!
+  - speaker: Jake
+    text: No way! Which band?
+    vi: Không thể nào! Ban nào thế?
+  - speaker: Chloe
+    text: The Wild Cows. They're playing at a small club downtown.
+    vi: The Wild Cows. Họ diễn ở một quán nhạc nhỏ trong trung tâm.
+  - speaker: Jake
+    text: Oh my god, I love them!
+    vi: Trời ơi, mình mê họ lắm!
+  - speaker: Boy
+    text: The Wild Cows? What kind of name is that?
+    vi: Những Con Bò Hoang á? Tên gì kỳ vậy?
+  - speaker: Chloe
+    text: Ha! Trust me, they're great. And our seats are right next to the stage.
+    vi: Ha! Tin mình đi, họ hay lắm. Mà chỗ ngồi của tụi mình sát sân khấu luôn.
+  - speaker: Boy
+    text: I've never been to a rock show. I don't know…
+    vi: Mình chưa xem nhạc rock bao giờ. Không biết nữa…
+  - speaker: Jake
+    text: Just give it a shot! What's the worst that can happen?
+    vi: Cứ thử đi! Tệ nhất thì được đến đâu chứ?
+  - speaker: Boy
+    text: Okay, okay, I'll go. Should we wait for the others?
+    vi: Thôi được, mình đi. Có đợi mấy người kia không?
+  - speaker: Chloe
+    text: They'll meet us there. Let's go!
+    vi: Họ gặp tụi mình ở đó. Đi thôi!
+  - speaker: Jake
+    text: That was so loud. My ears hurt like hell.
+    vi: (Sau buổi diễn) Ồn kinh khủng. Tai mình đau muốn chết.
+  - speaker: Chloe
+    text: And the drinks were crap. Twelve dollars for a glass of wine!
+    vi: Mà đồ uống thì dở tệ. Mười hai đô một ly vang!
+  - speaker: Boy
+    text: Who cares? That was the best night ever!
+    vi: Kệ đi? Đó là buổi tối tuyệt nhất từ trước đến giờ!
+missions:
+- prompt_vi: Kể về một buổi học (hoặc buổi họp) thú vị gần đây. Ai nói gì? Bạn ngồi
+    ở đâu?
+  prompt_en: Tell me about an interesting class or meeting you had recently.
+  targets:
+  - history|n
+  - professor|n
+  - front|n
+  - back|n
+  - bunch|n
+  sample: Yesterday my professor talked about the history of Vietnam. I sat in the
+    front, and I asked a bunch of questions.
+- prompt_vi: Rủ một người bạn đi xem ca nhạc. Họ ngại — hãy thuyết phục họ 'thử xem'.
+  prompt_en: Invite a friend to a concert. They're not sure — convince them.
+  targets:
+  - band|n
+  - club|n
+  - seat|n
+  - shot|n
+  - secret|n
+  sample: 'I have a secret: I got two tickets for my favorite band! It''s at a small
+    club, and our seats are great. Come on, give it a shot!'
+- prompt_vi: Than phiền về một thứ dở tệ bạn từng gặp (đồ ăn, phim, dịch vụ) — với
+    bạn thân.
+  prompt_en: Complain to a close friend about something really bad you experienced.
+  targets:
+  - crap|n
+  - hell|n
+  - stuff|n
+  - wine|n
+  sample: The new restaurant was crap. The wine was too sweet, the food was cold,
+    and the music was loud as hell. Never again!
+extra_vocab:
+  cowboy: cao bồi
+  stage: sân khấu
+word_notes:
+  hell|n:
+    gloss_vi: địa ngục; (lóng) cực kỳ, quá trời
+    note_vi: 'Hơi thô nhưng rất phổ biến: ''It hurts like hell'' = ''Đau kinh khủng'',
+      ''What the hell?'' = ''Cái quái gì vậy?''. Tránh dùng nơi trang trọng.'
+    chunks:
+    - like hell
+    - what the hell
+    - hell of a…
+    example: My head hurts like hell.
+    example_vi: Đầu mình đau kinh khủng.
+  stuff|n:
+    gloss_vi: đồ đạc, thứ, mấy thứ (văn nói)
+    chunks:
+    - my stuff
+    - and stuff
+    - a lot of stuff
+    example: Put your stuff in my room.
+    example_vi: Để đồ của bạn trong phòng mình đi.
+  television|n:
+    gloss_vi: truyền hình, tivi
+    note_vi: Văn nói thường nói 'TV'. 'Television' dùng khi nói chung về ngành truyền
+      hình.
+    chunks:
+    - on television
+    - watch television
+    - television show
+    example: I saw her on television last night.
+    example_vi: Tối qua mình thấy cô ấy trên tivi.
+  ass|n:
+    gloss_vi: (từ thô) mông; đồ ngốc
+    note_vi: 'Từ thô. Hay gặp trong phim: ''pain in the ass'' = ''phiền vãi'', ''kick
+      ass'' = ''đỉnh''. Chỉ cần nghe hiểu; nói lịch sự hơn: ''a pain'', ''so annoying''.'
+    dialogue_exempt: true
+    chunks:
+    - (chỉ cần nghe hiểu) pain in the ass
+    example: In movies, people say 'pain in the ass' for something very annoying.
+    example_vi: Trong phim, người ta nói 'pain in the ass' để chỉ thứ rất phiền.
+  other|n:
+    gloss_vi: người/cái khác (the others = những người còn lại)
+    chunks:
+    - the others
+    - each other
+    - some others
+    example: Where are the others?
+    example_vi: Mấy người kia đâu rồi?
+  back|n:
+    gloss_vi: phía sau; cái lưng
+    chunks:
+    - in the back
+    - my back hurts
+    - at the back of
+    example: Let's sit in the back.
+    example_vi: Mình ngồi ở phía sau đi.
+  front|n:
+    gloss_vi: phía trước
+    chunks:
+    - in front of
+    - in the front
+    - front door
+    example: I'll meet you in front of the station.
+    example_vi: Mình gặp bạn trước cửa nhà ga nhé.
+  club|n:
+    gloss_vi: câu lạc bộ; hộp đêm, quán nhạc
+    chunks:
+    - join a club
+    - book club
+    - go to a club
+    example: I joined a book club last month.
+    example_vi: Tháng trước mình tham gia một câu lạc bộ đọc sách.
+  seat|n:
+    gloss_vi: chỗ ngồi, ghế
+    chunks:
+    - have a seat
+    - is this seat taken?
+    - good seats
+    example: Excuse me, is this seat taken?
+    example_vi: Xin lỗi, ghế này có ai ngồi chưa?
+  god|n:
+    gloss_vi: Chúa, thần (Oh my god! = Trời ơi!)
+    note_vi: 'Một số người theo đạo không thích nghe ''Oh my god''. Thay thế an toàn:
+      ''Oh my gosh!'''
+    chunks:
+    - oh my god
+    - thank god
+    - god knows
+    example: Oh my god, I forgot my homework!
+    example_vi: Trời ơi, mình quên bài tập về nhà rồi!
+  secret|n:
+    gloss_vi: bí mật
+    chunks:
+    - keep a secret
+    - tell you a secret
+    - it's a secret
+    example: Can you keep a secret?
+    example_vi: Bạn giữ bí mật được không?
+  gun|n:
+    gloss_vi: súng
+    chunks:
+    - a real gun
+    - toy gun
+    example: The police officer had a gun on his belt.
+    example_vi: Viên cảnh sát đeo súng ở thắt lưng.
+  crap|n:
+    gloss_vi: (lóng) đồ dở tệ, vớ vẩn
+    note_vi: 'Từ lóng hơi thô, dùng với bạn bè: ''This is crap'' = ''Dở tệ''. Lịch
+      sự hơn: ''This is terrible.'''
+    chunks:
+    - what a bunch of crap
+    - this is crap
+    example: The food there was crap.
+    example_vi: Đồ ăn ở đó dở tệ.
+  bunch|n:
+    gloss_vi: một đống, nhiều; một bó
+    chunks:
+    - a bunch of
+    - thanks a bunch
+    - a bunch of flowers
+    example: I have a bunch of homework tonight.
+    example_vi: Tối nay mình có cả đống bài tập.
+  band|n:
+    gloss_vi: ban nhạc
+    chunks:
+    - rock band
+    - favorite band
+    - in a band
+    example: What's your favorite band?
+    example_vi: Ban nhạc yêu thích của bạn là gì?
+  history|n:
+    gloss_vi: lịch sử
+    chunks:
+    - history class
+    - in history
+    - make history
+    example: History was my favorite class in school.
+    example_vi: Lịch sử là môn mình thích nhất hồi đi học.
+  wine|n:
+    gloss_vi: rượu vang
+    chunks:
+    - a glass of wine
+    - red wine
+    - white wine
+    example: Would you like a glass of red wine?
+    example_vi: Bạn có muốn một ly vang đỏ không?
+  professor|n:
+    gloss_vi: giáo sư; giảng viên đại học
+    note_vi: Ở Mỹ, sinh viên gọi hầu hết giảng viên đại học là 'Professor + họ'.
+    chunks:
+    - my professor
+    - Professor Brown
+    - ask the professor
+    example: I need to email my professor.
+    example_vi: Mình cần gửi email cho giảng viên.
+  robot|n:
+    gloss_vi: rô-bốt, người máy
+    chunks:
+    - a robot
+    - robot vacuum
+    example: One day, robots will do our homework.
+    example_vi: Một ngày nào đó, rô-bốt sẽ làm bài tập hộ chúng ta.
+  shot|n:
+    gloss_vi: phát bắn; cú sút; (give it a shot) thử xem; mũi tiêm
+    note_vi: 'Cụm hay nhất: ''Give it a shot!'' = ''Cứ thử đi!'''
+    chunks:
+    - give it a shot
+    - a flu shot
+    - good shot!
+    example: I've never tried it, but I'll give it a shot.
+    example_vi: Mình chưa thử bao giờ, nhưng mình sẽ thử xem.
+  folks|n:
+    gloss_vi: bố mẹ (văn nói); mọi người
+    chunks:
+    - my folks
+    - hi, folks
+    - your folks
+    example: I'm visiting my folks this weekend.
+    example_vi: Cuối tuần này mình về thăm bố mẹ.
+  cow|n:
+    gloss_vi: con bò (cái)
+    chunks:
+    - a cow
+    - holy cow!
+    example: My uncle has ten cows on his farm.
+    example_vi: Chú mình có mười con bò ở trang trại.
+  rock|n:
+    gloss_vi: đá, hòn đá; nhạc rock
+    chunks:
+    - rock music
+    - rock band
+    - a big rock
+    example: My dad still listens to old rock music.
+    example_vi: Bố mình vẫn nghe nhạc rock cũ.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Giờ lịch sử và đêm nhạc rock'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

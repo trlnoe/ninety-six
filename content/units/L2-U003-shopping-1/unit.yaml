@@ -1,0 +1,64 @@
+id: L2-U003-shopping-1
+level: L2
+theme: shopping
+title_en: Shopping & Clothes (1)
+title_vi: Mua sắm & Trang phục (1)
+words:
+- gas|n
+- price|n
+- shop|n
+- department|n
+- wet|j
+- market|n
+- uncomfortable|j
+- cheap|j
+- brown|j
+- crash|v
+- plastic|n
+- item|n
+- stain|n
+- usual|j
+- lemon|n
+- match|v
+- bloody|j
+- spoil|v
+- aisle|n
+authored: false
+chunks:
+- a good gas
+- about this gas
+- a good price
+- about this price
+- a good shop
+- about this shop
+- a good department
+- about this department
+- really wet
+- feel wet
+- a good market
+- about this market
+model_sentences:
+- In the sealed vessel, the vapour above the liquid is water in the gas phase.
+- The price of this new car is too high.
+- The shop closed early today.
+- This department handles customer questions.
+- My clothes are wet as a drowned rat.
+- I need to go to market for some fruit.
+- These shoes are uncomfortable for long walks.
+- I bought some cheap seats for the concert.
+- I need to buy some brown paper for the gift.
+- The vase crashed to the floor.
+- Many bottles are made of cheap plastic.
+- Add each item to the shopping list.
+- There was a dark stain on my shirt.
+- Is this your usual clothes for work?
+- The fish market sold a fresh lemon.
+- No other gift can match this beautiful painting.
+- His shirt was bloody after the fall.
+- The storm spoil the village market.
+- Please leave your bag in the aisle.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mua sắm & Trang phục (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

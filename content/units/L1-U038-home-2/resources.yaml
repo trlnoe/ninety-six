@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “do you mind”
+  url: https://youglish.com/pronounce/do%20you%20mind/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Nhớ: trả lời ''No, not at all'' = đồng ý. Tập hỏi 3 câu ''Do
+    you mind if I…?'' với bạn.'
+  targets:
+  - mind|v
+- title: 'Video: How to complain politely in English'
+  url: https://www.youtube.com/results?search_query=how+to+complain+politely+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Ghi 3 câu phàn nàn lịch sự. Đóng vai với bạn: một người ồn,
+    một người phàn nàn.'
+  targets:
+  - neighbor|n
+  - mind|v
+- title: 'Video: Household chores vocabulary'
+  url: https://www.youtube.com/results?search_query=household+chores+vocabulary+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Kể 5 việc nhà bạn làm tuần này bằng tiếng Anh (clean, make
+    the bed…).
+  targets:
+  - clean|v
+  - bed|n

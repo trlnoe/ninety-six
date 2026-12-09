@@ -1,0 +1,481 @@
+id: L1-U007-actions-7
+level: L1
+theme: actions
+title_en: Moving Day and Captain the Dog
+title_vi: Ngày chuyển nhà và chú chó Captain
+words:
+- need|v
+- stop|v
+- bring|v
+- fresh|j
+- keep|v
+- start|v
+- move|v
+- hold|v
+- check|v
+- stand|v
+- end|v
+- dog|n
+- cat|n
+- record|n
+- open|v
+- send|v
+- gentleman|n
+- quit|v
+- tree|n
+- video|n
+- push|v
+- cool|u
+- captain|n
+- camera|n
+- Internet|K
+theme_title_en: Everyday Actions (7)
+theme_title_vi: Hành động thường ngày (7)
+intro_vi: 'Tập 7: Chloe chuyển đến ở cùng — kèm theo chú chó Captain. Khiêng đồ thì
+  kẹt cửa, quay video cho chó thì nó nằm lì. Học cách chỉ dẫn khi làm việc chung,
+  và nói chuyện về mạng xã hội.'
+authored: true
+chunks:
+- need to
+- need help
+- all you need is
+- stop it
+- stop by
+- can't stop laughing
+- bring it here
+- bring a friend
+- bring back
+- fresh air
+- fresh bread
+- a fresh start
+- keep going
+- keep it
+- keep in touch
+- keep the change
+- start with
+- start a business
+- start the car
+- move in
+- move out
+- move to
+- don't move!
+- hold on
+- hold the door
+- hold my hand
+- check it out
+- check your email
+- check in
+- stand up
+- stand back
+- I can't stand it
+- end up
+- how did it end?
+- end the call
+- walk the dog
+- dog person
+- my dog
+- cat person
+- feed the cat
+- a new record
+- break a record
+- for the record
+- open the door
+- open late
+- open up
+- send me a message
+- send it to me
+- send a photo
+- a real gentleman
+- ladies and gentlemen
+- quit my job
+- quit smoking
+- don't quit
+- Christmas tree
+- under the tree
+- climb a tree
+- make a video
+- watch a video
+- video call
+- push the button
+- push hard
+- don't push me
+- cool!
+- cool, thanks
+- cool, see you
+- team captain
+- the captain of
+- phone camera
+- on camera
+- turn on your camera
+- on the Internet
+- the Internet is down
+model_sentences:
+- Do you need anything from the store?
+- Can you stop by my place later?
+- Can I bring a friend to the party?
+- Let's go outside and get some fresh air.
+- Keep going, you're almost there!
+- When do you start your new job?
+- We moved to Chicago two years ago.
+- Hold on, I'll be right there.
+- Let me check my email first.
+- I can't stand cold weather.
+- How did the movie end?
+- I walk my dog every morning.
+- Are you a cat person or a dog person?
+- She broke the school record.
+- What time does the bank open?
+- Send me the address, please.
+- He opened the door for me. What a gentleman!
+- My dad quit smoking last year.
+- Let's sit under that big tree.
+- I watched a funny video about cats.
+- Push the green button to start.
+- Cool, see you at six then.
+- She's the captain of our team.
+- Can you turn on your camera?
+- The Internet is so slow today.
+model_sentences_vi:
+- Bạn có cần mua gì ở cửa hàng không?
+- Lát nữa bạn ghé nhà mình được không?
+- Mình dẫn một người bạn đến tiệc được không?
+- Ra ngoài hít thở không khí trong lành đi.
+- Cố lên, sắp tới nơi rồi!
+- Khi nào bạn bắt đầu công việc mới?
+- Nhà mình chuyển đến Chicago hai năm trước.
+- Chờ chút, mình tới ngay.
+- Để mình xem email trước đã.
+- Mình không chịu nổi thời tiết lạnh.
+- Phim kết thúc thế nào?
+- Sáng nào mình cũng dắt chó đi dạo.
+- Bạn thích mèo hay thích chó hơn?
+- Cô ấy phá kỷ lục của trường.
+- Ngân hàng mở cửa lúc mấy giờ?
+- Gửi mình địa chỉ nhé.
+- Anh ấy mở cửa cho mình. Đúng là quý ông!
+- Bố mình bỏ thuốc lá năm ngoái.
+- Ngồi dưới cái cây to kia đi.
+- Mình xem một video hài về mèo.
+- Bấm nút xanh để bắt đầu.
+- Ok, vậy gặp lúc 6 giờ nhé.
+- Cô ấy là đội trưởng đội mình.
+- Bạn bật camera lên được không?
+- Hôm nay mạng chậm quá.
+conversations:
+- title: Khiêng đồ lên lầu
+  title_en: Moving in
+  situation_vi: Sáng Chủ nhật. Chloe chuyển đồ vào nhà. Jake và Boy ra phụ.
+  lines:
+  - speaker: Chloe
+    text: Thanks for helping me move, guys.
+    vi: Cảm ơn hai bạn đã phụ mình chuyển nhà nhé.
+  - speaker: Jake
+    text: No problem. Where do you need this box?
+    vi: Có gì đâu. Cái thùng này để đâu?
+  - speaker: Chloe
+    text: Bring it to my room, please. Upstairs.
+    vi: Mang lên phòng mình nhé. Trên lầu.
+  - speaker: Boy
+    text: This one is so heavy. Can you hold the door open?
+    vi: Cái này nặng quá. Bạn giữ cửa mở giúp được không?
+  - speaker: Jake
+    text: Got it. Okay, push! Push!
+    vi: Rồi. Nào, đẩy! Đẩy!
+  - speaker: Boy
+    text: Stop, stop! It's stuck.
+    vi: Dừng, dừng! Nó bị kẹt rồi.
+  - speaker: Jake
+    text: Okay, stand back. Let me try from the other side.
+    vi: Được rồi, lùi ra. Để mình thử từ phía bên kia.
+  - speaker: Chloe
+    text: Careful! Keep it straight. There's a mirror inside!
+    vi: Cẩn thận! Giữ thẳng nhé. Trong đó có cái gương!
+  - speaker: Jake
+    text: Now you tell us!
+    vi: Giờ mới nói à!
+  - speaker: Chloe
+    text: Ha, sorry. Next time, let's start with the small boxes.
+    vi: Ha, xin lỗi. Lần sau mình bắt đầu từ mấy thùng nhỏ nhé.
+- title: Quay video cho Captain
+  title_en: Captain's first video
+  situation_vi: 'Buổi chiều. Mọi người gặp thành viên mới nhất của nhà: chú chó Captain.'
+  lines:
+  - speaker: Chloe
+    text: Guys, meet Captain, my dog!
+    vi: Mọi người ơi, đây là Captain, chó của mình!
+  - speaker: Boy
+    text: Oh, he's so cute! Is he okay with cats?
+    vi: Ôi, dễ thương quá! Nó có chịu được mèo không?
+  - speaker: Chloe
+    text: He loves cats. He's a real gentleman.
+    vi: Nó thích mèo lắm. Đúng là một quý ông.
+  - speaker: Jake
+    text: We need to make a video of him for the Internet.
+    vi: Phải quay video nó đăng lên mạng mới được.
+  - speaker: Chloe
+    text: Good idea. Boy, is your camera ready? Check the light first.
+    vi: Ý hay. Boy, camera của bạn sẵn sàng chưa? Kiểm tra ánh sáng trước nhé.
+  - speaker: Boy
+    text: Okay, I'm ready. Captain, go get the ball by the tree!
+    vi: Rồi, sẵn sàng. Captain, đi lấy bóng chỗ cái cây kìa!
+  - speaker: Jake
+    text: Ha! He's just lying in the fresh snow.
+    vi: Ha! Nó nằm lì trên tuyết mới rơi luôn.
+  - speaker: Chloe
+    text: Come on, Captain, don't quit now!
+    vi: Thôi nào Captain, đừng bỏ cuộc chứ!
+  - speaker: Boy
+    text: I think that's the best part. Let's end the video here.
+    vi: Mình nghĩ đó là đoạn hay nhất. Kết thúc video ở đây đi.
+  - speaker: Jake
+    text: Cool! Send it to me.
+    vi: Hay! Gửi cho mình nhé.
+  - speaker: Chloe
+    text: If it gets a thousand views, that's a new record for me!
+    vi: Nếu được nghìn lượt xem thì là kỷ lục mới của mình đấy!
+missions:
+- prompt_vi: Bạn đang khiêng một cái bàn với bạn mình. Chỉ đạo họ bằng ít nhất 4 câu
+    ngắn.
+  prompt_en: You're carrying a table with a friend. Give them short instructions.
+  targets:
+  - hold|v
+  - push|v
+  - stop|v
+  - stand|v
+  - keep|v
+  - move|v
+  sample: Okay, hold that side. Now push! Stop, stop! Stand back a little. Keep it
+    straight. Move left. Perfect!
+- prompt_vi: Bạn thích chó hay mèo? Kể về một con vật bạn từng nuôi hoặc muốn nuôi.
+  prompt_en: Are you a dog person or a cat person? Tell me about a pet you had or
+    want.
+  targets:
+  - dog|n
+  - cat|n
+  - need|v
+  - bring|v
+  sample: I'm a cat person. When I was ten, my dad brought home a little cat. Cats
+    don't need a lot of space.
+- prompt_vi: Kể về một video bạn từng làm hoặc xem trên mạng gần đây. Nó kết thúc
+    thế nào?
+  prompt_en: Tell me about a video you made or watched online recently. How did it
+    end?
+  targets:
+  - video|n
+  - Internet|K
+  - camera|n
+  - end|v
+  - send|v
+  sample: Last week I watched a video on the Internet about a man and a bird. It ended
+    in a funny way. I sent it to all my friends.
+extra_vocab:
+  views: lượt xem
+  mirror: gương
+word_notes:
+  need|v:
+    gloss_vi: cần
+    chunks:
+    - need to
+    - need help
+    - all you need is
+    example: Do you need anything from the store?
+    example_vi: Bạn có cần mua gì ở cửa hàng không?
+  stop|v:
+    gloss_vi: dừng, ngừng
+    chunks:
+    - stop it
+    - stop by
+    - can't stop laughing
+    example: Can you stop by my place later?
+    example_vi: Lát nữa bạn ghé nhà mình được không?
+  bring|v:
+    gloss_vi: mang đến, đem theo
+    chunks:
+    - bring it here
+    - bring a friend
+    - bring back
+    example: Can I bring a friend to the party?
+    example_vi: Mình dẫn một người bạn đến tiệc được không?
+  fresh|j:
+    gloss_vi: tươi; mới; trong lành
+    chunks:
+    - fresh air
+    - fresh bread
+    - a fresh start
+    example: Let's go outside and get some fresh air.
+    example_vi: Ra ngoài hít thở không khí trong lành đi.
+  keep|v:
+    gloss_vi: giữ; tiếp tục (keep + V-ing)
+    chunks:
+    - keep going
+    - keep it
+    - keep in touch
+    - keep the change
+    example: Keep going, you're almost there!
+    example_vi: Cố lên, sắp tới nơi rồi!
+  start|v:
+    gloss_vi: bắt đầu; khởi động
+    chunks:
+    - start with
+    - start a business
+    - start the car
+    example: When do you start your new job?
+    example_vi: Khi nào bạn bắt đầu công việc mới?
+  move|v:
+    gloss_vi: di chuyển; chuyển nhà
+    chunks:
+    - move in
+    - move out
+    - move to
+    - don't move!
+    example: We moved to Chicago two years ago.
+    example_vi: Nhà mình chuyển đến Chicago hai năm trước.
+  hold|v:
+    gloss_vi: cầm, giữ; (hold on) chờ chút
+    note_vi: '''Hold on!'' = ''Khoan đã!/Chờ chút!'' — dùng rất nhiều khi nói điện
+      thoại.'
+    chunks:
+    - hold on
+    - hold the door
+    - hold my hand
+    example: Hold on, I'll be right there.
+    example_vi: Chờ chút, mình tới ngay.
+  check|v:
+    gloss_vi: kiểm tra, xem
+    chunks:
+    - check it out
+    - check your email
+    - check in
+    example: Let me check my email first.
+    example_vi: Để mình xem email trước đã.
+  stand|v:
+    gloss_vi: đứng; chịu đựng (can't stand)
+    note_vi: '''I can''t stand…'' = ''Mình không chịu nổi…'''
+    chunks:
+    - stand up
+    - stand back
+    - I can't stand it
+    example: I can't stand cold weather.
+    example_vi: Mình không chịu nổi thời tiết lạnh.
+  end|v:
+    gloss_vi: kết thúc
+    chunks:
+    - end up
+    - how did it end?
+    - end the call
+    example: How did the movie end?
+    example_vi: Phim kết thúc thế nào?
+  dog|n:
+    gloss_vi: con chó
+    chunks:
+    - walk the dog
+    - dog person
+    - my dog
+    example: I walk my dog every morning.
+    example_vi: Sáng nào mình cũng dắt chó đi dạo.
+  cat|n:
+    gloss_vi: con mèo
+    chunks:
+    - cat person
+    - feed the cat
+    example: Are you a cat person or a dog person?
+    example_vi: Bạn thích mèo hay thích chó hơn?
+  record|n:
+    gloss_vi: kỷ lục; hồ sơ; đĩa nhạc
+    note_vi: Danh từ đọc /ˈrekərd/ (nhấn âm đầu); động từ 'record' đọc /rɪˈkɔːrd/
+      (nhấn âm sau).
+    chunks:
+    - a new record
+    - break a record
+    - for the record
+    example: She broke the school record.
+    example_vi: Cô ấy phá kỷ lục của trường.
+  open|v:
+    gloss_vi: mở
+    chunks:
+    - open the door
+    - open late
+    - open up
+    example: What time does the bank open?
+    example_vi: Ngân hàng mở cửa lúc mấy giờ?
+  send|v:
+    gloss_vi: gửi
+    chunks:
+    - send me a message
+    - send it to me
+    - send a photo
+    example: Send me the address, please.
+    example_vi: Gửi mình địa chỉ nhé.
+  gentleman|n:
+    gloss_vi: quý ông, người lịch sự
+    chunks:
+    - a real gentleman
+    - ladies and gentlemen
+    example: He opened the door for me. What a gentleman!
+    example_vi: Anh ấy mở cửa cho mình. Đúng là quý ông!
+  quit|v:
+    gloss_vi: bỏ (việc, thói quen); từ bỏ
+    chunks:
+    - quit my job
+    - quit smoking
+    - don't quit
+    example: My dad quit smoking last year.
+    example_vi: Bố mình bỏ thuốc lá năm ngoái.
+  tree|n:
+    gloss_vi: cái cây
+    chunks:
+    - Christmas tree
+    - under the tree
+    - climb a tree
+    example: Let's sit under that big tree.
+    example_vi: Ngồi dưới cái cây to kia đi.
+  video|n:
+    gloss_vi: video
+    chunks:
+    - make a video
+    - watch a video
+    - video call
+    example: I watched a funny video about cats.
+    example_vi: Mình xem một video hài về mèo.
+  push|v:
+    gloss_vi: đẩy; thúc ép
+    chunks:
+    - push the button
+    - push hard
+    - don't push me
+    example: Push the green button to start.
+    example_vi: Bấm nút xanh để bắt đầu.
+  cool|u:
+    gloss_vi: Được! / Hay! / Ok (thán từ)
+    note_vi: 'Đáp lại nhanh khi đồng ý: ''Meet at six?'' — ''Cool!'''
+    chunks:
+    - cool!
+    - cool, thanks
+    - cool, see you
+    example: Cool, see you at six then.
+    example_vi: Ok, vậy gặp lúc 6 giờ nhé.
+  captain|n:
+    gloss_vi: đội trưởng; thuyền trưởng
+    chunks:
+    - team captain
+    - the captain of
+    example: She's the captain of our team.
+    example_vi: Cô ấy là đội trưởng đội mình.
+  camera|n:
+    gloss_vi: máy ảnh, máy quay
+    chunks:
+    - phone camera
+    - on camera
+    - turn on your camera
+    example: Can you turn on your camera?
+    example_vi: Bạn bật camera lên được không?
+  Internet|K:
+    gloss_vi: mạng Internet
+    chunks:
+    - on the Internet
+    - the Internet is down
+    example: The Internet is so slow today.
+    example_vi: Hôm nay mạng chậm quá.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ngày chuyển nhà và chú chó Captain'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

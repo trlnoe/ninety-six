@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: That sounds great! Count me in.
+  target_ids:
+  - great|j
+  answer: That sounds great! Count me in.
+- type: shadowing
+  prompt: Mr. Brown is my history teacher.
+  target_ids:
+  - Mr|n
+  answer: Mr. Brown is my history teacher.
+- type: shadowing
+  prompt: How long have you lived here?
+  target_ids:
+  - long|r
+  answer: How long have you lived here?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'deal' (thoả thuận; (big deal) chuyện lớn).
+  target_ids:
+  - deal|n
+  accept:
+  - deal
+  - deal
+  - deals
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mind' (tâm trí, đầu óc).
+  target_ids:
+  - mind|n
+  accept:
+  - mind
+  - mind
+  - minds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fact' (sự thật, thực tế).
+  target_ids:
+  - fact|n
+  accept:
+  - fact
+  - fact
+  - facts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''box''
+    (cái hộp, thùng).'
+  target_ids:
+  - box|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'quite' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'quite'.
+  target_ids:
+  - quite|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''A Surprise for Walter'' (dùng các từ: great, Mr, long,
+    deal, mind) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - great|j
+  - Mr|n
+  - long|r
+  - deal|n
+  - mind|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'A Surprise for Walter' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - great|j
+  - Mr|n
+  - long|r
+  time_limit_s: 60

@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “let me check” trong video thật
+  url: https://youglish.com/pronounce/let%20me%20check/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 đoạn clip. Để ý 'let me' thường được nói nối thành /ˈlɛmi/. Nhại
+    lại cả câu theo đúng nhịp của người nói.
+  targets:
+  - let|v
+  - check|n
+- title: 'Video hội thoại: nhờ người khác giúp đỡ'
+  url: https://www.youtube.com/results?search_query=asking+for+help+in+English+conversation+american
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Chọn 1 video dưới 5 phút. Ghi lại 3 câu nhờ giúp đỡ bạn nghe được, rồi
+    dùng chúng để nhờ một người bạn thật.
+  targets:
+  - help|v
+  - let|v
+- title: Bird — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Bird
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu tiên. Tìm các từ của bài (animal, alive, cover…) và nói lại
+    2 điều thú vị về loài chim bằng tiếng Anh.
+  targets:
+  - bird|n
+  - animal|n

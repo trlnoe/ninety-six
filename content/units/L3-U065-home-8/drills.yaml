@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: He kept the yoga on the desk.
+  target_ids:
+  - yoga|n
+  answer: He kept the yoga on the desk.
+- type: shadowing
+  prompt: He kept the twist on the desk.
+  target_ids:
+  - twist|n
+  answer: He kept the twist on the desk.
+- type: shadowing
+  prompt: He kept the portrait on the desk.
+  target_ids:
+  - portrait|n
+  answer: He kept the portrait on the desk.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'spot' (Làm đốm, làm lốm đốm; Làm bẩn, làm
+    nhơ, làm ô (danh)).
+  target_ids:
+  - spot|v
+  accept:
+  - spot
+  - spot
+  - spots
+  - spotted
+  - spotting
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'burglar' (Kẻ trộm đêm; kẻ trộm bẻ khoá, kẻ
+    trộm đào ngạch).
+  target_ids:
+  - burglar|n
+  accept:
+  - burglar
+  - burglar
+  - burglars
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'maiden' (Thiếu nữ, trinh nữ, cô gái đồng
+    trinh; Gái già, bà cô).
+  target_ids:
+  - maiden|n
+  accept:
+  - maiden
+  - maiden
+  - maidens
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''principal''
+    (Người đứng đầu; Giám đốc, hiệu trưởng).'
+  target_ids:
+  - principal|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'butterfly' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'butterfly'.
+  target_ids:
+  - butterfly|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (8)'' (dùng các từ: yoga, twist, portrait,
+    spot, burglar) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - yoga|n
+  - twist|n
+  - portrait|n
+  - spot|v
+  - burglar|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (8)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - yoga|n
+  - twist|n
+  - portrait|n
+  time_limit_s: 60

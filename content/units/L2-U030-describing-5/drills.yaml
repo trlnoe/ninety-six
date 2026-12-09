@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: We visit our grandparents every Sunday.
+  target_ids:
+  - Sunday|K
+  answer: We visit our grandparents every Sunday.
+- type: shadowing
+  prompt: She packed an apple in her bag.
+  target_ids:
+  - apple|n
+  answer: She packed an apple in her bag.
+- type: shadowing
+  prompt: Every employee got a short break.
+  target_ids:
+  - employee|n
+  answer: Every employee got a short break.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'weak' (Yếu, yếu ớt; Thiếu nghị lực, yếu đuối,
+    mềm yếu, nhu nhược).
+  target_ids:
+  - weak|j
+  accept:
+  - weak
+  - weak
+  - weaker
+  - weakest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'crowd' (Đám đông; Quần chúng).
+  target_ids:
+  - crowd|n
+  accept:
+  - crowd
+  - crowd
+  - crowds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'network' (Lưới, đồ dùng kiểu lưới; Mạng lưới,
+    hệ thống).
+  target_ids:
+  - network|n
+  accept:
+  - network
+  - network
+  - networks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''waiter''
+    (Người hầu bàn; Khay, mâm).'
+  target_ids:
+  - waiter|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'swing' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'swing'.
+  target_ids:
+  - swing|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (5)'' (dùng các từ: Sunday, apple, employee,
+    weak, crowd) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - Sunday|K
+  - apple|n
+  - employee|n
+  - weak|j
+  - crowd|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - Sunday|K
+  - apple|n
+  - employee|n
+  time_limit_s: 60

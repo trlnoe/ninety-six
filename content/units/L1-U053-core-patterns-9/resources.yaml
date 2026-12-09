@@ -1,0 +1,23 @@
+- title: 'Video: beside vs besides'
+  url: https://www.youtube.com/results?search_query=beside+vs+besides+english+grammar
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Nói 2 câu với 'beside' (bên cạnh) và 2 câu với 'besides' (ngoài
+    ra).
+  targets:
+  - beside|fw
+- title: Nghe người Mỹ nói “throughout”
+  url: https://youglish.com/pronounce/throughout/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Trọng âm ở ''OUT'': /θruːˈaʊt/. Đặt 2 câu về việc bạn làm
+    ''throughout the year''.'
+  targets:
+  - throughout|fw
+- title: 'Video: no one vs no-one vs none'
+  url: https://www.youtube.com/results?search_query=no+one+vs+none+english+grammar
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Ghi nhớ: tiếng Mỹ viết ''no one''. Đặt 3 câu với ''no one''.'
+  targets:
+  - no-one|fw

@@ -1,0 +1,58 @@
+id: L3-U007-work-7
+level: L3
+theme: work
+title_en: Work & Career (7)
+title_vi: Công việc & Nghề nghiệp (7)
+words:
+- directly|r
+- terribly|r
+- secretly|r
+- desperately|r
+- session|n
+- vodka|n
+- importantly|r
+- sexuality|n
+- sincerely|r
+- mentally|r
+- carefully|r
+- merely|r
+- deeply|r
+- kindly|r
+- locate|v
+- hoard|v
+authored: false
+chunks:
+- work directly
+- speak directly
+- work terribly
+- speak terribly
+- work secretly
+- speak secretly
+- work desperately
+- speak desperately
+- a good session
+- about this session
+- a good vodka
+- about this vodka
+model_sentences:
+- Come directli to my desk after class.
+- The food tasted terribli after sitting out.
+- They secretli met after the meeting.
+- He ran desperateli to catch the bus.
+- A session helped the team.
+- A vodka helped the team.
+- The team finished importantly and left.
+- A sexuality helped the team.
+- The team finished sincerely and left.
+- I mentalli checked the answer twice.
+- She spoke carefully during the meeting.
+- She spoke merely during the meeting.
+- She answered deeply and smiled.
+- She answered kindly and smiled.
+- The team had to locate the system.
+- The team had to hoard the system.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Công việc & Nghề nghiệp (7)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

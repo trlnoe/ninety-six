@@ -1,0 +1,203 @@
+unit: L1-U042-money
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Chuyện tiền nong"
+title_en: "Money Talk"
+intro_vi: "Tập 42: Cuối tháng, Boy và Jake ngồi chia hoá đơn. Ai nợ ai bao nhiêu? Rồi Boy thấy một lời mời 'làm giàu nhanh' rất đáng ngờ. Học cách nói về tiền: tiêu, tiết kiệm, nợ, trả, giá cả và cảnh giác với lừa đảo."
+cast: [Boy, Jake, Caller]
+names: []
+extra_vocab:
+  rent: "tiền thuê nhà"
+  ninety: "chín mươi"
+words:
+  money|n:
+    gloss_vi: "tiền"
+    chunks: ["make money", "save money", "waste money", "money talks"]
+    example: "I need to save more money."
+    example_vi: "Mình cần tiết kiệm thêm tiền."
+  dollar|n:
+    gloss_vi: "đô la"
+    chunks: ["ten dollars", "a dollar", "million-dollar idea"]
+    example: "It's only five dollars."
+    example_vi: "Chỉ năm đô thôi."
+  change|v:
+    gloss_vi: "thay đổi; đổi (tiền, quần áo)"
+    chunks: ["change your mind", "change money", "get changed"]
+    example: "Where can I change money?"
+    example_vi: "Tôi đổi tiền ở đâu được?"
+  spend|v:
+    gloss_vi: "tiêu (tiền); dành (thời gian)"
+    chunks: ["spend money on…", "spend time with…", "spend too much"]
+    example: "I spend too much money on coffee."
+    example_vi: "Mình tiêu quá nhiều tiền vào cà phê."
+  save|v:
+    gloss_vi: "tiết kiệm; cứu; lưu"
+    chunks: ["save money", "save time", "save my life", "save the file"]
+    example: "You saved my life!"
+    example_vi: "Bạn cứu mình một bàn thua trông thấy!"
+  perfect|j:
+    gloss_vi: "hoàn hảo"
+    chunks: ["perfect!", "nobody's perfect", "the perfect time"]
+    example: "Saturday at seven? Perfect!"
+    example_vi: "Bảy giờ thứ Bảy à? Hoàn hảo!"
+  free|j:
+    gloss_vi: "miễn phí; rảnh; tự do"
+    chunks: ["for free", "free time", "are you free?", "feel free"]
+    example: "The museum is free on Thursdays."
+    example_vi: "Bảo tàng miễn phí vào thứ Năm."
+  weird|j:
+    gloss_vi: "kỳ lạ, quái"
+    chunks: ["that's weird", "a weird feeling", "weird guy"]
+    example: "That's weird. My card doesn't work."
+    example_vi: "Lạ thật. Thẻ của mình không dùng được."
+  special|j:
+    gloss_vi: "đặc biệt"
+    chunks: ["something special", "special offer", "nothing special"]
+    example: "Today's special is chicken soup."
+    example_vi: "Món đặc biệt hôm nay là canh gà."
+  card|n:
+    gloss_vi: "thẻ; tấm thiệp; quân bài"
+    chunks: ["credit card", "birthday card", "play cards"]
+    example: "Can I pay by card?"
+    example_vi: "Tôi trả bằng thẻ được không?"
+  face|v:
+    gloss_vi: "đối mặt; quay mặt về"
+    chunks: ["face it", "face the truth", "let's face it"]
+    example: "Let's face it, we spend too much."
+    example_vi: "Thừa nhận đi, tụi mình tiêu quá nhiều."
+  alone|j:
+    gloss_vi: "một mình"
+    chunks: ["live alone", "leave me alone", "you're not alone"]
+    example: "You're not alone. Everyone has money problems."
+    example_vi: "Bạn không cô đơn đâu. Ai cũng có vấn đề tiền bạc."
+  poor|j:
+    gloss_vi: "nghèo; tội nghiệp"
+    chunks: ["poor student", "poor thing", "poor me"]
+    example: "I'm a poor student. I eat the same cheap food every day."
+    example_vi: "Mình là sinh viên nghèo. Ngày nào cũng ăn cùng một món rẻ tiền."
+  interesting|j:
+    gloss_vi: "thú vị"
+    chunks: ["that's interesting", "an interesting idea", "how interesting"]
+    example: "That's an interesting idea."
+    example_vi: "Ý tưởng thú vị đấy."
+  offer|v:
+    gloss_vi: "đề nghị, mời; tặng"
+    chunks: ["offer to help", "offer a job", "offer someone a drink"]
+    example: "They offered me a job!"
+    example_vi: "Họ đề nghị nhận mình vào làm!"
+  worth|j:
+    gloss_vi: "đáng (giá); trị giá"
+    chunks: ["worth it", "not worth it", "worth a try"]
+    example: "It's expensive, but it's worth it."
+    example_vi: "Đắt thật, nhưng đáng đồng tiền."
+  rich|j:
+    gloss_vi: "giàu"
+    chunks: ["get rich", "rich and famous", "rich people"]
+    example: "Do you want to get rich fast?"
+    example_vi: "Bạn có muốn giàu nhanh không?"
+  normal|j:
+    gloss_vi: "bình thường"
+    chunks: ["that's normal", "back to normal", "a normal day"]
+    example: "Is that normal in America?"
+    example_vi: "Ở Mỹ chuyện đó bình thường à?"
+  owe|v:
+    gloss_vi: "nợ"
+    chunks: ["I owe you", "how much do I owe you?", "you owe me one"]
+    example: "How much do I owe you?"
+    example_vi: "Mình nợ bạn bao nhiêu?"
+  holy|j:
+    gloss_vi: "thiêng liêng; (Holy cow!) Trời đất ơi!"
+    note_vi: "'Holy cow!' / 'Holy moly!' là câu cảm thán vui, không thô. Một số cụm 'holy + từ tục' thì thô — tránh."
+    chunks: ["holy cow!", "holy water", "a holy place"]
+    example: "Holy cow! Look at that price!"
+    example_vi: "Trời đất ơi! Nhìn cái giá kìa!"
+  personal|j:
+    gloss_vi: "cá nhân, riêng tư"
+    chunks: ["personal question", "personal information", "nothing personal"]
+    example: "Never give your personal information on the phone."
+    example_vi: "Đừng bao giờ cho thông tin cá nhân qua điện thoại."
+  cheat|v:
+    gloss_vi: "gian lận, lừa đảo; (cheat on) ngoại tình"
+    chunks: ["cheat on a test", "cheat at cards", "cheat on someone"]
+    example: "Don't cheat at cards!"
+    example_vi: "Đừng ăn gian khi chơi bài!"
+  giant|j:
+    gloss_vi: "khổng lồ"
+    chunks: ["a giant pizza", "giant mistake", "giant step"]
+    example: "That was a giant mistake."
+    example_vi: "Đó là một sai lầm khổng lồ."
+  bill|n:
+    gloss_vi: "hoá đơn; tờ tiền"
+    chunks: ["pay the bills", "phone bill", "split the bill", "a ten-dollar bill"]
+    example: "Let's split the bill."
+    example_vi: "Mình chia đôi hoá đơn đi."
+  cost|v:
+    gloss_vi: "có giá, tốn"
+    chunks: ["how much does it cost?", "cost a lot", "cost nothing"]
+    example: "How much does it cost?"
+    example_vi: "Cái này giá bao nhiêu?"
+dialogues:
+  - title_vi: "Chia hoá đơn cuối tháng"
+    title_en: "Paying the bills"
+    situation_vi: "Ngày 30, bàn bếp đầy hoá đơn. Boy cầm máy tính, Jake cầm ly cà phê."
+    lines:
+      - {speaker: Boy, en: "Okay, let's face it. We need to pay the bills.", vi: "Rồi, thừa nhận đi. Tụi mình phải trả hoá đơn thôi."}
+      - {speaker: Jake, en: "Ugh. How much do I owe you?", vi: "Haizz. Mình nợ bạn bao nhiêu?"}
+      - {speaker: Boy, en: "Rent is the same. But the power bill was giant this month. Ninety dollars each.", vi: "Tiền nhà vẫn vậy. Nhưng hoá đơn điện tháng này khủng quá. Mỗi người chín mươi đô."}
+      - {speaker: Jake, en: "Holy cow! Why does it cost so much?", vi: "Trời đất ơi! Sao tốn nhiều thế?"}
+      - {speaker: Boy, en: "Someone plays video games all night.", vi: "Có người chơi điện tử cả đêm."}
+      - {speaker: Jake, en: "Fair. Can I pay by card? I don't have cash.", vi: "Công bằng. Mình chuyển khoản được không? Mình không có tiền mặt."}
+      - {speaker: Boy, en: "Sure. Honestly, I'm a poor student this month. I spent too much on my mom's visit.", vi: "Được. Nói thật, tháng này mình là sinh viên nghèo. Mình tiêu nhiều quá cho chuyến mẹ sang."}
+      - {speaker: Jake, en: "That's normal. It was worth it, though. You're not alone. I have no money either.", vi: "Bình thường mà. Nhưng đáng mà. Bạn không một mình đâu. Mình cũng hết tiền."}
+      - {speaker: Boy, en: "We need to save. No more eating out. Cooking at home is free… almost.", vi: "Tụi mình phải tiết kiệm. Không ăn ngoài nữa. Nấu ở nhà thì miễn phí… gần như vậy."}
+      - {speaker: Jake, en: "Perfect. You cook, I wash the dishes. That's a special deal for you.", vi: "Hoàn hảo. Bạn nấu, mình rửa bát. Đó là ưu đãi đặc biệt dành cho bạn."}
+  - title_vi: "Cuộc gọi đáng ngờ"
+    title_en: "A weird phone call"
+    situation_vi: "Tối hôm đó. Điện thoại Boy reo, số lạ."
+    lines:
+      - {speaker: Caller, en: "Hello! Do you want to get rich? We have a special offer just for you.", vi: "Xin chào! Bạn có muốn giàu không? Chúng tôi có ưu đãi đặc biệt dành riêng cho bạn."}
+      - {speaker: Boy, en: "Um… that's interesting. What is it?", vi: "Ừm… nghe thú vị đấy. Là gì vậy?"}
+      - {speaker: Caller, en: "Give us five hundred dollars today, and we can change it into five thousand!", vi: "Đưa chúng tôi năm trăm đô hôm nay, chúng tôi sẽ biến nó thành năm nghìn!"}
+      - {speaker: Boy, en: "That sounds weird. How does that work?", vi: "Nghe lạ quá. Cái đó hoạt động thế nào?"}
+      - {speaker: Caller, en: "Just give me your card number and some personal information.", vi: "Chỉ cần cho tôi số thẻ và vài thông tin cá nhân."}
+      - {speaker: Jake, en: "(in a low voice) Boy, hang up! They're trying to cheat you!", vi: "(thì thầm) Boy, cúp máy đi! Họ đang định lừa bạn đấy!"}
+      - {speaker: Boy, en: "No, thank you. Please don't call me again.", vi: "Không, cảm ơn. Đừng gọi cho tôi nữa."}
+      - {speaker: Jake, en: "Good job. Never give your card number on the phone.", vi: "Giỏi lắm. Đừng bao giờ đọc số thẻ qua điện thoại."}
+      - {speaker: Boy, en: "I know. But for a second, I thought about it. Five thousand dollars!", vi: "Biết rồi. Nhưng trong một giây, mình đã nghĩ tới đấy. Năm nghìn đô cơ mà!"}
+      - {speaker: Jake, en: "Ha! If someone offers free money, it's a giant lie. Every time.", vi: "Ha! Ai mà cho tiền miễn phí thì đó là một lời nói dối khổng lồ. Lần nào cũng vậy."}
+missions:
+  - prompt_vi: "Kể về chi tiêu hàng tháng của bạn: tiêu nhiều nhất vào gì? Bạn tiết kiệm thế nào?"
+    prompt_en: "Talk about your monthly spending. How do you save?"
+    targets: [money|n, spend|v, save|v, bill|n, cost|v, dollar|n]
+    sample: "Every month I spend most of my money on food. My phone bill costs about ten dollars. To save money, I cook at home and drink coffee at home."
+  - prompt_vi: "Chia hoá đơn sau bữa ăn với bạn bè: ai nợ ai, trả bằng thẻ hay tiền mặt?"
+    prompt_en: "Split the bill with friends."
+    targets: [owe|v, card|n, change|v, perfect|j, alone|j]
+    sample: "How much do I owe you? Twelve dollars? Can I pay by card? Oh, you want cash. Okay, give me some change. Perfect! I don't want you to pay alone."
+  - prompt_vi: "Cảnh báo một người bạn về một trò lừa đảo qua điện thoại hoặc mạng. Họ nói gì, bạn khuyên gì?"
+    prompt_en: "Warn a friend about a phone or online scam."
+    targets: [cheat|v, personal|j, offer|v, rich|j, weird|j, free|j]
+    sample: "Be careful! Someone called me and offered a way to get rich fast. It was weird. They wanted my personal information. People try to cheat you with 'free money'. Never say yes!"
+  - prompt_vi: "Kể về một món đồ đắt nhưng 'worth it' hoặc rẻ mà không đáng. Dùng Holy cow!, worth it, interesting, special."
+    prompt_en: "Tell me about something expensive that was worth it."
+    targets: [worth|j, holy|j, interesting|j, special|j, normal|j, poor|j, giant|j, face|v]
+    sample: "My laptop was so expensive. Holy cow! But it was worth it. It's special to me. For a poor student, that's a giant price. But let's face it, it's normal now. Interesting, right?"
+resources:
+  - title: "Nghe người Mỹ nói “how much do I owe you”"
+    url: "https://youglish.com/pronounce/how%20much%20do%20i%20owe%20you/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. 'owe' đọc /oʊ/ như 'oh'. Dùng câu này lần tới khi bạn bè trả hộ bạn."
+    targets: [owe|v]
+  - title: "Video: Money idioms in English"
+    url: "https://www.youtube.com/results?search_query=money+idioms+english+everyday"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Chọn 3 thành ngữ về tiền, đặt câu về cuộc sống của bạn."
+    targets: [money|n, worth|j]
+  - title: "VOA Learning English"
+    url: "https://learningenglish.voanews.com/"
+    kind: podcast
+    source: "VOA Learning English"
+    task_vi: "Tìm bài về 'scams' hoặc 'saving money'. Ghi lại 3 lời khuyên và kể lại cho bạn cùng học."
+    targets: [save|v, cheat|v]

@@ -1,0 +1,175 @@
+unit: L1-U052-core-patterns-8
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Shakespeare trong công viên"
+title_en: "Shakespeare in the Park"
+intro_vi: "Tập 52: Boy nhận được một email trang trọng từ ông Lee. Tối đó, cả nhóm đi xem Romeo và Juliet diễn ngoài trời — Boy lần đầu nghe 'thee', 'thy'! Bài này luyện từ nối trang trọng (regarding, despite, therefore, whom…) và vài từ cổ trong thơ ca, kinh thánh."
+cast: [Boy, Jake, Emma, Alex]
+names: [Lee, Romeo, Juliet, Shakespeare, Cubs, Sox, Walter]
+extra_vocab:
+  museum: "bảo tàng"
+  internship: "kỳ thực tập"
+  intern: "thực tập sinh"
+  play: "vở kịch"
+words:
+  versus|fw:
+    gloss_vi: "đấu với, so với (viết tắt: vs.)"
+    chunks: ["Chicago versus New York", "old versus new", "us versus them"]
+    example: "Tonight it's the Cubs versus the Sox."
+    example_vi: "Tối nay là trận Cubs đấu với Sox."
+  among|fw:
+    gloss_vi: "giữa, trong số (nhiều hơn hai)"
+    chunks: ["among friends", "among them", "among other things"]
+    example: "I felt at home among my friends."
+    example_vi: "Ở giữa bạn bè, mình thấy như ở nhà."
+  including|fw:
+    gloss_vi: "bao gồm"
+    chunks: ["including me", "including food", "everyone, including…"]
+    example: "Everyone came, including Walter."
+    example_vi: "Mọi người đều đến, kể cả bác Walter."
+  below|fw:
+    gloss_vi: "bên dưới"
+    chunks: ["see below", "below zero", "the floor below"]
+    example: "Please see the details below."
+    example_vi: "Vui lòng xem chi tiết bên dưới."
+  toward|fw:
+    gloss_vi: "về phía (kiểu Mỹ; kiểu Anh: towards)"
+    chunks: ["walk toward", "toward the end", "toward me"]
+    example: "He walked toward the stage."
+    example_vi: "Anh ấy đi về phía sân khấu."
+  wherever|fw:
+    gloss_vi: "bất cứ nơi nào"
+    chunks: ["wherever you go", "sit wherever you want", "wherever you are"]
+    example: "Sit wherever you want."
+    example_vi: "Ngồi đâu cũng được."
+  whom|fw:
+    gloss_vi: "ai, người mà (tân ngữ, trang trọng)"
+    note_vi: "Văn nói hằng ngày người Mỹ thường dùng 'who' thay 'whom'. 'Whom' gặp trong email trang trọng: 'To whom it may concern'."
+    chunks: ["to whom it may concern", "with whom", "for whom"]
+    example: "The letter began: To whom it may concern."
+    example_vi: "Lá thư mở đầu: Kính gửi các bên liên quan."
+  thee|fw:
+    gloss_vi: "(cổ) ngươi, người, em (tân ngữ của 'thou')"
+    note_vi: "Tiếng Anh cổ, chỉ gặp trong Shakespeare, kinh thánh, thơ ca: 'I love thee' = 'I love you'. Chỉ cần nghe hiểu."
+    chunks: ["I love thee", "thank thee", "God be with thee"]
+    example: "In old English, 'I love thee' means 'I love you'."
+    example_vi: "Trong tiếng Anh cổ, 'I love thee' nghĩa là 'Anh yêu em'."
+  underneath|fw:
+    gloss_vi: "bên dưới, phía dưới (= under, nhấn mạnh)"
+    chunks: ["underneath the table", "underneath it all"]
+    example: "We sat on a blanket underneath a big tree."
+    example_vi: "Tụi mình ngồi trên tấm chăn dưới một gốc cây to."
+  thy|fw:
+    gloss_vi: "(cổ) của ngươi, của em (= your)"
+    chunks: ["thy name", "thy hand", "thy will be done"]
+    example: "Romeo says: Give me thy hand."
+    example_vi: "Romeo nói: Hãy trao anh bàn tay em."
+  nor|fw:
+    gloss_vi: "(neither… nor…) cũng không"
+    chunks: ["neither… nor…", "nor do I"]
+    example: "I had neither food nor water."
+    example_vi: "Mình chẳng có đồ ăn cũng chẳng có nước."
+  unlike|fw:
+    gloss_vi: "không giống như"
+    chunks: ["unlike you", "unlike most people", "unlike last year"]
+    example: "Unlike Jake, I love old plays."
+    example_vi: "Không giống Jake, mình thích kịch cổ."
+  therefore|fw:
+    gloss_vi: "do đó, vì vậy (trang trọng)"
+    chunks: ["therefore", "I think, therefore I am"]
+    example: "We were very happy with your work. Therefore, we'd like to offer you a job."
+    example_vi: "Chúng tôi rất hài lòng với công việc của em. Do đó, chúng tôi muốn mời em làm việc."
+  where|fw:
+    gloss_vi: "nơi mà, chỗ mà"
+    chunks: ["the place where…", "where are you?", "that's where…"]
+    example: "This is the park where we met."
+    example_vi: "Đây là công viên nơi tụi mình gặp nhau."
+  hers|fw:
+    gloss_vi: "của cô ấy"
+    chunks: ["it's hers", "a friend of hers", "his and hers"]
+    example: "That blanket isn't mine. It's hers."
+    example_vi: "Tấm chăn đó không phải của mình. Của cô ấy."
+  despite|fw:
+    gloss_vi: "mặc dù, bất chấp"
+    chunks: ["despite the rain", "despite everything", "despite that"]
+    example: "Despite the cold, the park was full."
+    example_vi: "Mặc dù lạnh, công viên vẫn kín người."
+  beneath|fw:
+    gloss_vi: "bên dưới (văn chương)"
+    chunks: ["beneath the stars", "beneath the surface"]
+    example: "They watched the play beneath the stars."
+    example_vi: "Họ xem kịch dưới bầu trời sao."
+  minus|fw:
+    gloss_vi: "trừ; âm (nhiệt độ)"
+    chunks: ["ten minus two", "minus five degrees", "plus or minus"]
+    example: "It was minus five last night!"
+    example_vi: "Tối qua âm năm độ!"
+  towards|fw:
+    gloss_vi: "về phía (= toward, kiểu Anh)"
+    chunks: ["towards the end", "walk towards"]
+    example: "Towards the end, everyone was crying."
+    example_vi: "Gần cuối, ai cũng khóc."
+  regarding|fw:
+    gloss_vi: "về việc, liên quan đến (trang trọng, hay dùng trong email)"
+    chunks: ["regarding your email", "Re: (= regarding)", "regarding the job"]
+    example: "I'm writing regarding your internship."
+    example_vi: "Tôi viết thư này về kỳ thực tập của em."
+dialogues:
+  - title_vi: "Email từ ông Lee"
+    title_en: "An email from Mr. Lee"
+    situation_vi: "Chiều thứ Sáu. Boy đọc to một email cho Jake nghe, giọng run run."
+    lines:
+      - {speaker: Boy, en: "Listen to this. 'Dear Boy, I'm writing regarding your internship.'", vi: "Nghe này. 'Boy thân mến, tôi viết thư này về kỳ thực tập của em.'"}
+      - {speaker: Boy, en: "'We were very happy with your work. Therefore, we would like to offer you a part-time job.'", vi: "'Chúng tôi rất hài lòng với công việc của em. Do đó, chúng tôi muốn mời em làm việc bán thời gian.'"}
+      - {speaker: Jake, en: "No way! A real job? Despite being an intern for only two months?", vi: "Không thể nào! Việc thật à? Dù bạn mới thực tập có hai tháng?"}
+      - {speaker: Boy, en: "Yes! 'Please see the details below.' Unlike my internship, this one pays!", vi: "Đúng! 'Vui lòng xem chi tiết bên dưới.' Khác với kỳ thực tập, việc này có lương!"}
+      - {speaker: Jake, en: "We have to celebrate. Emma has tickets to Shakespeare in the Park tonight.", vi: "Phải ăn mừng thôi. Emma có vé xem Shakespeare trong công viên tối nay."}
+      - {speaker: Boy, en: "Shakespeare? I've read him, but I've never seen a play. Who's coming?", vi: "Shakespeare? Mình đọc rồi, nhưng chưa xem vở kịch nào. Ai đi cùng?"}
+      - {speaker: Jake, en: "Everyone, including Alex. Bring a warm jacket. It was minus five last night.", vi: "Tất cả mọi người, kể cả Alex. Mang áo khoác ấm. Tối qua âm năm độ đấy."}
+  - title_vi: "Romeo và Juliet dưới bầu trời sao"
+    title_en: "Romeo and Juliet beneath the stars"
+    situation_vi: "Công viên, 7 giờ tối. Sân khấu ngoài trời, mọi người ngồi trên chăn dưới các tán cây."
+    lines:
+      - {speaker: Emma, en: "Sit wherever you want. Let's take the spot underneath that big tree.", vi: "Ngồi đâu cũng được. Lấy chỗ dưới gốc cây to kia đi."}
+      - {speaker: Alex, en: "Despite the cold, the park is full. I love this.", vi: "Dù lạnh mà công viên vẫn kín người. Mình thích ghê."}
+      - {speaker: Boy, en: "Wait, what is he saying? 'Give me thy hand'? What's 'thy'?", vi: "Khoan, anh ấy nói gì vậy? 'Give me thy hand'? 'Thy' là gì?"}
+      - {speaker: Emma, en: "Old English. 'Thy' means 'your', and 'thee' means 'you'. 'I love thee' is 'I love you'.", vi: "Tiếng Anh cổ. 'Thy' là 'của em', còn 'thee' là 'em'. 'I love thee' nghĩa là 'Anh yêu em'."}
+      - {speaker: Jake, en: "Unlike Boy, I understand nothing. It's Shakespeare versus my brain.", vi: "Không như Boy, mình chẳng hiểu gì. Shakespeare đấu với bộ não mình đây."}
+      - {speaker: Boy, en: "Look, Romeo is walking toward her. This is where they kiss!", vi: "Nhìn kìa, Romeo đang đi về phía cô ấy. Đây là đoạn họ hôn nhau!"}
+      - {speaker: Alex, en: "Towards the end, everyone cries. Neither Romeo nor Juliet lives. Sorry!", vi: "Gần cuối ai cũng khóc. Cả Romeo lẫn Juliet đều không sống. Xin lỗi nhé!"}
+      - {speaker: Boy, en: "Alex! Thanks a lot. Emma, is this blanket hers, Alex's? It's so warm.", vi: "Alex! Cảm ơn nhiều nhé. Emma, tấm chăn này của cô ấy, của Alex à? Ấm quá."}
+      - {speaker: Emma, en: "No, it's mine. Keep it. Among friends, that's normal.", vi: "Không, của mình. Cứ giữ đi. Giữa bạn bè với nhau, chuyện bình thường."}
+      - {speaker: Boy, en: "Thank you. Beneath the stars, with all of you. To whom do I say thanks for this night?", vi: "Cảm ơn bạn. Dưới bầu trời sao, cùng mọi người. Mình phải cảm ơn ai cho đêm nay đây?"}
+      - {speaker: Jake, en: "To Shakespeare. And to Mr. Lee, for the job!", vi: "Cảm ơn Shakespeare. Và cảm ơn ông Lee, vì công việc!"}
+missions:
+  - prompt_vi: "Viết (rồi đọc to) một email trang trọng ngắn: hỏi về một công việc/khoá học. Dùng regarding, below, therefore, whom."
+    prompt_en: "Read out a short formal email about a job or course."
+    targets: [regarding|fw, below|fw, therefore|fw, whom|fw, including|fw]
+    sample: "To whom it may concern, I'm writing regarding the English course. I'm very interested. Therefore, I'd like more information, including the price. Please see my details below. Thank you."
+  - prompt_vi: "So sánh hai thứ bạn biết (hai thành phố, hai đội bóng, hai mùa…). Dùng versus, unlike, despite, among."
+    prompt_en: "Compare two things you know well."
+    targets: [versus|fw, unlike|fw, despite|fw, among|fw, minus|fw, nor|fw]
+    sample: "Hanoi versus Saigon? Unlike Saigon, Hanoi has four seasons. Despite the cold, I love Hanoi winters. Among my friends, most like Saigon. But it's never minus anything there, nor is it ever quiet!"
+  - prompt_vi: "Kể về một buổi tối đáng nhớ ngoài trời (xem phim, xem kịch, cắm trại…). Dùng wherever, underneath, beneath, toward, where, hers."
+    prompt_en: "Describe a memorable night outside."
+    targets: [wherever|fw, underneath|fw, beneath|fw, toward|fw, towards|fw, where|fw, hers|fw, thee|fw, thy|fw]
+    sample: "Last summer we went camping. We could sit wherever we wanted. We lay underneath a tree, beneath the stars. My friend walked toward the lake, where she sang a song. The guitar was hers. Towards midnight, she read an old poem: 'I love thee, thy eyes are stars.'"
+resources:
+  - title: "Video: Shakespeare's English — thee, thou, thy explained"
+    url: "https://www.youtube.com/results?search_query=thee+thou+thy+shakespeare+english+explained"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Dịch 3 câu tiếng Anh cổ sang tiếng Anh hiện đại. Chỉ cần nghe hiểu, không cần dùng."
+    targets: [thee|fw, thy|fw]
+  - title: "Romeo and Juliet — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Romeo_and_Juliet"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc phần tóm tắt. Kể lại câu chuyện trong 5 câu tiếng Anh hiện đại."
+    targets: [where|fw, despite|fw]
+  - title: "Video: How to write a formal email in English"
+    url: "https://www.youtube.com/results?search_query=how+to+write+a+formal+email+in+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 3 câu mở đầu và 3 câu kết thúc email trang trọng (Regarding…, Please see below…)."
+    targets: [regarding|fw, below|fw, whom|fw]

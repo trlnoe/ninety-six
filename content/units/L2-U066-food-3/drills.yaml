@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: The bakery sells delicious bread every morning.
+  target_ids:
+  - delicious|j
+  answer: The bakery sells delicious bread every morning.
+- type: shadowing
+  prompt: I would like to buy some fresh meat.
+  target_ids:
+  - meat|n
+  answer: I would like to buy some fresh meat.
+- type: shadowing
+  prompt: I bought a fresh loaf of bread this morning.
+  target_ids:
+  - bread|n
+  answer: I bought a fresh loaf of bread this morning.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'plenty' (Sự sung túc, sự phong phú, sự dồi
+    dào, sự có nhiều).
+  target_ids:
+  - plenty|n
+  accept:
+  - plenty
+  - plenty
+  - plenties
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mix' (Trộn, trộn lẫn, pha lẫn, hoà lẫn; Pha).
+  target_ids:
+  - mix|v
+  accept:
+  - mix
+  - mix
+  - mixes
+  - mixing
+  - mixed
+  - mixt
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'soft' (Mềm, dẻo, dễ uốn, dễ cắt; Nhẵn, mịn,
+    mượt).
+  target_ids:
+  - soft|j
+  accept:
+  - soft
+  - soft
+  - softer
+  - softest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''homework''
+    (Bài làm ở nhà (cho học sinh); Công việc làm ở nhà).'
+  target_ids:
+  - homework|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'alcohol' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'alcohol'.
+  target_ids:
+  - alcohol|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (3)'' (dùng các từ: delicious, meat, bread,
+    plenty, mix) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - delicious|j
+  - meat|n
+  - bread|n
+  - plenty|n
+  - mix|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (3)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - delicious|j
+  - meat|n
+  - bread|n
+  time_limit_s: 60

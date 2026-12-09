@@ -1,0 +1,65 @@
+id: L3-U101-weather-6
+level: L3
+theme: weather
+title_en: Weather & Nature (6)
+title_vi: Thời tiết & Thiên nhiên (6)
+words:
+- cold|n
+- opposite|n
+- upper|j
+- defeat|v
+- jam|n
+- blast|n
+- cough|n
+- principle|n
+- breeze|n
+- cape|n
+- scarf|n
+- region|n
+- mattress|n
+- spicy|j
+- pajamas|n
+- fluffy|j
+- glitter|n
+- vegan|n
+- psychic|n
+- psychic|j
+authored: false
+chunks:
+- a good cold
+- about this cold
+- a good opposite
+- about this opposite
+- really upper
+- feel upper
+- a good jam
+- about this jam
+- a good blast
+- about this blast
+- a good cough
+- about this cough
+model_sentences:
+- We can feel the biting cold of winter today.
+- The opposite of hot is cold.
+- She hurt her arm in the upper jaw area.
+- Our team can defeat the visitors tonight.
+- She spread jam on warm toast.
+- A blast of wind hit the door.
+- He has a bad cough because of the cold weather.
+- Water is the basic principle of life on Earth.
+- A breeze carried the smell of rain.
+- She wore a blue cape in the cold wind.
+- She wore a warm scarf in winter.
+- They live in a beautiful mountainous region.
+- The new mattress felt soft and warm.
+- The soup is spicy and warm.
+- My pajamas are soft and warm.
+- The fluffy towel felt warm and soft.
+- Snow gave the street a soft glitter.
+- My sister is a vegan and skips all animal foods.
+- The psychic said the room felt warm.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (6)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

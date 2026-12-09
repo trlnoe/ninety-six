@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “aunt”
+  url: https://youglish.com/pronounce/aunt/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Phần lớn người Mỹ đọc /ænt/ giống ''ant''. Nói tên 3 cô/dì
+    của bạn: ''My aunt…''.'
+  targets:
+  - aunt|n
+- title: 'Video: Family members in English (family tree)'
+  url: https://www.youtube.com/results?search_query=family+members+vocabulary+english+family+tree
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Vẽ cây gia đình của bạn và giới thiệu bằng tiếng Anh trong
+    1 phút.
+  targets:
+  - family|n
+  - parent|n
+  - uncle|n
+- title: 'Video: Best man wedding speech examples'
+  url: https://www.youtube.com/results?search_query=funny+wedding+speech+brother+of+the+bride
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 bài phát biểu đám cưới. Ghi lại 3 câu hay. Viết và đọc to một bài
+    30 giây cho anh/chị/bạn thân của bạn.
+  targets:
+  - wedding|n
+  - sister|n
+  - brother|n

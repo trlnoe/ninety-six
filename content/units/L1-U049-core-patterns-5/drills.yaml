@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Have you had lunch yet?
+  target_ids:
+  - yet|fw
+  answer: Have you had lunch yet?
+- type: shadowing
+  prompt: I'm working until six today.
+  target_ids:
+  - until|fw
+  answer: I'm working until six today.
+- type: shadowing
+  prompt: Can you watch my bag while I get coffee?
+  target_ids:
+  - while|fw
+  answer: Can you watch my bag while I get coffee?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'few' (ít; (a few) một vài).
+  target_ids:
+  - few|fw
+  accept:
+  - few
+  - few
+  - fewer
+  - fewest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nobody' (không ai).
+  target_ids:
+  - nobody|fw
+  accept:
+  - nobody
+  - nobody
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whatever' (bất cứ cái gì; (Whatever.) sao
+    cũng được).
+  target_ids:
+  - whatever|fw
+  accept:
+  - whatever
+  - whatever
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''its''
+    (của nó).'
+  target_ids:
+  - its|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'least' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'least'.
+  target_ids:
+  - least|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Whose Phone Is This?'' (dùng các từ: yet, until, while,
+    few, nobody) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - yet|fw
+  - until|fw
+  - while|fw
+  - few|fw
+  - nobody|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Whose Phone Is This?' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - yet|fw
+  - until|fw
+  - while|fw
+  time_limit_s: 60

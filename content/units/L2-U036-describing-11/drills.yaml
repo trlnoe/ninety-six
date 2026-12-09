@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: How tall is your new brother?
+  target_ids:
+  - tall|j
+  answer: How tall is your new brother?
+- type: shadowing
+  prompt: Please drive at a slow pace on this road.
+  target_ids:
+  - slow|j
+  answer: Please drive at a slow pace on this road.
+- type: shadowing
+  prompt: Regular exercise improved his strength.
+  target_ids:
+  - strength|n
+  answer: Regular exercise improved his strength.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'vision' (Sự nhìn; sức nhìn, tầm nhìn; Điều
+    mơ thấy, cảnh mộng).
+  target_ids:
+  - vision|n
+  accept:
+  - vision
+  - vision
+  - visions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'low' (Thấp, bé, lùn; Thấp, cạn).
+  target_ids:
+  - low|j
+  accept:
+  - low
+  - low
+  - lower
+  - lowest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'grandma' (Uây oác['grænmə, mɑ:]; Bà).
+  target_ids:
+  - grandma|n
+  accept:
+  - grandma
+  - grandma
+  - grandmas
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''bean''
+    (Đậu; Hột (cà phê)).'
+  target_ids:
+  - bean|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'script' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'script'.
+  target_ids:
+  - script|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (11)'' (dùng các từ: tall, slow, strength,
+    vision, low) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tall|j
+  - slow|j
+  - strength|n
+  - vision|n
+  - low|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (11)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - tall|j
+  - slow|j
+  - strength|n
+  time_limit_s: 60

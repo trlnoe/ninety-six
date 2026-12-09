@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: I live with a roommate.
+  target_ids:
+  - live|v
+  answer: I live with a roommate.
+- type: shadowing
+  prompt: My room is small, but it's warm.
+  target_ids:
+  - room|n
+  answer: My room is small, but it's warm.
+- type: shadowing
+  prompt: I can't take it anymore!
+  target_ids:
+  - anymore|r
+  answer: I can't take it anymore!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bed' (giường).
+  target_ids:
+  - bed|n
+  accept:
+  - bed
+  - bed
+  - beds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mind' (phiền, ngại; (Do you mind…?) bạn có
+    phiền…?).
+  target_ids:
+  - mind|v
+  accept:
+  - mind
+  - mind
+  - minded
+  - minding
+  - minds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'beat' (đánh bại; đập; (I'm beat) mệt rã rời).
+  target_ids:
+  - beat|v
+  accept:
+  - beat
+  - beat
+  - beats
+  - beating
+  - beaten
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''light''
+    (ánh sáng; đèn).'
+  target_ids:
+  - light|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'chair' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'chair'.
+  target_ids:
+  - chair|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''The Noisy Neighbor Upstairs'' (dùng các từ: live, room,
+    anymore, bed, mind) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - live|v
+  - room|n
+  - anymore|r
+  - bed|n
+  - mind|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'The Noisy Neighbor Upstairs' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - live|v
+  - room|n
+  - anymore|r
+  time_limit_s: 60

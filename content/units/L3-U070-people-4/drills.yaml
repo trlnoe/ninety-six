@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: The window will expose the room to sunlight.
+  target_ids:
+  - expose|v
+  answer: The window will expose the room to sunlight.
+- type: shadowing
+  prompt: He rode to town in a small gig.
+  target_ids:
+  - gig|n
+  answer: He rode to town in a small gig.
+- type: shadowing
+  prompt: We walked past a flat in the city.
+  target_ids:
+  - flat|j
+  answer: We walked past a flat in the city.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'risk' (Liều; Có cơ phải chịu sự rủi ro, có
+    cơ phải chịu sự nguy hiểm của).
+  target_ids:
+  - risk|v
+  accept:
+  - risk
+  - risk
+  - risked
+  - risking
+  - risks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'alert' (Sự báo động, sự báo nguy; Sự báo
+    động phòng không; thời gian báo động phòng không).
+  target_ids:
+  - alert|n
+  accept:
+  - alert
+  - alert
+  - alerts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'woo' (Tán, ve, chim (gái); Cầu hôn, dạm hỏi).
+  target_ids:
+  - woo|u
+  accept:
+  - woo
+  - woo
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''plot''
+    (Mảnh đất nhỏ, miếng đất; Tình tiết, cốt truyện, kịch bản (kịch, tiểu thuyết...
+    )).'
+  target_ids:
+  - plot|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ahoy' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ahoy'.
+  target_ids:
+  - ahoy|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (4)'' (dùng các từ: expose, gig, flat,
+    risk, alert) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - expose|v
+  - gig|n
+  - flat|j
+  - risk|v
+  - alert|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - expose|v
+  - gig|n
+  - flat|j
+  time_limit_s: 60

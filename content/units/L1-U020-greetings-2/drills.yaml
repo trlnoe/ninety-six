@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: Hey! Long time no see.
+  target_ids:
+  - hey|u
+  answer: Hey! Long time no see.
+- type: shadowing
+  prompt: Are you okay? You look tired.
+  target_ids:
+  - okay|j
+  answer: Are you okay? You look tired.
+- type: shadowing
+  prompt: Thank you so much for coming!
+  target_ids:
+  - thank|v
+  answer: Thank you so much for coming!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'please' (làm ơn, xin mời).
+  target_ids:
+  - please|r
+  accept:
+  - please
+  - please
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nice' (tốt, đẹp, dễ chịu).
+  target_ids:
+  - nice|j
+  accept:
+  - nice
+  - nice
+  - nicer
+  - nicest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hello' (xin chào).
+  target_ids:
+  - hello|u
+  accept:
+  - hello
+  - hello
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''name''
+    (tên).'
+  target_ids:
+  - name|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hang' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'hang'.
+  target_ids:
+  - hang|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Party at Walter''s'' (dùng các từ: hey, okay, thank, please,
+    nice) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - hey|u
+  - okay|j
+  - thank|v
+  - please|r
+  - nice|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Party at Walter's' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - hey|u
+  - okay|j
+  - thank|v
+  time_limit_s: 60

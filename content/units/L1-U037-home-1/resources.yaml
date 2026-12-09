@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “locked out”
+  url: https://youglish.com/pronounce/locked%20out/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'locked out' nối thành /lɑːktaʊt/. Nói câu 'I'm locked out
+    of my apartment' thật trôi.
+  targets:
+  - key|n
+  - door|n
+- title: 'Video: Describing your house in English'
+  url: https://www.youtube.com/results?search_query=describe+your+house+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Quay một video 30 giây đi quanh nhà bạn và giới thiệu bằng
+    tiếng Anh.
+  targets:
+  - house|n
+  - floor|n
+  - window|n
+- title: VOA Learning English
+  url: https://learningenglish.voanews.com/
+  kind: podcast
+  source: VOA Learning English
+  task_vi: Tìm một bài về 'safety' hoặc 'crime'. Ghi lại 3 từ của bài này bạn nghe
+    được (safe, steal, home…).
+  targets:
+  - safe|j
+  - steal|v

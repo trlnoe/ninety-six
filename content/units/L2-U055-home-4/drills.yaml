@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: They discussed the football today.
+  target_ids:
+  - football|n
+  answer: They discussed the football today.
+- type: shadowing
+  prompt: The poet was considered a genius of his time.
+  target_ids:
+  - genius|n
+  answer: The poet was considered a genius of his time.
+- type: shadowing
+  prompt: We roasted a turkey for the holiday meal.
+  target_ids:
+  - turkey|n
+  answer: We roasted a turkey for the holiday meal.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cancer' (Bệnh ung thư; Ung nhọt, những cái
+    xấu xa (của xã hội)).
+  target_ids:
+  - cancer|n
+  accept:
+  - cancer
+  - cancer
+  - cancers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ship' (Tàu thuỷ, tàu; Máy bay, phi cơ).
+  target_ids:
+  - ship|n
+  accept:
+  - ship
+  - ship
+  - ships
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pal' (Bạn).
+  target_ids:
+  - pal|n
+  accept:
+  - pal
+  - pal
+  - pals
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''opportunity''
+    (cơ hội; dịp thuận lợi; Cơ hội, thời cơ).'
+  target_ids:
+  - opportunity|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'artist' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'artist'.
+  target_ids:
+  - artist|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (4)'' (dùng các từ: football, genius,
+    turkey, cancer, ship) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - football|n
+  - genius|n
+  - turkey|n
+  - cancer|n
+  - ship|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (4)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - football|n
+  - genius|n
+  - turkey|n
+  time_limit_s: 60

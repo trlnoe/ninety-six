@@ -1,0 +1,366 @@
+id: L1-U004-actions-4
+level: L1
+theme: actions
+title_en: Pho Night and the Late Train
+title_vi: Phở và chuyến tàu đêm
+words:
+- see|v
+- sit|v
+- cut|v
+- fuck|v
+- stick|v
+- point|n
+- pull|v
+- touch|v
+- smell|v
+- drop|v
+- point|v
+- scare|v
+- ride|v
+- freak|v
+- begin|v
+- rid|v
+- ought|v
+theme_title_en: Everyday Actions (4)
+theme_title_vi: Hành động thường ngày (4)
+intro_vi: 'Tập 4: Boy nấu phở mời Jake — cậu ấy vụng về hết chỗ nói. Tối đó, trên
+  chuyến tàu về nhà, Boy và Chloe hoảng hồn vì một người đàn ông lạ… Học cách hướng
+  dẫn, cảnh báo và kể chuyện hú hồn.'
+authored: true
+chunks:
+- I see
+- see you later
+- let me see
+- did you see…?
+- sit down
+- sit next to
+- have a seat
+- cut the onions
+- cut my hair
+- cut it out!
+- stick to
+- get stuck
+- stick it in
+- what's the point?
+- good point
+- that's not the point
+- pull out
+- pull over
+- pull the door
+- don't touch
+- keep in touch
+- touch it
+- smells good
+- smell like
+- can you smell that?
+- drop it
+- drop me off
+- drop by
+- point at
+- point to
+- point out
+- you scared me!
+- be scared of
+- scare away
+- ride a bike
+- ride the train
+- give me a ride
+- freak out
+- don't freak out
+- I'm freaking out
+- let's begin
+- begin with
+- to begin with
+- get rid of
+- got rid of
+- ought to
+- you ought to try
+model_sentences:
+- Did you see the game last night?
+- Please sit down and make yourself at home.
+- I need to cut my hair.
+- In movies you hear 'fuck' a lot, but don't say it at work.
+- The door is stuck again.
+- That's a good point. I didn't think of that.
+- Pull the door, don't push it.
+- Please don't touch the paintings.
+- Your coffee smells so good.
+- Can you drop me off at the station?
+- It's not nice to point at people.
+- Oh! You scared me!
+- I ride my bike to school every day.
+- Don't freak out, but I broke your cup.
+- The class begins at eight.
+- I need to get rid of these old clothes.
+- You ought to see a doctor.
+model_sentences_vi:
+- Tối qua bạn có xem trận đấu không?
+- Ngồi xuống đi, cứ tự nhiên như ở nhà nhé.
+- Mình cần đi cắt tóc.
+- Trong phim bạn nghe từ này nhiều, nhưng đừng nói ở chỗ làm.
+- Cửa lại bị kẹt rồi.
+- Ý hay đấy. Mình chưa nghĩ tới.
+- Kéo cửa ra, đừng đẩy.
+- Vui lòng không chạm vào tranh.
+- Cà phê của bạn thơm quá.
+- Bạn thả mình ở nhà ga được không?
+- Chỉ tay vào người khác là không lịch sự.
+- Ối! Bạn làm mình giật cả mình!
+- Ngày nào mình cũng đạp xe đi học.
+- Đừng hoảng nhé, nhưng mình làm vỡ cốc của bạn rồi.
+- Lớp học bắt đầu lúc tám giờ.
+- Mình cần dọn bỏ đống quần áo cũ này.
+- Bạn nên đi khám bác sĩ.
+conversations:
+- title: Boy nấu phở
+  title_en: Pho night
+  situation_vi: Tối thứ Sáu. Boy đang nấu phở trong bếp. Jake vừa đi học về.
+  lines:
+  - speaker: Jake
+    text: Something smells amazing! What are you making?
+    vi: Có gì thơm thế! Bạn đang nấu gì vậy?
+  - speaker: Boy
+    text: Pho! Sit down, it's almost ready.
+    vi: Phở! Ngồi đi, sắp xong rồi.
+  - speaker: Jake
+    text: Can I help? I can cut the onions.
+    vi: Mình phụ được không? Mình thái hành cho.
+  - speaker: Boy
+    text: Okay, but be careful. That knife is really sharp.
+    vi: Được, nhưng cẩn thận nhé. Con dao đó sắc lắm.
+  - speaker: Boy
+    text: And don't touch the pot. It's very hot.
+    vi: Và đừng chạm vào nồi. Nóng lắm đấy.
+  - speaker: Jake
+    text: Oops. I just dropped the spoon in the soup.
+    vi: Ối. Mình vừa làm rơi cái thìa vào nồi.
+  - speaker: Boy
+    text: Jake! … It's fine. Just pull it out.
+    vi: Jake! … Thôi không sao. Vớt nó ra đi.
+  - speaker: Jake
+    text: Okay, I'm ready. Let's begin! How do I eat this?
+    vi: Rồi, mình sẵn sàng. Bắt đầu thôi! Ăn món này thế nào?
+  - speaker: Boy
+    text: First, you ought to try the soup by itself.
+    vi: Đầu tiên, bạn nên nếm nước dùng trước.
+  - speaker: Jake
+    text: Wow, so good. And what's the point of these green leaves?
+    vi: Trời, ngon thật. Thế mấy lá xanh này để làm gì?
+  - speaker: Boy
+    text: They add smell and taste. Just stick them in the soup.
+    vi: Để thêm mùi và vị. Cứ thả vào bát là được.
+- title: Chuyến tàu đêm hú hồn
+  title_en: The man on the train
+  situation_vi: 11 giờ đêm, Boy và Chloe đi tàu về nhà. Toa tàu gần như vắng tanh.
+  lines:
+  - speaker: Boy
+    text: Did you see that man at the back of the train?
+    vi: Bạn có thấy người đàn ông ở cuối toa không?
+  - speaker: Chloe
+    text: The one in the black coat? Yeah. He kind of scares me.
+    vi: Người mặc áo khoác đen á? Ừ. Hơi sợ sợ.
+  - speaker: Boy
+    text: He keeps pointing at us.
+    vi: Ông ấy cứ chỉ tay về phía tụi mình.
+  - speaker: Chloe
+    text: Don't freak out. Let's just ride to the next stop and change cars.
+    vi: Đừng hoảng. Cứ đi đến trạm kế rồi đổi toa.
+  - speaker: Boy
+    text: Oh no, he's coming over here.
+    vi: Thôi chết, ông ấy đang đi lại đây.
+  - speaker: Chloe
+    text: Stay calm. Act normal.
+    vi: Bình tĩnh. Cứ tỏ ra bình thường.
+  - speaker: Boy
+    text: Excuse me? Oh… my wallet! It fell out of my bag?
+    vi: Dạ? Ồ… ví của mình! Nó rơi ra khỏi túi à?
+  - speaker: Chloe
+    text: Wow. He was trying to help us the whole time.
+    vi: Chà. Hoá ra ông ấy cố giúp tụi mình từ nãy giờ.
+  - speaker: Boy
+    text: I feel bad now. I need to get rid of this habit. I always think the worst.
+    vi: Giờ mình thấy áy náy quá. Mình cần bỏ cái thói này. Lúc nào cũng nghĩ xấu.
+  - speaker: Chloe
+    text: We all do it. Okay, the train is pulling into our stop. Let's go.
+    vi: Ai chẳng vậy. Thôi, tàu vào trạm của mình rồi. Đi nào.
+missions:
+- prompt_vi: Hướng dẫn bạn của bạn nấu một món Việt đơn giản. Dùng ít nhất 3 câu mệnh
+    lệnh (cut…, don't touch…, stick…).
+  prompt_en: Teach a friend how to make a simple Vietnamese dish.
+  targets:
+  - cut|v
+  - touch|v
+  - stick|v
+  - begin|v
+  - smell|v
+  sample: Let's begin. First, cut the meat. Don't touch the pot, it's hot. Stick the
+    noodles in the water. Mm, it smells great!
+- prompt_vi: Kể về một lần bạn bị ai đó làm cho sợ hoặc giật mình. Cuối cùng hoá ra
+    là chuyện gì?
+  prompt_en: Tell me about a time someone scared you. What really happened?
+  targets:
+  - scare|v
+  - see|v
+  - freak|v
+  - point|v
+  - ride|v
+  sample: Once I was riding the bus at night. I saw a man pointing at me. I freaked
+    out! But he just wanted to say my bag was open.
+- prompt_vi: Bạn muốn bỏ thói quen xấu nào? Bạn nên làm gì để bỏ nó?
+  prompt_en: What bad habit do you want to get rid of? What ought you to do?
+  targets:
+  - rid|v
+  - ought|v
+  - point|n
+  - drop|v
+  sample: I want to get rid of my phone habit. I ought to drop it in another room
+    at night. The point is to sleep better.
+extra_vocab:
+  onions: hành
+  spoon: cái thìa
+  sharp: sắc
+  habit: thói quen
+word_notes:
+  see|v:
+    gloss_vi: thấy, nhìn thấy; gặp; hiểu
+    note_vi: '''I see'' = ''À, mình hiểu rồi''. ''See you!'' = ''Hẹn gặp lại!'''
+    chunks:
+    - I see
+    - see you later
+    - let me see
+    - did you see…?
+    example: Did you see the game last night?
+    example_vi: Tối qua bạn có xem trận đấu không?
+  sit|v:
+    gloss_vi: ngồi
+    chunks:
+    - sit down
+    - sit next to
+    - have a seat
+    example: Please sit down and make yourself at home.
+    example_vi: Ngồi xuống đi, cứ tự nhiên như ở nhà nhé.
+  cut|v:
+    gloss_vi: cắt
+    chunks:
+    - cut the onions
+    - cut my hair
+    - cut it out!
+    example: I need to cut my hair.
+    example_vi: Mình cần đi cắt tóc.
+  fuck|v:
+    gloss_vi: (từ tục) đ*; dùng để chửi
+    note_vi: Từ tục nặng. Bạn sẽ nghe rất nhiều trong phim Mỹ, nhưng KHÔNG nên dùng
+      — nhất là ở trường, chỗ làm, với người lạ. Thay bằng 'shoot', 'oh no', 'what
+      the heck'.
+    dialogue_exempt: true
+    chunks:
+    - (chỉ cần nghe hiểu)
+    example: In movies you hear 'fuck' a lot, but don't say it at work.
+    example_vi: Trong phim bạn nghe từ này nhiều, nhưng đừng nói ở chỗ làm.
+  stick|v:
+    gloss_vi: dính, dán; cắm vào; (bị) kẹt
+    chunks:
+    - stick to
+    - get stuck
+    - stick it in
+    example: The door is stuck again.
+    example_vi: Cửa lại bị kẹt rồi.
+  point|n:
+    gloss_vi: ý chính, mục đích; điểm (số)
+    chunks:
+    - what's the point?
+    - good point
+    - that's not the point
+    example: That's a good point. I didn't think of that.
+    example_vi: Ý hay đấy. Mình chưa nghĩ tới.
+  pull|v:
+    gloss_vi: kéo
+    chunks:
+    - pull out
+    - pull over
+    - pull the door
+    example: Pull the door, don't push it.
+    example_vi: Kéo cửa ra, đừng đẩy.
+  touch|v:
+    gloss_vi: chạm, sờ
+    chunks:
+    - don't touch
+    - keep in touch
+    - touch it
+    example: Please don't touch the paintings.
+    example_vi: Vui lòng không chạm vào tranh.
+  smell|v:
+    gloss_vi: ngửi; có mùi
+    chunks:
+    - smells good
+    - smell like
+    - can you smell that?
+    example: Your coffee smells so good.
+    example_vi: Cà phê của bạn thơm quá.
+  drop|v:
+    gloss_vi: làm rơi; rơi; (drop off) chở/thả ai xuống
+    chunks:
+    - drop it
+    - drop me off
+    - drop by
+    example: Can you drop me off at the station?
+    example_vi: Bạn thả mình ở nhà ga được không?
+  point|v:
+    gloss_vi: chỉ (tay) vào
+    chunks:
+    - point at
+    - point to
+    - point out
+    example: It's not nice to point at people.
+    example_vi: Chỉ tay vào người khác là không lịch sự.
+  scare|v:
+    gloss_vi: làm sợ, làm giật mình
+    chunks:
+    - you scared me!
+    - be scared of
+    - scare away
+    example: Oh! You scared me!
+    example_vi: Ối! Bạn làm mình giật cả mình!
+  ride|v:
+    gloss_vi: đi (xe, tàu), cưỡi
+    chunks:
+    - ride a bike
+    - ride the train
+    - give me a ride
+    example: I ride my bike to school every day.
+    example_vi: Ngày nào mình cũng đạp xe đi học.
+  freak|v:
+    gloss_vi: hoảng loạn, phát hoảng (freak out)
+    note_vi: 'Luôn đi với ''out'': ''Don''t freak out!'' = ''Đừng hoảng!'''
+    chunks:
+    - freak out
+    - don't freak out
+    - I'm freaking out
+    example: Don't freak out, but I broke your cup.
+    example_vi: Đừng hoảng nhé, nhưng mình làm vỡ cốc của bạn rồi.
+  begin|v:
+    gloss_vi: bắt đầu
+    chunks:
+    - let's begin
+    - begin with
+    - to begin with
+    example: The class begins at eight.
+    example_vi: Lớp học bắt đầu lúc tám giờ.
+  rid|v:
+    gloss_vi: loại bỏ (get rid of)
+    note_vi: Hầu như chỉ dùng trong cụm 'get rid of' = vứt bỏ, tống khứ.
+    chunks:
+    - get rid of
+    - got rid of
+    example: I need to get rid of these old clothes.
+    example_vi: Mình cần dọn bỏ đống quần áo cũ này.
+  ought|v:
+    gloss_vi: nên (ought to = should)
+    chunks:
+    - ought to
+    - you ought to try
+    example: You ought to see a doctor.
+    example_vi: Bạn nên đi khám bác sĩ.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Phở và chuyến tàu đêm'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

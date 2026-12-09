@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Yeah, I live right next door.
+  target_ids:
+  - yeah|r
+  answer: Yeah, I live right next door.
+- type: shadowing
+  prompt: The move went okay, I think.
+  target_ids:
+  - okay|r
+  answer: The move went okay, I think.
+- type: shadowing
+  prompt: I'm sorry about the noise last night.
+  target_ids:
+  - sorry|j
+  answer: I'm sorry about the noise last night.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sure' (chắc chắn).
+  target_ids:
+  - sure|j
+  accept:
+  - sure
+  - sure
+  - surer
+  - surest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hi' (chào (thân mật)).
+  target_ids:
+  - hi|u
+  accept:
+  - hi
+  - hi
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fine' (ổn, khoẻ; được).
+  target_ids:
+  - fine|j
+  accept:
+  - fine
+  - fine
+  - finer
+  - finest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''thanks''
+    (cảm ơn (thân mật)).'
+  target_ids:
+  - thanks|u
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'excuse' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'excuse'.
+  target_ids:
+  - excuse|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''The New Neighbor'' (dùng các từ: yeah, okay, sorry, sure,
+    hi) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - yeah|r
+  - okay|r
+  - sorry|j
+  - sure|j
+  - hi|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'The New Neighbor' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - yeah|r
+  - okay|r
+  - sorry|j
+  time_limit_s: 60

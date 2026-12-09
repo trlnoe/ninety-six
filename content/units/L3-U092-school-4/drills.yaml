@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: She makes great progress in learning the new language.
+  target_ids:
+  - progress|n
+  answer: She makes great progress in learning the new language.
+- type: shadowing
+  prompt: The millionaire donated books to the school.
+  target_ids:
+  - millionaire|n
+  answer: The millionaire donated books to the school.
+- type: shadowing
+  prompt: They pound the coin for its metal value.
+  target_ids:
+  - pound|v
+  answer: They pound the coin for its metal value.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wisdom' (Tính khôn ngoan, trí tuệ; Sự từng
+    tri, sự lịch duyệt).
+  target_ids:
+  - wisdom|n
+  accept:
+  - wisdom
+  - wisdom
+  - wisdoms
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'basic' (Cơ bản, cơ sở; (thuộc) bazơ).
+  target_ids:
+  - basic|j
+  accept:
+  - basic
+  - basic
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'core' (Lõi, hạch (quả táo, quả lê... ); Điểm
+    trung tâm, nòng cốt, hạt nhân).
+  target_ids:
+  - core|n
+  accept:
+  - core
+  - core
+  - cores
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''pet''
+    (Cưng, nuông, yêu quý).'
+  target_ids:
+  - pet|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'complex' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'complex'.
+  target_ids:
+  - complex|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (4)'' (dùng các từ: progress, millionaire,
+    pound, wisdom, basic) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - progress|n
+  - millionaire|n
+  - pound|v
+  - wisdom|n
+  - basic|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - progress|n
+  - millionaire|n
+  - pound|v
+  time_limit_s: 60

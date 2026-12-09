@@ -1,0 +1,374 @@
+id: L1-U039-home-3
+level: L1
+theme: home
+title_en: Grandpa Comes to Stay
+title_vi: Ông nội Jake đến chơi
+words:
+- sex|n
+- dude|n
+- apartment|n
+- bathroom|n
+- beer|n
+- ice|n
+- top|n
+- death|n
+- cream|n
+- cookie|n
+- system|n
+- letter|n
+- fella|n
+- grandpa|n
+- level|n
+- guest|n
+theme_title_en: Home & Daily Living (3)
+theme_title_vi: Nhà cửa & Sinh hoạt (3)
+intro_vi: 'Tập 39: Ông nội của Jake đến ở nhờ cuối tuần. Đúng lúc đó hệ thống sưởi
+  hỏng! Ông kể chuyện xưa, đọc lá thư tình gửi bà, và có ý kiến về mọi thứ trên TV.
+  Học cách tiếp khách, nói chuyện với người lớn tuổi và mô tả sự cố trong nhà.'
+authored: true
+chunks:
+- sex education
+- 'sex: male / female'
+- the opposite sex
+- hey, dude
+- dude!
+- a cool dude
+- a small apartment
+- apartment building
+- rent an apartment
+- go to the bathroom
+- where's the bathroom?
+- bathroom door
+- a cold beer
+- have a beer
+- beer and pizza
+- ice cream
+- with ice
+- break the ice
+- on top of
+- the top floor
+- top of the list
+- from top to bottom
+- scared to death
+- bored to death
+- life and death
+- cream in coffee
+- hand cream
+- chocolate chip cookies
+- bake cookies
+- a cookie jar
+- heating system
+- the system is down
+- school system
+- write a letter
+- love letter
+- capital letter
+- a nice fella
+- young fella
+- this fella
+- my grandpa
+- hi, Grandpa
+- grandma and grandpa
+- next level
+- English level
+- high level
+- the lower level
+- be my guest
+- guest room
+- house guest
+model_sentences:
+- In America, many schools teach kids about sex and health.
+- Dude, that was awesome!
+- Our apartment is small, but it's warm.
+- Excuse me, where's the bathroom?
+- Would you like a cold beer?
+- Can I have some ice in my water?
+- The cookies are on top of the fridge.
+- I was scared to death!
+- Do you take cream in your coffee?
+- Grandma's cookies are the best.
+- The heating system is broken again.
+- He wrote her a love letter every week.
+- Your neighbor is a nice young fella.
+- My grandpa is old, but he still drives.
+- What level is your English?
+- Can I use your phone? — Be my guest.
+model_sentences_vi:
+- Ở Mỹ, nhiều trường dạy trẻ về giới tính và sức khoẻ.
+- Ông ơi, vừa rồi đỉnh thật!
+- Căn hộ tụi mình nhỏ nhưng ấm áp.
+- Xin lỗi, nhà vệ sinh ở đâu ạ?
+- Ông có muốn một lon bia lạnh không?
+- Cho mình ít đá vào nước nhé?
+- Bánh quy để trên nóc tủ lạnh.
+- Mình sợ chết khiếp!
+- Ông có cho kem sữa vào cà phê không?
+- Bánh quy của bà là ngon nhất.
+- Hệ thống sưởi lại hỏng rồi.
+- Tuần nào ông cũng viết thư tình cho bà.
+- Hàng xóm của cháu là một chàng trai tốt.
+- Ông mình già rồi mà vẫn lái xe.
+- Tiếng Anh của bạn trình độ nào?
+- Tôi dùng điện thoại của bạn được không? — Cứ tự nhiên.
+conversations:
+- title: Khách đến nhà
+  title_en: Our guest
+  situation_vi: Tối thứ Sáu, trời rất lạnh. Ông nội Jake vừa đến căn hộ, kéo theo
+    chiếc vali cũ.
+  lines:
+  - speaker: Jake
+    text: Grandpa! Come in. Boy, this is my grandpa. He's our guest this weekend.
+    vi: Ông ơi! Ông vào đi. Boy, đây là ông nội mình. Ông là khách của tụi mình cuối
+      tuần này.
+  - speaker: Boy
+    text: Welcome! Please make yourself at home. Would you like coffee?
+    vi: Chào mừng ông! Ông cứ tự nhiên như ở nhà ạ. Ông uống cà phê không ạ?
+  - speaker: Grandpa
+    text: Yes, please. With cream. Oh! Why is it so cold in here?
+    vi: Có, cảm ơn cháu. Cho kem sữa nhé. Brrr! Sao trong này lạnh thế?
+  - speaker: Jake
+    text: The heating system is broken. Again. Sorry, Grandpa.
+    vi: Hệ thống sưởi hỏng ạ. Lại hỏng. Xin lỗi ông.
+  - speaker: Grandpa
+    text: Ha! In my day, we had ice on the inside of the windows. This is nothing.
+    vi: Ha! Hồi ông còn trẻ, đá đóng cả mặt trong cửa sổ. Thế này chưa là gì.
+  - speaker: Boy
+    text: Here, take this blanket. And there are cookies on top of the fridge.
+    vi: Ông ơi, đắp chăn này đi ạ. Và có bánh quy trên nóc tủ lạnh.
+  - speaker: Grandpa
+    text: Thank you, dear. Jake, where's the bathroom?
+    vi: Cảm ơn cháu. Jake, nhà vệ sinh ở đâu?
+  - speaker: Jake
+    text: Second door on the left. Do you want a beer after?
+    vi: Cửa thứ hai bên trái ạ. Lát nữa ông uống bia không?
+  - speaker: Grandpa
+    text: In this cold? Are you trying to freeze me to death?
+    vi: Lạnh thế này á? Cháu định cho ông chết cóng à?
+  - speaker: Ryan
+    text: (at the door) Hey, dude. I heard your heat is out. I fixed mine. Want me
+      to look?
+    vi: (ở cửa) Này ông bạn. Nghe nói lò sưởi nhà cậu hỏng. Tôi vừa sửa của tôi. Để
+      tôi xem thử nhé?
+  - speaker: Grandpa
+    text: Now that's a nice young fella. Be my guest!
+    vi: Đấy mới là một chàng trai tốt. Cứ tự nhiên!
+- title: Lá thư tình
+  title_en: The love letter
+  situation_vi: Lò sưởi chạy lại rồi. Ông nội ngồi trên ghế sofa, TV đang bật.
+  lines:
+  - speaker: Grandpa
+    text: What's this show? Everyone talks about sex. In my day, nobody said that
+      word on TV!
+    vi: Chương trình gì đây? Ai cũng nói chuyện tình dục. Hồi ông còn trẻ, chẳng ai
+      nói từ đó trên TV!
+  - speaker: Jake
+    text: Ha! Times change, Grandpa. Let's watch something else.
+    vi: Ha! Thời thế thay đổi rồi ông ơi. Mình xem cái khác đi.
+  - speaker: Boy
+    text: Grandpa, how did you meet Jake's grandma?
+    vi: Ông ơi, ông gặp bà của Jake thế nào ạ?
+  - speaker: Grandpa
+    text: She lived in the apartment above mine. I was scared to death to talk to
+      her.
+    vi: Bà sống ở căn hộ ngay trên ông. Ông sợ chết khiếp, không dám nói chuyện với
+      bà.
+  - speaker: Grandpa
+    text: So I wrote her a letter. Look, I still keep it in my wallet.
+    vi: Nên ông viết cho bà một lá thư. Nhìn này, ông vẫn giữ nó trong ví.
+  - speaker: Boy
+    text: Oh, that's so sweet. Can I read it?
+    vi: Ôi, ngọt ngào quá. Cháu đọc được không ạ?
+  - speaker: Grandpa
+    text: Go ahead. My English was at a high level back then!
+    vi: Cứ đọc đi. Tiếng Anh hồi đó của ông là đẳng cấp cao đấy!
+  - speaker: Boy
+    text: '''Dear Helen, I want to take you for ice cream. If you say no, I will live,
+      but just barely.'''
+    vi: '''Helen thân mến, anh muốn mời em đi ăn kem. Nếu em từ chối, anh vẫn sống,
+      nhưng chỉ sống lay lắt thôi.'''
+  - speaker: Jake
+    text: Grandpa! That's the best letter ever.
+    vi: Ông ơi! Lá thư hay nhất từ trước tới nay.
+  - speaker: Grandpa
+    text: It worked, didn't it? Fifty-five years. Now, pass me another cookie.
+    vi: Thành công đấy thôi? Năm mươi lăm năm. Giờ thì đưa ông thêm cái bánh quy nữa.
+missions:
+- prompt_vi: 'Tiếp một vị khách lớn tuổi đến nhà bạn: chào, mời đồ uống, chỉ phòng
+    vệ sinh, xin lỗi nếu nhà có sự cố.'
+  prompt_en: Welcome an older guest to your home.
+  targets:
+  - guest|n
+  - apartment|n
+  - bathroom|n
+  - cream|n
+  - cookie|n
+  - system|n
+  sample: Welcome to our apartment! You're our guest, so relax. Coffee with cream?
+    There are cookies too. The bathroom is on the right. Sorry, the heating system
+    is a little slow today.
+- prompt_vi: 'Kể về ông bà của bạn: ông bà gặp nhau thế nào? Có chuyện gì ông bà hay
+    kể?'
+  prompt_en: Tell me about your grandparents. How did they meet?
+  targets:
+  - grandpa|n
+  - letter|n
+  - death|n
+  - fella|n
+  - level|n
+  sample: My grandpa was a shy fella. He was scared to death of my grandma's father!
+    So he wrote her letters for a year. His writing was at a very high level.
+- prompt_vi: Kể một lần thời tiết quá lạnh hoặc nóng ở nhà bạn. Bạn đã làm gì? (Dùng
+    ice, beer, top, dude…)
+  prompt_en: Tell me about a very hot or cold day at home.
+  targets:
+  - ice|n
+  - beer|n
+  - top|n
+  - dude|n
+  - sex|n
+  sample: Last summer it was so hot. My brother said, 'Dude, I need ice!' We sat on
+    top of the building with cold drinks. My dad had a beer. On TV there was a show
+    about sex education, so we changed the channel!
+extra_vocab:
+  heating: hệ thống sưởi
+word_notes:
+  sex|n:
+    gloss_vi: giới tính; tình dục
+    note_vi: 'Từ trung tính, dùng trong y tế, giáo dục (''sex education'') và trên
+      các mẫu đơn (''Sex: M/F''). Nói chuyện riêng tư thì nên tế nhị.'
+    chunks:
+    - sex education
+    - 'sex: male / female'
+    - the opposite sex
+    example: In America, many schools teach kids about sex and health.
+    example_vi: Ở Mỹ, nhiều trường dạy trẻ về giới tính và sức khoẻ.
+  dude|n:
+    gloss_vi: anh bạn, ông bạn (rất thân mật)
+    note_vi: Giới trẻ Mỹ (nhất là con trai) gọi nhau 'dude'. 'Dude!' một mình = 'Trời
+      ơi/Ông ơi!' Không dùng với người lớn tuổi.
+    chunks:
+    - hey, dude
+    - dude!
+    - a cool dude
+    example: Dude, that was awesome!
+    example_vi: Ông ơi, vừa rồi đỉnh thật!
+  apartment|n:
+    gloss_vi: căn hộ
+    chunks:
+    - a small apartment
+    - apartment building
+    - rent an apartment
+    example: Our apartment is small, but it's warm.
+    example_vi: Căn hộ tụi mình nhỏ nhưng ấm áp.
+  bathroom|n:
+    gloss_vi: phòng tắm, nhà vệ sinh
+    chunks:
+    - go to the bathroom
+    - where's the bathroom?
+    - bathroom door
+    example: Excuse me, where's the bathroom?
+    example_vi: Xin lỗi, nhà vệ sinh ở đâu ạ?
+  beer|n:
+    gloss_vi: bia
+    chunks:
+    - a cold beer
+    - have a beer
+    - beer and pizza
+    example: Would you like a cold beer?
+    example_vi: Ông có muốn một lon bia lạnh không?
+  ice|n:
+    gloss_vi: băng, đá
+    chunks:
+    - ice cream
+    - with ice
+    - break the ice
+    example: Can I have some ice in my water?
+    example_vi: Cho mình ít đá vào nước nhé?
+  top|n:
+    gloss_vi: đỉnh, phía trên; (on top of) ở trên
+    chunks:
+    - on top of
+    - the top floor
+    - top of the list
+    - from top to bottom
+    example: The cookies are on top of the fridge.
+    example_vi: Bánh quy để trên nóc tủ lạnh.
+  death|n:
+    gloss_vi: cái chết
+    note_vi: 'Văn nói hay dùng để phóng đại: ''scared to death'' (sợ chết khiếp),
+      ''bored to death'' (chán chết).'
+    chunks:
+    - scared to death
+    - bored to death
+    - life and death
+    example: I was scared to death!
+    example_vi: Mình sợ chết khiếp!
+  cream|n:
+    gloss_vi: kem (sữa); kem bôi
+    chunks:
+    - ice cream
+    - cream in coffee
+    - hand cream
+    example: Do you take cream in your coffee?
+    example_vi: Ông có cho kem sữa vào cà phê không?
+  cookie|n:
+    gloss_vi: bánh quy
+    chunks:
+    - chocolate chip cookies
+    - bake cookies
+    - a cookie jar
+    example: Grandma's cookies are the best.
+    example_vi: Bánh quy của bà là ngon nhất.
+  system|n:
+    gloss_vi: hệ thống
+    chunks:
+    - heating system
+    - the system is down
+    - school system
+    example: The heating system is broken again.
+    example_vi: Hệ thống sưởi lại hỏng rồi.
+  letter|n:
+    gloss_vi: lá thư; chữ cái
+    chunks:
+    - write a letter
+    - love letter
+    - capital letter
+    example: He wrote her a love letter every week.
+    example_vi: Tuần nào ông cũng viết thư tình cho bà.
+  fella|n:
+    gloss_vi: anh chàng, gã (cách nói cũ, thân mật)
+    note_vi: '''Fella'' = ''fellow'' — người lớn tuổi hay dùng: ''He''s a nice fella.'''
+    chunks:
+    - a nice fella
+    - young fella
+    - this fella
+    example: Your neighbor is a nice young fella.
+    example_vi: Hàng xóm của cháu là một chàng trai tốt.
+  grandpa|n:
+    gloss_vi: ông (nội/ngoại), thân mật
+    chunks:
+    - my grandpa
+    - hi, Grandpa
+    - grandma and grandpa
+    example: My grandpa is old, but he still drives.
+    example_vi: Ông mình già rồi mà vẫn lái xe.
+  level|n:
+    gloss_vi: mức, cấp độ; tầng
+    chunks:
+    - next level
+    - English level
+    - high level
+    - the lower level
+    example: What level is your English?
+    example_vi: Tiếng Anh của bạn trình độ nào?
+  guest|n:
+    gloss_vi: khách
+    chunks:
+    - be my guest
+    - guest room
+    - house guest
+    example: Can I use your phone? — Be my guest.
+    example_vi: Tôi dùng điện thoại của bạn được không? — Cứ tự nhiên.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ông nội Jake đến chơi'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

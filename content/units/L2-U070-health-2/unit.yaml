@@ -1,0 +1,53 @@
+id: L2-U070-health-2
+level: L2
+theme: health
+title_en: Health & Body (2)
+title_vi: Sức khoẻ & Cơ thể (2)
+words:
+- lame|j
+- healthy|j
+- tongue|n
+- rest|v
+- strike|n
+- strike|v
+- hip|n
+- mental|j
+- university|n
+- exercise|n
+- thumb|n
+- cut|n
+- recipe|n
+- asleep|r
+authored: false
+chunks:
+- really lame
+- feel lame
+- really healthy
+- feel healthy
+- a good tongue
+- about this tongue
+- a good strike
+- about this strike
+- a good hip
+- about this hip
+- really mental
+- feel mental
+model_sentences:
+- The old dog is lame in its front leg.
+- I need three young, healthy people to help me.
+- My tongue hurt after I bit it.
+- You need to rest from your hard labors.
+- Please do not strike your hand on the table.
+- She hurt her hip while running.
+- She felt pain in her mental area.
+- A doctor studies for many years at a university before going to work in a hospital.
+- You may exercise your right to speak freely.
+- She hurt her thumb while opening the jar.
+- There is a deep cut in his leg.
+- This recipe uses only five simple ingredients.
+- The baby fell asleep on the sofa quickly.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (2)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,66 @@
+id: L2-U038-time-2
+level: L2
+theme: time
+title_en: Time & Schedule (2)
+title_vi: Thời gian & Lịch trình (2)
+words:
+- madam|n
+- jail|n
+- disease|n
+- rent|v
+- judge|v
+- eleven|m
+- rise|v
+- danger|n
+- immediately|r
+- operation|n
+- sentence|n
+- cowboy|n
+- schedule|n
+- quality|n
+- effort|n
+- shorts|n
+- helpful|j
+- bowling|n
+- pickle|n
+- access|n
+authored: false
+chunks:
+- a good madam
+- about this madam
+- a good jail
+- about this jail
+- a good disease
+- about this disease
+- a good danger
+- about this danger
+- work immediately
+- speak immediately
+- a good operation
+- about this operation
+model_sentences:
+- Madam, your seat is ready now.
+- He spent a night in jail.
+- A cold often grows into a worse disease.
+- We pay rent for the apartment each month.
+- The court will judge the case next week.
+- There are eleven apples in the basket.
+- I always rise early to go for a run.
+- You are in danger if you go alone now.
+- One car went by, immediately followed by a second at high speed.
+- The new factory will come into operation soon.
+- Please write a simple sentence about your daily routine.
+- The cowboy rode across the dusty trail.
+- She checked the schedule before leaving for work.
+- This cloth is full of quality.
+- She finished the task with little effort.
+- I wore shorts on the hot afternoon.
+- Her helpful advice saved us time.
+- We played bowling on Friday night.
+- The fish sat in a salty pickle.
+- The side access was locked at night.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (2)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

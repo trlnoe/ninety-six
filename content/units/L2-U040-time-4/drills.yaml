@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: You must follow the labor code strictly.
+  target_ids:
+  - code|n
+  answer: You must follow the labor code strictly.
+- type: shadowing
+  prompt: She received an award for good work.
+  target_ids:
+  - award|n
+  answer: She received an award for good work.
+- type: shadowing
+  prompt: She was the clear winner in the race.
+  target_ids:
+  - winner|n
+  answer: She was the clear winner in the race.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'universe' (Vũ trụ, vạn vật; thế giới, thiên
+    hạ, thế gian).
+  target_ids:
+  - universe|n
+  accept:
+  - universe
+  - universe
+  - universes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'breast' (Ngực; Vú).
+  target_ids:
+  - breast|n
+  accept:
+  - breast
+  - breast
+  - breasts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'customer' (Khách hàng; Gã, anh chàng).
+  target_ids:
+  - customer|n
+  accept:
+  - customer
+  - customer
+  - customers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''angel''
+    (Thiên thần, thiên sứ; Người phúc hậu, người hiền lành, người đáng yêu; người
+    ngây thơ trong trắng).'
+  target_ids:
+  - angel|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'killer' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'killer'.
+  target_ids:
+  - killer|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (4)'' (dùng các từ: code, award, winner,
+    universe, breast) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - code|n
+  - award|n
+  - winner|n
+  - universe|n
+  - breast|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - code|n
+  - award|n
+  - winner|n
+  time_limit_s: 60

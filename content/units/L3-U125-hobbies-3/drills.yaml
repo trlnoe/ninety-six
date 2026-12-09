@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: My nephew brought cookies to the party.
+  target_ids:
+  - nephew|n
+  answer: My nephew brought cookies to the party.
+- type: shadowing
+  prompt: He looked drunk after the long party.
+  target_ids:
+  - drunk|j
+  answer: He looked drunk after the long party.
+- type: shadowing
+  prompt: I'm throwing a huge party for my 21st birthday. There'll be cake, games,
+    and lots of fun!
+  target_ids:
+  - party|v
+  answer: I'm throwing a huge party for my 21st birthday. There'll be cake, games,
+    and lots of fun!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'jewelry' (Đồ châu báu; đồ nữ trang, đồ kim
+    hoàn (nói chung); Nghệ thuật làm đồ kim hoàn).
+  target_ids:
+  - jewelry|n
+  accept:
+  - jewelry
+  - jewelry
+  - jewelries
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'combine' (Kết hợp, phối hợp; Hoá hợp).
+  target_ids:
+  - combine|v
+  accept:
+  - combine
+  - combine
+  - combined
+  - combines
+  - combining
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'chess' (Cờ; Cờ vua).
+  target_ids:
+  - chess|n
+  accept:
+  - chess
+  - chess
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lipstick''
+    (Son bôi môi).'
+  target_ids:
+  - lipstick|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'adjust' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'adjust'.
+  target_ids:
+  - adjust|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Hobbies & Entertainment (3)'' (dùng các từ: nephew, drunk,
+    party, jewelry, combine) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - nephew|n
+  - drunk|j
+  - party|v
+  - jewelry|n
+  - combine|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Hobbies & Entertainment (3)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - nephew|n
+  - drunk|j
+  - party|v
+  time_limit_s: 60

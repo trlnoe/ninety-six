@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: A bush blocked the narrow path.
+  target_ids:
+  - bush|n
+  answer: A bush blocked the narrow path.
+- type: shadowing
+  prompt: Do you know where I can find a good dork around here?
+  target_ids:
+  - dork|n
+  answer: Do you know where I can find a good dork around here?
+- type: shadowing
+  prompt: She plays the piano beautifully every evening.
+  target_ids:
+  - piano|n
+  answer: She plays the piano beautifully every evening.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'triangle' (Hình tam giác; Ê ke, thước nách).
+  target_ids:
+  - triangle|n
+  accept:
+  - triangle
+  - triangle
+  - triangles
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'jelly' (Thịt nấu đông; nước quả nấu đông,
+    thạch).
+  target_ids:
+  - jelly|n
+  accept:
+  - jelly
+  - jelly
+  - jellies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dumbass' (dumbass (danh từ)).
+  target_ids:
+  - dumbass|n
+  accept:
+  - dumbass
+  - dumbass
+  - dumbasses
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''booty''
+    (Của cướp được; Phần thưởng; vật giành được).'
+  target_ids:
+  - booty|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'burrito' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'burrito'.
+  target_ids:
+  - burrito|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (5)'' (dùng các từ: bush, dork, piano,
+    triangle, jelly) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - bush|n
+  - dork|n
+  - piano|n
+  - triangle|n
+  - jelly|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - bush|n
+  - dork|n
+  - piano|n
+  time_limit_s: 60

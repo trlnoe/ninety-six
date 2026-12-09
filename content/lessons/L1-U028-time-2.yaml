@@ -1,0 +1,186 @@
+unit: L1-U028-time-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Mẹ đến sân bay"
+title_en: "Mom Arrives"
+intro_vi: "Tập 28: Ngày mẹ Boy đến! Boy đi cắt tóc, ra sân bay O'Hare đón mẹ. Tối đó Jake trổ tài nấu ăn… và chuông báo cháy kêu inh ỏi. Học cách chào đón, giới thiệu, xin lỗi và tha thứ."
+cast: [Boy, Mom, Jake, Officer]
+names: [O'Hare, Seoul, Nguyen]
+extra_vocab:
+  alarm: "chuông báo động"
+words:
+  never|r:
+    gloss_vi: "không bao giờ"
+    chunks: ["never mind", "never again", "I've never…", "better late than never"]
+    example: "I've never been on a plane this long."
+    example_vi: "Mẹ chưa bao giờ đi máy bay lâu thế này."
+  year|n:
+    gloss_vi: "năm"
+    chunks: ["last year", "next year", "a year ago", "every year"]
+    example: "I haven't seen my mom for a year."
+    example_vi: "Một năm rồi mình chưa gặp mẹ."
+  always|r:
+    gloss_vi: "luôn luôn"
+    chunks: ["always", "as always", "I'll always…"]
+    example: "You always know what to say."
+    example_vi: "Bạn lúc nào cũng biết nên nói gì."
+  today|r:
+    gloss_vi: "hôm nay"
+    chunks: ["today", "later today", "today is the day"]
+    example: "Today is the day! Mom is coming!"
+    example_vi: "Hôm nay là ngày đó! Mẹ sắp đến rồi!"
+  course|n:
+    gloss_vi: "(of course) tất nhiên; khoá học; món (trong bữa ăn)"
+    chunks: ["of course", "a cooking course", "main course"]
+    example: "Of course you can stay with us."
+    example_vi: "Tất nhiên cô có thể ở với tụi cháu."
+  sir|n:
+    gloss_vi: "thưa ông/anh (lịch sự)"
+    note_vi: "Dùng để gọi người đàn ông lạ một cách lịch sự: 'Excuse me, sir.' Phụ nữ thì 'ma'am'."
+    chunks: ["excuse me, sir", "yes, sir", "thank you, sir"]
+    example: "Excuse me, sir, where is the bus stop?"
+    example_vi: "Xin lỗi anh, trạm xe buýt ở đâu ạ?"
+  hair|n:
+    gloss_vi: "tóc"
+    chunks: ["cut my hair", "long hair", "do my hair", "a bad hair day"]
+    example: "I need to cut my hair before Mom comes."
+    example_vi: "Mình cần cắt tóc trước khi mẹ đến."
+  soon|r:
+    gloss_vi: "sớm, chẳng bao lâu nữa"
+    chunks: ["see you soon", "as soon as possible", "too soon", "soon"]
+    example: "Her plane lands soon."
+    example_vi: "Máy bay của mẹ sắp hạ cánh."
+  case|n:
+    gloss_vi: "trường hợp; (in case) phòng khi"
+    chunks: ["just in case", "in that case", "in any case"]
+    example: "Take a coat, just in case."
+    example_vi: "Mang áo khoác đi, phòng khi trời lạnh."
+  glad|j:
+    gloss_vi: "vui, mừng"
+    chunks: ["I'm glad…", "glad to hear it", "glad you came"]
+    example: "I'm so glad you're here!"
+    example_vi: "Con mừng quá vì mẹ ở đây!"
+  fire|n:
+    gloss_vi: "lửa, đám cháy"
+    chunks: ["on fire", "fire alarm", "start a fire", "fire!"]
+    example: "Is something on fire? I smell smoke."
+    example_vi: "Có gì đang cháy à? Mình ngửi thấy mùi khói."
+  return|v:
+    gloss_vi: "trở về; trả lại"
+    chunks: ["return home", "return a book", "return a call"]
+    example: "I'll return the book on Monday."
+    example_vi: "Thứ Hai mình sẽ trả sách."
+  sign|v:
+    gloss_vi: "ký (tên)"
+    chunks: ["sign here", "sign up", "sign a form"]
+    example: "Please sign your name here."
+    example_vi: "Vui lòng ký tên vào đây."
+  butt|n:
+    gloss_vi: "(văn nói) cái mông"
+    note_vi: "Từ thân mật, hơi suồng sã nhưng không tục. 'Get your butt over here!' = 'Lết xác qua đây mau!' (đùa với bạn thân). Tránh dùng nơi trang trọng."
+    chunks: ["get off your butt", "a pain in the butt"]
+    example: "Get off your butt and help me cook!"
+    example_vi: "Đứng dậy giúp mình nấu ăn đi!"
+  sign|n:
+    gloss_vi: "biển báo; dấu hiệu"
+    chunks: ["a sign", "the sign says…", "a good sign", "exit sign"]
+    example: "Follow the signs to the airport train."
+    example_vi: "Đi theo biển chỉ dẫn đến tàu sân bay."
+  evening|n:
+    gloss_vi: "buổi tối"
+    chunks: ["this evening", "good evening", "in the evening"]
+    example: "What are we doing this evening?"
+    example_vi: "Tối nay mình làm gì?"
+  accept|v:
+    gloss_vi: "chấp nhận, nhận"
+    chunks: ["accept a gift", "I accept", "accept an apology"]
+    example: "Please accept this small gift."
+    example_vi: "Xin nhận món quà nhỏ này."
+  deal|v:
+    gloss_vi: "(deal with) xử lý, đối phó"
+    chunks: ["deal with it", "I'll deal with it", "hard to deal with"]
+    example: "Don't worry, I'll deal with it."
+    example_vi: "Đừng lo, để mình xử lý."
+  prepare|v:
+    gloss_vi: "chuẩn bị"
+    chunks: ["prepare dinner", "prepare for…", "be prepared"]
+    example: "Jake wants to prepare dinner for your mom."
+    example_vi: "Jake muốn chuẩn bị bữa tối cho mẹ bạn."
+  half|m:
+    gloss_vi: "một nửa"
+    chunks: ["half an hour", "half past…", "half of…"]
+    example: "The plane is half an hour late."
+    example_vi: "Máy bay trễ nửa tiếng."
+  forgive|v:
+    gloss_vi: "tha thứ"
+    chunks: ["forgive me", "I forgive you", "forgive and forget"]
+    example: "Please forgive me. I didn't mean it."
+    example_vi: "Làm ơn tha thứ cho mình. Mình không cố ý."
+  pleasure|n:
+    gloss_vi: "niềm vui, hân hạnh"
+    note_vi: "'It's a pleasure to meet you' = lịch sự hơn 'Nice to meet you'. 'My pleasure' = 'Rất sẵn lòng' (đáp lời cảm ơn)."
+    chunks: ["it's a pleasure", "my pleasure", "with pleasure"]
+    example: "Thank you! — My pleasure."
+    example_vi: "Cảm ơn! — Rất sẵn lòng."
+dialogues:
+  - title_vi: "Ở sân bay"
+    title_en: "At the airport"
+    situation_vi: "Sân bay O'Hare, 6 giờ tối. Boy vừa cắt tóc, đứng chờ ở khu đến quốc tế."
+    lines:
+      - {speaker: Boy, en: "Excuse me, sir. Is the plane from Seoul on time?", vi: "Xin lỗi anh. Chuyến bay từ Seoul có đúng giờ không ạ?"}
+      - {speaker: Officer, en: "It's half an hour late. Follow the signs to the waiting area.", vi: "Trễ nửa tiếng. Cô đi theo biển chỉ dẫn đến khu chờ nhé."}
+      - {speaker: Boy, en: "(later) Mom! Mom, over here!", vi: "(lát sau) Mẹ! Mẹ ơi, đằng này!"}
+      - {speaker: Mom, en: "Boy! Oh, let me look at you. You cut your hair!", vi: "Boy! Ôi, để mẹ nhìn con nào. Con cắt tóc rồi!"}
+      - {speaker: Boy, en: "Just today. I'm so glad you're here. How was the flight?", vi: "Mới hôm nay ạ. Con mừng quá vì mẹ đã đến. Chuyến bay thế nào ạ?"}
+      - {speaker: Mom, en: "Long! I've never been on a plane for twenty hours.", vi: "Dài lắm! Mẹ chưa bao giờ ngồi máy bay hai mươi tiếng."}
+      - {speaker: Boy, en: "It's been a whole year, Mom. I missed you so much.", vi: "Cả một năm rồi mẹ ạ. Con nhớ mẹ lắm."}
+      - {speaker: Mom, en: "Me too. I brought a coat, just in case. Is it cold?", vi: "Mẹ cũng vậy. Mẹ mang áo khoác phòng khi lạnh. Lạnh không con?"}
+      - {speaker: Boy, en: "Very! Come on, Jake is waiting in the car. He wants to prepare dinner for you.", vi: "Lạnh lắm! Đi thôi mẹ, Jake đang chờ ngoài xe. Bạn ấy muốn nấu bữa tối cho mẹ."}
+      - {speaker: Mom, en: "Your roommate? Of course. I can't wait to meet him.", vi: "Bạn cùng nhà của con à? Tất nhiên rồi. Mẹ rất muốn gặp cậu ấy."}
+  - title_vi: "Bữa tối và chuông báo cháy"
+    title_en: "Dinner and the fire alarm"
+    situation_vi: "Tối hôm đó ở căn hộ. Jake đang chiên gà trong bếp, khói bắt đầu bay ra."
+    lines:
+      - {speaker: Jake, en: "Mrs. Nguyen, it's a pleasure to meet you. Welcome to Chicago!", vi: "Cháu chào cô Nguyễn, rất hân hạnh được gặp cô. Chào mừng cô đến Chicago!"}
+      - {speaker: Mom, en: "Thank you, Jake. Please accept this small gift from Vietnam.", vi: "Cảm ơn cháu. Cháu nhận món quà nhỏ từ Việt Nam nhé."}
+      - {speaker: Jake, en: "Wow, thank you! Boy, can you get off your butt and help me? Just kidding!", vi: "Ôi, cảm ơn cô! Boy, đứng dậy phụ mình đi? Đùa thôi!"}
+      - {speaker: Boy, en: "Jake… why is there so much smoke? Is something on fire?", vi: "Jake… sao khói nhiều thế? Có gì đang cháy à?"}
+      - {speaker: Jake, en: "No, it's fine, I'll deal with it… Oh no.", vi: "Không, ổn mà, để mình lo… Ôi không."}
+      - {speaker: Boy, en: "The fire alarm! Open the window!", vi: "Chuông báo cháy! Mở cửa sổ ra!"}
+      - {speaker: Jake, en: "I'm so sorry, Mrs. Nguyen. Please forgive me. This always happens when I'm nervous.", vi: "Cháu xin lỗi cô Nguyễn. Cô tha lỗi cho cháu. Lúc nào hồi hộp là cháu bị thế này."}
+      - {speaker: Mom, en: "Ha! Don't worry. Boy once almost burned our kitchen too.", vi: "Ha! Đừng lo. Boy cũng từng suýt làm cháy bếp nhà cô đấy."}
+      - {speaker: Boy, en: "Mom! You promised you'd never tell anyone!", vi: "Mẹ! Mẹ hứa không bao giờ kể với ai mà!"}
+      - {speaker: Mom, en: "Let's order pizza this evening. Soon you can both return to cooking.", vi: "Tối nay mình gọi pizza đi. Hôm khác hai đứa quay lại nấu ăn sau."}
+      - {speaker: Jake, en: "Great idea. And I'll sign up for a cooking course. Promise.", vi: "Ý hay ạ. Và cháu sẽ đăng ký một khoá nấu ăn. Cháu hứa."}
+missions:
+  - prompt_vi: "Bạn ra sân bay đón một người thân lâu ngày không gặp. Chào đón họ, hỏi về chuyến đi."
+    prompt_en: "You meet a family member at the airport after a long time. Welcome them."
+    targets: [glad|j, year|n, never|r, today|r, soon|r]
+    sample: "Grandma! I'm so glad you're here! I haven't seen you for a whole year. How was the flight? You've never flown alone before! We'll be home soon."
+  - prompt_vi: "Giới thiệu bản thân thật lịch sự với bố mẹ của một người bạn và tặng một món quà nhỏ."
+    prompt_en: "Introduce yourself politely to a friend's parents and give a small gift."
+    targets: [pleasure|n, accept|v, course|n, sir|n, evening|n]
+    sample: "Good evening, sir. It's a pleasure to meet you. Please accept this small gift from my hometown. Of course, it's just some tea."
+  - prompt_vi: "Kể một tai nạn nhỏ trong bếp (cháy, đổ, vỡ…). Bạn đã xử lý thế nào? Ai tha thứ cho bạn?"
+    prompt_en: "Tell me about a small kitchen accident. How did you deal with it?"
+    targets: [fire|n, deal|v, forgive|v, prepare|v, half|m]
+    sample: "Once I tried to prepare dinner for my family. After half an hour, there was a small fire! I dealt with it fast. My mom forgave me, but now she always watches me cook."
+resources:
+  - title: "Nghe người Mỹ nói “it's a pleasure to meet you”"
+    url: "https://youglish.com/pronounce/pleasure%20to%20meet%20you/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. 'pleasure' đọc /ˈpleʒər/ — âm 'zh' như trong 'vision'. Nhại lại cả câu."
+    targets: [pleasure|n]
+  - title: "Video: English at the airport — arrivals"
+    url: "https://www.youtube.com/results?search_query=english+at+the+airport+arrivals+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 5 biển báo/từ ở sân bay. Đóng vai đón người thân ở sân bay."
+    targets: [sign|n, sir|n]
+  - title: "Nghe người Mỹ nói “just in case”"
+    url: "https://youglish.com/pronounce/just%20in%20case/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Nói 3 thứ bạn luôn mang theo 'just in case'."
+    targets: [case|n]

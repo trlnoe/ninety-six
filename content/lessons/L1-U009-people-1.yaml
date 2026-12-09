@@ -1,0 +1,169 @@
+unit: L1-U009-people-1
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-07 — needs teacher review"
+title_vi: "Wow! Uh-oh! — Phản ứng như người Mỹ (1)"
+title_en: "Wow! Uh-oh! Reacting Like an American (1)"
+intro_vi: "Tập 9: Jake đưa Boy lên tầng cao nhất toà nhà Willis Tower ngắm Chicago. Rồi… Boy làm mất điện thoại, và một 'ông già Noel' xuất hiện. Thán từ (oh, wow, uh-oh, ow…) chiếm rất nhiều trong văn nói — dùng đúng sẽ khiến bạn nghe tự nhiên hơn hẳn!"
+cast: [Boy, Jake, Santa]
+names: [Willis Tower, Chicago]
+extra_vocab:
+  heights: "độ cao (scared of heights = sợ độ cao)"
+  merry: "vui vẻ (Merry Christmas = Giáng sinh vui vẻ)"
+words:
+  oh|u:
+    gloss_vi: "Ồ, À, Ôi (ngạc nhiên, chợt hiểu)"
+    note_vi: "'Oh!' = ngạc nhiên. 'Oh, okay.' = à, hiểu rồi. 'Oh no!' = ôi không!"
+    chunks: ["oh no", "oh, okay", "oh my god", "oh, really?"]
+    example: "Oh, I didn't know you were here!"
+    example_vi: "Ồ, mình không biết là bạn ở đây!"
+  uh|u:
+    gloss_vi: "Ờ… (ngập ngừng khi nghĩ)"
+    note_vi: "Người Mỹ dùng 'uh' và 'um' để lấp chỗ trống khi nghĩ. Thay vì im lặng hay nói 'à à', hãy nói 'uh…'"
+    chunks: ["uh…", "uh, I think…", "uh, sure"]
+    example: "Uh, I'm not sure. Let me think."
+    example_vi: "Ờ, mình không chắc. Để mình nghĩ đã."
+  God|u:
+    gloss_vi: "Trời ơi! (Oh my God!)"
+    note_vi: "Thay thế nhẹ nhàng hơn: 'Oh my gosh!'"
+    chunks: ["oh my God", "God!", "thank God"]
+    example: "Oh my God, you look so different!"
+    example_vi: "Trời ơi, trông bạn khác quá!"
+  huh|u:
+    gloss_vi: "Hả? / Hửm? (không nghe rõ, ngạc nhiên)"
+    note_vi: "'Huh?' hơi suồng sã. Với người lạ, lịch sự hơn: 'Sorry?' hoặc 'Excuse me?'"
+    chunks: ["huh?", "huh, interesting", "…, huh?"]
+    example: "Huh? Can you say that again?"
+    example_vi: "Hả? Bạn nói lại được không?"
+  wow|u:
+    gloss_vi: "Chà! Wow! (ngạc nhiên, thán phục)"
+    chunks: ["wow!", "wow, that's great", "wow, really?"]
+    example: "Wow, your English is really good!"
+    example_vi: "Chà, tiếng Anh của bạn giỏi thật!"
+  world|n:
+    gloss_vi: "thế giới"
+    chunks: ["in the world", "all over the world", "the best in the world"]
+    example: "My mom makes the best coffee in the world."
+    example_vi: "Mẹ mình pha cà phê ngon nhất thế giới."
+  whoa|u:
+    gloss_vi: "Úi! Ối! Khoan đã! (bất ngờ, choáng)"
+    chunks: ["whoa!", "whoa, slow down", "whoa, look at that"]
+    example: "Whoa, slow down! You're driving too fast."
+    example_vi: "Ối, chậm lại! Bạn lái nhanh quá."
+  ow|u:
+    gloss_vi: "Ui da! Á! (đau)"
+    chunks: ["ow!", "ow, that hurts"]
+    example: "Ow! I hit my head."
+    example_vi: "Ui da! Mình đập đầu rồi."
+  damn|u:
+    gloss_vi: "Chết tiệt! Khỉ thật! (bực mình — hơi thô)"
+    note_vi: "Hơi thô, nói với bạn bè thì được. Thay thế lịch sự: 'Shoot!' hoặc 'Oh no!'"
+    chunks: ["damn!", "damn it"]
+    example: "Damn! I missed the bus again."
+    example_vi: "Khỉ thật! Mình lại lỡ xe buýt."
+  eh|u:
+    gloss_vi: "Ờ… / Thường thôi (không hào hứng lắm)"
+    chunks: ["eh, it's okay", "eh, not really"]
+    example: "How was the movie? — Eh, it was okay."
+    example_vi: "Phim thế nào? — Ờ, cũng được."
+  ahh|u:
+    gloss_vi: "Aaa! (hoảng, thư giãn, hoặc chợt hiểu)"
+    chunks: ["ahh!", "ahh, that feels good", "ahh, I see"]
+    example: "Ahh, this hot shower feels so good."
+    example_vi: "Aaa, tắm nước nóng sướng quá."
+  ho|u:
+    gloss_vi: "Hô! (tiếng cười 'ho ho ho' của ông già Noel)"
+    chunks: ["ho ho ho!"]
+    example: "Santa said, 'Ho ho ho!' and gave me a gift."
+    example_vi: "Ông già Noel kêu 'Hô hô hô!' rồi tặng quà cho mình."
+  uh-oh|u:
+    gloss_vi: "Thôi chết! Ối ồi! (sắp có chuyện)"
+    chunks: ["uh-oh!", "uh-oh, we're in trouble"]
+    example: "Uh-oh. I think I left my keys inside."
+    example_vi: "Thôi chết. Hình như mình để quên chìa khoá trong nhà."
+  five|m:
+    gloss_vi: "năm, số 5"
+    chunks: ["five minutes", "give me five", "five o'clock"]
+    example: "Give me five minutes, I'm almost ready."
+    example_vi: "Cho mình năm phút, sắp xong rồi."
+  six|m:
+    gloss_vi: "sáu, số 6"
+    chunks: ["six o'clock", "six of us"]
+    example: "I get up at six every morning."
+    example_vi: "Sáng nào mình cũng dậy lúc sáu giờ."
+  eight|m:
+    gloss_vi: "tám, số 8"
+    chunks: ["eight hours", "at eight"]
+    example: "I need eight hours of sleep."
+    example_vi: "Mình cần ngủ tám tiếng."
+  city|n:
+    gloss_vi: "thành phố"
+    chunks: ["big city", "city center", "in the city"]
+    example: "I love the city at night."
+    example_vi: "Mình thích thành phố về đêm."
+  police|n:
+    gloss_vi: "cảnh sát"
+    chunks: ["call the police", "police officer", "police station"]
+    example: "Someone took my bike, so I called the police."
+    example_vi: "Có người lấy xe đạp của mình nên mình gọi cảnh sát."
+dialogues:
+  - title_vi: "Trên đỉnh thành phố"
+    title_en: "On top of the city"
+    situation_vi: "Tầng 103 của Willis Tower. Sàn kính nhìn thẳng xuống đường phố."
+    lines:
+      - {speaker: Jake, en: "Okay, we're at the top. Ready? Now look down.", vi: "Rồi, tụi mình lên đến đỉnh rồi. Sẵn sàng chưa? Giờ nhìn xuống đi."}
+      - {speaker: Boy, en: "Whoa! We're so high!", vi: "Ối! Cao quá!"}
+      - {speaker: Jake, en: "Wow, you can see the whole city from here.", vi: "Chà, từ đây nhìn được cả thành phố."}
+      - {speaker: Boy, en: "Oh my God, the cars look like little toys.", vi: "Trời ơi, mấy chiếc xe trông như đồ chơi."}
+      - {speaker: Jake, en: "Uh, Boy? You're holding my arm really hard.", vi: "Ờ, Boy? Bạn đang nắm tay mình chặt quá đấy."}
+      - {speaker: Boy, en: "Ahh, sorry! I'm a little scared of heights.", vi: "Á, xin lỗi! Mình hơi sợ độ cao."}
+      - {speaker: Jake, en: "Huh? Why didn't you tell me?", vi: "Hả? Sao bạn không nói với mình?"}
+      - {speaker: Boy, en: "It's fine! It's the best view in the world.", vi: "Không sao! Đây là cảnh đẹp nhất thế giới mà."}
+      - {speaker: Jake, en: "Eh, it's okay. Wait till you see New York.", vi: "Ờ, cũng tạm. Đợi đến khi bạn thấy New York đi."}
+      - {speaker: Boy, en: "Oh, stop it! How many people live in Chicago, anyway?", vi: "Thôi đi! Mà Chicago có bao nhiêu dân vậy?"}
+      - {speaker: Jake, en: "About two million. And six million cars, I think. Ha!", vi: "Khoảng hai triệu. Và chắc sáu triệu cái xe. Ha!"}
+  - title_vi: "Điện thoại đâu? Và… ông già Noel"
+    title_en: "Uh-oh, where's my phone?"
+    situation_vi: "Xuống đến sảnh, Boy sờ túi áo. Ở cửa hàng quà lưu niệm, một nhân viên mặc đồ ông già Noel."
+    lines:
+      - {speaker: Boy, en: "Uh-oh. Where's my phone?", vi: "Thôi chết. Điện thoại mình đâu rồi?"}
+      - {speaker: Jake, en: "Check your bag.", vi: "Xem trong túi xách đi."}
+      - {speaker: Boy, en: "It's not there. Damn!", vi: "Không có. Khỉ thật!"}
+      - {speaker: Jake, en: "When did you last have it?", vi: "Lần cuối bạn cầm nó là khi nào?"}
+      - {speaker: Boy, en: "Five or six minutes ago, in the gift shop.", vi: "Khoảng năm sáu phút trước, ở cửa hàng quà lưu niệm."}
+      - {speaker: Jake, en: "Let's go back. If it's not there, we'll call the police.", vi: "Quay lại đi. Nếu không có ở đó thì mình gọi cảnh sát."}
+      - {speaker: Boy, en: "Ow! I hit my foot on the door.", vi: "Ui da! Mình đá chân vào cửa."}
+      - {speaker: Santa, en: "Ho ho ho! Are you looking for this?", vi: "Hô hô hô! Có phải cháu đang tìm cái này không?"}
+      - {speaker: Boy, en: "My phone! Oh, thank you so much!", vi: "Điện thoại của cháu! Ôi, cảm ơn ông nhiều lắm!"}
+      - {speaker: Santa, en: "Merry Christmas! The shop closes at eight, so you were lucky.", vi: "Giáng sinh vui vẻ! Tám giờ cửa hàng đóng cửa, cháu may đấy."}
+missions:
+  - prompt_vi: "Thử thách phản xạ: đọc to từng tình huống dưới đây và phản ứng NGAY bằng 1 thán từ + 1 câu."
+    prompt_en: "React fast! You see a huge dog. You drop your phone. You hit your hand. Your friend says something strange."
+    targets: [whoa|u, uh-oh|u, ow|u, huh|u, wow|u]
+    sample: "Whoa, that dog is huge! … Uh-oh, my phone! … Ow, that hurts! … Huh? What do you mean?"
+  - prompt_vi: "Mô tả thành phố của bạn khi nhìn từ trên cao (hoặc từ tầng cao nhất bạn từng lên)."
+    prompt_en: "Describe your city from a high place."
+    targets: [city|n, world|n, wow|u, oh|u, eight|m]
+    sample: "Wow, from the top of the building you can see the whole city. Oh, and at eight o'clock all the lights come on. It's the best view in the world."
+  - prompt_vi: "Kể về một lần bạn mất đồ ở nơi công cộng. Bạn có gọi cảnh sát không? Dùng ít nhất 2 thán từ."
+    prompt_en: "Tell me about a time you lost something in a public place."
+    targets: [police|n, five|m, six|m, damn|u, uh|u]
+    sample: "Uh, let me think. Two years ago I lost my wallet on the bus. Damn! I waited five or six hours, and then I called the police. A woman found it."
+resources:
+  - title: "Nghe người Mỹ nói “uh-oh”"
+    url: "https://youglish.com/pronounce/uh-oh/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Để ý ngữ điệu: 'uh' cao – 'oh' thấp. Nhại lại thật 'kịch' như diễn viên."
+    targets: [uh-oh|u]
+  - title: "Video: English interjections — wow, oops, ouch, uh-oh…"
+    url: "https://www.youtube.com/results?search_query=english+interjections+wow+oops+ouch+uh+oh"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Chọn 5 thán từ bạn thích, dán lên màn hình điện thoại, và dùng chúng cả tuần khi tự nói tiếng Anh."
+    targets: [wow|u, oh|u, whoa|u]
+  - title: "Chicago — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Chicago"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. Tìm số dân của thành phố. Phản ứng bằng thán từ + 1 câu (ví dụ: 'Wow, that's a big city!')."
+    targets: [city|n, wow|u]

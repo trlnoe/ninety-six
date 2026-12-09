@@ -1,0 +1,54 @@
+id: L2-U024-actions-9
+level: L2
+theme: actions
+title_en: Everyday Actions (9)
+title_vi: Hành động thường ngày (9)
+words:
+- garbage|n
+- tie|n
+- merry|j
+- hilarious|j
+- flip|v
+- quickly|r
+- arrest|v
+- mystery|n
+- fridge|n
+- gate|n
+- tip|v
+- doom|v
+- seek|v
+- expert|n
+authored: false
+chunks:
+- a good garbage
+- about this garbage
+- a good tie
+- about this tie
+- really merry
+- feel merry
+- really hilarious
+- feel hilarious
+- work quickly
+- speak quickly
+- a good mystery
+- about this mystery
+model_sentences:
+- The vet checked the animal's garbage carefully.
+- Use a tie to hold the boxes shut.
+- They went out to make merry after the party.
+- The movie was hilarious from start to finish.
+- Please flip a coin to decide who goes first.
+- Please close the door quickly. You'll let the cat out.
+- Police arrest the thief after the chase.
+- The mystery of the lost city remains unsolved.
+- I'll get some cheese from the fridge.
+- Please close the gate behind you.
+- She tipped the officer about the hidden clue.
+- The court doomed the plan from the start.
+- Many people seek employment in this big city.
+- An expert checked the machine before use.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (9)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

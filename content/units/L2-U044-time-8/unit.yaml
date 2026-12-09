@@ -1,0 +1,66 @@
+id: L2-U044-time-8
+level: L2
+theme: time
+title_en: Time & Schedule (8)
+title_vi: Thời gian & Lịch trình (8)
+words:
+- incredible|j
+- united|j
+- top|j
+- bike|n
+- pray|v
+- exact|j
+- security|n
+- pilot|n
+- charity|n
+- upstairs|r
+- comic|j
+- pet|n
+- spare|v
+- discover|v
+- arrive|v
+- hunt|v
+- disappear|v
+- zone|n
+- zombie|n
+authored: false
+chunks:
+- really incredible
+- feel incredible
+- really united
+- feel united
+- really top
+- feel top
+- a good bike
+- about this bike
+- really exact
+- feel exact
+- a good security
+- about this security
+model_sentences:
+- The view from the hill was incredible.
+- The two countries formed a united front against the crisis.
+- Put the book on the top shelf.
+- I ride my bike to work every single morning.
+- They pray for peace every single night.
+- Please give me the exact time now.
+- Traditionally, Japanese workers have had good job security. In fact, they usually
+  had a job for life.
+- The deep-sea pilot guided the large ship safely.
+- The group, a Catholic charity that runs schools on Indian reservations, collected
+  nearly $17 million from the public.
+- They worked upstairs all day.
+- She told a very funny comic joke today.
+- She was in a pet after the long day.
+- We cannot spare any extra expense today.
+- We discovered a new path behind the hill.
+- We will arrive before sunset.
+- They hunt deer in the cold season.
+- The clouds disappear after sunrise.
+- The plants grow well in this tropical zone.
+- They discussed the zombie today.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (8)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

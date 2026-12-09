@@ -1,0 +1,179 @@
+unit: L1-U018-work-4
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Kế hoạch bí mật của Dan"
+title_en: "Dan's Secret Plan"
+intro_vi: "Tập 18: Dan, bạn trai của Chloe, gọi cho Jake và Boy: anh định cầu hôn Chloe tối nay, đúng sinh nhật 30 tuổi của cô! Nhưng Chloe lại… không nghe điện thoại. Học cách lên kế hoạch, nhắc nhau và giữ bí mật."
+cast: [Jake, Boy, Dan, Chloe]
+names: []
+extra_vocab:
+  propose: "cầu hôn"
+words:
+  when|r:
+    gloss_vi: "khi nào; khi"
+    chunks: ["when?", "since when?", "when do you…?"]
+    example: "When does the movie start?"
+    example_vi: "Khi nào phim bắt đầu?"
+  work|v:
+    gloss_vi: "làm việc; (máy) chạy, (kế hoạch) có hiệu quả"
+    note_vi: "'It works!' = 'Được rồi!/Chạy rồi!'. 'That works for me' = 'Mình thấy được đấy.'"
+    chunks: ["work hard", "it doesn't work", "that works for me"]
+    example: "Seven o'clock works for me."
+    example_vi: "Bảy giờ thì mình được."
+  tonight|r:
+    gloss_vi: "tối nay"
+    chunks: ["tonight", "see you tonight", "tonight's the night"]
+    example: "Are you free tonight?"
+    example_vi: "Tối nay bạn rảnh không?"
+  phone|n:
+    gloss_vi: "điện thoại"
+    chunks: ["on the phone", "answer the phone", "phone number"]
+    example: "Why isn't she answering her phone?"
+    example_vi: "Sao cô ấy không nghe máy vậy?"
+  business|n:
+    gloss_vi: "kinh doanh; chuyện riêng (của ai)"
+    note_vi: "'None of your business!' = 'Không phải việc của bạn!' (khá gắt). 'Mind your own business' cũng vậy."
+    chunks: ["business trip", "small business", "none of your business"]
+    example: "My dad runs a small business."
+    example_vi: "Bố mình kinh doanh nhỏ."
+  finally|r:
+    gloss_vi: "cuối cùng thì"
+    chunks: ["finally!", "I finally…", "it's finally here"]
+    example: "You're finally here! We waited forever."
+    example_vi: "Cuối cùng bạn cũng tới! Tụi mình đợi mãi."
+  plan|v:
+    gloss_vi: "lên kế hoạch, dự định"
+    chunks: ["plan to…", "plan ahead", "plan a party"]
+    example: "We're planning a surprise party for her."
+    example_vi: "Tụi mình đang lên kế hoạch tiệc bất ngờ cho cô ấy."
+  relax|v:
+    gloss_vi: "thư giãn; bình tĩnh"
+    chunks: ["relax!", "just relax", "relax at home"]
+    example: "Relax. Everything will be fine."
+    example_vi: "Bình tĩnh. Mọi chuyện sẽ ổn thôi."
+  choice|n:
+    gloss_vi: "sự lựa chọn"
+    chunks: ["no choice", "good choice", "make a choice"]
+    example: "I had no choice. I had to say yes."
+    example_vi: "Mình không có lựa chọn nào khác. Phải đồng ý thôi."
+  present|n:
+    gloss_vi: "món quà; hiện tại"
+    chunks: ["birthday present", "give a present", "at present"]
+    example: "What did you get her for a birthday present?"
+    example_vi: "Bạn tặng cô ấy quà sinh nhật gì?"
+  ring|n:
+    gloss_vi: "chiếc nhẫn; tiếng chuông"
+    note_vi: "'Give me a ring' = 'Gọi cho mình nhé' (văn nói)."
+    chunks: ["a wedding ring", "give me a ring", "a ring on her finger"]
+    example: "He showed me the ring. It's beautiful!"
+    example_vi: "Anh ấy cho mình xem chiếc nhẫn. Đẹp lắm!"
+  call|n:
+    gloss_vi: "cuộc gọi"
+    chunks: ["a phone call", "make a call", "miss a call", "your call"]
+    example: "Sorry, I missed your call."
+    example_vi: "Xin lỗi, mình lỡ cuộc gọi của bạn."
+  thirty|m:
+    gloss_vi: "ba mươi"
+    chunks: ["thirty minutes", "turn thirty", "in her thirties"]
+    example: "She's turning thirty tomorrow."
+    example_vi: "Mai cô ấy tròn ba mươi tuổi."
+  possible|j:
+    gloss_vi: "có thể (xảy ra)"
+    chunks: ["as soon as possible", "is it possible to…?", "if possible"]
+    example: "Call me back as soon as possible."
+    example_vi: "Gọi lại cho mình sớm nhất có thể nhé."
+  yay|u:
+    gloss_vi: "Yeah!, Hoan hô!"
+    chunks: ["yay!", "yay for…"]
+    example: "Yay! We won the game!"
+    example_vi: "Hoan hô! Tụi mình thắng rồi!"
+  dumb|j:
+    gloss_vi: "ngốc, ngớ ngẩn"
+    note_vi: "Văn nói, thân mật. 'A dumb question' = câu hỏi ngớ ngẩn. Tránh nói 'You're dumb' với người khác — nghe xúc phạm."
+    chunks: ["a dumb idea", "dumb question", "that was dumb"]
+    example: "Maybe this is a dumb question, but where's the bathroom?"
+    example_vi: "Có thể đây là câu hỏi ngớ ngẩn, nhưng nhà vệ sinh ở đâu vậy?"
+  mention|v:
+    gloss_vi: "nhắc đến, đề cập"
+    chunks: ["don't mention it", "as I mentioned", "mention something to someone"]
+    example: "Don't mention the party to her."
+    example_vi: "Đừng nhắc gì về bữa tiệc với cô ấy nhé."
+  remind|v:
+    gloss_vi: "nhắc (nhở); làm nhớ đến"
+    chunks: ["remind me to…", "that reminds me", "remind someone of…"]
+    example: "Can you remind me to call my mom?"
+    example_vi: "Nhắc mình gọi cho mẹ nhé?"
+  grade|n:
+    gloss_vi: "điểm số; lớp (ở trường phổ thông)"
+    chunks: ["good grades", "in third grade", "get a grade"]
+    example: "I need better grades this year."
+    example_vi: "Năm nay mình cần điểm cao hơn."
+  action|n:
+    gloss_vi: "hành động"
+    note_vi: "'Action movie' = phim hành động. 'Actions speak louder than words' = Hành động quan trọng hơn lời nói."
+    chunks: ["action movie", "take action", "in action"]
+    example: "Do you like action movies?"
+    example_vi: "Bạn có thích phim hành động không?"
+dialogues:
+  - title_vi: "Cuộc gọi bí mật"
+    title_en: "The secret call"
+    situation_vi: "Chiều thứ Bảy. Jake và Boy đang xem phim hành động ở nhà thì điện thoại Jake reo. Là Dan."
+    lines:
+      - {speaker: Boy, en: "Stop the movie! Your phone is ringing. The action can wait.", vi: "Dừng phim đã! Điện thoại bạn reo kìa. Cảnh hành động để sau."}
+      - {speaker: Jake, en: "It's Dan. Why is Chloe's boyfriend calling me? Hey, Dan!", vi: "Là Dan. Sao bạn trai của Chloe lại gọi mình nhỉ? Chào Dan!"}
+      - {speaker: Dan, en: "Jake, I need your help. Are you free tonight?", vi: "Jake, anh cần em giúp. Tối nay em rảnh không?"}
+      - {speaker: Jake, en: "Sure. What's going on? You sound nervous.", vi: "Rảnh. Có chuyện gì thế? Nghe giọng anh hồi hộp vậy."}
+      - {speaker: Dan, en: "I'm planning to propose to Chloe. Tonight, at her birthday dinner.", vi: "Anh định cầu hôn Chloe. Tối nay, ở bữa tối sinh nhật cô ấy."}
+      - {speaker: Jake, en: "No way! Boy, Dan is going to propose!", vi: "Không thể nào! Boy ơi, Dan định cầu hôn kìa!"}
+      - {speaker: Boy, en: "Yay! That's the best birthday present ever!", vi: "Yeah! Món quà sinh nhật tuyệt nhất luôn!"}
+      - {speaker: Dan, en: "I already have the ring. But I need you guys to get her to the restaurant at seven.", vi: "Anh có nhẫn rồi. Nhưng anh cần hai đứa đưa cô ấy đến nhà hàng lúc bảy giờ."}
+      - {speaker: Jake, en: "Seven works. We'll tell her it's just a family dinner.", vi: "Bảy giờ được. Tụi em sẽ bảo chị ấy là bữa tối gia đình thôi."}
+      - {speaker: Dan, en: "Perfect. And please, don't mention anything. She can't know.", vi: "Hoàn hảo. Và làm ơn, đừng nhắc gì hết. Cô ấy không được biết."}
+      - {speaker: Jake, en: "Relax, Dan. Your secret is safe with us.", vi: "Bình tĩnh đi anh Dan. Bí mật của anh an toàn với tụi em."}
+  - title_vi: "Chloe không nghe máy!"
+    title_en: "Where is Chloe?"
+    situation_vi: "6 giờ 30 tối. Jake gọi Chloe mãi không được. Boy đi cạnh Jake trên phố."
+    lines:
+      - {speaker: Jake, en: "She's not answering her phone. That's the third call!", vi: "Chị ấy không nghe máy. Cuộc gọi thứ ba rồi đấy!"}
+      - {speaker: Boy, en: "When did you last talk to her?", vi: "Lần cuối bạn nói chuyện với chị ấy là khi nào?"}
+      - {speaker: Jake, en: "This morning. She said she had a business lunch.", vi: "Sáng nay. Chị ấy bảo có bữa trưa công việc."}
+      - {speaker: Boy, en: "Is it possible her phone died?", vi: "Có khi nào điện thoại chị ấy hết pin không?"}
+      - {speaker: Jake, en: "Maybe. Or she forgot. Remind me why I said yes to this.", vi: "Có thể. Hoặc chị ấy quên. Nhắc mình xem sao mình lại đồng ý vụ này."}
+      - {speaker: Boy, en: "Because you love your sister. You had no choice!", vi: "Vì bạn thương chị bạn. Bạn đâu có lựa chọn nào khác!"}
+      - {speaker: Jake, en: "Wait, it's her! Chloe! Where are you?", vi: "Khoan, chị ấy gọi kìa! Chloe! Chị đang ở đâu?"}
+      - {speaker: Chloe, en: "Sorry! I was getting my hair done. I'm turning thirty, I want to look good!", vi: "Xin lỗi! Chị đi làm tóc. Chị sắp ba mươi tuổi rồi, phải đẹp chứ!"}
+      - {speaker: Jake, en: "Finally! Just come to the restaurant. Now, please.", vi: "Cuối cùng cũng gọi! Chị đến nhà hàng đi. Ngay bây giờ nhé."}
+      - {speaker: Chloe, en: "Why are you acting so weird? Is this about my dumb birthday?", vi: "Sao em cư xử lạ vậy? Lại chuyện cái sinh nhật vớ vẩn của chị à?"}
+      - {speaker: Boy, en: "Ha! It's just dinner. And I want to tell you about my good grades!", vi: "Ha! Chỉ là ăn tối thôi mà. Với lại em muốn khoe điểm cao với chị!"}
+missions:
+  - prompt_vi: "Lên kế hoạch một bữa tiệc bất ngờ cho bạn thân: khi nào, ở đâu, ai làm gì? Nhắc mọi người đừng để lộ."
+    prompt_en: "Plan a surprise party for a friend. When, where, who does what?"
+    targets: [plan|v, tonight|r, when|r, mention|v, present|n]
+    sample: "Let's plan a surprise party for Lan. When? Tonight at eight. I'll get the present. Please don't mention it to her!"
+  - prompt_vi: "Gọi điện cho một người không nghe máy, để lại tin nhắn thoại: bạn là ai, vì sao gọi, nhờ gọi lại."
+    prompt_en: "Leave a voicemail for someone who isn't answering."
+    targets: [call|n, phone|n, possible|j, remind|v]
+    sample: "Hi, it's Boy. I missed your call this morning. My phone was off. Please call me back as soon as possible. Oh, and remind me about the book!"
+  - prompt_vi: "Kể về một lựa chọn khó bạn từng phải đưa ra. Cuối cùng bạn chọn gì?"
+    prompt_en: "Tell me about a hard choice you made. What did you finally choose?"
+    targets: [choice|n, finally|r, work|v, relax|v, dumb|j]
+    sample: "Last year I had a hard choice: study in Hanoi or work at my dad's shop. I finally chose school. It worked out well. Now I can relax. It wasn't a dumb choice."
+resources:
+  - title: "Nghe người Mỹ nói “that works for me”"
+    url: "https://youglish.com/pronounce/that%20works%20for%20me/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Dùng câu này khi hẹn giờ với bạn bè cả tuần này."
+    targets: [work|v]
+  - title: "Video: How to leave a voicemail in English"
+    url: "https://www.youtube.com/results?search_query=how+to+leave+a+voicemail+in+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi âm 1 tin nhắn thoại 20 giây theo mẫu: chào – tên – lý do – nhờ gọi lại."
+    targets: [call|n, phone|n]
+  - title: "Nghe người Mỹ nói “remind me”"
+    url: "https://youglish.com/pronounce/remind%20me/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Trọng âm ở 'MIND': /rɪˈmaɪnd/. Đặt 3 câu 'Remind me to…' về việc bạn hay quên."
+    targets: [remind|v]

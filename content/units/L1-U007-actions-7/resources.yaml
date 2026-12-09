@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “hold on”
+  url: https://youglish.com/pronounce/hold%20on/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Âm /d/ của 'hold' nối sang 'on' thành 'hol-don'. Nhại lại.
+    Lần tới nghe điện thoại, nói 'Hold on' thay cho 'Wait'.
+  targets:
+  - hold|v
+- title: 'Video: Moving day conversation in English'
+  url: https://www.youtube.com/results?search_query=moving+house+english+conversation+vocabulary
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 3 câu chỉ dẫn (Put it…, Bring…, Hold…). Đóng vai khiêng
+    đồ với bạn và dùng cả 3 câu.
+  targets:
+  - move|v
+  - bring|v
+  - hold|v
+- title: Dog — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Dog
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc 2 đoạn đầu. Nói 3 câu: chó cần gì, chó có thể làm gì, bạn thích chó
+    hay mèo hơn.'
+  targets:
+  - dog|n
+  - cat|n
+  - need|v

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Make yourself at home.
+  target_ids:
+  - home|n
+  answer: Make yourself at home.
+- type: shadowing
+  prompt: My parents have a small house with a garden.
+  target_ids:
+  - house|n
+  answer: My parents have a small house with a garden.
+- type: shadowing
+  prompt: I couldn't sleep last night.
+  target_ids:
+  - sleep|v
+  answer: I couldn't sleep last night.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'door' (cửa).
+  target_ids:
+  - door|n
+  accept:
+  - door
+  - door
+  - doors
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bar' (quán bar; thanh (sô-cô-la)).
+  target_ids:
+  - bar|n
+  accept:
+  - bar
+  - bar
+  - bars
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'steal' (ăn trộm, đánh cắp).
+  target_ids:
+  - steal|v
+  accept:
+  - steal
+  - steal
+  - steals
+  - stealing
+  - stole
+  - stolen
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''key''
+    (chìa khoá; then chốt).'
+  target_ids:
+  - key|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'wake' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'wake'.
+  target_ids:
+  - wake|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Locked Out at Midnight'' (dùng các từ: home, house, sleep,
+    door, bar) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - home|n
+  - house|n
+  - sleep|v
+  - door|n
+  - bar|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Locked Out at Midnight' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - home|n
+  - house|n
+  - sleep|v
+  time_limit_s: 60

@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: I saw thirty-five people at the meeting today.
+  target_ids:
+  - thirty-five|m
+  answer: I saw thirty-five people at the meeting today.
+- type: shadowing
+  prompt: I saw seven hundred people at the meeting today.
+  target_ids:
+  - seven hundred|m
+  answer: I saw seven hundred people at the meeting today.
+- type: shadowing
+  prompt: I saw twenty-three people at the meeting today.
+  target_ids:
+  - twenty-three|m
+  answer: I saw twenty-three people at the meeting today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'twenty-seven' (twenty-seven (số từ)).
+  target_ids:
+  - twenty-seven|m
+  accept:
+  - twenty-seven
+  - twenty-seven
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'twenty-one' (Bài xì lát (thắng khi đủ 21
+    điểm); đạt được 21 điểm với hai quân bài).
+  target_ids:
+  - twenty-one|m
+  accept:
+  - twenty-one
+  - twenty-one
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ '9-1-1' (9-1-1 (số từ)).
+  target_ids:
+  - 9-1-1|m
+  accept:
+  - 9-1-1
+  - 9-1-1
+  - '911'
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''seventy-five''
+    (Súng đại bác 75 milimet).'
+  target_ids:
+  - seventy-five|m
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ninety-five' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'ninety-five'.
+  target_ids:
+  - ninety-five|m
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (6)'' (dùng các từ: thirty-five, seven
+    hundred, twenty-three, twenty-seven, twenty-one) trong 60 giây — thử lặp lại nhanh
+    hơn ở lần 2.'
+  target_ids:
+  - thirty-five|m
+  - seven hundred|m
+  - twenty-three|m
+  - twenty-seven|m
+  - twenty-one|m
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - thirty-five|m
+  - seven hundred|m
+  - twenty-three|m
+  time_limit_s: 60

@@ -1,0 +1,64 @@
+id: L3-U059-home-2
+level: L3
+theme: home
+title_en: Home & Daily Living (2)
+title_vi: Nhà cửa & Sinh hoạt (2)
+words:
+- fur|n
+- skull|n
+- superhero|n
+- semester|n
+- nickel|n
+- average|n
+- wuss|n
+- passenger|n
+- integrity|n
+- psychiatrist|n
+- volcano|n
+- dumpster|n
+- reindeer|n
+- biggie|n
+- paw|n
+- kiddo|n
+- courthouse|n
+- mural|n
+- whiskey|n
+authored: false
+chunks:
+- a good fur
+- about this fur
+- a good skull
+- about this skull
+- a good superhero
+- about this superhero
+- a good semester
+- about this semester
+- a good nickel
+- about this nickel
+- a good average
+- about this average
+model_sentences:
+- We talked about that fur for a long time at home.
+- The fossil showed a perfectly preserved skull.
+- We talked about that superhero for a long time at home.
+- Our semester ends in December.
+- The metal was nickel-plated for shine.
+- In each trial, take repeat readings and use their mean as your average.
+- We talked about that wuss for a long time at home.
+- Each passenger waited quietly for the bus.
+- Her integriti earned everyone's trust.
+- The psychiatrist explained his mood changes kindly.
+- The active volcano erupted with great force.
+- We talked about that dumpster for a long time at home.
+- A reindeer crossed the snowy field slowly.
+- We talked about that biggie for a long time at home.
+- The cat's paw scratched the mat.
+- We talked about that kiddo for a long time at home.
+- We talked about that courthouse for a long time at home.
+- The mural brightened the wall near the school.
+- He sipped whiskey by the fire.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

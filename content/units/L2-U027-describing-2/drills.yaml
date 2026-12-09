@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: You must stand fast against the wind.
+  target_ids:
+  - fast|j
+  answer: You must stand fast against the wind.
+- type: shadowing
+  prompt: We went for a long ride in the park.
+  target_ids:
+  - ride|n
+  answer: We went for a long ride in the park.
+- type: shadowing
+  prompt: We set up camp near the river.
+  target_ids:
+  - camp|n
+  answer: We set up camp near the river.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'purse' (Ví tiền, hầu bao; Tiền, vốn).
+  target_ids:
+  - purse|n
+  accept:
+  - purse
+  - purse
+  - purses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cover' (Vỏ, vỏ bọc, cái bọc ngoài; bìa sách;
+    phong bì; Vung, nắp).
+  target_ids:
+  - cover|n
+  accept:
+  - cover
+  - cover
+  - covers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stripper' (Người tước cọng thuốc lá; máy
+    tước cọng thuốc lá; (như) strip-teaser).
+  target_ids:
+  - stripper|n
+  accept:
+  - stripper
+  - stripper
+  - strippers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''responsibility''
+    (trách nhiệm; Trách nhiệm).'
+  target_ids:
+  - responsibility|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'beauty' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'beauty'.
+  target_ids:
+  - beauty|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (2)'' (dùng các từ: fast, ride, camp,
+    purse, cover) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - fast|j
+  - ride|n
+  - camp|n
+  - purse|n
+  - cover|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - fast|j
+  - ride|n
+  - camp|n
+  time_limit_s: 60

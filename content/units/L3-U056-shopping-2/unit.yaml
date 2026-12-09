@@ -1,0 +1,72 @@
+id: L3-U056-shopping-2
+level: L3
+theme: shopping
+title_en: Shopping & Clothes (2)
+title_vi: Mua sắm & Trang phục (2)
+words:
+- cereal|n
+- particular|j
+- unfair|j
+- coupon|n
+- weirdo|n
+- management|n
+- scheme|n
+- drill|n
+- traditional|j
+- current|j
+- clothing|n
+- carton|n
+- color|v
+- suit|v
+- air|v
+- competitive|j
+- storage|n
+- brat|n
+- errand|n
+- elsewhere|r
+- suitcase|n
+- scrape|v
+- rip-off|n
+authored: false
+chunks:
+- a good cereal
+- about this cereal
+- really particular
+- feel particular
+- really unfair
+- feel unfair
+- a good coupon
+- about this coupon
+- a good weirdo
+- about this weirdo
+- a good management
+- about this management
+model_sentences:
+- The store sells cereal in large boxes.
+- This particular dress fits you very well today.
+- The referee called him for unfair play during the game.
+- Use the coupon at the store.
+- Everyone knew the weirdo from his odd clothes.
+- Good management kept the store running well.
+- I really like the color scheme of this room.
+- I need to buy a new hand drill.
+- They wore traditional clothes for the festival.
+- Is this the current price for the tickets?
+- I need to buy some new summer clothing.
+- I bought a large carton of milk at the store.
+- The spectrometer identifies each colour by the angle at which it appears.
+- This color suits the room well.
+- Air the clothes before you fold them.
+- The market is very competitive for small businesses.
+- We need more storage for winter clothes.
+- That brat kept shouting in the store.
+- I ran an errand to buy milk.
+- If the store is full, try elsewhere.
+- He packed his shirt into a small suitcase.
+- He had to scrape the mud off his shoes.
+- $70 for a T-shirt! What a rip-off!
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mua sắm & Trang phục (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

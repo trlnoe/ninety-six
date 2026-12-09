@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: I've never been on a plane this long.
+  target_ids:
+  - never|r
+  answer: I've never been on a plane this long.
+- type: shadowing
+  prompt: I haven't seen my mom for a year.
+  target_ids:
+  - year|n
+  answer: I haven't seen my mom for a year.
+- type: shadowing
+  prompt: You always know what to say.
+  target_ids:
+  - always|r
+  answer: You always know what to say.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'today' (hôm nay).
+  target_ids:
+  - today|r
+  accept:
+  - today
+  - today
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'course' ((of course) tất nhiên; khoá học;
+    món (trong bữa ăn)).
+  target_ids:
+  - course|n
+  accept:
+  - course
+  - course
+  - courses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sir' (thưa ông/anh (lịch sự)).
+  target_ids:
+  - sir|n
+  accept:
+  - sir
+  - sir
+  - sirs
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hair''
+    (tóc).'
+  target_ids:
+  - hair|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'soon' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'soon'.
+  target_ids:
+  - soon|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Mom Arrives'' (dùng các từ: never, year, always, today,
+    course) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - never|r
+  - year|n
+  - always|r
+  - today|r
+  - course|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Mom Arrives' và cố gắng dùng ít nhất 3 từ mới
+    trong bài.
+  target_ids:
+  - never|r
+  - year|n
+  - always|r
+  time_limit_s: 60

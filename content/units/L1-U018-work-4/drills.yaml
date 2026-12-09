@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: When does the movie start?
+  target_ids:
+  - when|r
+  answer: When does the movie start?
+- type: shadowing
+  prompt: Seven o'clock works for me.
+  target_ids:
+  - work|v
+  answer: Seven o'clock works for me.
+- type: shadowing
+  prompt: Are you free tonight?
+  target_ids:
+  - tonight|r
+  answer: Are you free tonight?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'phone' (điện thoại).
+  target_ids:
+  - phone|n
+  accept:
+  - phone
+  - phone
+  - phones
+  - telephone
+  - telephones
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'business' (kinh doanh; chuyện riêng (của
+    ai)).
+  target_ids:
+  - business|n
+  accept:
+  - business
+  - business
+  - businesses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'finally' (cuối cùng thì).
+  target_ids:
+  - finally|r
+  accept:
+  - finally
+  - finally
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''plan''
+    (lên kế hoạch, dự định).'
+  target_ids:
+  - plan|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'relax' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'relax'.
+  target_ids:
+  - relax|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Dan''s Secret Plan'' (dùng các từ: when, work, tonight,
+    phone, business) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - when|r
+  - work|v
+  - tonight|r
+  - phone|n
+  - business|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Dan's Secret Plan' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - when|r
+  - work|v
+  - tonight|r
+  time_limit_s: 60

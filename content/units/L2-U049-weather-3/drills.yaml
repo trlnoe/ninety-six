@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: I would like a bowl of hot soup.
+  target_ids:
+  - soup|n
+  answer: I would like a bowl of hot soup.
+- type: shadowing
+  prompt: There is a cat at the bottom of the street.
+  target_ids:
+  - bottom|n
+  answer: There is a cat at the bottom of the street.
+- type: shadowing
+  prompt: They need to dig a hole for the tree.
+  target_ids:
+  - dig|v
+  answer: They need to dig a hole for the tree.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nature' (Tự nhiên, thiên nhiên, tạo hóa;
+    Trạng thái tự nhiên; trạng thái nguyên thuỷ).
+  target_ids:
+  - nature|n
+  accept:
+  - nature
+  - nature
+  - natures
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'outfit' (Đồ trang bị, quần áo giày mũ...;
+    bộ đồ nghề; Sự trang bị đầy đủ (để đi đâu... )).
+  target_ids:
+  - outfit|n
+  accept:
+  - outfit
+  - outfit
+  - outfits
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ocean' (Đại dương, biển; Vô vàn, vô khối,
+    vô thiên lủng ((thường) oceans of)).
+  target_ids:
+  - ocean|n
+  accept:
+  - ocean
+  - ocean
+  - oceans
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tub''
+    (Chậu, bồn; Bồn tắm; sự tắm rửa).'
+  target_ids:
+  - tub|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'bee' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'bee'.
+  target_ids:
+  - bee|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (3)'' (dùng các từ: soup, bottom, dig,
+    nature, outfit) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - soup|n
+  - bottom|n
+  - dig|v
+  - nature|n
+  - outfit|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - soup|n
+  - bottom|n
+  - dig|v
+  time_limit_s: 60

@@ -1,0 +1,23 @@
+- title: 'Video: its vs it''s'
+  url: https://www.youtube.com/results?search_query=its+vs+it%27s+english+grammar
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Viết 3 câu có 'its' và 3 câu có 'it's', đọc to và nhờ bạn
+    kiểm tra.
+  targets:
+  - its|fw
+- title: Nghe người Mỹ nói “though” cuối câu
+  url: https://youglish.com/pronounce/though/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Tìm clip có 'though' ở cuối câu. Đặt 2 câu kiểu 'It's expensive.
+    It's good, though.'
+  targets:
+  - though|fw
+- title: Nghe người Mỹ nói “between you and me”
+  url: https://youglish.com/pronounce/between%20you%20and%20me/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý giọng nói nhỏ lại khi chia sẻ bí mật. Nhại lại.
+  targets:
+  - between|fw

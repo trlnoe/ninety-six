@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The deer lifted its horns.
+  target_ids:
+  - horn|n
+  answer: The deer lifted its horns.
+- type: shadowing
+  prompt: He hit the target with his first shot.
+  target_ids:
+  - target|n
+  answer: He hit the target with his first shot.
+- type: shadowing
+  prompt: Thousands filled the stadium on Saturday.
+  target_ids:
+  - stadium|n
+  answer: Thousands filled the stadium on Saturday.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'castle' (Thành trì, thành quách; Lâu đài).
+  target_ids:
+  - castle|n
+  accept:
+  - castle
+  - castle
+  - castles
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'heel' (Gót chân; Gót móng (ngựa... ); (số
+    nhiều) chân sau (loài thú bốn chân)).
+  target_ids:
+  - heel|n
+  accept:
+  - heel
+  - heel
+  - heels
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'horror' (Sự khiếp, sự ghê rợn; Điều kinh
+    khủng; cảnh khủng khiếp).
+  target_ids:
+  - horror|n
+  accept:
+  - horror
+  - horror
+  - horrors
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''exception''
+    (Sự trừ ra, sự loại ra; Cái trừ ra, cái loại ra; ngoại lệ).'
+  target_ids:
+  - exception|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'cross' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'cross'.
+  target_ids:
+  - cross|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (9)'' (dùng các từ: horn, target, stadium,
+    castle, heel) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - horn|n
+  - target|n
+  - stadium|n
+  - castle|n
+  - heel|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (9)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - horn|n
+  - target|n
+  - stadium|n
+  time_limit_s: 60

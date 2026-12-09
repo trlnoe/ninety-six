@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The old couch was soft and wide.
+  target_ids:
+  - couch|n
+  answer: The old couch was soft and wide.
+- type: shadowing
+  prompt: She is the head of the order.
+  target_ids:
+  - order|n
+  answer: She is the head of the order.
+- type: shadowing
+  prompt: He was born blind in his left eye.
+  target_ids:
+  - blind|j
+  answer: He was born blind in his left eye.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'health' (Sức khoẻ; Sự lành mạnh).
+  target_ids:
+  - health|n
+  accept:
+  - health
+  - health
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'interest' (Sự quan tâm, sự chú ý; điều quan
+    tâm, điều chú ý; Sự thích thú; điều thích thú).
+  target_ids:
+  - interest|n
+  accept:
+  - interest
+  - interest
+  - interests
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'medicine' (y học, y khoa; thuốc, dược liệu).
+  target_ids:
+  - medicine|n
+  accept:
+  - medicine
+  - medicine
+  - medicines
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hardly''
+    (Not much, very little; Khắc nghiệt, nghiêm khắc, tàn tệ, cứng rắn).'
+  target_ids:
+  - hardly|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'release' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'release'.
+  target_ids:
+  - release|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Health & Body (1)'' (dùng các từ: couch, order, blind,
+    health, interest) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - couch|n
+  - order|n
+  - blind|j
+  - health|n
+  - interest|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Health & Body (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - couch|n
+  - order|n
+  - blind|j
+  time_limit_s: 60

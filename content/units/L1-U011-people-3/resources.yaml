@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “just kidding”
+  url: https://youglish.com/pronounce/just%20kidding/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý ngữ điệu khi người ta đùa xong rồi nói 'just kidding'.
+    Dùng câu này 1 lần khi nói đùa với bạn bè tuần này.
+  targets:
+  - kid|v
+- title: 'Video: American Christmas traditions explained'
+  url: https://www.youtube.com/results?search_query=american+christmas+traditions+explained+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video ngắn. Ghi lại 3 phong tục Giáng sinh ở Mỹ, rồi so sánh với
+    Tết bằng 3 câu tiếng Anh.
+  targets:
+  - Christmas|K
+  - Santa|K
+  - spirit|n
+- title: Christmas — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Christmas
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc đoạn đầu. Tìm các từ của bài (people, Santa…). Kể lại cho bạn cùng
+    học: Giáng sinh là gì, người ta làm gì.'
+  targets:
+  - Christmas|K
+  - people|n

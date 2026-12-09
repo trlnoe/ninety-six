@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: We had a great time last night.
+  target_ids:
+  - time|n
+  answer: We had a great time last night.
+- type: shadowing
+  prompt: I studied all night.
+  target_ids:
+  - night|n
+  answer: I studied all night.
+- type: shadowing
+  prompt: Wait a minute, I'm almost ready.
+  target_ids:
+  - minute|n
+  answer: Wait a minute, I'm almost ready.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'week' (tuần).
+  target_ids:
+  - week|n
+  accept:
+  - week
+  - week
+  - weeks
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'month' (tháng).
+  target_ids:
+  - month|n
+  accept:
+  - month
+  - month
+  - months
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'day' (ngày).
+  target_ids:
+  - day|n
+  accept:
+  - day
+  - day
+  - days
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''even''
+    (thậm chí, ngay cả).'
+  target_ids:
+  - even|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'totally' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'totally'.
+  target_ids:
+  - totally|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Spring Break Plans'' (dùng các từ: time, night, minute,
+    week, month) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - time|n
+  - night|n
+  - minute|n
+  - week|n
+  - month|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Spring Break Plans' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - time|n
+  - night|n
+  - minute|n
+  time_limit_s: 60

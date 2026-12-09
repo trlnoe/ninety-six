@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: She sewed a patch on her jeans.
+  target_ids:
+  - patch|n
+  answer: She sewed a patch on her jeans.
+- type: shadowing
+  prompt: Exercise provides a great profit for your health.
+  target_ids:
+  - profit|n
+  answer: Exercise provides a great profit for your health.
+- type: shadowing
+  prompt: I have a sore arm from lifting boxes.
+  target_ids:
+  - sore|j
+  answer: I have a sore arm from lifting boxes.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fall' (Sự rơi, sự ngã; sự rụng xuống (lá);
+    sự rũ xuống; sự hạ).
+  target_ids:
+  - fall|n
+  accept:
+  - fall
+  - fall
+  - falls
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'cone' (Hình nón; vật hình nón; Nón).
+  target_ids:
+  - cone|n
+  accept:
+  - cone
+  - cone
+  - cones
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'vomit' (Nôn, mửa, ói; Phun ra, tuôn ra ((nghĩa
+    đen) & (nghĩa bóng))).
+  target_ids:
+  - vomit|v
+  accept:
+  - vomit
+  - vomit
+  - vomited
+  - vomiting
+  - vomits
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''injure''
+    (Làm tổn thương, làm hại, làm bị thương; Xúc phạm).'
+  target_ids:
+  - injure|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'rash' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'rash'.
+  target_ids:
+  - rash|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Health & Body (3)'' (dùng các từ: patch, profit, sore,
+    fall, cone) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - patch|n
+  - profit|n
+  - sore|j
+  - fall|n
+  - cone|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Health & Body (3)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - patch|n
+  - profit|n
+  - sore|j
+  time_limit_s: 60

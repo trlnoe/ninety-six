@@ -1,0 +1,469 @@
+id: L1-U036-hobbies
+level: L1
+theme: hobbies
+title_en: Baseball, Singing and a Chick Flick
+title_vi: Bóng chày, hát hò và phim tình cảm
+words:
+- play|v
+- watch|v
+- fun|n
+- party|n
+- game|n
+- movie|n
+- hit|v
+- ball|n
+- enjoy|v
+- dance|v
+- song|n
+- sing|v
+- music|n
+- nine|m
+- art|n
+- imagine|v
+- rather|r
+- sport|n
+- situation|n
+- film|n
+- chick|n
+- create|v
+- magazine|n
+theme_title_en: Hobbies & Entertainment
+theme_title_vi: Sở thích & Giải trí
+intro_vi: 'Tập 36: Cuối tuần sôi động! Jake dẫn Boy đi xem bóng chày lần đầu, tối
+  về cả nhóm hát hò và cãi nhau xem nên xem phim gì. Học cách nói về sở thích: chơi,
+  xem, hát, nhảy, thích hơn…'
+authored: true
+chunks:
+- play a game
+- play the guitar
+- play soccer
+- watch TV
+- watch a movie
+- watch out!
+- have fun
+- for fun
+- so much fun
+- make fun of
+- have a party
+- birthday party
+- party animal
+- a baseball game
+- video game
+- game night
+- go to the movies
+- a good movie
+- movie night
+- hit the ball
+- hit someone
+- hit the road
+- throw the ball
+- catch the ball
+- have a ball (vui hết mình)
+- enjoy yourself
+- enjoy -ing
+- enjoy the show
+- dance with me
+- go dancing
+- dance all night
+- a love song
+- my favorite song
+- sing a song
+- sing along
+- can't sing
+- listen to music
+- kind of music
+- music video
+- nine o'clock
+- nine innings
+- art museum
+- work of art
+- art class
+- imagine that
+- can you imagine?
+- I can't imagine…
+- I'd rather…
+- rather than
+- rather good
+- play sports
+- favorite sport
+- a good sport (người chơi đẹp)
+- in this situation
+- a tough situation
+- the situation is…
+- a film
+- film festival
+- foreign film
+- chick flick
+- baby chick
+- create art
+- create a list
+- create a problem
+- a magazine
+- fashion magazine
+- read a magazine
+model_sentences:
+- Do you play any sports?
+- Let's watch a movie tonight.
+- Have fun at the game!
+- We're having a party on Saturday.
+- Who won the game last night?
+- What's your favorite movie?
+- He hit the ball out of the park!
+- Catch the ball! Over here!
+- I really enjoy watching baseball.
+- Do you want to dance?
+- This is my favorite song!
+- Can you sing in English?
+- What kind of music do you like?
+- A baseball game has nine parts, called innings.
+- I love art. I paint every weekend.
+- Can you imagine forty thousand people singing together?
+- I'd rather stay home tonight.
+- What's the most popular sport in Vietnam?
+- This is a tough situation.
+- It's a Vietnamese film with English subtitles.
+- Let's watch a chick flick tonight.
+- She creates beautiful art.
+- I read about it in a magazine.
+model_sentences_vi:
+- Bạn có chơi môn thể thao nào không?
+- Tối nay xem phim đi.
+- Đi xem trận đấu vui nhé!
+- Thứ Bảy tụi mình có tiệc.
+- Tối qua đội nào thắng?
+- Phim bạn thích nhất là gì?
+- Anh ấy đánh bóng bay ra khỏi sân!
+- Bắt bóng đi! Đằng này!
+- Mình rất thích xem bóng chày.
+- Bạn muốn nhảy không?
+- Đây là bài hát mình thích nhất!
+- Bạn hát tiếng Anh được không?
+- Bạn thích thể loại nhạc nào?
+- Một trận bóng chày có chín hiệp.
+- Mình mê nghệ thuật. Cuối tuần nào cũng vẽ.
+- Bạn tưởng tượng nổi bốn mươi nghìn người cùng hát không?
+- Tối nay mình thích ở nhà hơn.
+- Môn thể thao phổ biến nhất ở Việt Nam là gì?
+- Đây là một tình huống khó.
+- Đó là phim Việt có phụ đề tiếng Anh.
+- Tối nay xem phim tình cảm đi.
+- Cô ấy tạo ra những tác phẩm nghệ thuật rất đẹp.
+- Mình đọc về nó trên một tạp chí.
+conversations:
+- title: Lần đầu xem bóng chày
+  title_en: Boy's first baseball game
+  situation_vi: Sân Wrigley, chiều thứ Bảy. Jake dẫn Boy đi xem đội Cubs của Chicago.
+  lines:
+  - speaker: Jake
+    text: Welcome to your first baseball game! Imagine forty thousand people screaming.
+    vi: Chào mừng đến trận bóng chày đầu tiên của bạn! Tưởng tượng bốn mươi nghìn
+      người cùng hò hét đi.
+  - speaker: Boy
+    text: I don't need to imagine. It's so loud! So, how do you play?
+    vi: Khỏi cần tưởng tượng. Ồn quá! Vậy chơi thế nào?
+  - speaker: Jake
+    text: Easy. One guy throws the ball, the other guy tries to hit it.
+    vi: Dễ thôi. Một người ném bóng, người kia cố đánh trúng.
+  - speaker: Boy
+    text: That's it? And how long is the game?
+    vi: Thế thôi à? Trận đấu dài bao lâu?
+  - speaker: Jake
+    text: Nine innings. About three hours.
+    vi: Chín hiệp. Khoảng ba tiếng.
+  - speaker: Boy
+    text: Three hours? In Vietnam, soccer is the big sport. That's only ninety minutes!
+    vi: Ba tiếng á? Ở Việt Nam bóng đá là môn số một. Chỉ chín mươi phút thôi!
+  - speaker: Jake
+    text: Look! He hit it! It's going, going… gone!
+    vi: Nhìn kìa! Đánh trúng rồi! Bay, bay… ra khỏi sân!
+  - speaker: Boy
+    text: Wow! Okay, this is fun. Why is everyone singing now?
+    vi: Ồ! Được rồi, vui thật. Sao giờ mọi người hát vậy?
+  - speaker: Jake
+    text: It's a tradition. Everyone sings the same song in the middle of the game.
+    vi: Truyền thống đấy. Giữa trận ai cũng hát cùng một bài.
+  - speaker: Boy
+    text: I love it! I really enjoy this. Thanks, Jake.
+    vi: Mình thích lắm! Mình thật sự thích không khí này. Cảm ơn Jake.
+- title: Tối nay xem gì?
+  title_en: What should we watch?
+  situation_vi: Tối hôm đó, Emma và Alex ghé chơi. Sau màn hát hò, cả nhóm chọn phim.
+  lines:
+  - speaker: Alex
+    text: That was a great party. Emma, you can really dance! And sing!
+    vi: Tiệc vui quá. Emma, bạn nhảy giỏi thật! Hát cũng hay nữa!
+  - speaker: Emma
+    text: Thanks! Music is my life. Okay, movie time. What should we watch?
+    vi: Cảm ơn! Âm nhạc là cuộc sống của mình. Rồi, giờ xem phim. Xem gì đây?
+  - speaker: Jake
+    text: An action film! There's a new one about a guy in a tough situation.
+    vi: Phim hành động! Có phim mới về một anh chàng gặp tình huống khó khăn.
+  - speaker: Emma
+    text: Again? I'd rather watch a chick flick.
+    vi: Lại nữa à? Em thích xem phim tình cảm hơn.
+  - speaker: Alex
+    text: Same. I read about a good one in a magazine. It's funny and sweet.
+    vi: Mình cũng vậy. Mình đọc trên tạp chí về một phim hay. Vừa hài vừa ngọt ngào.
+  - speaker: Jake
+    text: Two against one? That's not fair. Boy, help me!
+    vi: Hai chọi một à? Không công bằng. Boy, giúp mình với!
+  - speaker: Boy
+    text: Sorry, Jake. I'd rather watch an art film. Something different.
+    vi: Xin lỗi Jake. Mình lại thích xem phim nghệ thuật. Cái gì đó khác lạ.
+  - speaker: Alex
+    text: Like the Vietnamese film you told me about? Who created that?
+    vi: Như phim Việt bạn kể với mình á? Ai làm phim đó vậy?
+  - speaker: Boy
+    text: A young director from Saigon. It's beautiful. There are English subtitles.
+    vi: Một đạo diễn trẻ ở Sài Gòn. Đẹp lắm. Có phụ đề tiếng Anh.
+  - speaker: Jake
+    text: Fine. You win. But next week, we play video games. Deal?
+    vi: Thôi được. Các bạn thắng. Nhưng tuần sau mình chơi điện tử. Chốt nhé?
+missions:
+- prompt_vi: 'Kể về sở thích của bạn: bạn thích chơi/xem/nghe gì? Bao lâu bạn làm
+    một lần?'
+  prompt_en: Tell me about your hobbies. What do you play, watch or listen to?
+  targets:
+  - play|v
+  - watch|v
+  - enjoy|v
+  - music|n
+  - sport|n
+  - fun|n
+  sample: In my free time, I enjoy playing badminton and watching movies. My favorite
+    sport is soccer. I listen to music every day. It's so much fun.
+- prompt_vi: Rủ bạn đi chơi tối nay, nhưng họ muốn làm việc khác. Thương lượng bằng
+    'I'd rather…'.
+  prompt_en: Plan an evening with a friend. Use 'I'd rather…'.
+  targets:
+  - rather|r
+  - movie|n
+  - film|n
+  - chick|n
+  - party|n
+  - game|n
+  sample: Do you want to go to a party tonight? No? Okay, I'd rather stay home too.
+    Let's watch a movie. A chick flick or an action film? Or we could play a game.
+- prompt_vi: Bạn có tài lẻ gì không (hát, nhảy, vẽ…)? Kể về một bài hát hoặc tác phẩm
+    bạn yêu thích.
+  prompt_en: Do you have a talent? Sing, dance, draw? Tell me about a song or art
+    you love.
+  targets:
+  - sing|v
+  - dance|v
+  - song|n
+  - art|n
+  - create|v
+  - imagine|v
+  sample: 'I can''t dance, but I love to sing. My favorite song is an old Vietnamese
+    love song. I also create art: I draw people on the bus. Can you imagine? They
+    never notice!'
+- prompt_vi: Giải thích luật một môn thể thao bạn biết cho người nước ngoài (đánh,
+    ném, bao nhiêu hiệp…).
+  prompt_en: Explain the rules of a sport you know.
+  targets:
+  - ball|n
+  - hit|v
+  - nine|m
+  - situation|n
+  - magazine|n
+  sample: In badminton, you hit a small 'bird', not a ball. A game goes to twenty-one
+    points. In a tough situation, you jump and hit hard! I learned the rules from
+    a sports magazine when I was nine.
+extra_vocab:
+  innings: hiệp (bóng chày)
+  flick: (lóng) bộ phim
+  subtitles: phụ đề
+  soccer: bóng đá
+  ninety: chín mươi
+word_notes:
+  play|v:
+    gloss_vi: chơi; (nhạc cụ) chơi đàn; (phim) chiếu
+    chunks:
+    - play a game
+    - play the guitar
+    - play soccer
+    example: Do you play any sports?
+    example_vi: Bạn có chơi môn thể thao nào không?
+  watch|v:
+    gloss_vi: xem, theo dõi
+    chunks:
+    - watch TV
+    - watch a movie
+    - watch out!
+    example: Let's watch a movie tonight.
+    example_vi: Tối nay xem phim đi.
+  fun|n:
+    gloss_vi: niềm vui, sự vui vẻ
+    chunks:
+    - have fun
+    - for fun
+    - so much fun
+    - make fun of
+    example: Have fun at the game!
+    example_vi: Đi xem trận đấu vui nhé!
+  party|n:
+    gloss_vi: bữa tiệc
+    chunks:
+    - have a party
+    - birthday party
+    - party animal
+    example: We're having a party on Saturday.
+    example_vi: Thứ Bảy tụi mình có tiệc.
+  game|n:
+    gloss_vi: trò chơi; trận đấu
+    chunks:
+    - a baseball game
+    - video game
+    - game night
+    example: Who won the game last night?
+    example_vi: Tối qua đội nào thắng?
+  movie|n:
+    gloss_vi: bộ phim
+    chunks:
+    - go to the movies
+    - a good movie
+    - movie night
+    example: What's your favorite movie?
+    example_vi: Phim bạn thích nhất là gì?
+  hit|v:
+    gloss_vi: đánh, đập trúng
+    chunks:
+    - hit the ball
+    - hit someone
+    - hit the road
+    example: He hit the ball out of the park!
+    example_vi: Anh ấy đánh bóng bay ra khỏi sân!
+  ball|n:
+    gloss_vi: quả bóng
+    chunks:
+    - throw the ball
+    - catch the ball
+    - have a ball (vui hết mình)
+    example: Catch the ball! Over here!
+    example_vi: Bắt bóng đi! Đằng này!
+  enjoy|v:
+    gloss_vi: thích, tận hưởng
+    note_vi: 'Sau ''enjoy'' dùng V-ing: ''I enjoy singing.'' Câu chúc: ''Enjoy!''
+      = ''Chúc ngon miệng/vui vẻ!'''
+    chunks:
+    - enjoy yourself
+    - enjoy -ing
+    - enjoy the show
+    example: I really enjoy watching baseball.
+    example_vi: Mình rất thích xem bóng chày.
+  dance|v:
+    gloss_vi: nhảy, khiêu vũ
+    chunks:
+    - dance with me
+    - go dancing
+    - dance all night
+    example: Do you want to dance?
+    example_vi: Bạn muốn nhảy không?
+  song|n:
+    gloss_vi: bài hát
+    chunks:
+    - a love song
+    - my favorite song
+    - sing a song
+    example: This is my favorite song!
+    example_vi: Đây là bài hát mình thích nhất!
+  sing|v:
+    gloss_vi: hát
+    chunks:
+    - sing a song
+    - sing along
+    - can't sing
+    example: Can you sing in English?
+    example_vi: Bạn hát tiếng Anh được không?
+  music|n:
+    gloss_vi: âm nhạc
+    chunks:
+    - listen to music
+    - kind of music
+    - music video
+    example: What kind of music do you like?
+    example_vi: Bạn thích thể loại nhạc nào?
+  nine|m:
+    gloss_vi: chín
+    chunks:
+    - nine o'clock
+    - nine innings
+    example: A baseball game has nine parts, called innings.
+    example_vi: Một trận bóng chày có chín hiệp.
+  art|n:
+    gloss_vi: nghệ thuật
+    chunks:
+    - art museum
+    - work of art
+    - art class
+    example: I love art. I paint every weekend.
+    example_vi: Mình mê nghệ thuật. Cuối tuần nào cũng vẽ.
+  imagine|v:
+    gloss_vi: tưởng tượng
+    chunks:
+    - imagine that
+    - can you imagine?
+    - I can't imagine…
+    example: Can you imagine forty thousand people singing together?
+    example_vi: Bạn tưởng tượng nổi bốn mươi nghìn người cùng hát không?
+  rather|r:
+    gloss_vi: (would rather) thích… hơn; khá
+    chunks:
+    - I'd rather…
+    - rather than
+    - rather good
+    example: I'd rather stay home tonight.
+    example_vi: Tối nay mình thích ở nhà hơn.
+  sport|n:
+    gloss_vi: môn thể thao
+    chunks:
+    - play sports
+    - favorite sport
+    - a good sport (người chơi đẹp)
+    example: What's the most popular sport in Vietnam?
+    example_vi: Môn thể thao phổ biến nhất ở Việt Nam là gì?
+  situation|n:
+    gloss_vi: tình huống, hoàn cảnh
+    chunks:
+    - in this situation
+    - a tough situation
+    - the situation is…
+    example: This is a tough situation.
+    example_vi: Đây là một tình huống khó.
+  film|n:
+    gloss_vi: phim (trang trọng hơn 'movie')
+    chunks:
+    - a film
+    - film festival
+    - foreign film
+    example: It's a Vietnamese film with English subtitles.
+    example_vi: Đó là phim Việt có phụ đề tiếng Anh.
+  chick|n:
+    gloss_vi: gà con; (lóng) cô gái; (chick flick) phim tình cảm cho phái nữ
+    note_vi: '''Chick flick'' = phim tình cảm lãng mạn (vui, phổ biến). Nhưng gọi
+      phụ nữ là ''chick'' có thể bị coi là thiếu tôn trọng.'
+    chunks:
+    - chick flick
+    - baby chick
+    example: Let's watch a chick flick tonight.
+    example_vi: Tối nay xem phim tình cảm đi.
+  create|v:
+    gloss_vi: tạo ra, sáng tạo
+    chunks:
+    - create art
+    - create a list
+    - create a problem
+    example: She creates beautiful art.
+    example_vi: Cô ấy tạo ra những tác phẩm nghệ thuật rất đẹp.
+  magazine|n:
+    gloss_vi: tạp chí
+    chunks:
+    - a magazine
+    - fashion magazine
+    - read a magazine
+    example: I read about it in a magazine.
+    example_vi: Mình đọc về nó trên một tạp chí.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Bóng chày, hát hò và phim tình
+  cảm'. Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

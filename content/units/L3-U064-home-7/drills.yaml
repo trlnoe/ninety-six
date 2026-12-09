@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: He kept the billion on the desk.
+  target_ids:
+  - billion|m
+  answer: He kept the billion on the desk.
+- type: shadowing
+  prompt: Sound cannot travel through a vacuum because there are no particles to carry
+    it.
+  target_ids:
+  - vacuum|n
+  answer: Sound cannot travel through a vacuum because there are no particles to carry
+    it.
+- type: shadowing
+  prompt: He kept the racket on the desk.
+  target_ids:
+  - racket|n
+  answer: He kept the racket on the desk.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gal' (Cô gái).
+  target_ids:
+  - gal|n
+  accept:
+  - gal
+  - gal
+  - gals
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'retirement' (Sự ẩn dật; Nơi hẻo lánh, nơi
+    ẩn dật).
+  target_ids:
+  - retirement|n
+  accept:
+  - retirement
+  - retirement
+  - retirements
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'view' (Thấy, nhìn, xem, quan sát; Nhìn, xét,
+    nghĩ về).
+  target_ids:
+  - view|v
+  accept:
+  - view
+  - view
+  - viewed
+  - viewing
+  - views
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''text''
+    (Một văn bản chứa nhiều chữ cái, câu văn; Một quyển sách).'
+  target_ids:
+  - text|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'cube' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'cube'.
+  target_ids:
+  - cube|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (7)'' (dùng các từ: billion, vacuum,
+    racket, gal, retirement) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - billion|m
+  - vacuum|n
+  - racket|n
+  - gal|n
+  - retirement|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (7)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - billion|m
+  - vacuum|n
+  - racket|n
+  time_limit_s: 60

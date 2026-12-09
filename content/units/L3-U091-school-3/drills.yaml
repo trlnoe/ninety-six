@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: The book is entitled The Last Letter.
+  target_ids:
+  - entitle|v
+  answer: The book is entitled The Last Letter.
+- type: shadowing
+  prompt: She gave a polite answer to the question.
+  target_ids:
+  - polite|j
+  answer: She gave a polite answer to the question.
+- type: shadowing
+  prompt: We held a small celebration after the exam.
+  target_ids:
+  - celebration|n
+  answer: We held a small celebration after the exam.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scissors' (Cái kéo).
+  target_ids:
+  - scissors|n
+  accept:
+  - scissors
+  - scissors
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'flute' (Cái sáo; Người thổi sáo, tay sáo).
+  target_ids:
+  - flute|n
+  accept:
+  - flute
+  - flute
+  - flutes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'exciting' (Kích thích, kích động; Hứng thú,
+    lý thú, hồi hộp; làm say mê, làm náo động).
+  target_ids:
+  - exciting|j
+  accept:
+  - exciting
+  - exciting
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''grown-up''
+    (Người lớn, người đã trưởng thành).'
+  target_ids:
+  - grown-up|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'stereotype' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'stereotype'.
+  target_ids:
+  - stereotype|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (3)'' (dùng các từ: entitle, polite,
+    celebration, scissors, flute) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - entitle|v
+  - polite|j
+  - celebration|n
+  - scissors|n
+  - flute|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - entitle|v
+  - polite|j
+  - celebration|n
+  time_limit_s: 60

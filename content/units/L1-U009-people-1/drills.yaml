@@ -1,0 +1,70 @@
+- type: shadowing
+  prompt: Oh, I didn't know you were here!
+  target_ids:
+  - oh|u
+  answer: Oh, I didn't know you were here!
+- type: shadowing
+  prompt: Uh, I'm not sure. Let me think.
+  target_ids:
+  - uh|u
+  answer: Uh, I'm not sure. Let me think.
+- type: shadowing
+  prompt: Oh my God, you look so different!
+  target_ids:
+  - God|u
+  answer: Oh my God, you look so different!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'huh' (Hả? / Hửm? (không nghe rõ, ngạc nhiên)).
+  target_ids:
+  - huh|u
+  accept:
+  - huh
+  - huh
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wow' (Chà! Wow! (ngạc nhiên, thán phục)).
+  target_ids:
+  - wow|u
+  accept:
+  - wow
+  - wow
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'world' (thế giới).
+  target_ids:
+  - world|n
+  accept:
+  - world
+  - world
+  - worlds
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''whoa''
+    (Úi! Ối! Khoan đã! (bất ngờ, choáng)).'
+  target_ids:
+  - whoa|u
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ow' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ow'.
+  target_ids:
+  - ow|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Wow! Uh-oh! Reacting Like an American (1)'' (dùng các từ:
+    oh, uh, God, huh, wow) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - oh|u
+  - uh|u
+  - God|u
+  - huh|u
+  - wow|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Wow! Uh-oh! Reacting Like an American (1)' và
+    cố gắng dùng ít nhất 3 từ mới trong bài.
+  target_ids:
+  - oh|u
+  - uh|u
+  - God|u
+  time_limit_s: 60

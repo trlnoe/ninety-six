@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “kind of”
+  url: https://youglish.com/pronounce/kind%20of/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. ''kind of'' thường đọc thành ''kinda'' /ˈkaɪndə/. Nói 3 câu
+    với ''kinda'': I''m kinda tired…'
+  targets:
+  - kind|n
+- title: 'Video: American wedding traditions'
+  url: https://www.youtube.com/results?search_query=american+wedding+traditions+explained
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 3 điều khác với đám cưới Việt Nam. Nói lại bằng 'The
+    difference is…'.
+  targets:
+  - different|j
+  - difference|n
+  - marriage|n
+- title: Wedding — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Wedding
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Tìm 3 từ của bài (service, marriage, couple…). Kể về đám
+    cưới gần nhất bạn đi dự trong 30 giây.
+  targets:
+  - service|n
+  - marriage|n
+  - couple|n

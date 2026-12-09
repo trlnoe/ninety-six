@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The building is clearly visible from the air.
+  target_ids:
+  - clearly|r
+  answer: The building is clearly visible from the air.
+- type: shadowing
+  prompt: She celebrated her final victory with a party.
+  target_ids:
+  - final|j
+  answer: She celebrated her final victory with a party.
+- type: shadowing
+  prompt: We need more information before we decide.
+  target_ids:
+  - information|n
+  answer: We need more information before we decide.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'private' (Tư, riêng, riêng tư, cá nhân; Riêng,
+    mật, kín).
+  target_ids:
+  - private|j
+  accept:
+  - private
+  - private
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'breathe' (Hít, thở; Thốt ra, nói lộ ra).
+  target_ids:
+  - breathe|v
+  accept:
+  - breathe
+  - breathe
+  - breathes
+  - breathing
+  - breathed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sound' (Âm, âm thanh, tiếng, tiếng động;
+    Giọng).
+  target_ids:
+  - sound|n
+  accept:
+  - sound
+  - sound
+  - sounds
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''audience''
+    (Những người nghe, thính giả; người xem, khán giả; bạn đọc, độc giả; Sự nghe).'
+  target_ids:
+  - audience|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'favorite' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'favorite'.
+  target_ids:
+  - favorite|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (1)'' (dùng các từ: clearly, final,
+    information, private, breathe) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - clearly|r
+  - final|j
+  - information|n
+  - private|j
+  - breathe|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (1)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - clearly|r
+  - final|j
+  - information|n
+  time_limit_s: 60

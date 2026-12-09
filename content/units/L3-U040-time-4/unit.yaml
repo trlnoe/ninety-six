@@ -1,0 +1,72 @@
+id: L3-U040-time-4
+level: L3
+theme: time
+title_en: Time & Schedule (4)
+title_vi: Thời gian & Lịch trình (4)
+words:
+- rent|n
+- Irish|K
+- slightly|r
+- fever|n
+- pleasant|j
+- certain|j
+- audition|v
+- hideous|j
+- review|v
+- reverend|n
+- May|K
+- headache|n
+- bummer|n
+- repair|n
+- update|n
+- fax|n
+- slaughter|v
+- cherish|v
+- supper|n
+- flee|v
+- philosophy|n
+- slim|j
+- opening|j
+authored: false
+chunks:
+- a good rent
+- about this rent
+- work slightly
+- speak slightly
+- a good fever
+- about this fever
+- really pleasant
+- feel pleasant
+- really certain
+- feel certain
+- really hideous
+- feel hideous
+model_sentences:
+- We pay rent for the apartment each month.
+- He studied irish history all year.
+- The boy has a slightly built and athletic body.
+- She had a fever all night.
+- We had a pleasant day at the beach today.
+- We are certain of our success this year.
+- She will audition tomorrow afternoon.
+- The thief committed a hideous crime last night.
+- The court may review the case next week.
+- The reverend gave a very moving speech today.
+- It may rain later this afternoon.
+- I have a terrible headache from working all night.
+- That bummer never finishes his chores.
+- The old bridge is under repair now.
+- The ape received a quick update today.
+- I sent the contract by fax this morning.
+- They slaughter the pigs early each morning.
+- Parents always cherish their children very much.
+- We ate supper early tonight.
+- They will flee the report tomorrow.
+- He studied Marxist-Leninist philosophy in college.
+- She has very slim fingers for a pianist.
+- We attended the opening ceremony last night.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (4)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “uh-huh”
+  url: https://youglish.com/pronounce/uh-huh/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Phân biệt 'uh-huh' (có, đúng) với 'uh-uh' (không). Nhại theo
+    ngữ điệu.
+  targets:
+  - uh-huh|u
+- title: 'Video: How to study with active recall'
+  url: https://www.youtube.com/results?search_query=active+recall+study+method+explained
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video về cách học ''active recall''. Áp dụng ngay: tự hỏi và trả
+    lời to 10 từ của bài này mà không nhìn sách.'
+  targets:
+  - learn|v
+  - question|n
+  - answer|n
+- title: VOA Learning English
+  url: https://learningenglish.voanews.com/
+  kind: podcast
+  source: VOA Learning English
+  task_vi: Nghe 1 bài ngắn ở mục 'Education'. Ghi lại 3 từ của bài này mà bạn nghe
+    thấy (school, learn, read…).
+  targets:
+  - listen|v
+  - school|n
+  - read|v

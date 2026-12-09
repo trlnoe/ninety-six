@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: He wore an orange jacket to school.
+  target_ids:
+  - orange|j
+  answer: He wore an orange jacket to school.
+- type: shadowing
+  prompt: She read the journal before breakfast.
+  target_ids:
+  - journal|n
+  answer: She read the journal before breakfast.
+- type: shadowing
+  prompt: Modern science has changed our lives greatly.
+  target_ids:
+  - modern|j
+  answer: Modern science has changed our lives greatly.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'necessarily' (nhất thiết; tất yếu; Tất yếu,
+    nhất thiết).
+  target_ids:
+  - necessarily|r
+  accept:
+  - necessarily
+  - necessarily
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'attic' (Tiếng A-ten; Gác mái).
+  target_ids:
+  - attic|n
+  accept:
+  - attic
+  - attic
+  - attics
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'definition' (Sự định nghĩa, lời định nghĩa;
+    Sự định, sự định rõ, sự xác định (quyền lợi, ranh giới... )).
+  target_ids:
+  - definition|n
+  accept:
+  - definition
+  - definition
+  - definitions
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''masturbate''
+    (Thủ dâm).'
+  target_ids:
+  - masturbate|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'agenda' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'agenda'.
+  target_ids:
+  - agenda|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (6)'' (dùng các từ: orange, journal,
+    modern, necessarily, attic) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - orange|j
+  - journal|n
+  - modern|j
+  - necessarily|r
+  - attic|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - orange|j
+  - journal|n
+  - modern|j
+  time_limit_s: 60

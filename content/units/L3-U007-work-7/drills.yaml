@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Come directli to my desk after class.
+  target_ids:
+  - directly|r
+  answer: Come directli to my desk after class.
+- type: shadowing
+  prompt: The food tasted terribli after sitting out.
+  target_ids:
+  - terribly|r
+  answer: The food tasted terribli after sitting out.
+- type: shadowing
+  prompt: They secretli met after the meeting.
+  target_ids:
+  - secretly|r
+  answer: They secretli met after the meeting.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'desperately' (Liều lĩnh, liều mạng).
+  target_ids:
+  - desperately|r
+  accept:
+  - desperately
+  - desperately
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'session' (Một khoảng thời gian dành cho công
+    việc nào đó; Một phiên họp của hội đồng, toà án, hay cơ quan pháp luật).
+  target_ids:
+  - session|n
+  accept:
+  - session
+  - session
+  - sessions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'vodka' (Rượu vôtca).
+  target_ids:
+  - vodka|n
+  accept:
+  - vodka
+  - vodka
+  - vodkas
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''importantly''
+    (Quan trọng, trội yếu).'
+  target_ids:
+  - importantly|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sexuality' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sexuality'.
+  target_ids:
+  - sexuality|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (7)'' (dùng các từ: directly, terribly, secretly,
+    desperately, session) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - directly|r
+  - terribly|r
+  - secretly|r
+  - desperately|r
+  - session|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (7)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - directly|r
+  - terribly|r
+  - secretly|r
+  time_limit_s: 60

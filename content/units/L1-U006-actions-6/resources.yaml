@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “I didn't catch that”
+  url: https://youglish.com/pronounce/didn't%20catch%20that/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Câu cứu cánh khi bạn nghe không kịp! Nghe 5 clip, nhại lại, rồi dùng ngay
+    lần tới bạn nghe không hiểu ai đó.
+  targets:
+  - catch|v
+- title: 'Video: Job interview practice — common questions'
+  url: https://www.youtube.com/results?search_query=english+job+interview+practice+why+should+we+hire+you
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Dừng sau mỗi câu hỏi và tự trả lời to (dù chưa hay). Ghi âm
+    câu trả lời 'Why should we hire you?'
+  targets:
+  - hire|v
+  - become|v
+  - prove|v
+- title: VOA Learning English — Sports
+  url: https://learningenglish.voanews.com/
+  kind: article
+  source: VOA Learning English
+  task_vi: Tìm 1 bài về thể thao (gõ 'soccer' vào ô tìm kiếm). Nghe bản đọc chậm,
+    đếm các động từ của bài này (kick, shoot, win…).
+  targets:
+  - kick|v
+  - shoot|v

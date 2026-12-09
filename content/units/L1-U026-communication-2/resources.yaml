@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “I have good news”
+  url: https://youglish.com/pronounce/i%20have%20good%20news/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'news' đọc /nuːz/ (âm 'z' cuối). Nói câu này kèm 1 tin vui
+    thật của bạn.
+  targets:
+  - news|n
+- title: 'Video: How to share good and bad news in English'
+  url: https://www.youtube.com/results?search_query=how+to+give+good+news+and+bad+news+in+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 2 cách mở đầu khi báo tin vui và 2 cách khi báo tin
+    buồn.
+  targets:
+  - news|n
+  - tell|v
+- title: Illinois — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Illinois
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Nói 3 câu giới thiệu bang Illinois với mẹ Boy (dùng state,
+    visit).
+  targets:
+  - state|n
+  - visit|v

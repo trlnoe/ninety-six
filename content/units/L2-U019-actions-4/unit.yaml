@@ -1,0 +1,63 @@
+id: L2-U019-actions-4
+level: L2
+theme: actions
+title_en: Everyday Actions (4)
+title_vi: Hành động thường ngày (4)
+words:
+- doll|n
+- noise|n
+- princess|n
+- speed|n
+- potato|n
+- whore|n
+- gang|n
+- weapon|n
+- yard|n
+- throat|n
+- tuna|n
+- mission|n
+- bunny|n
+- criminal|n
+- fairy|n
+- belief|n
+- slide|v
+- murderer|n
+authored: false
+chunks:
+- a good doll
+- about this doll
+- a good noise
+- about this noise
+- a good princess
+- about this princess
+- a good speed
+- about this speed
+- a good potato
+- about this potato
+- a good whore
+- about this whore
+model_sentences:
+- The child hugged her doll tightly.
+- The soundproofing reduced street noise before it reached the listener's eardrum,
+  improving conditions for hearing tests.
+- The princess waved from the balcony.
+- The speed recorded by the radar gun is the car's instantaneous speed at that moment.
+- Potato is a vegetable. (Khoai tây là một loại rau.
+- The word whore is highly offensive.
+- A gang of workmen finished the house early.
+- Knowledge is the most powerful weapon of all.
+- The yard was useful in class.
+- The giant reached out to grip him by the throat.
+- We grilled tuna for dinner.
+- What is the main mission of this project?
+- The bunny nibbled a leaf by the wall.
+- He was arrested as a notorious war criminal.
+- A fairy danced above the flowers at dusk.
+- Do you have belief in your own abilities?
+- The drawer slide open with little noise.
+- The murderer left the room in silence.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (4)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

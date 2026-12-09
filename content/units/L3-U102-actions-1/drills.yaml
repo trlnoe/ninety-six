@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The alcoholic asked for help.
+  target_ids:
+  - alcoholic|n
+  answer: The alcoholic asked for help.
+- type: shadowing
+  prompt: The truck can carry a heavy load easily.
+  target_ids:
+  - load|n
+  answer: The truck can carry a heavy load easily.
+- type: shadowing
+  prompt: I suspect that he is hiding something from us.
+  target_ids:
+  - suspect|v
+  answer: I suspect that he is hiding something from us.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'figure' (Hình dáng; Hình).
+  target_ids:
+  - figure|n
+  accept:
+  - figure
+  - figure
+  - figures
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'coaster' (Tàu buôn dọc theo bờ biển; người
+    buôn bán dọc theo bờ biển; Người lao dốc (xe trượt tuyết, xe đạp, mô tô)).
+  target_ids:
+  - coaster|n
+  accept:
+  - coaster
+  - coaster
+  - coasters
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'grateful' (Biết ơn; Dễ chịu, khoan khoái).
+  target_ids:
+  - grateful|j
+  accept:
+  - grateful
+  - grateful
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''July''
+    (Tháng bảy).'
+  target_ids:
+  - July|K
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'use' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'use'.
+  target_ids:
+  - use|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (1)'' (dùng các từ: alcoholic, load, suspect,
+    figure, coaster) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - alcoholic|n
+  - load|n
+  - suspect|v
+  - figure|n
+  - coaster|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - alcoholic|n
+  - load|n
+  - suspect|v
+  time_limit_s: 60

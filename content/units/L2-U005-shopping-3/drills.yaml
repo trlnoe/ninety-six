@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Does he own that big red truck?
+  target_ids:
+  - own|v
+  answer: Does he own that big red truck?
+- type: shadowing
+  prompt: I left my bag in the gym.
+  target_ids:
+  - gym|n
+  answer: I left my bag in the gym.
+- type: shadowing
+  prompt: He punched the bag hard.
+  target_ids:
+  - punch|v
+  answer: He punched the bag hard.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'attractive' (Hút; Thu hút, hấp dẫn, lôi cuốn,
+    quyến rũ; có duyên).
+  target_ids:
+  - attractive|j
+  accept:
+  - attractive
+  - attractive
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'coach' (Xe ngựa bốn bánh ((thường) bốn ngựa);
+    Toa hành khách).
+  target_ids:
+  - coach|n
+  accept:
+  - coach
+  - coach
+  - coaches
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'diaper' (Vải kẻ hình thoi; Tã lót bằng vải
+    kẻ hình thoi).
+  target_ids:
+  - diaper|n
+  accept:
+  - diaper
+  - diaper
+  - diapers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''nail''
+    (Móng (tay, chân); móng vuốt (thú vật); Cái đinh).'
+  target_ids:
+  - nail|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'shoulder' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'shoulder'.
+  target_ids:
+  - shoulder|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (3)'' (dùng các từ: own, gym, punch,
+    attractive, coach) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - own|v
+  - gym|n
+  - punch|v
+  - attractive|j
+  - coach|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - own|v
+  - gym|n
+  - punch|v
+  time_limit_s: 60

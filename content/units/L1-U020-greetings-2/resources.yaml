@@ -1,0 +1,26 @@
+- title: Nghe người Mỹ nói “hang out”
+  url: https://youglish.com/pronounce/hang%20out/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Nối âm: ''hang out'' → /hæŋ aʊt/ liền một hơi. Rủ một bạn
+    đi chơi bằng câu ''Do you want to hang out…?''.'
+  targets:
+  - hang|v
+- title: 'Video: Small talk at a party in English'
+  url: https://www.youtube.com/results?search_query=small+talk+at+a+party+english+conversation
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Ghi lại 3 câu mở đầu câu chuyện. Đóng vai với bạn: 2 phút
+    nói chuyện xã giao.'
+  targets:
+  - nice|j
+  - name|n
+  - join|v
+- title: 'Video: How to remember people''s names'
+  url: https://www.youtube.com/results?search_query=how+to+remember+names+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video ngắn. Thử mẹo: nhắc lại tên người ta ngay khi gặp (''Nice
+    to meet you, Sarah!'').'
+  targets:
+  - name|n

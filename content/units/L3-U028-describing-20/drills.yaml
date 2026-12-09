@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The bull stomped in the field.
+  target_ids:
+  - bull|n
+  answer: The bull stomped in the field.
+- type: shadowing
+  prompt: We walked through a narrow alley behind shops.
+  target_ids:
+  - alley|n
+  answer: We walked through a narrow alley behind shops.
+- type: shadowing
+  prompt: We ate barbecue under the trees.
+  target_ids:
+  - barbecue|n
+  answer: We ate barbecue under the trees.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'harassment' (Sự quấy rầy, sự phiền nhiễu;
+    sự lo lắng ưu phiền; Sự quấy rối (quân địch)).
+  target_ids:
+  - harassment|n
+  accept:
+  - harassment
+  - harassment
+  - harassments
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ape' (Khỉ không đuôi, khỉ hình người; Người
+    hay bắt chước).
+  target_ids:
+  - ape|n
+  accept:
+  - ape
+  - ape
+  - apes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'buck' (Hươu đực, hoẵng đực, nai đực; thỏ
+    đực; Người diện sang, công tử bột).
+  target_ids:
+  - buck|n
+  accept:
+  - buck
+  - buck
+  - bucks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''track''
+    (Theo vết, theo dõi, đi tìm, lùng bắt, truy nã; Để lại dấu vết).'
+  target_ids:
+  - track|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'surround' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'surround'.
+  target_ids:
+  - surround|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (20)'' (dùng các từ: bull, alley, barbecue,
+    harassment, ape) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - bull|n
+  - alley|n
+  - barbecue|n
+  - harassment|n
+  - ape|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (20)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - bull|n
+  - alley|n
+  - barbecue|n
+  time_limit_s: 60

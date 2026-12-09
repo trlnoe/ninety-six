@@ -1,0 +1,70 @@
+id: L3-U054-food-6
+level: L3
+theme: food
+title_en: Food & Eating (6)
+title_vi: Ăn uống (6)
+words:
+- gravy|n
+- orange|n
+- coconut|n
+- sip|n
+- cherry|n
+- flatter|v
+- yogurt|n
+- waffle|n
+- seduce|v
+- bun|n
+- pineapple|n
+- demand|n
+- toast|v
+- spaghetti|n
+- bass|n
+- meatball|n
+- pasta|n
+- arrangement|n
+- macaroni|n
+- oatmeal|n
+- omelet|n
+- housewife|n
+authored: false
+chunks:
+- a good gravy
+- about this gravy
+- a good orange
+- about this orange
+- a good coconut
+- about this coconut
+- a good sip
+- about this sip
+- a good cherry
+- about this cherry
+- a good yogurt
+- about this yogurt
+model_sentences:
+- Would you like some gravy on your meat?
+- I would like to eat a fresh orange.
+- I would like to drink some fresh coconut milk.
+- Would you like to take a sip of hot tea?
+- She ate a sweet cherry after lunch.
+- He tried to flatter her with sweet words.
+- She ate yogurt with fresh fruit.
+- He ate a waffle with fruit and honey.
+- He tried to seduce her with many sweet words.
+- I ate a sweet bun for breakfast.
+- I ate a sweet pineapple after lunch.
+- There is a high demand for fresh fruit.
+- I ate toast with butter for breakfast.
+- We cooked spaghetti for dinner tonight.
+- We cooked bass for dinner tonight.
+- She made a meatball for dinner.
+- She cooked pasta for dinner in ten minutes.
+- We made an arrangement for dinner at seven.
+- She cooked macaroni for dinner.
+- She cooked oatmeal for breakfast.
+- She made an omelet for breakfast.
+- The housewife cooked dinner before sunset.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (6)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

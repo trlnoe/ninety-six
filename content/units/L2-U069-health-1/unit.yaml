@@ -1,0 +1,56 @@
+id: L2-U069-health-1
+level: L2
+theme: health
+title_en: Health & Body (1)
+title_vi: Sức khoẻ & Cơ thể (1)
+words:
+- couch|n
+- order|n
+- blind|j
+- health|n
+- interest|n
+- medicine|n
+- hardly|r
+- release|v
+- bite|n
+- loose|j
+- physical|j
+- stock|n
+- sleep|n
+- production|n
+- asleep|j
+authored: false
+chunks:
+- a good couch
+- about this couch
+- a good order
+- about this order
+- really blind
+- feel blind
+- a good health
+- about this health
+- a good interest
+- about this interest
+- a good medicine
+- about this medicine
+model_sentences:
+- The old couch was soft and wide.
+- She is the head of the order.
+- He was born blind in his left eye.
+- Good health makes study easier.
+- This new scientific discovery is a matter of great interest.
+- Medicine can help reduce fever and pain.
+- I hardly noticed the pain.
+- Rest will release the pain a little.
+- The dog gave my hand a small bite.
+- He has some loose hair on his head.
+- Regular physical activity is good for your health.
+- We have plenty of stock in hand.
+- A long sleep is good for your health.
+- Her stage production drew loud applause from everyone.
+- The baby fell asleep on the sofa quickly.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (1)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,57 @@
+id: L2-U025-actions-10
+level: L2
+theme: actions
+title_en: Everyday Actions (10)
+title_vi: Hành động thường ngày (10)
+words:
+- cause|v
+- waste|v
+- waste|n
+- pardon|v
+- stretch|v
+- damn|r
+- damn|v
+- murder|n
+- text|v
+- apart|r
+- murder|v
+- sink|v
+- stab|v
+- tool|n
+- score|v
+- race|v
+authored: false
+chunks:
+- a good waste
+- about this waste
+- work damn
+- speak damn
+- a good murder
+- about this murder
+- work apart
+- speak apart
+- a good tool
+- about this tool
+model_sentences:
+- Cold weather can cause broken pipes.
+- Do not waste your time watching that boring show.
+- Few plants can survive in the desert waste.
+- Please pardon my late reply.
+- We stretch the wire to deform it and measure the resulting deformation.
+- The damn played a key role.
+- They will damn his character for those actions.
+- The police are investigating the brutal murder.
+- She tried to text the issue.
+- She tried to hold herself apart from them.
+- She tried to murder the issue.
+- A stone will sink if it cannot displace enough water to float while only partly
+  submerged.
+- She tried to stab the issue quickly.
+- This tool can cut wood neatly.
+- He learned to score the tool.
+- He learned to race the tool.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (10)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,60 @@
+id: L3-U128-health-3
+level: L3
+theme: health
+title_en: Health & Body (3)
+title_vi: Sức khoẻ & Cơ thể (3)
+words:
+- patch|n
+- profit|n
+- sore|j
+- fall|n
+- cone|n
+- vomit|v
+- injure|v
+- rash|n
+- scar|n
+- extension|n
+- puffy|j
+- fetch|v
+- hike|v
+- lollipop|n
+- max|n
+- soothe|v
+- prick|n
+authored: false
+chunks:
+- a good patch
+- about this patch
+- a good profit
+- about this profit
+- really sore
+- feel sore
+- a good fall
+- about this fall
+- a good cone
+- about this cone
+- a good rash
+- about this rash
+model_sentences:
+- She sewed a patch on her jeans.
+- Exercise provides a great profit for your health.
+- I have a sore arm from lifting boxes.
+- The fall hurt his knee.
+- She wore a bright cone on her head.
+- The medicine made him want to vomit quickly.
+- Do not injure your hand with that tool.
+- The rash spread across his arm.
+- The path ended near a steep scar.
+- Stretching is an extension of the arm.
+- The puffy clouds drifted across the sky.
+- Please go and fetch a doctor for me now.
+- He hike up the steep road slowly.
+- The child held a bright lollipop in one hand.
+- She was max tired after the long hike.
+- Music can soothe a tired mind.
+- A small prick can hurt a finger.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Sức khoẻ & Cơ thể (3)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

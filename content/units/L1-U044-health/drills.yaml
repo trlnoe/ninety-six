@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: You should see a doctor.
+  target_ids:
+  - doctor|n
+  answer: You should see a doctor.
+- type: shadowing
+  prompt: My head hurts so much.
+  target_ids:
+  - head|n
+  answer: My head hurts so much.
+- type: shadowing
+  prompt: Close your eyes and rest.
+  target_ids:
+  - eye|n
+  answer: Close your eyes and rest.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hand' (bàn tay).
+  target_ids:
+  - hand|n
+  accept:
+  - hand
+  - hand
+  - hands
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hurt' (đau; làm đau).
+  target_ids:
+  - hurt|v
+  accept:
+  - hurt
+  - hurt
+  - hurting
+  - hurts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'heart' (trái tim).
+  target_ids:
+  - heart|n
+  accept:
+  - heart
+  - heart
+  - hearts
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''sick''
+    (ốm, bệnh; (sick of) chán ngấy).'
+  target_ids:
+  - sick|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'body' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'body'.
+  target_ids:
+  - body|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Boy Gets Sick'' (dùng các từ: doctor, head, eye, hand,
+    hurt) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - doctor|n
+  - head|n
+  - eye|n
+  - hand|n
+  - hurt|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Boy Gets Sick' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - doctor|n
+  - head|n
+  - eye|n
+  time_limit_s: 60

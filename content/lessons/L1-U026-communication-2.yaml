@@ -1,0 +1,165 @@
+unit: L1-U026-communication-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Tin lớn: Mẹ sang thăm!"
+title_en: "Big News: Mom Is Coming!"
+intro_vi: "Tập 26: Mẹ Boy gọi điện báo một tin lớn — mẹ sẽ sang Chicago thăm Boy! Tối đó Boy mơ một giấc mơ kỳ quặc và kể cho Jake nghe. Học cách báo tin, hứa hẹn, giải thích và phản ứng khi nghe chuyện lạ."
+cast: [Boy, Mom, Jake]
+names: [Illinois]
+extra_vocab: {}
+words:
+  tell|v:
+    gloss_vi: "kể, nói cho (ai) biết"
+    note_vi: "'Tell' luôn đi với người nghe: 'Tell me', 'I told her'. Không nói 'I said her'."
+    chunks: ["tell me", "tell the truth", "I told you so", "can't tell"]
+    example: "Tell me everything about your trip!"
+    example_vi: "Kể hết cho mình nghe về chuyến đi đi!"
+  hear|v:
+    gloss_vi: "nghe (thấy)"
+    chunks: ["did you hear?", "I can't hear you", "hear about", "hear from"]
+    example: "Did you hear the news?"
+    example_vi: "Bạn nghe tin chưa?"
+  word|n:
+    gloss_vi: "từ; lời"
+    chunks: ["in other words", "keep your word", "a word for…", "not a word"]
+    example: "I don't know the word for it in English."
+    example_vi: "Mình không biết từ đó trong tiếng Anh là gì."
+  news|n:
+    gloss_vi: "tin tức"
+    note_vi: "'News' là danh từ không đếm được: 'The news is good', không nói 'a news'."
+    chunks: ["good news", "big news", "the news", "watch the news"]
+    example: "I have big news!"
+    example_vi: "Mình có tin lớn!"
+  face|n:
+    gloss_vi: "khuôn mặt"
+    chunks: ["your face", "face to face", "make a face", "a straight face"]
+    example: "I want to see your face, not just hear your voice."
+    example_vi: "Mẹ muốn nhìn mặt con, không chỉ nghe giọng."
+  promise|v:
+    gloss_vi: "hứa"
+    chunks: ["I promise", "promise me", "promise to…"]
+    example: "I promise I'll call every day."
+    example_vi: "Con hứa sẽ gọi mỗi ngày."
+  screw|v:
+    gloss_vi: "vặn (ốc); (screw up) làm hỏng, làm be bét"
+    note_vi: "'I screwed up' = 'Mình làm hỏng rồi' — văn nói, thân mật, hơi suồng sã. Nơi trang trọng nói 'I made a mistake'."
+    chunks: ["screw up", "I screwed up", "don't screw it up"]
+    example: "I screwed up my test today."
+    example_vi: "Hôm nay mình làm hỏng bài kiểm tra rồi."
+  trust|v:
+    gloss_vi: "tin tưởng"
+    chunks: ["trust me", "I trust you", "don't trust…"]
+    example: "Trust me, you'll love it here."
+    example_vi: "Tin mình đi, bạn sẽ thích ở đây."
+  explain|v:
+    gloss_vi: "giải thích"
+    chunks: ["explain it to me", "let me explain", "hard to explain"]
+    example: "Can you explain it again, please?"
+    example_vi: "Bạn giải thích lại được không?"
+  naked|j:
+    gloss_vi: "trần truồng, khoả thân"
+    note_vi: "Hay gặp trong cụm 'with the naked eye' (bằng mắt thường) và giấc mơ kinh điển 'mơ thấy mình trần truồng ở trường'. Dùng tự nhiên, không thô."
+    chunks: ["the naked eye", "half naked"]
+    example: "You can see the stars with the naked eye here."
+    example_vi: "Ở đây có thể nhìn thấy sao bằng mắt thường."
+  upset|j:
+    gloss_vi: "buồn bực, khó chịu, lo lắng"
+    chunks: ["upset about…", "don't be upset", "get upset"]
+    example: "Are you upset with me?"
+    example_vi: "Bạn giận mình à?"
+  surprise|v:
+    gloss_vi: "làm (ai) bất ngờ"
+    chunks: ["surprise someone", "I was surprised", "you surprise me"]
+    example: "I wanted to surprise you!"
+    example_vi: "Mẹ muốn làm con bất ngờ!"
+  state|n:
+    gloss_vi: "bang (của Mỹ); tình trạng"
+    chunks: ["what state?", "the United States", "in a bad state"]
+    example: "Chicago is in the state of Illinois."
+    example_vi: "Chicago nằm ở bang Illinois."
+  visit|v:
+    gloss_vi: "thăm"
+    chunks: ["visit someone", "come visit", "visit a place"]
+    example: "My mom is coming to visit me!"
+    example_vi: "Mẹ mình sắp sang thăm mình!"
+  strange|j:
+    gloss_vi: "lạ, kỳ quặc"
+    chunks: ["that's strange", "a strange dream", "feel strange"]
+    example: "I had a strange dream last night."
+    example_vi: "Tối qua mình mơ một giấc mơ lạ."
+  loud|j:
+    gloss_vi: "to, ồn"
+    chunks: ["too loud", "out loud", "a loud noise"]
+    example: "The music is too loud. I can't hear you."
+    example_vi: "Nhạc to quá. Mình không nghe bạn nói."
+  yep|r:
+    gloss_vi: "ừ, vâng (văn nói)"
+    chunks: ["yep", "yep, that's me"]
+    example: "Are you ready? — Yep, let's go."
+    example_vi: "Sẵn sàng chưa? — Rồi, đi thôi."
+  perhaps|r:
+    gloss_vi: "có lẽ (trang trọng hơn 'maybe')"
+    chunks: ["perhaps", "perhaps not"]
+    example: "Perhaps we can meet next week."
+    example_vi: "Có lẽ tuần sau mình gặp nhau được."
+dialogues:
+  - title_vi: "Cuộc gọi từ mẹ"
+    title_en: "Mom's call"
+    situation_vi: "Tối Chủ nhật, Boy gọi video về nhà như mọi tuần. Nhưng hôm nay mẹ cười rất tươi."
+    lines:
+      - {speaker: Mom, en: "Sweetie, I have big news. Are you sitting down?", vi: "Con yêu, mẹ có tin lớn. Con ngồi chưa đấy?"}
+      - {speaker: Boy, en: "Yes… Mom, you're scaring me. Tell me!", vi: "Rồi ạ… Mẹ ơi, mẹ làm con sợ đấy. Nói đi mẹ!"}
+      - {speaker: Mom, en: "I'm coming to visit you! Next month, for one week.", vi: "Mẹ sẽ sang thăm con! Tháng sau, một tuần."}
+      - {speaker: Boy, en: "What? Did I hear that right? Mom, that's amazing!", vi: "Gì cơ? Con nghe có đúng không? Mẹ ơi, tuyệt quá!"}
+      - {speaker: Mom, en: "I wanted to surprise you. I miss your face.", vi: "Mẹ muốn làm con bất ngờ. Mẹ nhớ mặt con quá."}
+      - {speaker: Boy, en: "I miss you too. But it's very cold here. You have to bring a warm coat.", vi: "Con cũng nhớ mẹ. Nhưng ở đây lạnh lắm. Mẹ phải mang áo khoác ấm nhé."}
+      - {speaker: Mom, en: "Perhaps you can explain the weather to me. Which state is Chicago in?", vi: "Có lẽ con giải thích thời tiết cho mẹ. Chicago ở bang nào?"}
+      - {speaker: Boy, en: "Illinois. It's very cold, with lots of wind. Trust me, Mom.", vi: "Bang Illinois ạ. Rất lạnh, lại nhiều gió. Tin con đi mẹ."}
+      - {speaker: Mom, en: "Okay. And promise me one thing: don't change your plans for me.", vi: "Được rồi. Và hứa với mẹ một điều: đừng đổi kế hoạch vì mẹ."}
+      - {speaker: Boy, en: "I promise. Well, maybe a little. Mom, I can't find the words. I'm so happy!", vi: "Con hứa. À, có lẽ một chút thôi. Mẹ ơi, con không biết nói gì nữa. Con vui quá!"}
+  - title_vi: "Giấc mơ kỳ quặc"
+    title_en: "A strange dream"
+    situation_vi: "Sáng hôm sau, ở bếp. Boy mặt mũi phờ phạc, Jake đang ăn sáng."
+    lines:
+      - {speaker: Jake, en: "Morning! Did you hear that loud noise last night?", vi: "Chào buổi sáng! Tối qua bạn có nghe tiếng động to không?"}
+      - {speaker: Boy, en: "Yep. That was me. I woke up from a really strange dream.", vi: "Có. Là mình đấy. Mình tỉnh dậy sau một giấc mơ rất kỳ quặc."}
+      - {speaker: Jake, en: "Ha! Tell me.", vi: "Ha! Kể đi."}
+      - {speaker: Boy, en: "My mom came to visit, and I took her to my class. But I was naked!", vi: "Mẹ mình sang thăm, và mình dẫn mẹ đến lớp. Nhưng mình… không mặc gì!"}
+      - {speaker: Jake, en: "Ha! That's a very common dream. It means you're worried.", vi: "Ha! Giấc mơ đó phổ biến lắm. Nghĩa là bạn đang lo lắng."}
+      - {speaker: Boy, en: "I am worried. What if I screw up her visit?", vi: "Mình lo thật mà. Lỡ mình làm hỏng chuyến thăm của mẹ thì sao?"}
+      - {speaker: Jake, en: "You won't. Don't be upset. Moms just want to see their kids.", vi: "Không đâu. Đừng lo. Mẹ nào cũng chỉ muốn gặp con mình thôi."}
+      - {speaker: Boy, en: "You're right. Can you help me show her the city?", vi: "Bạn nói đúng. Bạn giúp mình đưa mẹ đi thăm thành phố nhé?"}
+      - {speaker: Jake, en: "Of course. And I'll tell her all your embarrassing stories.", vi: "Tất nhiên. Và mình sẽ kể cho mẹ bạn mọi chuyện xấu hổ của bạn."}
+      - {speaker: Boy, en: "Not a word, Jake! Not one word!", vi: "Cấm hé răng nhé Jake! Một chữ cũng không!"}
+missions:
+  - prompt_vi: "Báo một tin lớn cho người thân (đậu đại học, được học bổng, có việc mới…). Họ phản ứng thế nào?"
+    prompt_en: "Share some big news with someone you love. How do they react?"
+    targets: [news|n, tell|v, hear|v, surprise|v, face|n]
+    sample: "I called my dad and said, 'I have big news!' I wanted to surprise him. When I told him about my new job, I could hear him smiling. I wish I could see his face."
+  - prompt_vi: "Kể một giấc mơ lạ bạn từng mơ. Theo bạn nó có nghĩa gì?"
+    prompt_en: "Tell me about a strange dream you had. What do you think it means?"
+    targets: [strange|j, loud|j, upset|j, explain|v, perhaps|r]
+    sample: "I had a strange dream. A loud dog was following me, and I was very upset. I can't explain it. Perhaps I was worried about my test."
+  - prompt_vi: "Bạn lỡ làm hỏng một việc. Xin lỗi, giải thích và hứa sẽ sửa (dùng I screwed up, I promise, trust me)."
+    prompt_en: "You made a mistake. Say sorry, explain, and promise to fix it."
+    targets: [screw|v, promise|v, trust|v, word|n, visit|v]
+    sample: "I'm so sorry, I screwed up. I forgot to visit you on your birthday. I promise it won't happen again. Trust me, I'll keep my word."
+resources:
+  - title: "Nghe người Mỹ nói “I have good news”"
+    url: "https://youglish.com/pronounce/i%20have%20good%20news/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. 'news' đọc /nuːz/ (âm 'z' cuối). Nói câu này kèm 1 tin vui thật của bạn."
+    targets: [news|n]
+  - title: "Video: How to share good and bad news in English"
+    url: "https://www.youtube.com/results?search_query=how+to+give+good+news+and+bad+news+in+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Ghi lại 2 cách mở đầu khi báo tin vui và 2 cách khi báo tin buồn."
+    targets: [news|n, tell|v]
+  - title: "Illinois — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/Illinois"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc đoạn đầu. Nói 3 câu giới thiệu bang Illinois với mẹ Boy (dùng state, visit)."
+    targets: [state|n, visit|v]

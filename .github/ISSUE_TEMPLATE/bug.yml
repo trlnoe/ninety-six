@@ -1,0 +1,23 @@
+name: Lỗi web / Bug
+description: Trang lỗi, ghi âm không chạy, không nghe được âm thanh…
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Trang / Page
+      placeholder: https://ninety-six-speak.vercel.app/review
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra? / What happened?
+      description: Bạn làm gì, mong đợi gì, thấy gì.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Thiết bị & trình duyệt / Device & browser
+      placeholder: iPhone 13, Safari 18

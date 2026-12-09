@@ -1,0 +1,66 @@
+id: L2-U048-weather-2
+level: L2
+theme: weather
+title_en: Weather & Nature (2)
+title_vi: Thời tiết & Thiên nhiên (2)
+words:
+- flower|n
+- flight|n
+- bone|n
+- gum|n
+- bath|n
+- sky|n
+- corn|n
+- snow|n
+- rain|n
+- cable|n
+- sensitive|j
+- poop|n
+- activity|n
+- honeymoon|n
+- crack|n
+- cloud|n
+- rare|j
+- tit|n
+- threat|n
+- warm|v
+authored: false
+chunks:
+- a good flower
+- about this flower
+- a good flight
+- about this flight
+- a good bone
+- about this bone
+- a good gum
+- about this gum
+- a good bath
+- about this bath
+- a good sky
+- about this sky
+model_sentences:
+- I bought a beautiful yellow flower for my mother.
+- The deer took flight when it saw us.
+- He was cold to the bone this morning.
+- Tree gum stuck to my shoe.
+- A warm bath helped him relax.
+- The night sky was full of stars.
+- He had a corn on his toe.
+- A snow sailed across the old sea.
+- We got caught in the heavy rain.
+- Please plug the cable into the wall.
+- The sensitive skin reacted to the cold wind.
+- The flag waved from the poop of the ship.
+- The sleeping dog did not show much activity.
+- They spent their honeymoon by the sea.
+- He used a crack oar for rowing.
+- A cloud hid the moon tonight.
+- We saw a rare bird in the forest.
+- The tit fed quietly in the yard.
+- There is a threat of heavy snow tonight.
+- The weather is warm and pleasant today.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (2)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

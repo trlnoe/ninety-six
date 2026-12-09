@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Tea grows well in warm, wet places.
+  target_ids:
+  - tea|n
+  answer: Tea grows well in warm, wet places.
+- type: shadowing
+  prompt: She did not dare to enter the dark room.
+  target_ids:
+  - dare|v
+  answer: She did not dare to enter the dark room.
+- type: shadowing
+  prompt: Please taste the sugar before adding it.
+  target_ids:
+  - taste|v
+  answer: Please taste the sugar before adding it.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'plate' (Bản, tấm phiếu, lá (kim loại); Biển,
+    bảng (bằng đồng... )).
+  target_ids:
+  - plate|n
+  accept:
+  - plate
+  - plate
+  - plates
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'toast' (Lát bánh mì nướng).
+  target_ids:
+  - toast|n
+  accept:
+  - toast
+  - toast
+  - toasts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fruit' (Quả, trái cây; Thành quả, kết quả).
+  target_ids:
+  - fruit|n
+  accept:
+  - fruit
+  - fruit
+  - fruits
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''soda''
+    (Natri cacbonat; Nước xô-đa (giải khát) ((cũng) soda-water)).'
+  target_ids:
+  - soda|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'prefer' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'prefer'.
+  target_ids:
+  - prefer|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (1)'' (dùng các từ: tea, dare, taste, plate,
+    toast) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tea|n
+  - dare|v
+  - taste|v
+  - plate|n
+  - toast|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (1)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - tea|n
+  - dare|v
+  - taste|v
+  time_limit_s: 60

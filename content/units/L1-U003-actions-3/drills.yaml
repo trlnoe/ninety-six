@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: I have a question about the homework.
+  target_ids:
+  - have|v
+  answer: I have a question about the homework.
+- type: shadowing
+  prompt: Do you want to get some lunch?
+  target_ids:
+  - want|v
+  answer: Do you want to get some lunch?
+- type: shadowing
+  prompt: It takes ten minutes to walk there.
+  target_ids:
+  - take|v
+  answer: It takes ten minutes to walk there.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'give' (đưa, cho, tặng).
+  target_ids:
+  - give|v
+  accept:
+  - give
+  - give
+  - gave
+  - given
+  - gives
+  - giving
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'find' (tìm thấy; thấy (rằng)).
+  target_ids:
+  - find|v
+  accept:
+  - find
+  - find
+  - finding
+  - finds
+  - found
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'use' (dùng, sử dụng).
+  target_ids:
+  - use|v
+  accept:
+  - use
+  - use
+  - used
+  - uses
+  - using
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''kill''
+    (giết; (văn nói) làm đau/mệt chết đi được).'
+  target_ids:
+  - kill|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'stupid' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'stupid'.
+  target_ids:
+  - stupid|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''A Day at the Zoo'' (dùng các từ: have, want, take, give,
+    find) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - have|v
+  - want|v
+  - take|v
+  - give|v
+  - find|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'A Day at the Zoo' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - have|v
+  - want|v
+  - take|v
+  time_limit_s: 60

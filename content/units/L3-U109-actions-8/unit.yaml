@@ -1,0 +1,52 @@
+id: L3-U109-actions-8
+level: L3
+theme: actions
+title_en: Everyday Actions (8)
+title_vi: Hành động thường ngày (8)
+words:
+- spy|v
+- signature|n
+- stop|n
+- envelope|n
+- hint|n
+- wreck|v
+- nag|v
+- fry|v
+- congratulate|v
+- luggage|n
+- invade|v
+- lettuce|n
+- exaggerate|v
+authored: false
+chunks:
+- a good signature
+- about this signature
+- a good stop
+- about this stop
+- a good envelope
+- about this envelope
+- a good hint
+- about this hint
+- a good luggage
+- about this luggage
+- a good lettuce
+- about this lettuce
+model_sentences:
+- Do not spy on your neighbors' private lives.
+- Please put your signature to this official letter.
+- Please put a stop to that loud noise now.
+- Put the letter in the envelope.
+- Can you give me a hint about the answer?
+- Do not let them wreck your beautiful plans.
+- Please do not nag me about my homework.
+- She fry the potatoes in a pan.
+- I want to congratulate you on your promotion.
+- Please put your luggage near the door.
+- The hungry army began to invade the neighboring territory.
+- I want lettuce on my sandwich, please.
+- Please do not exaggerate the problem.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (8)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

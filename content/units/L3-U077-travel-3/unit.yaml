@@ -1,0 +1,66 @@
+id: L3-U077-travel-3
+level: L3
+theme: travel
+title_en: Travel & Transportation (3)
+title_vi: Đi lại & Du lịch (3)
+words:
+- lamp|n
+- register|v
+- honk|v
+- fly|n
+- lobby|n
+- sunshine|n
+- instinct|n
+- patient|j
+- irony|n
+- tap|n
+- balcony|n
+- abort|v
+- back|v
+- lieutenant|n
+- breakdown|n
+- eastern|j
+- registration|n
+- left|r
+- doorman|n
+- tops|n
+authored: false
+chunks:
+- a good lamp
+- about this lamp
+- a good fly
+- about this fly
+- a good lobby
+- about this lobby
+- a good sunshine
+- about this sunshine
+- a good instinct
+- about this instinct
+- really patient
+- feel patient
+model_sentences:
+- Turn on the electric lamp to see better.
+- You must register your new car today.
+- The goose began to honk loudly near the water.
+- We talked about that fly for a long time at home.
+- We waited in the lobby for our turn.
+- We enjoyed a walk in the warm sunshine today.
+- Birds fly south by instinct during the cold winter.
+- You must be patient while waiting for the bus.
+- It was irony that she missed the bus.
+- Please turn off the tap before you leave.
+- She watched the street from the balcony.
+- The small bird aborted before it could fly.
+- Can you help me back a car into the garage?
+- The manager's lieutenant handled daily tasks.
+- Our car had a breakdown on the road.
+- We watched the eastern sky turn pink.
+- Please complete the registration of your trademark today.
+- The left appeared in the report.
+- The doorman opened the hotel door.
+- She packed two tops for the trip.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (3)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

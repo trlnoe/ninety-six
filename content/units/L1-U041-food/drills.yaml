@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Let's eat out tonight.
+  target_ids:
+  - eat|v
+  answer: Let's eat out tonight.
+- type: shadowing
+  prompt: What would you like to drink?
+  target_ids:
+  - drink|v
+  answer: What would you like to drink?
+- type: shadowing
+  prompt: That's so sweet of you!
+  target_ids:
+  - sweet|j
+  answer: That's so sweet of you!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'coffee' (cà phê).
+  target_ids:
+  - coffee|n
+  accept:
+  - coffee
+  - coffee
+  - coffees
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'lunch' (bữa trưa).
+  target_ids:
+  - lunch|n
+  accept:
+  - lunch
+  - lunch
+  - lunches
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'table' (cái bàn).
+  target_ids:
+  - table|n
+  accept:
+  - table
+  - table
+  - tables
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''invite''
+    (mời).'
+  target_ids:
+  - invite|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'chicken' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'chicken'.
+  target_ids:
+  - chicken|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Vietnamese Dinner Night'' (dùng các từ: eat, drink, sweet,
+    coffee, lunch) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - eat|v
+  - drink|v
+  - sweet|j
+  - coffee|n
+  - lunch|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Vietnamese Dinner Night' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - eat|v
+  - drink|v
+  - sweet|j
+  time_limit_s: 60

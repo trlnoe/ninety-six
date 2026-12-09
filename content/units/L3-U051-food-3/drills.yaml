@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: Every human needs food and rest.
+  target_ids:
+  - human|n
+  answer: Every human needs food and rest.
+- type: shadowing
+  prompt: She used glue to fix the broken cup.
+  target_ids:
+  - glue|n
+  answer: She used glue to fix the broken cup.
+- type: shadowing
+  prompt: His ex-boyfriend called after dinner.
+  target_ids:
+  - ex-boyfriend|n
+  answer: His ex-boyfriend called after dinner.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dine' (Ăn cơm (trưa, chiều); Thết cơm (ai),
+    cho (ai) ăn cơm).
+  target_ids:
+  - dine|v
+  accept:
+  - dine
+  - dine
+  - dined
+  - dines
+  - dining
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'produce' (Trình ra, đưa ra, giơ ra; Sản xuất,
+    chế tạo).
+  target_ids:
+  - produce|v
+  accept:
+  - produce
+  - produce
+  - produced
+  - produces
+  - producing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'noon' (Trưa, buổi trưa; Đỉnh cao nhất (trong
+    sự nghiệp... )).
+  target_ids:
+  - noon|n
+  accept:
+  - noon
+  - noon
+  - noons
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''needy''
+    (Nghèo túng).'
+  target_ids:
+  - needy|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'host' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'host'.
+  target_ids:
+  - host|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (3)'' (dùng các từ: human, glue, ex-boyfriend,
+    dine, produce) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - human|n
+  - glue|n
+  - ex-boyfriend|n
+  - dine|v
+  - produce|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (3)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - human|n
+  - glue|n
+  - ex-boyfriend|n
+  time_limit_s: 60

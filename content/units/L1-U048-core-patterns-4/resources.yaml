@@ -1,0 +1,26 @@
+- title: 'Video: everyone vs every one, someone vs anyone'
+  url: https://www.youtube.com/results?search_query=someone+anyone+everyone+no+one+english+grammar
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Đặt 4 câu với someone / anyone / everyone / no one về lớp
+    học của bạn.
+  targets:
+  - someone|fw
+  - anyone|fw
+  - everyone|fw
+- title: Nghe người Mỹ nói “help yourself”
+  url: https://youglish.com/pronounce/help%20yourself/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Dùng 'Help yourself!' khi mời bạn bè ăn uống ở nhà bạn.
+  targets:
+  - yourself|fw
+- title: Mid-Autumn Festival — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Mid-Autumn_Festival
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc bài. Giải thích Tết Trung thu cho người nước ngoài trong 30 giây (every
+    year, everyone, lanterns…).
+  targets:
+  - every|fw
+  - everyone|fw

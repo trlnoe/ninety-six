@@ -1,0 +1,72 @@
+id: L3-U117-communication-1
+level: L3
+theme: communication
+title_en: Talking & Information (1)
+title_vi: Trò chuyện & Thông tin (1)
+words:
+- lower|v
+- reaction|n
+- promise|n
+- define|v
+- hah|u
+- poetry|n
+- communicate|v
+- sleepy|j
+- geek|n
+- expectation|n
+- explosion|n
+- ignorant|j
+- spiritual|j
+- google|v
+- beat|n
+- adore|v
+- swan|n
+- pause|v
+- risky|j
+- hurtful|j
+- silence|n
+- off|r
+- Lord|u
+authored: false
+chunks:
+- a good reaction
+- about this reaction
+- a good promise
+- about this promise
+- a good poetry
+- about this poetry
+- really sleepy
+- feel sleepy
+- a good geek
+- about this geek
+- a good expectation
+- about this expectation
+model_sentences:
+- Please lower your voice in the library.
+- His reaction to the news was very surprising.
+- She worked hard to keep her promise.
+- Can you define this new word for me?
+- Hah, I knew the answer all along!
+- She loves poetry and reads it aloud.
+- Please communicate the news to the whole team.
+- Her answer seemed sleepy to me.
+- She is a geek who loves word games.
+- Her expectation was a quiet weekend.
+- We heard a loud explosion near the factory.
+- It was ignorant to speak without checking facts.
+- She values spiritual growth and peace.
+- google released a new tool for users.
+- I can hear the steady beat of a drum.
+- I adore my quiet morning walks.
+- A swan floated across the quiet lake.
+- Please pause the video and listen carefully.
+- Her answer seemed risky to me.
+- Please do not say such hurtful words to her.
+- Silence gives consent in many social situations.
+- She spoke very off so everyone in the room could hear her.
+- The lord of the manor lived here.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Trò chuyện & Thông tin (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

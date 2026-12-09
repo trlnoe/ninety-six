@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: I have a very good memory for names.
+  target_ids:
+  - memory|n
+  answer: I have a very good memory for names.
+- type: shadowing
+  prompt: The tax on tea is very high.
+  target_ids:
+  - tax|n
+  answer: The tax on tea is very high.
+- type: shadowing
+  prompt: Please slow the car before we reach home.
+  target_ids:
+  - slow|v
+  answer: Please slow the car before we reach home.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'German' (Ruột thịt; (thuộc) Đức).
+  target_ids:
+  - German|K
+  accept:
+  - German
+  - German
+  - Germans
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'practically' (Về mặt thực hành (đối với lý
+    thuyết); Thực tế, thực tiễn, thiết thực).
+  target_ids:
+  - practically|r
+  accept:
+  - practically
+  - practically
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'low' (Thấp, bé, lùn; Thấp, cạn).
+  target_ids:
+  - low|r
+  accept:
+  - low
+  - low
+  - lower
+  - lowest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''celebrity''
+    (Sự nổi danh, sự nổi tiếng, danh tiếng; Nhân vật có danh tiếng, người nổi danh).'
+  target_ids:
+  - celebrity|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'pot' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'pot'.
+  target_ids:
+  - pot|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (10)'' (dùng các từ: memory, tax, slow,
+    German, practically) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - memory|n
+  - tax|n
+  - slow|v
+  - German|K
+  - practically|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (10)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - memory|n
+  - tax|n
+  - slow|v
+  time_limit_s: 60

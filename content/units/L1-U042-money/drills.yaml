@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: I need to save more money.
+  target_ids:
+  - money|n
+  answer: I need to save more money.
+- type: shadowing
+  prompt: It's only five dollars.
+  target_ids:
+  - dollar|n
+  answer: It's only five dollars.
+- type: shadowing
+  prompt: Where can I change money?
+  target_ids:
+  - change|v
+  answer: Where can I change money?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'spend' (tiêu (tiền); dành (thời gian)).
+  target_ids:
+  - spend|v
+  accept:
+  - spend
+  - spend
+  - spending
+  - spends
+  - spent
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'save' (tiết kiệm; cứu; lưu).
+  target_ids:
+  - save|v
+  accept:
+  - save
+  - save
+  - saved
+  - saves
+  - saving
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'perfect' (hoàn hảo).
+  target_ids:
+  - perfect|j
+  accept:
+  - perfect
+  - perfect
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''free''
+    (miễn phí; rảnh; tự do).'
+  target_ids:
+  - free|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'weird' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'weird'.
+  target_ids:
+  - weird|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Money Talk'' (dùng các từ: money, dollar, change, spend,
+    save) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - money|n
+  - dollar|n
+  - change|v
+  - spend|v
+  - save|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Money Talk' và cố gắng dùng ít nhất 3 từ mới
+    trong bài.
+  target_ids:
+  - money|n
+  - dollar|n
+  - change|v
+  time_limit_s: 60

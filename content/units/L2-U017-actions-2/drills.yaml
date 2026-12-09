@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: The fish began to stink after noon.
+  target_ids:
+  - stink|v
+  answer: The fish began to stink after noon.
+- type: shadowing
+  prompt: Please do not blame me for the mistake.
+  target_ids:
+  - blame|v
+  answer: Please do not blame me for the mistake.
+- type: shadowing
+  prompt: Please warn him of the hidden danger ahead.
+  target_ids:
+  - warn|v
+  answer: Please warn him of the hidden danger ahead.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'treat' (Sự đãi, sự thết đãi; Tiệc, buổi chiêu
+    đãi).
+  target_ids:
+  - treat|n
+  accept:
+  - treat
+  - treat
+  - treats
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ignore' (Lờ đi, phớt đi, làm ra vẻ không
+    biết đến; kệ, bỏ qua; Bác bỏ (một bản cáo trạng vì không đủ chứng cớ)).
+  target_ids:
+  - ignore|v
+  accept:
+  - ignore
+  - ignore
+  - ignores
+  - ignoring
+  - ignored
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bury' (Chôn, chôn cất; mai táng; Chôn vùi,
+    che đi, phủ đi, giấu đi).
+  target_ids:
+  - bury|v
+  accept:
+  - bury
+  - bury
+  - buries
+  - burying
+  - buried
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''snake''
+    (Con rắn; Người nham hiểm nhẫn tâm).'
+  target_ids:
+  - snake|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'rub' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'rub'.
+  target_ids:
+  - rub|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (2)'' (dùng các từ: stink, blame, warn,
+    treat, ignore) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - stink|v
+  - blame|v
+  - warn|v
+  - treat|n
+  - ignore|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - stink|v
+  - blame|v
+  - warn|v
+  time_limit_s: 60

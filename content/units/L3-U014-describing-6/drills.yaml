@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Please pass me that big mug.
+  target_ids:
+  - mug|n
+  answer: Please pass me that big mug.
+- type: shadowing
+  prompt: Her firm won the contract.
+  target_ids:
+  - firm|n
+  answer: Her firm won the contract.
+- type: shadowing
+  prompt: The ambulance arrived in five minutes.
+  target_ids:
+  - ambulance|n
+  answer: The ambulance arrived in five minutes.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'install' (Kết nối, lắp đặt, chuẩn bị cho
+    vật gì đó có thể dùng được; Chập nhận chính thức một vị trí trong văn phòng).
+  target_ids:
+  - install|v
+  accept:
+  - install
+  - install
+  - installed
+  - installing
+  - installs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stuffing' (Sự nhồi; Chất (để) nhồi).
+  target_ids:
+  - stuffing|n
+  accept:
+  - stuffing
+  - stuffing
+  - stuffings
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fabric' (Công trình xây dựng; Giàn khung,
+    kết cấu, cơ cấu ((nghĩa đen) & (nghĩa bóng))).
+  target_ids:
+  - fabric|n
+  accept:
+  - fabric
+  - fabric
+  - fabrics
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''adjustment''
+    (Sự sửa lại cho đúng, sự điều chỉnh, sự chỉnh lý; Sự hoà giải, sự dàn xếp (mối
+    bất hoà, cuộc phân tranh... )).'
+  target_ids:
+  - adjustment|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'contestant' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'contestant'.
+  target_ids:
+  - contestant|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (6)'' (dùng các từ: mug, firm, ambulance,
+    install, stuffing) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - mug|n
+  - firm|n
+  - ambulance|n
+  - install|v
+  - stuffing|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (6)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - mug|n
+  - firm|n
+  - ambulance|n
+  time_limit_s: 60

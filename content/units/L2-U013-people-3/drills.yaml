@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: They discussed the race today.
+  target_ids:
+  - race|n
+  answer: They discussed the race today.
+- type: shadowing
+  prompt: The crush of boxes blocked the door.
+  target_ids:
+  - crush|n
+  answer: The crush of boxes blocked the door.
+- type: shadowing
+  prompt: She won the first prize in the competition.
+  target_ids:
+  - prize|n
+  answer: She won the first prize in the competition.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gee' (Khuấy thán từ; Đi nào (tiếng quát ngựa)
+    ((cũng) gee-ho, gee-hup, gee-up, gee-wo)).
+  target_ids:
+  - gee|u
+  accept:
+  - gee
+  - gee
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'social' (Có tính chất xã hội, có tính chất
+    thành viên của một tập thể, sống thành xã hội).
+  target_ids:
+  - social|j
+  accept:
+  - social
+  - social
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'report' (Kể lại, nói lại, thuật lại; Báo
+    cáo, tường trình).
+  target_ids:
+  - report|v
+  accept:
+  - report
+  - report
+  - reports
+  - reporting
+  - reported
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''example''
+    (Thí dụ, ví dụ; Mẫu, gương mẫu, gương).'
+  target_ids:
+  - example|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'bright' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'bright'.
+  target_ids:
+  - bright|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (3)'' (dùng các từ: race, crush, prize,
+    gee, social) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - race|n
+  - crush|n
+  - prize|n
+  - gee|u
+  - social|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - race|n
+  - crush|n
+  - prize|n
+  time_limit_s: 60

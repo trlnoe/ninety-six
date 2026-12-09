@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Let me know if you need help.
+  target_ids:
+  - know|v
+  answer: Let me know if you need help.
+- type: shadowing
+  prompt: Don't forget to bring your book tomorrow.
+  target_ids:
+  - forget|v
+  answer: Don't forget to bring your book tomorrow.
+- type: shadowing
+  prompt: I read the first part last night.
+  target_ids:
+  - read|v
+  answer: I read the first part last night.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'learn' (học (được), biết thêm).
+  target_ids:
+  - learn|v
+  accept:
+  - learn
+  - learn
+  - learned
+  - learning
+  - learns
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'paper' (giấy; bài luận, bài viết).
+  target_ids:
+  - paper|n
+  accept:
+  - paper
+  - paper
+  - papers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'question' (câu hỏi).
+  target_ids:
+  - question|n
+  accept:
+  - question
+  - question
+  - questions
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''pass''
+    (đỗ, qua (bài thi); đưa (cho)).'
+  target_ids:
+  - pass|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'idiot' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'idiot'.
+  target_ids:
+  - idiot|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Study Night at the Library'' (dùng các từ: know, forget,
+    read, learn, paper) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - know|v
+  - forget|v
+  - read|v
+  - learn|v
+  - paper|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Study Night at the Library' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - know|v
+  - forget|v
+  - read|v
+  time_limit_s: 60

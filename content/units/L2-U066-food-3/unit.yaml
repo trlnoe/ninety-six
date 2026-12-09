@@ -1,0 +1,66 @@
+id: L2-U066-food-3
+level: L2
+theme: food
+title_en: Food & Eating (3)
+title_vi: Ăn uống (3)
+words:
+- delicious|j
+- meat|n
+- bread|n
+- plenty|n
+- mix|v
+- soft|j
+- homework|n
+- alcohol|n
+- remain|v
+- Italian|K
+- downstairs|r
+- provide|v
+- diet|n
+- desperate|j
+- supply|n
+- snap|v
+- exhaust|v
+- sweep|v
+- entertain|v
+- vegetable|n
+authored: false
+chunks:
+- really delicious
+- feel delicious
+- a good meat
+- about this meat
+- a good bread
+- about this bread
+- a good plenty
+- about this plenty
+- really soft
+- feel soft
+- a good homework
+- about this homework
+model_sentences:
+- The bakery sells delicious bread every morning.
+- I would like to buy some fresh meat.
+- I bought a fresh loaf of bread this morning.
+- We have plenty of food for the party.
+- Please mix the ingredients in a large bowl.
+- This bread is as soft as butter.
+- I finished my homework before dinner.
+- Do not drink too much alcohol before driving home.
+- Only two apples remain on the plate.
+- He enjoys italian food and music.
+- Please go downstairs to find the kitchen.
+- Please provide assistance to the new students.
+- His diet was debated in the old council.
+- The thief made a desperate act to escape prison.
+- We will need a supply of water.
+- The dog may snap at food.
+- Fans exhaust hot air from the kitchen.
+- The birds sweep down on the small fish.
+- We entertain guests with tea and fresh fruit.
+- Fresh green vegetable salad is very healthy for you.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Ăn uống (3)'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

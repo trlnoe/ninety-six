@@ -1,0 +1,69 @@
+- type: shadowing
+  prompt: So, how was your first day?
+  target_ids:
+  - so|r
+  answer: So, how was your first day?
+- type: shadowing
+  prompt: Here you go. One hot tea.
+  target_ids:
+  - here|r
+  answer: Here you go. One hot tea.
+- type: shadowing
+  prompt: Can you show me how to do it?
+  target_ids:
+  - how|r
+  answer: Can you show me how to do it?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'there' (ở đó).
+  target_ids:
+  - there|r
+  accept:
+  - there
+  - there
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'back' (trở lại; phía sau).
+  target_ids:
+  - back|r
+  accept:
+  - back
+  - back
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'where' (ở đâu).
+  target_ids:
+  - where|r
+  accept:
+  - where
+  - where
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''down''
+    (xuống, ở dưới).'
+  target_ids:
+  - down|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'again' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'again'.
+  target_ids:
+  - again|r
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''First Day at Work'' (dùng các từ: so, here, how, there,
+    back) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - so|r
+  - here|r
+  - how|r
+  - there|r
+  - back|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'First Day at Work' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - so|r
+  - here|r
+  - how|r
+  time_limit_s: 60

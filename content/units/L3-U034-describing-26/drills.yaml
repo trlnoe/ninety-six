@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Please do not overreact to one bad grade.
+  target_ids:
+  - overreact|v
+  answer: Please do not overreact to one bad grade.
+- type: shadowing
+  prompt: Good grades gave him more self-esteem.
+  target_ids:
+  - self-esteem|n
+  answer: Good grades gave him more self-esteem.
+- type: shadowing
+  prompt: Her explanation was clear and easy to follow.
+  target_ids:
+  - explanation|n
+  answer: Her explanation was clear and easy to follow.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'formula' (Thể thức, cách thức; Công thức).
+  target_ids:
+  - formula|n
+  accept:
+  - formula
+  - formula
+  - formulae
+  - formulas
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'garlic' (Cây tỏi; Củ tỏi).
+  target_ids:
+  - garlic|n
+  accept:
+  - garlic
+  - garlic
+  - garlics
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fee' (Tiền thù lao; tiền thưởng (người hầu...);
+    Tiền nguyệt liễm; học phí).
+  target_ids:
+  - fee|n
+  accept:
+  - fee
+  - fee
+  - fees
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lease''
+    (Hợp đồng cho thuê).'
+  target_ids:
+  - lease|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'strawberry' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'strawberry'.
+  target_ids:
+  - strawberry|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (26)'' (dùng các từ: overreact, self-esteem,
+    explanation, formula, garlic) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - overreact|v
+  - self-esteem|n
+  - explanation|n
+  - formula|n
+  - garlic|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (26)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - overreact|v
+  - self-esteem|n
+  - explanation|n
+  time_limit_s: 60

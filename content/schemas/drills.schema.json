@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ninety-Six Drills",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["type", "prompt", "target_ids"],
+    "properties": {
+      "type": {
+        "type": "string",
+        "enum": [
+          "shadowing",
+          "cue_to_sentence",
+          "rapid_qa",
+          "picture_describe",
+          "taboo",
+          "retell",
+          "four_three_two",
+          "roleplay",
+          "minimal_pair"
+        ]
+      },
+      "prompt": { "type": "string", "minLength": 1 },
+      "target_ids": { "type": "array", "items": { "type": "string" } },
+      "answer": { "type": "string" },
+      "accept": { "type": "array", "items": { "type": "string" } },
+      "time_limit_s": { "type": "integer", "minimum": 1 }
+    }
+  }
+}

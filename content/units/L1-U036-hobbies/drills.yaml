@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Do you play any sports?
+  target_ids:
+  - play|v
+  answer: Do you play any sports?
+- type: shadowing
+  prompt: Let's watch a movie tonight.
+  target_ids:
+  - watch|v
+  answer: Let's watch a movie tonight.
+- type: shadowing
+  prompt: Have fun at the game!
+  target_ids:
+  - fun|n
+  answer: Have fun at the game!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'party' (bữa tiệc).
+  target_ids:
+  - party|n
+  accept:
+  - party
+  - party
+  - parties
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'game' (trò chơi; trận đấu).
+  target_ids:
+  - game|n
+  accept:
+  - game
+  - game
+  - games
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'movie' (bộ phim).
+  target_ids:
+  - movie|n
+  accept:
+  - movie
+  - movie
+  - movies
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''hit''
+    (đánh, đập trúng).'
+  target_ids:
+  - hit|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ball' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ball'.
+  target_ids:
+  - ball|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Baseball, Singing and a Chick Flick'' (dùng các từ: play,
+    watch, fun, party, game) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - play|v
+  - watch|v
+  - fun|n
+  - party|n
+  - game|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Baseball, Singing and a Chick Flick' và cố gắng
+    dùng ít nhất 3 từ mới trong bài.
+  target_ids:
+  - play|v
+  - watch|v
+  - fun|n
+  time_limit_s: 60

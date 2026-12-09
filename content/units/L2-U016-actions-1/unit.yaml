@@ -1,0 +1,44 @@
+id: L2-U016-actions-1
+level: L2
+theme: actions
+title_en: Everyday Actions (1)
+title_vi: Hành động thường ngày (1)
+words:
+- scream|v
+- confuse|v
+- respect|v
+- charge|v
+- attack|v
+- park|v
+- survive|v
+- humiliate|v
+- claim|v
+- complicate|v
+- deny|v
+- rob|v
+- kidnap|v
+- pitch|v
+- behave|v
+authored: false
+chunks: []
+model_sentences:
+- She scream when she saw the spider.
+- Too many notes confuse the learner.
+- Every citizen must respect the local laws.
+- We charge the sphere by transferring electrons to it with a rubbed rod.
+- He learned to attack the tool.
+- They park the land with trees and paths.
+- He managed to survive his older contemporaries.
+- The harsh remark tried to humiliate her.
+- Every citizen may claim the protection of the law.
+- Do not complicate matters with unnecessary details.
+- You must deny him access to your private room.
+- The thief tried to rob the bank yesterday.
+- Police worked hard to kidnap the suspect.
+- They pitched the roof with thick tar.
+- You should behave kindly towards your new neighbors.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

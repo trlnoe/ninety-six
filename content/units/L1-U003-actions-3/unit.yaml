@@ -1,0 +1,445 @@
+id: L1-U003-actions-3
+level: L1
+theme: actions
+title_en: A Day at the Zoo
+title_vi: Một ngày ở sở thú
+words:
+- have|v
+- want|v
+- take|v
+- give|v
+- find|v
+- use|v
+- kill|v
+- stupid|j
+- number|n
+- picture|n
+- grow|v
+- help|n
+- close|v
+- monkey|n
+- huge|j
+- share|v
+- thousand|m
+- jerk|n
+- step|v
+- carry|v
+- church|n
+- step|n
+theme_title_en: Everyday Actions (3)
+theme_title_vi: Hành động thường ngày (3)
+intro_vi: 'Tập 3: Chloe, em gái Jake, dẫn Boy đi sở thú Lincoln Park (miễn phí!).
+  Chụp ảnh với khỉ, mất điện thoại rồi tìm lại, gặp một gã thô lỗ. Học cách nhờ chụp
+  ảnh, nhờ mang đồ, và nói khi bị mất đồ.'
+authored: true
+chunks:
+- have to
+- have lunch
+- have a question
+- have fun
+- want to
+- do you want…?
+- I don't want to
+- take a picture
+- take the bus
+- it takes ten minutes
+- take a break
+- give it back
+- give me a hand
+- give up
+- find out
+- can't find
+- I find it hard
+- use my phone
+- can I use…?
+- easy to use
+- my feet are killing me
+- kill time
+- it won't kill you
+- I feel stupid
+- a stupid mistake
+- don't be stupid
+- phone number
+- a number of
+- wrong number
+- in the picture
+- get the picture
+- grow up
+- grow fast
+- grow vegetables
+- need some help
+- thanks for your help
+- be a big help
+- close the door
+- the store closes at…
+- close your eyes
+- little monkey
+- monkey house
+- a huge mistake
+- huge fan
+- huge help
+- share a room
+- share with
+- share the food
+- a thousand
+- thousands of
+- a thousand times
+- what a jerk
+- don't be a jerk
+- step back
+- step outside
+- step on
+- carry a bag
+- carry it for you
+- go to church
+- at church
+- one more step
+- step by step
+- first step
+model_sentences:
+- I have a question about the homework.
+- Do you want to get some lunch?
+- It takes ten minutes to walk there.
+- Can you give me a hand with this box?
+- I can't find my glasses anywhere.
+- Can I use your bathroom?
+- My back is killing me after work.
+- I made a stupid mistake on the test.
+- Can I have your phone number?
+- Can you take a picture of us?
+- I grew up in a small town.
+- Thanks for your help today.
+- The store closes at nine.
+- The kids are jumping around like monkeys.
+- Their new house is huge.
+- Do you want to share a pizza?
+- I've told you a thousand times!
+- Don't be a jerk. Say sorry.
+- Sorry, I stepped on your foot!
+- Let me carry that for you.
+- My grandma goes to church every Sunday.
+- Learning English is step by step.
+model_sentences_vi:
+- Mình có một câu hỏi về bài tập về nhà.
+- Bạn muốn đi ăn trưa không?
+- Đi bộ đến đó mất mười phút.
+- Bạn phụ mình cái thùng này được không?
+- Mình tìm khắp nơi không thấy kính đâu.
+- Cho mình dùng nhà vệ sinh được không?
+- Đi làm về lưng mình đau muốn chết.
+- Mình mắc một lỗi ngớ ngẩn trong bài kiểm tra.
+- Cho mình xin số điện thoại nhé?
+- Bạn chụp giúp tụi mình một tấm được không?
+- Mình lớn lên ở một thị trấn nhỏ.
+- Cảm ơn bạn hôm nay đã giúp đỡ.
+- Cửa hàng đóng cửa lúc 9 giờ.
+- Lũ trẻ nhảy nhót như khỉ.
+- Nhà mới của họ to khủng khiếp.
+- Bạn muốn ăn chung một cái pizza không?
+- Mình đã bảo bạn cả nghìn lần rồi!
+- Đừng có tệ thế. Xin lỗi đi.
+- Xin lỗi, mình giẫm vào chân bạn rồi!
+- Để mình xách giúp bạn.
+- Bà mình đi nhà thờ mỗi Chủ nhật.
+- Học tiếng Anh là từng bước một.
+conversations:
+- title: Chụp ảnh với khỉ
+  title_en: Say cheese!
+  situation_vi: Trước chuồng khỉ ở sở thú Lincoln Park. Boy muốn chụp ảnh.
+  lines:
+  - speaker: Chloe
+    text: Do you want to take a picture with the monkeys?
+    vi: Bạn muốn chụp ảnh với lũ khỉ không?
+  - speaker: Boy
+    text: Yes! Can you take it? Here, use my phone.
+    vi: Có! Bạn chụp giúp nhé? Đây, dùng điện thoại mình.
+  - speaker: Chloe
+    text: Step back a little. One more step… Perfect!
+    vi: Lùi lại chút. Thêm một bước nữa… Hoàn hảo!
+  - speaker: Boy
+    text: Look at that one! He has a huge banana.
+    vi: Nhìn con kia kìa! Nó cầm quả chuối to đùng.
+  - speaker: Chloe
+    text: Ha! And he doesn't want to share it with anyone.
+    vi: Ha! Mà nó chẳng muốn chia cho ai cả.
+  - speaker: Boy
+    text: How many animals live here?
+    vi: Ở đây có bao nhiêu con vật nhỉ?
+  - speaker: Chloe
+    text: I'm not sure. I think the number is over a thousand.
+    vi: Mình không chắc. Chắc là hơn một nghìn con.
+  - speaker: Boy
+    text: Wow. And it's really free?
+    vi: Chà. Mà vào cửa miễn phí thật à?
+  - speaker: Chloe
+    text: Yep. Hey, can you give me some help? This bag is so heavy.
+    vi: Ừ. Này, phụ mình chút được không? Cái túi này nặng quá.
+  - speaker: Boy
+    text: Sure, I'll carry it. What's in here?
+    vi: Được, để mình xách. Trong này có gì vậy?
+  - speaker: Chloe
+    text: Lunch for two. My mom always says, never leave home hungry.
+    vi: 'Đồ ăn trưa cho hai đứa. Mẹ mình luôn nói: đừng bao giờ ra khỏi nhà khi bụng
+      đói.'
+- title: Điện thoại đâu rồi?!
+  title_en: Where's my phone?
+  situation_vi: Cuối buổi, hai bạn đi ra cổng. Boy sờ túi và hoảng hốt.
+  lines:
+  - speaker: Boy
+    text: Oh no, I can't find my phone!
+    vi: Ôi không, mình không thấy điện thoại đâu!
+  - speaker: Chloe
+    text: Don't panic. When did you last have it?
+    vi: Đừng hoảng. Lần cuối bạn cầm nó là khi nào?
+  - speaker: Boy
+    text: At the monkey house… Wait. It's in my coat. Phew!
+    vi: Ở chuồng khỉ… Khoan. Nó trong túi áo khoác. Phù!
+  - speaker: Boy
+    text: I feel so stupid.
+    vi: Mình thấy mình ngốc ghê.
+  - speaker: Chloe
+    text: You're not stupid. It happens to everyone.
+    vi: Bạn không ngốc đâu. Ai cũng bị vậy mà.
+  - speaker: Chloe
+    text: Let's go home. My feet are killing me.
+    vi: Về thôi. Chân mình đau muốn chết.
+  - speaker: Boy
+    text: Me too. Oh, the gift shop is closing.
+    vi: Mình cũng vậy. Ồ, cửa hàng quà lưu niệm đang đóng cửa kìa.
+  - speaker: Chloe
+    text: Hey! Some guy just pushed me and didn't say sorry. What a jerk.
+    vi: Này! Có gã vừa đẩy mình mà không xin lỗi. Đồ khó ưa.
+  - speaker: Boy
+    text: Are you okay?
+    vi: Bạn không sao chứ?
+  - speaker: Chloe
+    text: I'm fine. Oh, see that old church? My grandparents got married there.
+    vi: Mình ổn. À, thấy nhà thờ cổ kia không? Ông bà mình cưới nhau ở đó.
+  - speaker: Boy
+    text: It's beautiful. Did you grow up near here?
+    vi: Đẹp quá. Bạn lớn lên gần đây à?
+  - speaker: Chloe
+    text: Yeah, just two streets away.
+    vi: Ừ, cách đây có hai con phố.
+missions:
+- prompt_vi: Bạn đang đi chơi. Nhờ một người lạ chụp ảnh giúp, hướng dẫn họ (lùi lại,
+    chụp thêm 1 tấm).
+  prompt_en: Ask a stranger to take a picture of you, and give them directions.
+  targets:
+  - take|v
+  - picture|n
+  - use|v
+  - step|v
+  sample: Excuse me, can you take a picture of us? You can use my phone. Can you step
+    back a little? Thank you so much!
+- prompt_vi: 'Kể về nơi bạn đã lớn lên: nó lớn hay nhỏ, có gì đặc biệt?'
+  prompt_en: Tell me about the place where you grew up.
+  targets:
+  - grow|v
+  - huge|j
+  - number|n
+  - thousand|m
+  - church|n
+  sample: I grew up in a small town in Vietnam. It's not huge, maybe fifty thousand
+    people. There's an old church in the center.
+- prompt_vi: 'Bạn mệt sau một ngày dài. Nói với bạn mình 3 câu: đau ở đâu, cần gì,
+    muốn làm gì.'
+  prompt_en: You're tired after a long day. Tell your friend how you feel and what
+    you want.
+  targets:
+  - kill|v
+  - want|v
+  - have|v
+  - help|n
+  sample: My back is killing me. I have to sit down. I want a hot shower. Thanks for
+    your help today.
+extra_vocab:
+  zoo: sở thú
+  phew: phù! (thở phào)
+  grandparents: ông bà
+word_notes:
+  have|v:
+    gloss_vi: có; ăn/uống (have lunch); phải (have to)
+    chunks:
+    - have to
+    - have lunch
+    - have a question
+    - have fun
+    example: I have a question about the homework.
+    example_vi: Mình có một câu hỏi về bài tập về nhà.
+  want|v:
+    gloss_vi: muốn
+    note_vi: 'Văn nói Mỹ: ''want to'' thường nói thành ''wanna'': ''Do you wanna go?'''
+    chunks:
+    - want to
+    - do you want…?
+    - I don't want to
+    example: Do you want to get some lunch?
+    example_vi: Bạn muốn đi ăn trưa không?
+  take|v:
+    gloss_vi: lấy, cầm; đi (xe); mất (thời gian); chụp (ảnh)
+    chunks:
+    - take a picture
+    - take the bus
+    - it takes ten minutes
+    - take a break
+    example: It takes ten minutes to walk there.
+    example_vi: Đi bộ đến đó mất mười phút.
+  give|v:
+    gloss_vi: đưa, cho, tặng
+    chunks:
+    - give it back
+    - give me a hand
+    - give up
+    example: Can you give me a hand with this box?
+    example_vi: Bạn phụ mình cái thùng này được không?
+  find|v:
+    gloss_vi: tìm thấy; thấy (rằng)
+    chunks:
+    - find out
+    - can't find
+    - I find it hard
+    example: I can't find my glasses anywhere.
+    example_vi: Mình tìm khắp nơi không thấy kính đâu.
+  use|v:
+    gloss_vi: dùng, sử dụng
+    chunks:
+    - use my phone
+    - can I use…?
+    - easy to use
+    example: Can I use your bathroom?
+    example_vi: Cho mình dùng nhà vệ sinh được không?
+  kill|v:
+    gloss_vi: giết; (văn nói) làm đau/mệt chết đi được
+    note_vi: 'Văn nói thân mật: ''My feet are killing me'' = ''Chân mình đau muốn
+      chết''. Không mang nghĩa bạo lực.'
+    chunks:
+    - my feet are killing me
+    - kill time
+    - it won't kill you
+    example: My back is killing me after work.
+    example_vi: Đi làm về lưng mình đau muốn chết.
+  stupid|j:
+    gloss_vi: ngốc, ngu ngốc
+    note_vi: 'Có thể gây xúc phạm nếu nói về người khác. Tự nói về mình thì bình thường:
+      ''I feel so stupid.'''
+    chunks:
+    - I feel stupid
+    - a stupid mistake
+    - don't be stupid
+    example: I made a stupid mistake on the test.
+    example_vi: Mình mắc một lỗi ngớ ngẩn trong bài kiểm tra.
+  number|n:
+    gloss_vi: số; số điện thoại
+    chunks:
+    - phone number
+    - a number of
+    - wrong number
+    example: Can I have your phone number?
+    example_vi: Cho mình xin số điện thoại nhé?
+  picture|n:
+    gloss_vi: bức ảnh, bức tranh
+    chunks:
+    - take a picture
+    - in the picture
+    - get the picture
+    example: Can you take a picture of us?
+    example_vi: Bạn chụp giúp tụi mình một tấm được không?
+  grow|v:
+    gloss_vi: lớn lên, phát triển; trồng
+    chunks:
+    - grow up
+    - grow fast
+    - grow vegetables
+    example: I grew up in a small town.
+    example_vi: Mình lớn lên ở một thị trấn nhỏ.
+  help|n:
+    gloss_vi: sự giúp đỡ
+    chunks:
+    - need some help
+    - thanks for your help
+    - be a big help
+    example: Thanks for your help today.
+    example_vi: Cảm ơn bạn hôm nay đã giúp đỡ.
+  close|v:
+    gloss_vi: đóng, đóng cửa
+    note_vi: Động từ 'close' đọc /kloʊz/ (âm z).
+    chunks:
+    - close the door
+    - the store closes at…
+    - close your eyes
+    example: The store closes at nine.
+    example_vi: Cửa hàng đóng cửa lúc 9 giờ.
+  monkey|n:
+    gloss_vi: con khỉ
+    chunks:
+    - little monkey
+    - monkey house
+    example: The kids are jumping around like monkeys.
+    example_vi: Lũ trẻ nhảy nhót như khỉ.
+  huge|j:
+    gloss_vi: khổng lồ, rất lớn
+    chunks:
+    - a huge mistake
+    - huge fan
+    - huge help
+    example: Their new house is huge.
+    example_vi: Nhà mới của họ to khủng khiếp.
+  share|v:
+    gloss_vi: chia sẻ, dùng chung
+    chunks:
+    - share a room
+    - share with
+    - share the food
+    example: Do you want to share a pizza?
+    example_vi: Bạn muốn ăn chung một cái pizza không?
+  thousand|m:
+    gloss_vi: nghìn
+    chunks:
+    - a thousand
+    - thousands of
+    - a thousand times
+    example: I've told you a thousand times!
+    example_vi: Mình đã bảo bạn cả nghìn lần rồi!
+  jerk|n:
+    gloss_vi: kẻ khó ưa, đồ tệ (lóng)
+    note_vi: Từ lóng chê người cư xử tệ. Mức độ nhẹ hơn chửi thề, nhưng không nói
+      trước mặt người đó.
+    chunks:
+    - what a jerk
+    - don't be a jerk
+    example: Don't be a jerk. Say sorry.
+    example_vi: Đừng có tệ thế. Xin lỗi đi.
+  step|v:
+    gloss_vi: bước
+    chunks:
+    - step back
+    - step outside
+    - step on
+    example: Sorry, I stepped on your foot!
+    example_vi: Xin lỗi, mình giẫm vào chân bạn rồi!
+  carry|v:
+    gloss_vi: mang, vác, xách
+    chunks:
+    - carry a bag
+    - carry it for you
+    example: Let me carry that for you.
+    example_vi: Để mình xách giúp bạn.
+  church|n:
+    gloss_vi: nhà thờ
+    chunks:
+    - go to church
+    - at church
+    example: My grandma goes to church every Sunday.
+    example_vi: Bà mình đi nhà thờ mỗi Chủ nhật.
+  step|n:
+    gloss_vi: bước (chân); bước (trong quy trình)
+    chunks:
+    - one more step
+    - step by step
+    - first step
+    example: Learning English is step by step.
+    example_vi: Học tiếng Anh là từng bước một.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Một ngày ở sở thú'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

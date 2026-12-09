@@ -1,0 +1,367 @@
+id: L1-U019-greetings-1
+level: L1
+theme: greetings
+title_en: The New Neighbor
+title_vi: Hàng xóm mới
+words:
+- yeah|r
+- okay|r
+- sorry|j
+- sure|j
+- hi|u
+- fine|j
+- thanks|u
+- excuse|v
+- name|v
+- bye|u
+- welcome|j
+- good-bye|u
+- handle|v
+- character|n
+- board|n
+- meet|v
+- next|r
+theme_title_en: Greetings & Socializing (1)
+theme_title_vi: Chào hỏi & Giao tiếp (1)
+intro_vi: 'Tập 19: Có người mới chuyển đến căn hộ bên cạnh — ông Walter, một ông cụ
+  vui tính có chú mèo tên Elvis. Học cách chào hỏi, tự giới thiệu, xin lỗi, cảm ơn
+  và tạm biệt như người Mỹ.'
+authored: true
+chunks:
+- yeah
+- oh yeah
+- yeah, right
+- doing okay
+- it went okay
+- I'm sorry
+- sorry about…
+- feel sorry for
+- are you sure?
+- I'm not sure
+- make sure
+- hi there
+- say hi to…
+- hi, I'm…
+- I'm fine
+- that's fine
+- fine by me
+- thanks a lot
+- thanks for…
+- no, thanks
+- excuse me
+- excuse the mess
+- named after…
+- name a…
+- you name it
+- bye!
+- bye for now
+- say bye
+- you're welcome
+- welcome to…
+- make someone feel welcome
+- say good-bye
+- good-bye for now
+- I can handle it
+- handle with care
+- too much to handle
+- quite a character
+- main character
+- favorite character
+- notice board
+- on the board
+- board game
+- nice to meet you
+- meet up
+- have we met?
+- next door
+- what's next?
+- next to
+model_sentences:
+- Yeah, I live right next door.
+- The move went okay, I think.
+- I'm sorry about the noise last night.
+- Are you sure you don't need help?
+- Hi there! I'm Boy from next door.
+- I'm fine, thanks. And you?
+- Thanks for your help!
+- Excuse me, is this your cat?
+- I named my cat after a singer.
+- Okay, bye! See you tomorrow.
+- Thank you! — You're welcome.
+- We said good-bye at the airport.
+- Don't worry, I can handle it.
+- Our new neighbor is quite a character.
+- There's a note on the board downstairs.
+- Nice to meet you, Walter.
+- What should we do next?
+model_sentences_vi:
+- Ừ, mình ở ngay nhà bên cạnh.
+- Chuyển nhà cũng ổn, chắc vậy.
+- Xin lỗi vì tối qua ồn quá.
+- Bác chắc là không cần giúp chứ?
+- Chào bác! Cháu là Boy ở nhà bên cạnh.
+- Mình khoẻ, cảm ơn. Còn bạn?
+- Cảm ơn bạn đã giúp!
+- Xin lỗi, đây có phải mèo của bác không?
+- Tôi đặt tên con mèo theo tên một ca sĩ.
+- Rồi, tạm biệt! Mai gặp nhé.
+- Cảm ơn! — Không có gì.
+- Tụi mình chào tạm biệt nhau ở sân bay.
+- Đừng lo, tôi xử lý được.
+- Hàng xóm mới của tụi mình đúng là người thú vị.
+- Có tờ giấy nhắn trên bảng tin ở tầng dưới.
+- Rất vui được gặp bác, Walter.
+- Tiếp theo mình nên làm gì?
+conversations:
+- title: Gặp hàng xóm mới
+  title_en: Hi, neighbor!
+  situation_vi: Sáng Chủ nhật. Boy ra hành lang thì thấy một ông cụ đang khiêng thùng
+    đồ, một chú mèo béo chạy về phía cô.
+  lines:
+  - speaker: Boy
+    text: Excuse me, is this your cat?
+    vi: Xin lỗi bác, đây có phải mèo của bác không ạ?
+  - speaker: Walter
+    text: Yeah, that's Elvis. Sorry, he gets out all the time.
+    vi: Ừ, nó là Elvis. Xin lỗi nhé, nó suốt ngày chạy ra ngoài.
+  - speaker: Boy
+    text: Elvis? Did you name him after the singer?
+    vi: Elvis ạ? Bác đặt tên nó theo ca sĩ đó à?
+  - speaker: Walter
+    text: Of course! He's quite a character, just like the real one.
+    vi: Đương nhiên! Nó là một nhân vật đặc biệt, y như ông ca sĩ thật.
+  - speaker: Boy
+    text: Ha! Hi, I'm Boy. I live right next door.
+    vi: Ha! Cháu chào bác, cháu là Boy. Cháu ở ngay nhà bên cạnh.
+  - speaker: Walter
+    text: Walter. Nice to meet you, Boy. I just moved in yesterday.
+    vi: Tôi là Walter. Rất vui được gặp cháu, Boy. Tôi mới chuyển đến hôm qua.
+  - speaker: Boy
+    text: Welcome! How did the move go?
+    vi: Chào mừng bác! Chuyển nhà thế nào ạ?
+  - speaker: Walter
+    text: Okay, I guess. But I still have twenty boxes.
+    vi: Cũng ổn, chắc vậy. Nhưng còn hai mươi thùng đồ nữa.
+  - speaker: Boy
+    text: Are you sure you don't need help? My roommate is really strong.
+    vi: Bác chắc là không cần giúp chứ? Bạn cùng phòng cháu khoẻ lắm.
+  - speaker: Walter
+    text: That's very kind. But I can handle it. I'm old, not dead!
+    vi: Cháu tốt quá. Nhưng tôi tự làm được. Tôi già chứ có chết đâu!
+- title: Bảng tin và lời tạm biệt
+  title_en: The note on the board
+  situation_vi: Một tuần sau. Boy và Jake gặp ông Walter ở sảnh, cạnh bảng tin của
+    toà nhà.
+  lines:
+  - speaker: Jake
+    text: Hi, Walter! How are you?
+    vi: Chào bác Walter! Bác khoẻ không?
+  - speaker: Walter
+    text: Fine, thanks. Did you see my note on the board?
+    vi: Khoẻ, cảm ơn cháu. Cháu thấy tờ giấy tôi dán trên bảng tin chưa?
+  - speaker: Boy
+    text: The one about Elvis? Is he lost again?
+    vi: Tờ về Elvis ạ? Nó lại đi lạc nữa à?
+  - speaker: Walter
+    text: No, no. I'm having a little party on Friday. You're both welcome!
+    vi: Không, không. Tôi tổ chức một bữa tiệc nhỏ vào thứ Sáu. Hai đứa đều được mời
+      nhé!
+  - speaker: Jake
+    text: Thanks! We'd love to come. What should we bring?
+    vi: Cảm ơn bác! Tụi cháu rất muốn đến. Tụi cháu nên mang gì ạ?
+  - speaker: Walter
+    text: Just yourselves. And maybe some food for Elvis.
+    vi: Mang bản thân là được. Và có lẽ ít đồ ăn cho Elvis.
+  - speaker: Boy
+    text: Thank you for the invitation, Walter.
+    vi: Cảm ơn bác đã mời ạ.
+  - speaker: Walter
+    text: You're welcome. Now, what's next on my list? Oh yes, a nap!
+    vi: Không có gì. Giờ thì việc tiếp theo trong danh sách là gì nhỉ? À đúng, ngủ
+      trưa!
+  - speaker: Jake
+    text: Ha! Okay, bye, Walter!
+    vi: Ha! Vâng, chào bác Walter!
+  - speaker: Walter
+    text: Good-bye, kids. Elvis says bye too.
+    vi: Tạm biệt các cháu. Elvis cũng chào tạm biệt đấy.
+missions:
+- prompt_vi: Bạn gặp hàng xóm mới ở hành lang. Chào, tự giới thiệu, chào mừng họ và
+    đề nghị giúp đỡ.
+  prompt_en: Meet a new neighbor. Say hi, introduce yourself and offer help.
+  targets:
+  - hi|u
+  - meet|v
+  - next|r
+  - welcome|j
+  - sure|j
+  sample: Hi! I'm Nam. I live next door. Nice to meet you! Welcome to the building.
+    Are you sure you don't need help with those boxes?
+- prompt_vi: 'Kể về một người bạn biết mà bạn thấy ''quite a character'': họ có gì
+    đặc biệt? Họ đặt tên thú cưng là gì?'
+  prompt_en: Tell me about someone who is 'quite a character'.
+  targets:
+  - character|n
+  - name|v
+  - yeah|r
+  - handle|v
+  sample: My uncle is quite a character. He named his dog Mr. President! Yeah, really.
+    He can handle any problem with a joke.
+- prompt_vi: 'Tập 3 tình huống: gọi ai đó (Excuse me), xin lỗi (Sorry), và đáp lại
+    lời cảm ơn (You''re welcome). Kết thúc bằng lời tạm biệt.'
+  prompt_en: 'Practice: get attention, say sorry, answer thanks, say bye.'
+  targets:
+  - excuse|v
+  - sorry|j
+  - thanks|u
+  - fine|j
+  - bye|u
+  - good-bye|u
+  sample: Excuse me, you dropped this. — Oh, thanks! — You're welcome. — Sorry, I
+    stepped on your foot! — That's fine. — Okay, bye! — Good-bye!
+extra_vocab:
+  boxes: những cái thùng
+  singer: ca sĩ
+word_notes:
+  yeah|r:
+    gloss_vi: ừ, vâng (văn nói của 'yes')
+    chunks:
+    - yeah
+    - oh yeah
+    - yeah, right
+    example: Yeah, I live right next door.
+    example_vi: Ừ, mình ở ngay nhà bên cạnh.
+  okay|r:
+    gloss_vi: 'ổn, được (trạng từ: làm gì đó ổn)'
+    chunks:
+    - doing okay
+    - it went okay
+    example: The move went okay, I think.
+    example_vi: Chuyển nhà cũng ổn, chắc vậy.
+  sorry|j:
+    gloss_vi: xin lỗi; tiếc
+    chunks:
+    - I'm sorry
+    - sorry about…
+    - feel sorry for
+    example: I'm sorry about the noise last night.
+    example_vi: Xin lỗi vì tối qua ồn quá.
+  sure|j:
+    gloss_vi: chắc chắn
+    chunks:
+    - are you sure?
+    - I'm not sure
+    - make sure
+    example: Are you sure you don't need help?
+    example_vi: Bác chắc là không cần giúp chứ?
+  hi|u:
+    gloss_vi: chào (thân mật)
+    chunks:
+    - hi there
+    - say hi to…
+    - hi, I'm…
+    example: Hi there! I'm Boy from next door.
+    example_vi: Chào bác! Cháu là Boy ở nhà bên cạnh.
+  fine|j:
+    gloss_vi: ổn, khoẻ; được
+    chunks:
+    - I'm fine
+    - that's fine
+    - fine by me
+    example: I'm fine, thanks. And you?
+    example_vi: Mình khoẻ, cảm ơn. Còn bạn?
+  thanks|u:
+    gloss_vi: cảm ơn (thân mật)
+    chunks:
+    - thanks a lot
+    - thanks for…
+    - no, thanks
+    example: Thanks for your help!
+    example_vi: Cảm ơn bạn đã giúp!
+  excuse|v:
+    gloss_vi: thứ lỗi; (Excuse me) xin lỗi, làm ơn
+    note_vi: '''Excuse me'' để gọi sự chú ý hoặc xin đi qua. ''Sorry'' để xin lỗi
+      vì đã làm sai.'
+    chunks:
+    - excuse me
+    - excuse the mess
+    example: Excuse me, is this your cat?
+    example_vi: Xin lỗi, đây có phải mèo của bác không?
+  name|v:
+    gloss_vi: đặt tên; kể tên
+    chunks:
+    - named after…
+    - name a…
+    - you name it
+    example: I named my cat after a singer.
+    example_vi: Tôi đặt tên con mèo theo tên một ca sĩ.
+  bye|u:
+    gloss_vi: tạm biệt (thân mật)
+    chunks:
+    - bye!
+    - bye for now
+    - say bye
+    example: Okay, bye! See you tomorrow.
+    example_vi: Rồi, tạm biệt! Mai gặp nhé.
+  welcome|j:
+    gloss_vi: được chào đón; (You're welcome) không có gì
+    chunks:
+    - you're welcome
+    - welcome to…
+    - make someone feel welcome
+    example: Thank you! — You're welcome.
+    example_vi: Cảm ơn! — Không có gì.
+  good-bye|u:
+    gloss_vi: tạm biệt (trang trọng hơn 'bye')
+    note_vi: '''Good-bye'' nghe trang trọng hoặc mang tính chia tay lâu. Hằng ngày
+      người Mỹ hay nói ''Bye!'' hoặc ''See you!'''
+    chunks:
+    - say good-bye
+    - good-bye for now
+    example: We said good-bye at the airport.
+    example_vi: Tụi mình chào tạm biệt nhau ở sân bay.
+  handle|v:
+    gloss_vi: xử lý, đối phó, cầm
+    chunks:
+    - I can handle it
+    - handle with care
+    - too much to handle
+    example: Don't worry, I can handle it.
+    example_vi: Đừng lo, tôi xử lý được.
+  character|n:
+    gloss_vi: nhân vật; tính cách; người 'đặc biệt', thú vị
+    note_vi: '''He''s quite a character!'' = ''Ông ấy đúng là một người thú vị/lập
+      dị!'' (khen vui).'
+    chunks:
+    - quite a character
+    - main character
+    - favorite character
+    example: Our new neighbor is quite a character.
+    example_vi: Hàng xóm mới của tụi mình đúng là người thú vị.
+  board|n:
+    gloss_vi: tấm bảng; ban (quản trị)
+    chunks:
+    - notice board
+    - on the board
+    - board game
+    example: There's a note on the board downstairs.
+    example_vi: Có tờ giấy nhắn trên bảng tin ở tầng dưới.
+  meet|v:
+    gloss_vi: gặp, làm quen
+    chunks:
+    - nice to meet you
+    - meet up
+    - have we met?
+    example: Nice to meet you, Walter.
+    example_vi: Rất vui được gặp bác, Walter.
+  next|r:
+    gloss_vi: tiếp theo, kế tiếp; (next door) nhà bên cạnh
+    chunks:
+    - next door
+    - what's next?
+    - next to
+    example: What should we do next?
+    example_vi: Tiếp theo mình nên làm gì?
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hàng xóm mới'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

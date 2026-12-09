@@ -1,0 +1,62 @@
+id: L3-U099-weather-4
+level: L3
+theme: weather
+title_en: Weather & Nature (4)
+title_vi: Thời tiết & Thiên nhiên (4)
+words:
+- trunk|n
+- shelter|n
+- cave|n
+- fountain|n
+- ceiling|n
+- annual|j
+- root|v
+- invisible|j
+- lizard|n
+- crooked|j
+- brutal|j
+- goddess|n
+- unpleasant|j
+- ATM|abbr
+- rely|v
+- cozy|j
+- cola|n
+- hammock|n
+authored: false
+chunks:
+- a good trunk
+- about this trunk
+- a good shelter
+- about this shelter
+- a good cave
+- about this cave
+- a good fountain
+- about this fountain
+- a good ceiling
+- about this ceiling
+- really annual
+- feel annual
+model_sentences:
+- The tree trunk was wide and old.
+- They gave shelter to the homeless people nearby.
+- We hid in a cave during rain.
+- The fountain came from a clear mountain spring.
+- A bird flew near the ceiling.
+- They submit an annual report every December.
+- The vine root quickly in the warm soil.
+- The bird was almost invisible in the dark trees.
+- A small lizard ran across the warm stone.
+- The crooked tree leaned over the path.
+- The brutal wind cut through our coats.
+- The goddess in the story loved the sea.
+- I do not like this unpleasant weather today.
+- The air pressure was one atm at sea level.
+- In this place, you can't rely on good weather even in the summer.
+- The room felt cozy on the cold night.
+- The cola tree grew near the path.
+- She relaxed in a hammock under the tree.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (4)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

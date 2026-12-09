@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: The movie lasts about two hours.
+  target_ids:
+  - last|v
+  answer: The movie lasts about two hours.
+- type: shadowing
+  prompt: Can you pick me up at six?
+  target_ids:
+  - pick|v
+  answer: Can you pick me up at six?
+- type: shadowing
+  prompt: Please shut the window. It's cold.
+  target_ids:
+  - shut|v
+  answer: Please shut the window. It's cold.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fall' (ngã, rơi).
+  target_ids:
+  - fall|v
+  accept:
+  - fall
+  - fall
+  - fallen
+  - falling
+  - falls
+  - fell
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'shoot' (bắn; sút (bóng); quay (phim)).
+  target_ids:
+  - shoot|v
+  accept:
+  - shoot
+  - shoot
+  - shooting
+  - shoots
+  - shot
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'become' (trở thành, trở nên).
+  target_ids:
+  - become|v
+  accept:
+  - become
+  - become
+  - became
+  - becomes
+  - becoming
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''catch''
+    (bắt, chụp; bắt kịp (xe); nghe kịp).'
+  target_ids:
+  - catch|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'realize' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'realize'.
+  target_ids:
+  - realize|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''The Game and the Job Interview'' (dùng các từ: last, pick,
+    shut, fall, shoot) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - last|v
+  - pick|v
+  - shut|v
+  - fall|v
+  - shoot|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'The Game and the Job Interview' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - last|v
+  - pick|v
+  - shut|v
+  time_limit_s: 60

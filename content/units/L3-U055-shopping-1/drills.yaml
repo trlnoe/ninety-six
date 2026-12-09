@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Please attach a label to every bag.
+  target_ids:
+  - attach|v
+  answer: Please attach a label to every bag.
+- type: shadowing
+  prompt: Please tuck the shirt into your trousers.
+  target_ids:
+  - tuck|v
+  answer: Please tuck the shirt into your trousers.
+- type: shadowing
+  prompt: There is a white border around the page.
+  target_ids:
+  - border|n
+  answer: There is a white border around the page.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'corpse' (Xác chết, thi hài).
+  target_ids:
+  - corpse|n
+  accept:
+  - corpse
+  - corpse
+  - corpses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bind' (Trói, buộc, bó lại; Ký hợp đồng học
+    nghề).
+  target_ids:
+  - bind|v
+  accept:
+  - bind
+  - bind
+  - binding
+  - binds
+  - bound
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'soak' (Ngâm, nhúng; Làm ướt đẫm).
+  target_ids:
+  - soak|v
+  accept:
+  - soak
+  - soak
+  - soaked
+  - soaking
+  - soaks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''cocoa''
+    (Cây dừa; Quả dừa).'
+  target_ids:
+  - cocoa|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'auto' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'auto'.
+  target_ids:
+  - auto|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Shopping & Clothes (1)'' (dùng các từ: attach, tuck, border,
+    corpse, bind) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - attach|v
+  - tuck|v
+  - border|n
+  - corpse|n
+  - bind|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Shopping & Clothes (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - attach|v
+  - tuck|v
+  - border|n
+  time_limit_s: 60

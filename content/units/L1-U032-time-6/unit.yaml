@@ -1,0 +1,493 @@
+id: L1-U032-time-6
+level: L1
+theme: time
+title_en: Spring Break Plans
+title_vi: Kế hoạch kỳ nghỉ xuân
+words:
+- time|n
+- night|n
+- minute|n
+- week|n
+- month|n
+- day|n
+- even|r
+- totally|r
+- completely|r
+- third|m
+- dirty|j
+- Friday|K
+- island|n
+- whole|j
+- funny|j
+- only|j
+- gay|j
+- awesome|j
+- smart|j
+- able|j
+- fair|j
+- quick|j
+- single|j
+- tough|j
+- evil|j
+theme_title_en: Time & Schedule (6)
+theme_title_vi: Thời gian & Lịch trình (6)
+intro_vi: 'Tập 32: Nhóm học của Boy — có Tom và Alex — lên kế hoạch đi một hòn đảo
+  dịp nghỉ xuân. Nhưng một tuần học dày đặc đang chờ phía trước. Học cách nói về thời
+  gian (phút, ngày, tuần, tháng) và rất nhiều tính từ khen chê: awesome, smart, tough,
+  fair…'
+authored: true
+chunks:
+- have time
+- on time
+- last time
+- have a good time
+- what time…?
+- last night
+- good night
+- Friday night
+- all night
+- wait a minute
+- five minutes
+- at the last minute
+- next week
+- this week
+- once a week
+- a week off
+- next month
+- last month
+- a month ago
+- every month
+- every day
+- one day
+- the other day
+- day off
+- even if
+- not even
+- even better
+- totally!
+- totally different
+- I totally forgot
+- completely different
+- completely wrong
+- completely free
+- third time
+- third floor
+- one third
+- dirty dishes
+- dirty clothes
+- a dirty job
+- on Friday
+- TGIF (Thank God it's Friday)
+- on an island
+- a small island
+- island life
+- the whole day
+- the whole time
+- the whole world
+- that's funny
+- a funny story
+- funny-looking
+- the only one
+- an only child
+- the only thing
+- gay couple
+- gay rights
+- he's gay
+- that's awesome
+- awesome!
+- an awesome time
+- a smart idea
+- smart kid
+- smart phone
+- be able to…
+- not able to…
+- that's not fair
+- fair enough
+- to be fair
+- a quick question
+- a quick lunch
+- be quick
+- I'm single
+- every single day
+- a single room
+- a tough week
+- tough luck
+- a tough guy
+- an evil laugh
+- evil plan
+- pure evil
+model_sentences:
+- We had a great time last night.
+- I studied all night.
+- Wait a minute, I'm almost ready.
+- We have a week off in March.
+- I saved money for a whole month.
+- Have a nice day!
+- I didn't even have time to eat.
+- I totally forgot about the test!
+- The island is completely different from the city.
+- This is my third coffee today.
+- There are dirty dishes everywhere!
+- Thank God it's Friday!
+- Let's go to an island this summer.
+- I slept the whole day.
+- He's so funny. He always makes me laugh.
+- You're the only one who knows.
+- My cousin is gay, and he has a great boyfriend.
+- You got the job? That's awesome!
+- That's a smart idea.
+- Will you be able to come?
+- That's not fair! I did all the work.
+- Can I ask you a quick question?
+- I'm single again, and I'm happy.
+- It was a tough week, but we did it.
+- The teacher gave us an evil test.
+model_sentences_vi:
+- Tối qua tụi mình vui lắm.
+- Mình học suốt đêm.
+- Chờ một phút, mình sắp xong rồi.
+- Tụi mình được nghỉ một tuần vào tháng Ba.
+- Mình đã để dành tiền cả tháng.
+- Chúc một ngày tốt lành!
+- Mình thậm chí không có thời gian ăn.
+- Mình quên béng bài kiểm tra!
+- Hòn đảo khác hẳn thành phố.
+- Đây là ly cà phê thứ ba của mình hôm nay.
+- Bát đĩa bẩn khắp nơi!
+- Ơn trời, thứ Sáu rồi!
+- Hè này mình đi ra đảo đi.
+- Mình ngủ cả ngày.
+- Anh ấy hài lắm. Lúc nào cũng làm mình cười.
+- Bạn là người duy nhất biết chuyện này.
+- Anh họ mình đồng tính, và anh ấy có một bạn trai tuyệt vời.
+- Bạn được nhận việc à? Tuyệt quá!
+- Ý đó thông minh đấy.
+- Bạn có đến được không?
+- Thế không công bằng! Mình làm hết mà.
+- Cho mình hỏi nhanh một câu được không?
+- Mình lại độc thân rồi, và mình vui.
+- Một tuần vất vả, nhưng tụi mình làm được rồi.
+- Thầy cho tụi mình một bài kiểm tra ác thật.
+conversations:
+- title: Một tuần vất vả
+  title_en: A tough week
+  situation_vi: Tối thứ Sáu ở thư viện. Boy, Tom và Alex vừa nộp bài kiểm tra cuối
+    cùng của tuần.
+  lines:
+  - speaker: Tom
+    text: Thank God it's Friday! What a tough week.
+    vi: Ơn trời, thứ Sáu rồi! Tuần gì mà vất vả quá.
+  - speaker: Boy
+    text: Totally. I didn't even have time to eat. This is my third coffee today.
+    vi: Chuẩn luôn. Mình còn chẳng có thời gian ăn. Đây là ly cà phê thứ ba trong
+      ngày rồi.
+  - speaker: Alex
+    text: That math test was evil. I studied the whole night.
+    vi: Bài kiểm tra toán ác thật. Mình học suốt đêm.
+  - speaker: Tom
+    text: And I still don't think I was able to finish. It's not fair!
+    vi: Mà mình vẫn nghĩ mình không làm xong. Không công bằng gì cả!
+  - speaker: Boy
+    text: You're smart, Tom. You'll be fine.
+    vi: Bạn thông minh mà Tom. Bạn sẽ ổn thôi.
+  - speaker: Alex
+    text: Okay, quick question. Spring break is next month. Who wants to go to an
+      island?
+    vi: Rồi, hỏi nhanh. Tháng sau là nghỉ xuân. Ai muốn đi ra đảo nào?
+  - speaker: Boy
+    text: Me! That sounds awesome.
+    vi: Mình! Nghe tuyệt quá.
+  - speaker: Tom
+    text: Wait a minute. How much money do we need?
+    vi: Khoan một phút. Tụi mình cần bao nhiêu tiền?
+  - speaker: Alex
+    text: Not much. My aunt has a house there. We can stay for a week for free.
+    vi: Không nhiều. Dì mình có nhà ở đó. Tụi mình ở một tuần miễn phí được.
+  - speaker: Tom
+    text: Free? Then I'm totally in!
+    vi: Miễn phí á? Vậy mình chắc chắn tham gia!
+- title: Nói chuyện trên đường về
+  title_en: Walking home
+  situation_vi: Boy và Alex đi bộ về cùng nhau. Trời đã tối.
+  lines:
+  - speaker: Boy
+    text: Is your boyfriend coming to the island too?
+    vi: Bạn trai bạn có đi ra đảo cùng không?
+  - speaker: Alex
+    text: Ha, no. I'm single again. We broke up last month.
+    vi: Ha, không. Mình lại độc thân rồi. Tụi mình chia tay tháng trước.
+  - speaker: Boy
+    text: Oh, I'm sorry. I didn't know.
+    vi: Ồ, mình xin lỗi. Mình không biết.
+  - speaker: Alex
+    text: It's fine. You know, back home I was the only gay kid in my school.
+    vi: Không sao. Biết không, hồi ở quê mình là đứa đồng tính duy nhất trong trường.
+  - speaker: Alex
+    text: Chicago is completely different. Here, nobody cares. It's awesome.
+    vi: Chicago khác hẳn. Ở đây chẳng ai để ý. Tuyệt lắm.
+  - speaker: Boy
+    text: I'm glad. Every single person should feel safe like that.
+    vi: Mình mừng cho bạn. Ai cũng nên được thấy an toàn như vậy.
+  - speaker: Alex
+    text: Thanks, Boy. Anyway, the island will be fun. And Tom is so funny.
+    vi: Cảm ơn Boy. Mà thôi, ra đảo sẽ vui lắm. Với lại Tom hài ghê.
+  - speaker: Boy
+    text: He is! Okay, this is my building. Good night!
+    vi: Đúng vậy! Rồi, nhà mình đây. Chúc ngủ ngon!
+  - speaker: Jake
+    text: (inside) Boy! Whose dirty dishes are these? Every day, the same thing!
+    vi: (trong nhà) Boy! Bát đĩa bẩn này của ai đây? Ngày nào cũng vậy!
+  - speaker: Boy
+    text: Not mine! I wasn't home the whole day. Have a nice night, Jake!
+    vi: Không phải của mình! Mình đi cả ngày mà. Chúc buổi tối vui vẻ, Jake!
+missions:
+- prompt_vi: 'Kể về một tuần vất vả gần đây: ngày nào bận nhất? Bạn có kịp ngủ, ăn
+    không?'
+  prompt_en: Tell me about a tough week you had.
+  targets:
+  - week|n
+  - tough|j
+  - day|n
+  - night|n
+  - even|r
+  - whole|j
+  sample: Last week was really tough. On Monday I had two tests. I worked the whole
+    night on Wednesday. I didn't even have time for lunch one day.
+- prompt_vi: 'Rủ bạn bè đi du lịch (đảo, biển, núi): khi nào, bao lâu, tốn bao nhiêu?
+    Dùng next month, a week, awesome.'
+  prompt_en: Invite friends on a trip. When? How long? How much?
+  targets:
+  - island|n
+  - month|n
+  - minute|n
+  - awesome|j
+  - able|j
+  - quick|j
+  sample: 'Quick question: do you want to go to an island next month? We can stay
+    for a week. It''ll be awesome! Wait a minute, are you able to take time off?'
+- prompt_vi: 'Mô tả 3 người bạn của bạn bằng tính từ: smart, funny, single, fair…
+    Kể một chuyện chứng minh.'
+  prompt_en: Describe three friends using adjectives.
+  targets:
+  - smart|j
+  - funny|j
+  - single|j
+  - fair|j
+  - only|j
+  - totally|r
+  sample: My friend Minh is smart and totally funny. Lan is single and very fair;
+    she always splits the bill. Hoa is the only one who never forgets my birthday.
+extra_vocab: {}
+word_notes:
+  time|n:
+    gloss_vi: thời gian; lần
+    chunks:
+    - have time
+    - on time
+    - last time
+    - have a good time
+    - what time…?
+    example: We had a great time last night.
+    example_vi: Tối qua tụi mình vui lắm.
+  night|n:
+    gloss_vi: đêm, buổi tối
+    chunks:
+    - last night
+    - good night
+    - Friday night
+    - all night
+    example: I studied all night.
+    example_vi: Mình học suốt đêm.
+  minute|n:
+    gloss_vi: phút
+    chunks:
+    - wait a minute
+    - five minutes
+    - at the last minute
+    example: Wait a minute, I'm almost ready.
+    example_vi: Chờ một phút, mình sắp xong rồi.
+  week|n:
+    gloss_vi: tuần
+    chunks:
+    - next week
+    - this week
+    - once a week
+    - a week off
+    example: We have a week off in March.
+    example_vi: Tụi mình được nghỉ một tuần vào tháng Ba.
+  month|n:
+    gloss_vi: tháng
+    chunks:
+    - next month
+    - last month
+    - a month ago
+    - every month
+    example: I saved money for a whole month.
+    example_vi: Mình đã để dành tiền cả tháng.
+  day|n:
+    gloss_vi: ngày
+    chunks:
+    - every day
+    - one day
+    - the other day
+    - day off
+    example: Have a nice day!
+    example_vi: Chúc một ngày tốt lành!
+  even|r:
+    gloss_vi: thậm chí, ngay cả
+    chunks:
+    - even if
+    - not even
+    - even better
+    example: I didn't even have time to eat.
+    example_vi: Mình thậm chí không có thời gian ăn.
+  totally|r:
+    gloss_vi: hoàn toàn; (văn nói) quá chuẩn, đúng thế
+    note_vi: '''Totally!'' = ''Đúng vậy!/Chuẩn luôn!'' — rất phổ biến trong văn nói
+      của giới trẻ.'
+    chunks:
+    - totally!
+    - totally different
+    - I totally forgot
+    example: I totally forgot about the test!
+    example_vi: Mình quên béng bài kiểm tra!
+  completely|r:
+    gloss_vi: hoàn toàn
+    chunks:
+    - completely different
+    - completely wrong
+    - completely free
+    example: The island is completely different from the city.
+    example_vi: Hòn đảo khác hẳn thành phố.
+  third|m:
+    gloss_vi: thứ ba
+    chunks:
+    - third time
+    - third floor
+    - one third
+    example: This is my third coffee today.
+    example_vi: Đây là ly cà phê thứ ba của mình hôm nay.
+  dirty|j:
+    gloss_vi: bẩn
+    chunks:
+    - dirty dishes
+    - dirty clothes
+    - a dirty job
+    example: There are dirty dishes everywhere!
+    example_vi: Bát đĩa bẩn khắp nơi!
+  Friday|K:
+    gloss_vi: thứ Sáu
+    chunks:
+    - on Friday
+    - Friday night
+    - TGIF (Thank God it's Friday)
+    example: Thank God it's Friday!
+    example_vi: Ơn trời, thứ Sáu rồi!
+  island|n:
+    gloss_vi: hòn đảo
+    chunks:
+    - on an island
+    - a small island
+    - island life
+    example: Let's go to an island this summer.
+    example_vi: Hè này mình đi ra đảo đi.
+  whole|j:
+    gloss_vi: toàn bộ, cả
+    chunks:
+    - the whole day
+    - the whole time
+    - the whole world
+    example: I slept the whole day.
+    example_vi: Mình ngủ cả ngày.
+  funny|j:
+    gloss_vi: buồn cười; kỳ lạ
+    chunks:
+    - that's funny
+    - a funny story
+    - funny-looking
+    example: He's so funny. He always makes me laugh.
+    example_vi: Anh ấy hài lắm. Lúc nào cũng làm mình cười.
+  only|j:
+    gloss_vi: duy nhất
+    chunks:
+    - the only one
+    - an only child
+    - the only thing
+    example: You're the only one who knows.
+    example_vi: Bạn là người duy nhất biết chuyện này.
+  gay|j:
+    gloss_vi: đồng tính (nam)
+    note_vi: 'Từ trung tính, được chính cộng đồng dùng: ''He''s gay.'' Tránh dùng
+      ''gay'' để chê bai (''That''s so gay'') — đó là cách dùng xúc phạm.'
+    chunks:
+    - gay couple
+    - gay rights
+    - he's gay
+    example: My cousin is gay, and he has a great boyfriend.
+    example_vi: Anh họ mình đồng tính, và anh ấy có một bạn trai tuyệt vời.
+  awesome|j:
+    gloss_vi: tuyệt vời, đỉnh
+    chunks:
+    - that's awesome
+    - awesome!
+    - an awesome time
+    example: You got the job? That's awesome!
+    example_vi: Bạn được nhận việc à? Tuyệt quá!
+  smart|j:
+    gloss_vi: thông minh
+    chunks:
+    - a smart idea
+    - smart kid
+    - smart phone
+    example: That's a smart idea.
+    example_vi: Ý đó thông minh đấy.
+  able|j:
+    gloss_vi: có thể, có khả năng (be able to)
+    chunks:
+    - be able to…
+    - not able to…
+    example: Will you be able to come?
+    example_vi: Bạn có đến được không?
+  fair|j:
+    gloss_vi: công bằng
+    chunks:
+    - that's not fair
+    - fair enough
+    - to be fair
+    example: That's not fair! I did all the work.
+    example_vi: Thế không công bằng! Mình làm hết mà.
+  quick|j:
+    gloss_vi: nhanh
+    chunks:
+    - a quick question
+    - a quick lunch
+    - be quick
+    example: Can I ask you a quick question?
+    example_vi: Cho mình hỏi nhanh một câu được không?
+  single|j:
+    gloss_vi: độc thân; đơn, duy nhất
+    chunks:
+    - I'm single
+    - every single day
+    - a single room
+    example: I'm single again, and I'm happy.
+    example_vi: Mình lại độc thân rồi, và mình vui.
+  tough|j:
+    gloss_vi: khó khăn, vất vả; cứng rắn
+    chunks:
+    - a tough week
+    - tough luck
+    - a tough guy
+    example: It was a tough week, but we did it.
+    example_vi: Một tuần vất vả, nhưng tụi mình làm được rồi.
+  evil|j:
+    gloss_vi: xấu xa, độc ác
+    chunks:
+    - an evil laugh
+    - evil plan
+    - pure evil
+    example: The teacher gave us an evil test.
+    example_vi: Thầy cho tụi mình một bài kiểm tra ác thật.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Kế hoạch kỳ nghỉ xuân'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

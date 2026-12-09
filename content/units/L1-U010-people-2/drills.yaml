@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: I like this one, not that one.
+  target_ids:
+  - one|m
+  answer: I like this one, not that one.
+- type: shadowing
+  prompt: Can I have two coffees, please?
+  target_ids:
+  - two|m
+  answer: Can I have two coffees, please?
+- type: shadowing
+  prompt: Hmm, I'm not sure that's right.
+  target_ids:
+  - hmm|u
+  answer: Hmm, I'm not sure that's right.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'three' (ba, số 3).
+  target_ids:
+  - three|m
+  accept:
+  - three
+  - three
+  - threes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ah' (À! A! (chợt hiểu, nhẹ nhõm)).
+  target_ids:
+  - ah|u
+  accept:
+  - ah
+  - ah
+  - aah
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'God' (Chúa, Thượng đế (thank God = ơn trời)).
+  target_ids:
+  - God|K
+  accept:
+  - God
+  - God
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''aw''
+    (Ôi… (thấy dễ thương, cảm động, tiếc)).'
+  target_ids:
+  - aw|u
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ha' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ha'.
+  target_ids:
+  - ha|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Hmm, Shh, Aw! Reacting Like an American (2)'' (dùng các
+    từ: one, two, hmm, three, ah) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - one|m
+  - two|m
+  - hmm|u
+  - three|m
+  - ah|u
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Hmm, Shh, Aw! Reacting Like an American (2)'
+    và cố gắng dùng ít nhất 3 từ mới trong bài.
+  target_ids:
+  - one|m
+  - two|m
+  - hmm|u
+  time_limit_s: 60

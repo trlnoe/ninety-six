@@ -1,0 +1,210 @@
+unit: L1-U006-actions-6
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-07 — needs teacher review"
+title_vi: "Trận bóng và buổi phỏng vấn"
+title_en: "The Game and the Job Interview"
+intro_vi: "Tập 6: Boy lần đầu đá bóng với nhóm bạn Mỹ — và ghi bàn! Hôm sau, cô đi phỏng vấn làm phục vụ ở quán cà phê. Học cách cổ vũ, cá cược vui, và tự giới thiệu khi xin việc."
+cast: [Boy, Jake, Chloe, Rosa]
+names: [Nguyen]
+extra_vocab:
+  goal: "bàn thắng"
+  barista: "nhân viên pha cà phê"
+  cafe: "quán cà phê"
+words:
+  last|v:
+    gloss_vi: "kéo dài (thời gian); dùng được bao lâu"
+    chunks: ["how long does it last?", "last a long time", "it won't last"]
+    example: "The movie lasts about two hours."
+    example_vi: "Bộ phim dài khoảng hai tiếng."
+  pick|v:
+    gloss_vi: "chọn; hái; đón (pick up)"
+    chunks: ["pick up", "pick a team", "pick one"]
+    example: "Can you pick me up at six?"
+    example_vi: "Bạn đón mình lúc 6 giờ được không?"
+  shut|v:
+    gloss_vi: "đóng; im (shut up)"
+    note_vi: "'Shut up!' = 'Im đi!' — bất lịch sự. Nhưng giữa bạn thân, 'Shut up!' có thể là 'Không thể nào!' (ngạc nhiên vui)."
+    chunks: ["shut the door", "shut down", "shut up!"]
+    example: "Please shut the window. It's cold."
+    example_vi: "Đóng cửa sổ giúp mình. Lạnh quá."
+  fall|v:
+    gloss_vi: "ngã, rơi"
+    chunks: ["fall down", "fall asleep", "fall in love"]
+    example: "I fell asleep on the bus."
+    example_vi: "Mình ngủ quên trên xe buýt."
+  shoot|v:
+    gloss_vi: "bắn; sút (bóng); quay (phim)"
+    note_vi: "'Shoot!' cũng là câu cảm thán nhẹ nhàng thay cho chửi thề: 'Shoot, I forgot!' = 'Chết, quên mất!'"
+    chunks: ["shoot the ball", "shoot a video", "shoot!"]
+    example: "Shoot! I forgot my keys again."
+    example_vi: "Chết thật! Mình lại quên chìa khoá."
+  become|v:
+    gloss_vi: "trở thành, trở nên"
+    chunks: ["become a doctor", "become friends"]
+    example: "She wants to become a doctor."
+    example_vi: "Cô ấy muốn trở thành bác sĩ."
+  catch|v:
+    gloss_vi: "bắt, chụp; bắt kịp (xe); nghe kịp"
+    note_vi: "'Sorry, I didn't catch that' = 'Xin lỗi, tôi nghe chưa kịp' — câu cứu cánh khi nghe không hiểu!"
+    chunks: ["catch the bus", "catch a cold", "I didn't catch that"]
+    example: "Sorry, I didn't catch your name."
+    example_vi: "Xin lỗi, mình chưa nghe rõ tên bạn."
+  realize|v:
+    gloss_vi: "nhận ra"
+    chunks: ["I just realized", "didn't realize"]
+    example: "I didn't realize it was so late."
+    example_vi: "Mình không nhận ra đã muộn thế."
+  fight|v:
+    gloss_vi: "đánh nhau; cãi nhau"
+    chunks: ["fight about", "fight with", "stop fighting"]
+    example: "My brother and I always fight about the TV."
+    example_vi: "Mình với anh trai suốt ngày cãi nhau giành tivi."
+  bet|v:
+    gloss_vi: "cá cược; (I bet) chắc chắn là"
+    note_vi: "'I bet…' = 'Mình cá là…'. 'You bet!' = 'Chắc chắn rồi!'"
+    chunks: ["I bet", "you bet!", "want to bet?"]
+    example: "I bet you're tired after that trip."
+    example_vi: "Mình cá là bạn mệt sau chuyến đi đó."
+  fire|v:
+    gloss_vi: "sa thải, đuổi việc; bắn"
+    chunks: ["get fired", "fire someone", "you're fired!"]
+    example: "He got fired for being late every day."
+    example_vi: "Anh ta bị đuổi việc vì ngày nào cũng đi muộn."
+  teach|v:
+    gloss_vi: "dạy"
+    chunks: ["teach me how to", "teach English"]
+    example: "Can you teach me how to cook this?"
+    example_vi: "Bạn dạy mình nấu món này được không?"
+  blow|v:
+    gloss_vi: "thổi"
+    chunks: ["blow out the candles", "the wind is blowing", "blow your nose"]
+    example: "Make a wish and blow out the candles!"
+    example_vi: "Ước đi rồi thổi nến nào!"
+  kick|v:
+    gloss_vi: "đá"
+    chunks: ["kick the ball", "kick off"]
+    example: "Kick the ball to me!"
+    example_vi: "Đá bóng sang đây!"
+  excite|v:
+    gloss_vi: "làm phấn khích (thường dùng: excited, exciting)"
+    note_vi: "Phân biệt: 'I'm excited' (tôi thấy háo hức) — 'It's exciting' (việc đó thú vị). Đừng nói 'I'm exciting'!"
+    chunks: ["so excited", "excited about", "exciting news"]
+    example: "I'm so excited about the trip!"
+    example_vi: "Mình háo hức về chuyến đi lắm!"
+  ruin|v:
+    gloss_vi: "làm hỏng, phá hỏng"
+    chunks: ["ruin it", "ruin the surprise", "ruined my day"]
+    example: "The rain ruined our weekend plans."
+    example_vi: "Cơn mưa làm hỏng kế hoạch cuối tuần của tụi mình."
+  roll|v:
+    gloss_vi: "lăn; cuộn"
+    chunks: ["roll down", "roll your eyes", "ready to roll"]
+    example: "The ball rolled under the car."
+    example_vi: "Quả bóng lăn xuống gầm xe."
+  grab|v:
+    gloss_vi: "chộp, nắm; (văn nói) đi lấy/mua nhanh"
+    note_vi: "Rất hay dùng: 'grab lunch / grab a coffee' = 'đi ăn trưa / làm ly cà phê (nhanh gọn)'."
+    chunks: ["grab a coffee", "grab lunch", "grab my hand"]
+    example: "Let's grab a coffee after class."
+    example_vi: "Học xong đi làm ly cà phê nhé."
+  burn|v:
+    gloss_vi: "đốt cháy; bị bỏng"
+    chunks: ["burn my hand", "burn the rice", "get burned"]
+    example: "Careful, you'll burn your hand!"
+    example_vi: "Cẩn thận, bỏng tay bây giờ!"
+  jump|v:
+    gloss_vi: "nhảy"
+    chunks: ["jump up", "jump in", "jump for joy"]
+    example: "The kids jumped into the pool."
+    example_vi: "Lũ trẻ nhảy ùm xuống hồ bơi."
+  prove|v:
+    gloss_vi: "chứng minh"
+    chunks: ["prove it", "prove that…", "prove them wrong"]
+    example: "I'll prove that I can do it."
+    example_vi: "Mình sẽ chứng minh là mình làm được."
+  deserve|v:
+    gloss_vi: "xứng đáng"
+    chunks: ["you deserve it", "deserve a break"]
+    example: "You worked hard. You deserve a break."
+    example_vi: "Bạn làm việc chăm chỉ rồi. Bạn xứng đáng được nghỉ."
+  destroy|v:
+    gloss_vi: "phá huỷ, làm hỏng hoàn toàn"
+    chunks: ["destroy it", "totally destroyed"]
+    example: "My dog destroyed my new shoes."
+    example_vi: "Con chó cắn nát đôi giày mới của mình."
+  pee|v:
+    gloss_vi: "đi tiểu (văn nói, thân mật)"
+    note_vi: "Thân mật, dùng với bạn bè. Lịch sự hơn: 'I need to use the bathroom.'"
+    chunks: ["need to pee"]
+    example: "Stop the car, I really need to pee!"
+    example_vi: "Dừng xe đi, mình buồn tè quá!"
+  hire|v:
+    gloss_vi: "thuê, tuyển (người làm)"
+    chunks: ["hire someone", "get hired", "we're hiring"]
+    example: "The cafe on my street is hiring."
+    example_vi: "Quán cà phê trên phố mình đang tuyển người."
+dialogues:
+  - title_vi: "Trận bóng ở công viên"
+    title_en: "Soccer in the park"
+    situation_vi: "Chiều thứ Bảy ở công viên. Nhóm của Jake đang thiếu một người."
+    lines:
+      - {speaker: Jake, en: "We need one more player. Boy, do you want to play?", vi: "Tụi mình thiếu một người. Boy, chơi không?"}
+      - {speaker: Boy, en: "Me? I don't really know how.", vi: "Mình á? Mình không biết chơi lắm."}
+      - {speaker: Jake, en: "No problem. I'll teach you. Just kick the ball to me.", vi: "Không sao. Mình dạy cho. Cứ đá bóng sang mình là được."}
+      - {speaker: Chloe, en: "Okay, let's pick teams! I bet my team will win.", vi: "Rồi, chia đội nào! Mình cá là đội mình thắng."}
+      - {speaker: Boy, en: "Ow! I fell. The ball rolled right under my foot.", vi: "Ối! Mình ngã. Quả bóng lăn ngay dưới chân mình."}
+      - {speaker: Jake, en: "Are you okay? Here, grab my hand.", vi: "Bạn ổn không? Đây, nắm tay mình."}
+      - {speaker: Chloe, en: "Boy, you're open! Shoot! Shoot now!", vi: "Boy, không ai kèm bạn kìa! Sút đi! Sút ngay!"}
+      - {speaker: Boy, en: "Goal! I can't believe it!", vi: "Vào rồi! Không tin nổi!"}
+      - {speaker: Jake, en: "I'm so excited! The other team didn't even jump!", vi: "Phấn khích quá! Thủ môn đội kia còn chẳng kịp nhảy!"}
+      - {speaker: Chloe, en: "Hey, don't fight about it. It was a fair game.", vi: "Thôi, đừng cãi nhau nữa. Trận đấu công bằng mà."}
+      - {speaker: Boy, en: "How long did the game last? With that wind blowing, I'm so tired.", vi: "Trận này kéo dài bao lâu vậy? Gió thổi thế này mình mệt quá."}
+      - {speaker: Jake, en: "About an hour. You deserve a big dinner tonight.", vi: "Khoảng một tiếng. Tối nay bạn xứng đáng được một bữa thật to."}
+      - {speaker: Boy, en: "Sorry, I really need to pee. Where's the bathroom?", vi: "Xin lỗi, mình buồn tè quá. Nhà vệ sinh ở đâu vậy?"}
+  - title_vi: "Phỏng vấn ở quán cà phê"
+    title_en: "The job interview"
+    situation_vi: "Thứ Hai. Boy đến phỏng vấn làm thêm ở một quán cà phê. Chị Rosa là quản lý."
+    lines:
+      - {speaker: Rosa, en: "Hi, Boy, right? Sorry, I didn't catch your last name.", vi: "Chào em, Boy phải không? Xin lỗi, chị chưa nghe rõ họ của em."}
+      - {speaker: Boy, en: "It's Nguyen. Like 'win', but with an N.", vi: "Dạ là Nguyễn. Giống chữ 'win', nhưng thêm âm N ở đầu."}
+      - {speaker: Rosa, en: "Got it. So, why should we hire you?", vi: "Chị hiểu rồi. Vậy, tại sao bọn chị nên tuyển em?"}
+      - {speaker: Boy, en: "I learn fast, and I want to become a great barista.", vi: "Em học nhanh, và em muốn trở thành một barista giỏi."}
+      - {speaker: Boy, en: "I've never worked in a cafe, but I can prove it.", vi: "Em chưa làm ở quán cà phê bao giờ, nhưng em có thể chứng minh."}
+      - {speaker: Rosa, en: "Okay, show me. Careful, the machine is hot. You can burn your hand.", vi: "Được, làm thử đi. Cẩn thận, máy nóng đấy. Có thể bỏng tay."}
+      - {speaker: Boy, en: "Oh no. I think I ruined the milk.", vi: "Ôi không. Hình như em làm hỏng sữa rồi."}
+      - {speaker: Rosa, en: "Ha, don't worry. I destroyed a hundred cups in my first week.", vi: "Ha, đừng lo. Tuần đầu chị làm hỏng cả trăm cốc."}
+      - {speaker: Rosa, en: "My old boss almost fired me!", vi: "Sếp cũ suýt đuổi việc chị đấy!"}
+      - {speaker: Boy, en: "Really? I just realized something. I love this job already.", vi: "Thật ạ? Em vừa nhận ra một điều. Em đã thích công việc này rồi."}
+      - {speaker: Rosa, en: "Great. Can you start Saturday? We open at seven and shut at three.", vi: "Tốt. Thứ Bảy em bắt đầu được không? Quán mở lúc 7 giờ và đóng lúc 3 giờ."}
+missions:
+  - prompt_vi: "Bình luận một trận đấu tưởng tượng như một bình luận viên: ai đá, ai ngã, ai ghi bàn?"
+    prompt_en: "Be a sports announcer. Describe an exciting moment in a game."
+    targets: [kick|v, shoot|v, fall|v, jump|v, roll|v]
+    sample: "He kicks the ball… it rolls to Boy… she shoots! The goalkeeper jumps… and falls! Goal!"
+  - prompt_vi: "Phỏng vấn xin việc: trả lời câu 'Why should we hire you?' trong 30 giây."
+    prompt_en: "Answer the interview question: Why should we hire you?"
+    targets: [hire|v, become|v, prove|v, teach|v, realize|v]
+    sample: "You should hire me because I learn fast. I want to become a better English speaker, and I'll prove I can work hard. My last job taught me a lot."
+  - prompt_vi: "Kể về một lần bạn làm hỏng việc gì đó (nấu ăn, đồ đạc…). Bạn đã nhận ra bài học gì?"
+    prompt_en: "Tell me about a time you ruined something. What did you learn?"
+    targets: [ruin|v, burn|v, destroy|v, realize|v, deserve|v]
+    sample: "Once I burned the rice and ruined my mom's dinner. I realized I should never cook and play games at the same time!"
+resources:
+  - title: "Nghe người Mỹ nói “I didn't catch that”"
+    url: "https://youglish.com/pronounce/didn't%20catch%20that/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Câu cứu cánh khi bạn nghe không kịp! Nghe 5 clip, nhại lại, rồi dùng ngay lần tới bạn nghe không hiểu ai đó."
+    targets: [catch|v]
+  - title: "Video: Job interview practice — common questions"
+    url: "https://www.youtube.com/results?search_query=english+job+interview+practice+why+should+we+hire+you"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Dừng sau mỗi câu hỏi và tự trả lời to (dù chưa hay). Ghi âm câu trả lời 'Why should we hire you?'"
+    targets: [hire|v, become|v, prove|v]
+  - title: "VOA Learning English — Sports"
+    url: "https://learningenglish.voanews.com/"
+    kind: article
+    source: "VOA Learning English"
+    task_vi: "Tìm 1 bài về thể thao (gõ 'soccer' vào ô tìm kiếm). Nghe bản đọc chậm, đếm các động từ của bài này (kick, shoot, win…)."
+    targets: [kick|v, shoot|v]

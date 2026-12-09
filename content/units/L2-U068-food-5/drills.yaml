@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: We threw the trash away after lunch.
+  target_ids:
+  - trash|n
+  answer: We threw the trash away after lunch.
+- type: shadowing
+  prompt: We ate a taco for lunch.
+  target_ids:
+  - taco|n
+  answer: We ate a taco for lunch.
+- type: shadowing
+  prompt: We ate lunch at the cafeteria.
+  target_ids:
+  - cafeteria|n
+  answer: We ate lunch at the cafeteria.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'normally' (thông thường; Thông thường, như
+    thường lệ).
+  target_ids:
+  - normally|r
+  accept:
+  - normally
+  - normally
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'avenue' (Đại lộ; Con đường có trồng cây hai
+    bên (đi vào một trang trại)).
+  target_ids:
+  - avenue|n
+  accept:
+  - avenue
+  - avenue
+  - avenues
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'discuss' (Thảo luận, bàn cãi, tranh luận
+    (một vấn đề gì); nói đến (ai); Ăn uống ngon lành thích thú (món ăn, rượu)).
+  target_ids:
+  - discuss|v
+  accept:
+  - discuss
+  - discuss
+  - discusses
+  - discussing
+  - discussed
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''bust''
+    (Phá sản, vỡ nợ; Chè chén say sưa).'
+  target_ids:
+  - bust|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'steak' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'steak'.
+  target_ids:
+  - steak|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (5)'' (dùng các từ: trash, taco, cafeteria,
+    normally, avenue) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - trash|n
+  - taco|n
+  - cafeteria|n
+  - normally|r
+  - avenue|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (5)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - trash|n
+  - taco|n
+  - cafeteria|n
+  time_limit_s: 60

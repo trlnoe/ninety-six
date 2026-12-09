@@ -1,0 +1,438 @@
+id: L1-U002-actions-2
+level: L1
+theme: actions
+title_en: Jake's First Date
+title_vi: Buổi hẹn đầu tiên của Jake
+words:
+- can|v
+- make|v
+- will|v
+- try|v
+- leave|v
+- place|n
+- lose|v
+- hot|j
+- date|n
+- close|j
+- end|n
+- sense|n
+- cold|j
+- allow|v
+- Earth|K
+- boat|n
+- future|n
+- admit|v
+- horse|n
+- damn|j
+- trick|n
+theme_title_en: Everyday Actions (2)
+theme_title_vi: Hành động thường ngày (2)
+intro_vi: 'Tập 2: Jake có hẹn vào thứ Bảy và nhờ Boy tư vấn. Sáng Chủ nhật, cậu kể
+  lại buổi hẹn… không hề suôn sẻ. Học cách đưa lời khuyên, kể chuyện đã xảy ra và
+  phản ứng khi nghe chuyện.'
+authored: true
+chunks:
+- can I…?
+- I can't wait
+- can you help me?
+- make dinner
+- make sense
+- make it
+- make a mistake
+- I'll be there
+- it'll be fine
+- will you…?
+- try it
+- try to…
+- try on
+- try hard
+- leave home
+- leave me alone
+- leave a message
+- my place
+- a nice place
+- in the first place
+- lose my keys
+- lose weight
+- lose a game
+- hot coffee
+- hot sauce
+- so hot today
+- go on a date
+- first date
+- what's the date today?
+- close friends
+- close to home
+- that was close!
+- in the end
+- at the end of
+- the end of the day
+- that makes sense
+- sense of humor
+- so cold
+- cold water
+- catch a cold
+- be allowed to
+- allow me to
+- not allowed
+- on Earth
+- save the Earth
+- what on Earth…?
+- boat ride
+- by boat
+- on a boat
+- in the future
+- plans for the future
+- the near future
+- I have to admit
+- admit it
+- admit a mistake
+- ride a horse
+- horse riding
+- the damn car
+- damn good
+- a good trick
+- the trick is…
+- play a trick on
+model_sentences:
+- Can I sit here?
+- I'll make dinner tonight.
+- Don't worry, it'll be fine.
+- You should try the chicken here.
+- What time do you leave for work?
+- Do you want to come to my place?
+- I always lose my keys.
+- Be careful, the soup is very hot.
+- They went on a date last Friday.
+- We're very close, like sisters.
+- In the end, everything was okay.
+- Your idea makes a lot of sense.
+- It's really cold outside today.
+- Dogs are not allowed in this store.
+- What on Earth are you doing?
+- We took a boat to the island.
+- What do you want to do in the future?
+- I have to admit, I was wrong.
+- Have you ever ridden a horse?
+- The damn bus is late again.
+- The trick is to start early.
+model_sentences_vi:
+- Mình ngồi đây được không?
+- Tối nay mình nấu bữa tối nhé.
+- Đừng lo, sẽ ổn thôi.
+- Bạn nên thử món gà ở đây.
+- Mấy giờ bạn đi làm?
+- Bạn muốn qua nhà mình chơi không?
+- Mình lúc nào cũng làm mất chìa khoá.
+- Cẩn thận, súp nóng lắm đấy.
+- Họ đã đi hẹn hò hôm thứ Sáu tuần trước.
+- Tụi mình thân lắm, như chị em vậy.
+- Cuối cùng thì mọi chuyện đều ổn.
+- Ý của bạn rất hợp lý.
+- Hôm nay ngoài trời lạnh thật.
+- Cửa hàng này không cho mang chó vào.
+- Bạn đang làm cái quái gì vậy?
+- Tụi mình đi thuyền ra đảo.
+- Sau này bạn muốn làm gì?
+- Mình phải thừa nhận là mình sai.
+- Bạn đã bao giờ cưỡi ngựa chưa?
+- Cái xe buýt chết tiệt lại trễ nữa rồi.
+- Mẹo là bắt đầu sớm.
+conversations:
+- title: Xin lời khuyên trước buổi hẹn
+  title_en: Date advice
+  situation_vi: Tối thứ Năm. Jake ngồi cạnh Boy ở phòng khách, có vẻ hồi hộp.
+  lines:
+  - speaker: Jake
+    text: Boy, can I ask you something?
+    vi: Boy ơi, mình hỏi bạn chuyện này được không?
+  - speaker: Boy
+    text: Sure. What's up?
+    vi: Ừ. Có chuyện gì thế?
+  - speaker: Jake
+    text: I have a date on Saturday, and I don't know where to go.
+    vi: Thứ Bảy mình có hẹn, mà mình không biết nên đi đâu.
+  - speaker: Boy
+    text: A date? That's great! How about a boat ride on the lake?
+    vi: Hẹn hò á? Tuyệt quá! Hay đi thuyền trên hồ?
+  - speaker: Jake
+    text: In December? It's so cold out there!
+    vi: Tháng Mười Hai á? Ngoài đó lạnh cóng!
+  - speaker: Boy
+    text: Okay, fair. What about that new Thai place near the river?
+    vi: Ừ, cũng đúng. Thế quán Thái mới gần bờ sông thì sao?
+  - speaker: Jake
+    text: Oh, that makes sense. She loves hot, spicy food.
+    vi: Ồ, hợp lý đấy. Cô ấy mê đồ ăn cay.
+  - speaker: Jake
+    text: I want to make it special, but I don't want to try too hard.
+    vi: Mình muốn buổi hẹn thật đặc biệt, nhưng không muốn tỏ ra cố quá.
+  - speaker: Boy
+    text: Just be yourself. You'll be fine.
+    vi: Cứ là chính mình thôi. Bạn sẽ ổn mà.
+  - speaker: Jake
+    text: Any tricks for a first date?
+    vi: Có mẹo gì cho buổi hẹn đầu không?
+  - speaker: Boy
+    text: The best trick is to listen more than you talk. And don't leave your phone
+      on the table.
+    vi: Mẹo hay nhất là nghe nhiều hơn nói. Và đừng để điện thoại trên bàn.
+- title: 'Sáng Chủ nhật: kể lại buổi hẹn'
+  title_en: So, how was it?
+  situation_vi: Sáng Chủ nhật, Boy làm bánh kếp. Jake vừa ngủ dậy.
+  lines:
+  - speaker: Boy
+    text: So? How was the date? Tell me everything!
+    vi: Sao rồi? Buổi hẹn thế nào? Kể hết đi!
+  - speaker: Jake
+    text: Well, I have to admit, it didn't start well.
+    vi: À, phải thừa nhận là mở đầu không suôn sẻ lắm.
+  - speaker: Boy
+    text: Oh no. What happened?
+    vi: Ôi không. Chuyện gì vậy?
+  - speaker: Jake
+    text: I lost my damn wallet on the train.
+    vi: Mình làm mất cái ví chết tiệt trên tàu.
+  - speaker: Boy
+    text: What on Earth? Did you find it?
+    vi: Trời đất ơi? Thế tìm được không?
+  - speaker: Jake
+    text: Yes, in the end, a woman gave it back to me.
+    vi: Có, cuối cùng một cô gái trả lại cho mình.
+  - speaker: Jake
+    text: Then we walked by the lake, and she told me about her horse.
+    vi: Sau đó tụi mình đi dạo bên hồ, cô ấy kể về con ngựa của cô ấy.
+  - speaker: Boy
+    text: A horse? So cool!
+    vi: Ngựa á? Ngầu thế!
+  - speaker: Jake
+    text: She grew up on a farm. She talked about the future a lot.
+    vi: Cô ấy lớn lên ở nông trại. Cô ấy nói nhiều về tương lai.
+  - speaker: Boy
+    text: So are you two close now?
+    vi: Vậy giờ hai người thân nhau rồi hả?
+  - speaker: Jake
+    text: We'll see. Her dad doesn't allow her to stay out late, so she left at ten.
+    vi: Để xem đã. Bố cô ấy không cho về khuya nên cô ấy về lúc 10 giờ.
+  - speaker: Boy
+    text: But she said yes to a second date, right?
+    vi: Nhưng cô ấy đồng ý hẹn lần hai chứ?
+  - speaker: Jake
+    text: She did! I can't stop smiling.
+    vi: Có! Mình cứ cười mãi không thôi.
+missions:
+- prompt_vi: Bạn của bạn sắp đi hẹn lần đầu. Hãy cho 3 lời khuyên (nên đi đâu, nên
+    làm gì, mẹo nhỏ).
+  prompt_en: Your friend has a first date. Give three pieces of advice.
+  targets:
+  - place|n
+  - try|v
+  - trick|n
+  - will|v
+  - date|n
+  sample: Go to a quiet place, so you can talk. Try to listen more. The trick is to
+    ask questions. You'll be fine!
+- prompt_vi: Kể về một lần bạn làm mất đồ. Cuối cùng có tìm lại được không?
+  prompt_en: Tell me about a time you lost something. Did you find it in the end?
+  targets:
+  - lose|v
+  - end|n
+  - admit|v
+  - leave|v
+  sample: Last year I lost my phone. I left it in a taxi. I have to admit, I cried.
+    In the end, the driver called me and gave it back.
+- prompt_vi: Nói về kế hoạch tương lai của bạn trong 30 giây. Bạn muốn sống ở đâu,
+    làm gì?
+  prompt_en: Talk about your plans for the future for 30 seconds.
+  targets:
+  - future|n
+  - will|v
+  - make|v
+  - can|v
+  sample: In the future, I'll live in a big city. I want to make good money, and I
+    can help my family.
+extra_vocab:
+  wallet: ví tiền
+  river: sông
+  spicy: cay
+  farm: nông trại
+word_notes:
+  can|v:
+    gloss_vi: có thể, được (xin phép, khả năng)
+    note_vi: 'Trong câu, ''can'' thường nói nhẹ /kən/: ''I can go'' nghe như ''I k''n
+      go''. Phủ định ''can''t'' nói rõ /kænt/.'
+    chunks:
+    - can I…?
+    - I can't wait
+    - can you help me?
+    example: Can I sit here?
+    example_vi: Mình ngồi đây được không?
+  make|v:
+    gloss_vi: làm, tạo ra; khiến cho
+    chunks:
+    - make dinner
+    - make sense
+    - make it
+    - make a mistake
+    example: I'll make dinner tonight.
+    example_vi: Tối nay mình nấu bữa tối nhé.
+  will|v:
+    gloss_vi: sẽ
+    note_vi: 'Văn nói hầu như luôn rút gọn: I''ll, you''ll, it''ll. Dùng ''will''
+      khi quyết định ngay lúc nói: ''I''ll get it!'''
+    chunks:
+    - I'll be there
+    - it'll be fine
+    - will you…?
+    example: Don't worry, it'll be fine.
+    example_vi: Đừng lo, sẽ ổn thôi.
+  try|v:
+    gloss_vi: thử, cố gắng
+    chunks:
+    - try it
+    - try to…
+    - try on
+    - try hard
+    example: You should try the chicken here.
+    example_vi: Bạn nên thử món gà ở đây.
+  leave|v:
+    gloss_vi: rời đi; để lại
+    chunks:
+    - leave home
+    - leave me alone
+    - leave a message
+    example: What time do you leave for work?
+    example_vi: Mấy giờ bạn đi làm?
+  place|n:
+    gloss_vi: nơi, chỗ; quán, nhà (văn nói)
+    note_vi: 'Người Mỹ hay gọi quán ăn hay nhà là ''place'': ''my place'' = nhà mình.'
+    chunks:
+    - my place
+    - a nice place
+    - in the first place
+    example: Do you want to come to my place?
+    example_vi: Bạn muốn qua nhà mình chơi không?
+  lose|v:
+    gloss_vi: làm mất; thua
+    chunks:
+    - lose my keys
+    - lose weight
+    - lose a game
+    example: I always lose my keys.
+    example_vi: Mình lúc nào cũng làm mất chìa khoá.
+  hot|j:
+    gloss_vi: nóng; cay
+    chunks:
+    - hot coffee
+    - hot sauce
+    - so hot today
+    example: Be careful, the soup is very hot.
+    example_vi: Cẩn thận, súp nóng lắm đấy.
+  date|n:
+    gloss_vi: buổi hẹn hò; ngày tháng
+    chunks:
+    - go on a date
+    - first date
+    - what's the date today?
+    example: They went on a date last Friday.
+    example_vi: Họ đã đi hẹn hò hôm thứ Sáu tuần trước.
+  close|j:
+    gloss_vi: gần; thân thiết
+    note_vi: Tính từ 'close' đọc /kloʊs/ (âm s), khác động từ 'close' (đóng) đọc /kloʊz/.
+    chunks:
+    - close friends
+    - close to home
+    - that was close!
+    example: We're very close, like sisters.
+    example_vi: Tụi mình thân lắm, như chị em vậy.
+  end|n:
+    gloss_vi: cuối, kết thúc
+    chunks:
+    - in the end
+    - at the end of
+    - the end of the day
+    example: In the end, everything was okay.
+    example_vi: Cuối cùng thì mọi chuyện đều ổn.
+  sense|n:
+    gloss_vi: ý nghĩa, lý lẽ; giác quan
+    chunks:
+    - make sense
+    - that makes sense
+    - sense of humor
+    example: Your idea makes a lot of sense.
+    example_vi: Ý của bạn rất hợp lý.
+  cold|j:
+    gloss_vi: lạnh
+    chunks:
+    - so cold
+    - cold water
+    - catch a cold
+    example: It's really cold outside today.
+    example_vi: Hôm nay ngoài trời lạnh thật.
+  allow|v:
+    gloss_vi: cho phép
+    chunks:
+    - be allowed to
+    - allow me to
+    - not allowed
+    example: Dogs are not allowed in this store.
+    example_vi: Cửa hàng này không cho mang chó vào.
+  Earth|K:
+    gloss_vi: Trái Đất
+    chunks:
+    - on Earth
+    - save the Earth
+    - what on Earth…?
+    example: What on Earth are you doing?
+    example_vi: Bạn đang làm cái quái gì vậy?
+  boat|n:
+    gloss_vi: thuyền
+    chunks:
+    - boat ride
+    - by boat
+    - on a boat
+    example: We took a boat to the island.
+    example_vi: Tụi mình đi thuyền ra đảo.
+  future|n:
+    gloss_vi: tương lai
+    chunks:
+    - in the future
+    - plans for the future
+    - the near future
+    example: What do you want to do in the future?
+    example_vi: Sau này bạn muốn làm gì?
+  admit|v:
+    gloss_vi: thừa nhận
+    chunks:
+    - I have to admit
+    - admit it
+    - admit a mistake
+    example: I have to admit, I was wrong.
+    example_vi: Mình phải thừa nhận là mình sai.
+  horse|n:
+    gloss_vi: con ngựa
+    chunks:
+    - ride a horse
+    - horse riding
+    example: Have you ever ridden a horse?
+    example_vi: Bạn đã bao giờ cưỡi ngựa chưa?
+  damn|j:
+    gloss_vi: chết tiệt, đáng ghét (nhấn mạnh, hơi thô)
+    note_vi: Từ lóng hơi thô, dùng với bạn bè khi bực mình. Tránh dùng ở chỗ trang
+      trọng.
+    chunks:
+    - the damn car
+    - damn good
+    example: The damn bus is late again.
+    example_vi: Cái xe buýt chết tiệt lại trễ nữa rồi.
+  trick|n:
+    gloss_vi: mẹo; trò lừa
+    chunks:
+    - a good trick
+    - the trick is…
+    - play a trick on
+    example: The trick is to start early.
+    example_vi: Mẹo là bắt đầu sớm.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Buổi hẹn đầu tiên của Jake'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

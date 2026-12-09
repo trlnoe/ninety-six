@@ -1,0 +1,81 @@
+- type: shadowing
+  prompt: She scream when she saw the spider.
+  target_ids:
+  - scream|v
+  answer: She scream when she saw the spider.
+- type: shadowing
+  prompt: Too many notes confuse the learner.
+  target_ids:
+  - confuse|v
+  answer: Too many notes confuse the learner.
+- type: shadowing
+  prompt: Every citizen must respect the local laws.
+  target_ids:
+  - respect|v
+  answer: Every citizen must respect the local laws.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'charge' (Nạp đạn, nạp thuốc (vào súng); nạp
+    điện; Tọng vào, nhồi nhét).
+  target_ids:
+  - charge|v
+  accept:
+  - charge
+  - charge
+  - charges
+  - charging
+  - charged
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'attack' (Tấn công, công kích; Bắt đầu, bắt
+    tay vào, lao vào (công việc)).
+  target_ids:
+  - attack|v
+  accept:
+  - attack
+  - attack
+  - attacks
+  - attacking
+  - attacked
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'park' (Khoanh vùng thành công viên; Bố trí
+    (pháo...) vào bãi).
+  target_ids:
+  - park|v
+  accept:
+  - park
+  - park
+  - parked
+  - parking
+  - parks
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''survive''
+    (Sống lâu hơn; Sống qua, qua khỏi được).'
+  target_ids:
+  - survive|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'humiliate' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'humiliate'.
+  target_ids:
+  - humiliate|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (1)'' (dùng các từ: scream, confuse, respect,
+    charge, attack) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - scream|v
+  - confuse|v
+  - respect|v
+  - charge|v
+  - attack|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - scream|v
+  - confuse|v
+  - respect|v
+  time_limit_s: 60

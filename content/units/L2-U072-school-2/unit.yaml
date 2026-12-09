@@ -1,0 +1,70 @@
+id: L2-U072-school-2
+level: L2
+theme: school
+title_en: School & Learning (2)
+title_vi: Học tập & Trường lớp (2)
+words:
+- green|j
+- suggest|v
+- study|v
+- Monday|K
+- difficult|j
+- English|K
+- dick|n
+- pack|n
+- result|n
+- downtown|n
+- emotional|j
+- practice|v
+- sixteen|m
+- wise|j
+- material|n
+- inappropriate|j
+- grocery|n
+- debate|n
+- passion|n
+- industry|n
+- environment|n
+- e-mail|n
+authored: false
+chunks:
+- really green
+- feel green
+- really difficult
+- feel difficult
+- a good dick
+- about this dick
+- a good pack
+- about this pack
+- a good result
+- about this result
+- a good downtown
+- about this downtown
+model_sentences:
+- She wore a green dress to school.
+- Can you suggest a good book for me?
+- I need to study for my final exam tonight.
+- We leave for school on monday.
+- This is a very difficult question for students.
+- English is a widely spoken language around the world.
+- Don't act like a dick at school.
+- She packed a small pack for school.
+- The experiment was finished without any clear result.
+- We met downtown after class.
+- She gave an emotional speech to the class.
+- We practice every morning before class.
+- There are sixteen students in my class.
+- She gave wise advice to the class.
+- We need more material for the school project.
+- That joke was inappropriate for class.
+- She works in grocery after school.
+- The class held a debate about homework.
+- She spoke with passion about her favorite book.
+- The heavy industry provides many jobs for locals.
+- A quiet environment helps me study.
+- She sent an e-mail to her teacher.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Học tập & Trường lớp (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

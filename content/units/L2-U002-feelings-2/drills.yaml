@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: Public parks are beautiful places for everyone.
+  target_ids:
+  - public|j
+  answer: Public parks are beautiful places for everyone.
+- type: shadowing
+  prompt: The lesson felt boring after ten minutes.
+  target_ids:
+  - boring|j
+  answer: The lesson felt boring after ten minutes.
+- type: shadowing
+  prompt: She made a sweet fool with fruit and cream.
+  target_ids:
+  - fool|n
+  answer: She made a sweet fool with fruit and cream.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'land' (Đưa vào bờ; đổ bộ; Dẫn đến, đưa đến,
+    đẩy vào (một tình thế, một hoàn cảnh)).
+  target_ids:
+  - land|v
+  accept:
+  - land
+  - land
+  - lands
+  - landing
+  - landed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pathetic' (Cảm động, lâm ly, thống thiết).
+  target_ids:
+  - pathetic|j
+  accept:
+  - pathetic
+  - pathetic
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'heavy' (Nặng, nặng nề ((nghĩa đen) & (nghĩa
+    bóng)); Chất nặng, chứa đầy, nặng trĩu).
+  target_ids:
+  - heavy|j
+  accept:
+  - heavy
+  - heavy
+  - heavier
+  - heaviest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''bored''
+    (Nhàm chán, chán nản, chán, buồn chán, buồn tẻ, nhạt nhẽo).'
+  target_ids:
+  - bored|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'hope' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'hope'.
+  target_ids:
+  - hope|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (2)'' (dùng các từ: public, boring,
+    fool, land, pathetic) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - public|j
+  - boring|j
+  - fool|n
+  - land|v
+  - pathetic|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - public|j
+  - boring|j
+  - fool|n
+  time_limit_s: 60

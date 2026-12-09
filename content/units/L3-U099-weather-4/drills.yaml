@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The tree trunk was wide and old.
+  target_ids:
+  - trunk|n
+  answer: The tree trunk was wide and old.
+- type: shadowing
+  prompt: They gave shelter to the homeless people nearby.
+  target_ids:
+  - shelter|n
+  answer: They gave shelter to the homeless people nearby.
+- type: shadowing
+  prompt: We hid in a cave during rain.
+  target_ids:
+  - cave|n
+  answer: We hid in a cave during rain.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fountain' (Suối nước, nguồn sông; Vòi nước,
+    vòi phun (công viên)).
+  target_ids:
+  - fountain|n
+  accept:
+  - fountain
+  - fountain
+  - fountains
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ceiling' (Trần (nhà... ); Độ cao tối đa (của
+    một máy bay)).
+  target_ids:
+  - ceiling|n
+  accept:
+  - ceiling
+  - ceiling
+  - ceilings
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'annual' (Hàng năm, năm một, từng năm; Sống
+    một năm (cây)).
+  target_ids:
+  - annual|j
+  accept:
+  - annual
+  - annual
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''root''
+    (Làm bén rễ, làm bắt rễ (cây... ); Làm ăn sâu vào, làm cắm chặt vào).'
+  target_ids:
+  - root|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'invisible' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'invisible'.
+  target_ids:
+  - invisible|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Weather & Nature (4)'' (dùng các từ: trunk, shelter, cave,
+    fountain, ceiling) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - trunk|n
+  - shelter|n
+  - cave|n
+  - fountain|n
+  - ceiling|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Weather & Nature (4)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - trunk|n
+  - shelter|n
+  - cave|n
+  time_limit_s: 60

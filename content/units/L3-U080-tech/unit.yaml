@@ -1,0 +1,74 @@
+id: L3-U080-tech
+level: L3
+theme: tech
+title_en: Technology & Media
+title_vi: Công nghệ & Truyền thông
+words:
+- sample|n
+- search|v
+- technology|n
+- capture|v
+- record|v
+- calendar|n
+- joint|n
+- intimate|j
+- upside|n
+- error|n
+- file|v
+- post|n
+- share|n
+- limit|v
+- pact|n
+- flyer|n
+- cutie|n
+- brief|j
+- dictionary|n
+- Congress|K
+- holder|n
+- irresponsible|j
+- niece|n
+- advertise|v
+authored: false
+chunks:
+- a good sample
+- about this sample
+- a good technology
+- about this technology
+- a good calendar
+- about this calendar
+- a good joint
+- about this joint
+- really intimate
+- feel intimate
+- a good upside
+- about this upside
+model_sentences:
+- Please send us a sample of your product.
+- They need to search the house for any weapons.
+- Technology changes the way we study.
+- They capture the image with one click.
+- I need to record the meeting for later.
+- We need to check the calendar for dates.
+- Check the joint before you use the pipe.
+- They share an intimate and warm friendship.
+- Flip the box to check the upside.
+- Please double check your work to avoid any error.
+- Use a file to smooth the rough metal surface.
+- A wooden post holds up the garden fence.
+- He got his share of the harvest.
+- We limit screen time on school nights.
+- They signed a pact to share the land.
+- A flyer landed on the window screen.
+- The little cutie smiled at the camera.
+- Please send me a brief note by tomorrow.
+- I need a dictionary to check words.
+- The congress met to share ideas.
+- She is the holder of the record.
+- It was irresponsible to skip the safety check.
+- My niece drew a bright picture.
+- They will advertise the new job opening online soon.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Công nghệ & Truyền thông'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

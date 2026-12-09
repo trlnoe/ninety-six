@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: We drank cold lemonade after the long walk.
+  target_ids:
+  - lemonade|n
+  answer: We drank cold lemonade after the long walk.
+- type: shadowing
+  prompt: The fireman checked the engine before the trip.
+  target_ids:
+  - fireman|n
+  answer: The fireman checked the engine before the trip.
+- type: shadowing
+  prompt: The darkness made the road hard to follow.
+  target_ids:
+  - darkness|n
+  answer: The darkness made the road hard to follow.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'frame' (Dàn xếp, bố trí, bố cục, dựng lên;
+    Điều chỉnh, làm cho hợp).
+  target_ids:
+  - frame|v
+  accept:
+  - frame
+  - frame
+  - framed
+  - frames
+  - framing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rod' (Cái que, cái gậy, cái cần; Cái roi,
+    bó roi; (nghĩa bóng) sự trừng phạt (the rod) sự dùng đến voi vọt).
+  target_ids:
+  - rod|n
+  accept:
+  - rod
+  - rod
+  - rods
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scenario' (Trường hợp; Truyện phim, cốt kịch,
+    kịch bản).
+  target_ids:
+  - scenario|n
+  accept:
+  - scenario
+  - scenario
+  - scenarios
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tunnel''
+    (Đào đường hầm xuyên qua; Đi qua bằng đường hầm).'
+  target_ids:
+  - tunnel|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'depression' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'depression'.
+  target_ids:
+  - depression|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (2)'' (dùng các từ: lemonade, fireman,
+    darkness, frame, rod) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - lemonade|n
+  - fireman|n
+  - darkness|n
+  - frame|v
+  - rod|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (2)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - lemonade|n
+  - fireman|n
+  - darkness|n
+  time_limit_s: 60

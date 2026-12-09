@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “I really appreciate it”
+  url: https://youglish.com/pronounce/i%20really%20appreciate%20it/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'appreciate' đọc /əˈpriːʃieɪt/, trọng âm ở 'PRI'. Dùng câu
+    này để cảm ơn ai đó hôm nay.
+  targets:
+  - appreciate|v
+- title: Great Chicago Fire — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Great_Chicago_Fire
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc bài. Kể lại trong 3 câu: chuyện gì đã xảy ra, và sau đó người ta xây
+    lại thành phố thế nào (happen, build).'
+  targets:
+  - happen|v
+  - build|v
+- title: 'Video: Chicago deep-dish pizza'
+  url: https://www.youtube.com/results?search_query=chicago+deep+dish+pizza+first+time
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: 'Xem 1 video. Mô tả món pizza cho bạn bè bằng 3 câu: I didn''t expect…,
+    It amazed me…'
+  targets:
+  - expect|v
+  - amaze|v
+  - order|v

@@ -1,0 +1,354 @@
+id: L1-U024-describing-3
+level: L1
+theme: describing
+title_en: Buying a Used Bike
+title_vi: Mua xe đạp cũ
+words:
+- good|j
+- thing|n
+- big|j
+- bad|j
+- new|j
+- old|j
+- problem|n
+- same|j
+- high|j
+- set|v
+- full|j
+- feeling|n
+- loser|n
+- easy|j
+- long|j
+theme_title_en: Describing Things (3)
+theme_title_vi: Mô tả sự vật & Tính chất (3)
+intro_vi: 'Tập 24: Boy muốn mua xe đạp để đi học. Xe mới thì đắt, xe cũ thì… có vấn
+  đề. Tối về cả nhóm chơi board game và Jake thua đậm. Học các tính từ cơ bản nhất:
+  good, bad, big, old, new, easy, same…'
+authored: true
+chunks:
+- good job
+- good idea
+- good for you
+- it looks good
+- the thing is…
+- one more thing
+- a good thing
+- things
+- a big problem
+- big deal
+- too big
+- not bad
+- too bad
+- a bad idea
+- feel bad
+- brand new
+- new to…
+- what's new?
+- old friend
+- how old are you?
+- an old bike
+- no problem
+- what's the problem?
+- the same
+- same here
+- at the same time
+- same as…
+- high price
+- high school
+- too high
+- set an alarm
+- set up
+- set the table
+- all set
+- I'm full
+- full of…
+- full price
+- full-time
+- I have a feeling…
+- a good feeling
+- hurt someone's feelings
+- a sore loser
+- a good loser
+- easy to…
+- take it easy
+- easy for you
+- a long time
+- long hair
+- long story
+- a long day
+model_sentences:
+- This bike looks really good.
+- The thing is, I don't have much money.
+- This bike is too big for me.
+- Not bad for an old bike!
+- A new bike costs five hundred dollars.
+- How old is this bike?
+- Is there a problem with this bike?
+- My sister has the same bike.
+- The price is too high for me.
+- Can you set the table for dinner?
+- No more pizza, thanks. I'm full.
+- I have a good feeling about this one.
+- Don't be a sore loser. It's just a game.
+- This bike is easy to ride.
+- It's a long story.
+model_sentences_vi:
+- Chiếc xe đạp này trông tốt lắm.
+- Vấn đề là mình không có nhiều tiền.
+- Xe này to quá so với mình.
+- Xe cũ mà vậy là không tệ!
+- Một chiếc xe đạp mới giá năm trăm đô.
+- Xe này bao nhiêu năm tuổi rồi?
+- Xe này có vấn đề gì không?
+- Chị mình có chiếc xe y hệt.
+- Giá cao quá so với mình.
+- Bạn dọn bàn ăn giúp mình nhé?
+- Thôi pizza nhé, cảm ơn. Mình no rồi.
+- Mình có linh cảm tốt về chiếc này.
+- Đừng có thua mà cay cú. Chỉ là trò chơi thôi.
+- Xe này dễ đi lắm.
+- Chuyện dài lắm.
+conversations:
+- title: Xem xe đạp cũ
+  title_en: Checking out the bike
+  situation_vi: Sáng thứ Bảy. Boy và Jake đến nhà một người bán xe đạp cũ qua mạng.
+  lines:
+  - speaker: Seller
+    text: Hi! You're here for the bike, right? It's in the back.
+    vi: Chào! Hai bạn đến xem xe đạp đúng không? Xe ở phía sau.
+  - speaker: Boy
+    text: Oh, it looks good. How old is it?
+    vi: Ồ, trông được đấy. Xe bao nhiêu năm rồi ạ?
+  - speaker: Seller
+    text: About five years. But it's like new. I didn't ride it much.
+    vi: Khoảng năm năm. Nhưng như mới. Tôi ít đi lắm.
+  - speaker: Jake
+    text: Try it. Is it too big for you?
+    vi: Đi thử đi. Có to quá với bạn không?
+  - speaker: Boy
+    text: No, it's easy to ride. But the back wheel makes a bad sound.
+    vi: Không, dễ đi lắm. Nhưng bánh sau kêu không ổn.
+  - speaker: Seller
+    text: That's no big problem. Just a little oil.
+    vi: Vấn đề nhỏ thôi. Tra ít dầu là xong.
+  - speaker: Boy
+    text: How much do you want for it?
+    vi: Anh bán bao nhiêu ạ?
+  - speaker: Seller
+    text: A hundred and fifty. A new one is five hundred.
+    vi: Một trăm năm mươi. Xe mới là năm trăm đấy.
+  - speaker: Boy
+    text: The thing is, that's a little high for me. A hundred?
+    vi: Có điều là hơi cao với em. Một trăm được không?
+  - speaker: Seller
+    text: A hundred and twenty, and it's yours.
+    vi: Một trăm hai mươi, và xe là của em.
+  - speaker: Boy
+    text: Deal! I have a good feeling about this bike.
+    vi: Chốt! Em có linh cảm tốt về chiếc xe này.
+- title: Tối board game
+  title_en: Game night
+  situation_vi: Tối hôm đó Chloe ghé chơi. Cả ba ăn pizza và chơi board game trên
+    bàn phòng khách.
+  lines:
+  - speaker: Chloe
+    text: Jake, can you set the table? I brought pizza.
+    vi: Jake, dọn bàn đi em. Chị mang pizza đến này.
+  - speaker: Jake
+    text: Sure. Boy got a new bike today. Well, an old one.
+    vi: Vâng. Hôm nay Boy mua xe đạp mới. À, xe cũ.
+  - speaker: Chloe
+    text: Nice! How did it go?
+    vi: Hay đấy! Thế nào em?
+  - speaker: Boy
+    text: It's a long story. But I paid only a hundred and twenty!
+    vi: Chuyện dài lắm. Nhưng em chỉ trả có một trăm hai mươi đô!
+  - speaker: Chloe
+    text: Not bad! Okay, let's play. Same rules as last time.
+    vi: Không tệ! Rồi, chơi thôi. Luật như lần trước nhé.
+  - speaker: Boy
+    text: I won again! Sorry, Jake.
+    vi: Em lại thắng rồi! Xin lỗi nhé Jake.
+  - speaker: Jake
+    text: This game is so bad. The rules make no sense!
+    vi: Trò này dở tệ. Luật chẳng hợp lý gì cả!
+  - speaker: Chloe
+    text: Ha! Don't be a sore loser, little brother.
+    vi: Ha! Đừng thua mà cay cú thế, em trai.
+  - speaker: Jake
+    text: I'm not a loser. I'm just… full of pizza. It's hard to think.
+    vi: Em không phải kẻ thua cuộc. Em chỉ… no pizza quá. Khó suy nghĩ.
+  - speaker: Boy
+    text: Sure, Jake. Same thing you said last week!
+    vi: Ừ, Jake. Y hệt câu bạn nói tuần trước!
+missions:
+- prompt_vi: 'Mô tả một món đồ cũ bạn muốn bán (xe, điện thoại, sách…): bao nhiêu
+    tuổi, tốt/xấu chỗ nào, giá bao nhiêu?'
+  prompt_en: Describe something old you want to sell. How old? Any problems? Price?
+  targets:
+  - old|j
+  - new|j
+  - good|j
+  - problem|n
+  - high|j
+  sample: 'I want to sell my old phone. It''s three years old, but it still looks
+    new. It''s in good condition. The only problem is the battery. The price isn''t
+    high: fifty dollars.'
+- prompt_vi: 'Mặc cả: bạn muốn mua một thứ nhưng giá hơi cao. Dùng ''The thing is…'',
+    ''too…'', ''Deal!''.'
+  prompt_en: Bargain for something. The price is a little high.
+  targets:
+  - thing|n
+  - big|j
+  - bad|j
+  - easy|j
+  - feeling|n
+  sample: I like it, but the thing is, it's a little big for me. And the color is
+    not bad, but… Can you make it easy for me? Eighty dollars? I have a good feeling
+    about this. Deal!
+- prompt_vi: Kể về một lần bạn chơi trò chơi với bạn bè/gia đình. Ai thắng, ai là
+    'sore loser'?
+  prompt_en: Tell me about a game night. Who won? Who was a sore loser?
+  targets:
+  - loser|n
+  - same|j
+  - set|v
+  - full|j
+  - long|j
+  sample: Last Tet, my family played cards. We set the table with food and played
+    for a long time. My uncle lost and said it was the same bad luck as last year.
+    He's a sore loser!
+extra_vocab:
+  sore: đau; (sore loser) thua mà cay cú
+word_notes:
+  good|j:
+    gloss_vi: tốt, giỏi, ngon
+    chunks:
+    - good job
+    - good idea
+    - good for you
+    - it looks good
+    example: This bike looks really good.
+    example_vi: Chiếc xe đạp này trông tốt lắm.
+  thing|n:
+    gloss_vi: thứ, điều, việc
+    chunks:
+    - the thing is…
+    - one more thing
+    - a good thing
+    - things
+    example: The thing is, I don't have much money.
+    example_vi: Vấn đề là mình không có nhiều tiền.
+  big|j:
+    gloss_vi: to, lớn
+    chunks:
+    - a big problem
+    - big deal
+    - too big
+    example: This bike is too big for me.
+    example_vi: Xe này to quá so với mình.
+  bad|j:
+    gloss_vi: xấu, tệ
+    chunks:
+    - not bad
+    - too bad
+    - a bad idea
+    - feel bad
+    example: Not bad for an old bike!
+    example_vi: Xe cũ mà vậy là không tệ!
+  new|j:
+    gloss_vi: mới
+    chunks:
+    - brand new
+    - new to…
+    - what's new?
+    example: A new bike costs five hundred dollars.
+    example_vi: Một chiếc xe đạp mới giá năm trăm đô.
+  old|j:
+    gloss_vi: cũ; già
+    chunks:
+    - old friend
+    - how old are you?
+    - an old bike
+    example: How old is this bike?
+    example_vi: Xe này bao nhiêu năm tuổi rồi?
+  problem|n:
+    gloss_vi: vấn đề
+    chunks:
+    - no problem
+    - what's the problem?
+    - a big problem
+    example: Is there a problem with this bike?
+    example_vi: Xe này có vấn đề gì không?
+  same|j:
+    gloss_vi: giống, như nhau
+    chunks:
+    - the same
+    - same here
+    - at the same time
+    - same as…
+    example: My sister has the same bike.
+    example_vi: Chị mình có chiếc xe y hệt.
+  high|j:
+    gloss_vi: cao
+    chunks:
+    - high price
+    - high school
+    - too high
+    example: The price is too high for me.
+    example_vi: Giá cao quá so với mình.
+  set|v:
+    gloss_vi: đặt, để; (set up) dựng, sắp xếp; (set the table) dọn bàn
+    chunks:
+    - set an alarm
+    - set up
+    - set the table
+    - all set
+    example: Can you set the table for dinner?
+    example_vi: Bạn dọn bàn ăn giúp mình nhé?
+  full|j:
+    gloss_vi: đầy; no
+    chunks:
+    - I'm full
+    - full of…
+    - full price
+    - full-time
+    example: No more pizza, thanks. I'm full.
+    example_vi: Thôi pizza nhé, cảm ơn. Mình no rồi.
+  feeling|n:
+    gloss_vi: cảm giác, cảm xúc
+    chunks:
+    - I have a feeling…
+    - a good feeling
+    - hurt someone's feelings
+    example: I have a good feeling about this one.
+    example_vi: Mình có linh cảm tốt về chiếc này.
+  loser|n:
+    gloss_vi: người thua; (lóng) kẻ thất bại
+    note_vi: '''A sore loser'' = người thua mà cay cú. Gọi ai là ''loser'' là chê
+      bai, chỉ đùa với bạn thân.'
+    chunks:
+    - a sore loser
+    - a good loser
+    example: Don't be a sore loser. It's just a game.
+    example_vi: Đừng có thua mà cay cú. Chỉ là trò chơi thôi.
+  easy|j:
+    gloss_vi: dễ
+    chunks:
+    - easy to…
+    - take it easy
+    - easy for you
+    example: This bike is easy to ride.
+    example_vi: Xe này dễ đi lắm.
+  long|j:
+    gloss_vi: dài, lâu
+    chunks:
+    - a long time
+    - long hair
+    - long story
+    - a long day
+    example: It's a long story.
+    example_vi: Chuyện dài lắm.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mua xe đạp cũ'. Hãy dùng ít nhất
+  5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

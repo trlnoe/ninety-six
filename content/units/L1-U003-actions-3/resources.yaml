@@ -1,0 +1,28 @@
+- title: Nghe người Mỹ nói “my feet are killing me”
+  url: https://youglish.com/pronounce/killing%20me/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe các clip có 'killing me'. Đoán xem người nói đang than đau, mệt hay
+    đang cười. Nhại lại một câu bạn thích.
+  targets:
+  - kill|v
+- title: 'Video: Asking someone to take your picture'
+  url: https://www.youtube.com/results?search_query=how+to+ask+someone+to+take+a+picture+English
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Ghi lại 2 cách nhờ chụp ảnh lịch sự. Lần tới đi chơi, thử
+    nhờ một người bằng tiếng Anh (hoặc đóng vai với bạn).
+  targets:
+  - take|v
+  - picture|n
+- title: Monkey — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Monkey
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc đoạn đầu. Đếm xem từ 'have', 'use', 'find' xuất hiện mấy lần. Nói 2
+    câu về khỉ bằng các từ đó.
+  targets:
+  - monkey|n
+  - have|v
+  - use|v
+  - find|v

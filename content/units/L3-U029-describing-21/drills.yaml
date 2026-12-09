@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Their engagement was announced in spring.
+  target_ids:
+  - engagement|n
+  answer: Their engagement was announced in spring.
+- type: shadowing
+  prompt: Honesty is a feature of good work.
+  target_ids:
+  - feature|n
+  answer: Honesty is a feature of good work.
+- type: shadowing
+  prompt: The doctor wrote a prescription for her cough.
+  target_ids:
+  - prescription|n
+  answer: The doctor wrote a prescription for her cough.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fetus' (Thai, bào thai).
+  target_ids:
+  - fetus|n
+  accept:
+  - fetus
+  - fetus
+  - fetuses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'driveway' (Đường lái xe vào nhà (trong khu
+    vực một toà nhà)).
+  target_ids:
+  - driveway|n
+  accept:
+  - driveway
+  - driveway
+  - driveways
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'myth' (Thần thoại; Chuyện hoang đường, vật
+    hoang đường; chuyện tưởng tượng, vật tưởng tượng).
+  target_ids:
+  - myth|n
+  accept:
+  - myth
+  - myth
+  - myths
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''rating''
+    (Sự đánh giá (tài sản để đánh thuế); Mức thuế (địa phương)).'
+  target_ids:
+  - rating|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'division' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'division'.
+  target_ids:
+  - division|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (21)'' (dùng các từ: engagement, feature,
+    prescription, fetus, driveway) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - engagement|n
+  - feature|n
+  - prescription|n
+  - fetus|n
+  - driveway|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (21)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - engagement|n
+  - feature|n
+  - prescription|n
+  time_limit_s: 60

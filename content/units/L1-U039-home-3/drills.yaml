@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: In America, many schools teach kids about sex and health.
+  target_ids:
+  - sex|n
+  answer: In America, many schools teach kids about sex and health.
+- type: shadowing
+  prompt: Dude, that was awesome!
+  target_ids:
+  - dude|n
+  answer: Dude, that was awesome!
+- type: shadowing
+  prompt: Our apartment is small, but it's warm.
+  target_ids:
+  - apartment|n
+  answer: Our apartment is small, but it's warm.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bathroom' (phòng tắm, nhà vệ sinh).
+  target_ids:
+  - bathroom|n
+  accept:
+  - bathroom
+  - bathroom
+  - bathrooms
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'beer' (bia).
+  target_ids:
+  - beer|n
+  accept:
+  - beer
+  - beer
+  - beers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'ice' (băng, đá).
+  target_ids:
+  - ice|n
+  accept:
+  - ice
+  - ice
+  - ices
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''top''
+    (đỉnh, phía trên; (on top of) ở trên).'
+  target_ids:
+  - top|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'death' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'death'.
+  target_ids:
+  - death|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Grandpa Comes to Stay'' (dùng các từ: sex, dude, apartment,
+    bathroom, beer) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - sex|n
+  - dude|n
+  - apartment|n
+  - bathroom|n
+  - beer|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Grandpa Comes to Stay' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - sex|n
+  - dude|n
+  - apartment|n
+  time_limit_s: 60

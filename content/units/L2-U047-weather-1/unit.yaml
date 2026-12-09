@@ -1,0 +1,68 @@
+id: L2-U047-weather-1
+level: L2
+theme: weather
+title_en: Weather & Nature (1)
+title_vi: Thời tiết & Thiên nhiên (1)
+words:
+- feed|v
+- sea|n
+- sun|n
+- miracle|n
+- spring|n
+- familiar|j
+- East|n
+- South|n
+- set|n
+- chain|n
+- wind|n
+- impressive|j
+- subway|n
+- scratch|v
+- tomato|n
+- poem|n
+- rain|v
+- pudding|n
+- drown|v
+- warm|j
+- weather|n
+authored: false
+chunks:
+- a good sea
+- about this sea
+- a good sun
+- about this sun
+- a good miracle
+- about this miracle
+- a good spring
+- about this spring
+- really familiar
+- feel familiar
+- a good East
+- about this East
+model_sentences:
+- I need to feed my cat every morning.
+- The goods were transported by sea last week.
+- The sun warmed the garden all afternoon.
+- Finding the lost dog felt like a miracle.
+- The athlete took a long spring over the hurdle.
+- The cat is familiar with our home now.
+- The sun rises in the east every morning.
+- The sun sets in the south here.
+- We bought a new set of chairs for dining.
+- The chain hung from the gate.
+- The north wind blew very hard last night.
+- The mountain view was truly impressive.
+- We waited for the subway during the rain.
+- The cat may scratch the chair again.
+- The tomato plant needs more sun.
+- She wrote a poem about the sea.
+- The clouds began to rain on us.
+- We had warm pudding after dinner.
+- Without a jacket, you could drown in that river.
+- The weather is warm and pleasant today.
+- The weather is very sunny today.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

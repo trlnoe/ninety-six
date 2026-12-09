@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ninety-Six Unit",
+  "type": "object",
+  "required": ["id", "level", "theme", "title_en", "title_vi", "words", "chunks", "model_sentences", "speaking_task", "reviewed"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^L[123]-U\\d{3}-[a-z0-9-]+$" },
+    "level": { "type": "string", "enum": ["L1", "L2", "L3"] },
+    "theme": { "type": "string" },
+    "title_en": { "type": "string", "minLength": 1 },
+    "title_vi": { "type": "string", "minLength": 1 },
+    "words": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 30,
+      "items": { "type": "string" }
+    },
+    "chunks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "model_sentences": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reading_passage": {
+      "type": "object",
+      "required": ["title", "text", "summary_vi"],
+      "properties": {
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "summary_vi": { "type": "string" }
+      }
+    },
+    "conversations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "lines"],
+        "properties": {
+          "title": { "type": "string" },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["speaker", "text"],
+              "properties": {
+                "speaker": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "speaking_task": { "type": "string", "minLength": 1 },
+    "reviewed": { "type": "boolean" }
+  }
+}

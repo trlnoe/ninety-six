@@ -1,0 +1,68 @@
+id: L3-U083-feelings-1
+level: L3
+theme: feelings
+title_en: Feelings & Emotions (1)
+title_vi: Cảm xúc & Tâm trạng (1)
+words:
+- depressed|j
+- tragic|j
+- useless|j
+- silent|j
+- deadly|j
+- smug|j
+- spray|n
+- pointless|j
+- superior|j
+- participate|v
+- like|n
+- fried|j
+- unnecessary|j
+- direct|j
+- strict|j
+- dizzy|j
+- imaginary|j
+- minor|j
+- worry|n
+- unexpected|j
+- skinny|j
+authored: false
+chunks:
+- really depressed
+- feel depressed
+- really tragic
+- feel tragic
+- really useless
+- feel useless
+- really silent
+- feel silent
+- really deadly
+- feel deadly
+- really smug
+- feel smug
+model_sentences:
+- You look depressed after hearing that sad news.
+- The tragic actor gave a powerful performance tonight.
+- Making useless efforts will not solve this difficult problem.
+- The official report is silent on that specific point.
+- Be careful of that deadly poison in the garden.
+- He gave a smug smile after the test.
+- A spray of peach-tree flowers bloomed in the garden.
+- The knife was dull and pointless.
+- The superior officer gave a very clear command.
+- Would you like to participate in our local club?
+- did not ever see the like of it?
+- He fried the vegetables in oil.
+- That extra step is unnecessary.
+- A direct ray of sun hit my face.
+- He is not happy in the strict sense of the word.
+- I felt dizzy after spinning around twice.
+- Do not worry about that imaginary disease anymore.
+- Please do not worry about such minor mistakes.
+- The worry appeared in the report.
+- Winning the lottery was an unexpected piece of luck.
+- The skinny option was chosen.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Cảm xúc & Tâm trạng (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

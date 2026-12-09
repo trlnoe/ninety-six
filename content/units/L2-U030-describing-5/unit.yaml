@@ -1,0 +1,64 @@
+id: L2-U030-describing-5
+level: L2
+theme: describing
+title_en: Describing Things (5)
+title_vi: Mô tả sự vật & Tính chất (5)
+words:
+- Sunday|K
+- apple|n
+- employee|n
+- weak|j
+- crowd|n
+- network|n
+- waiter|n
+- swing|v
+- dentist|n
+- device|n
+- frog|n
+- compare|v
+- risk|n
+- being|n
+- nation|n
+- senator|n
+- best|n
+- teenager|n
+- guarantee|v
+authored: false
+chunks:
+- a good apple
+- about this apple
+- a good employee
+- about this employee
+- really weak
+- feel weak
+- a good crowd
+- about this crowd
+- a good network
+- about this network
+- a good waiter
+- about this waiter
+model_sentences:
+- We visit our grandparents every Sunday.
+- She packed an apple in her bag.
+- Every employee got a short break.
+- Please identify your main weak point now.
+- I got lost in the large crowd.
+- She carried a small network purse for her keys.
+- The waiter brought our soup quickly.
+- We let the bob swing on the pendulum and timed ten cycles.
+- The dentist checked her teeth carefully.
+- The teacher used a simple device to open the jar.
+- The Frog in the Well.
+- Please compare the original with the new copy.
+- Taking a big risk can lead to great success.
+- Every human being deserves to be treated well.
+- Every nation has its own songs.
+- The senator spoke to the crowd.
+- We talked about that best for a long time at home.
+- The teenager wanted to join the club.
+- They guarantee fast delivery for every order.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Mô tả sự vật & Tính chất (5)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,72 @@
+id: L2-U060-travel-2
+level: L2
+theme: travel
+title_en: Travel & Transportation (2)
+title_vi: Đi lại & Du lịch (2)
+words:
+- glass|n
+- station|n
+- page|n
+- dangerous|j
+- change|n
+- adult|n
+- tip|n
+- tight|j
+- oil|n
+- unfortunately|r
+- wing|n
+- lake|n
+- smoke|n
+- snack|n
+- illegal|j
+- seventeen|m
+- stranger|n
+- grave|n
+- Japanese|K
+- dump|n
+- personally|r
+- engine|n
+- left|j
+authored: false
+chunks:
+- a good glass
+- about this glass
+- a good station
+- about this station
+- a good page
+- about this page
+- really dangerous
+- feel dangerous
+- a good change
+- about this change
+- a good adult
+- about this adult
+model_sentences:
+- The window glass was cracked.
+- They arrived at the local train station early.
+- Please turn to the next page.
+- The road was dangerous after the storm.
+- The city underwent a complete change.
+- The adult paid for the ticket.
+- He left a small tip on the table.
+- We must run a tight ship at work.
+- Oil floats easily on top of water.
+- He left unfortunately after lunch.
+- The bird spread its wing to fly high.
+- The artist used lake to make the fabric red.
+- A thick column of smoke rose into the air.
+- I ate a snack before the long walk.
+- It is illegal to park your car here.
+- She is turning seventeen this coming June.
+- A stranger was waiting at the bus stop.
+- Flowers grew near the grave.
+- He admired the japanese art on the wall.
+- The dump was near the river road.
+- He left personally after lunch.
+- The train engine slowed near the station.
+- The left appeared in the report.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Đi lại & Du lịch (2)'. Hãy dùng
+  ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

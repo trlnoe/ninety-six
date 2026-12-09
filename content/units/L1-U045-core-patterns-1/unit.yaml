@@ -1,0 +1,429 @@
+id: L1-U045-core-patterns-1
+level: L1
+theme: core-patterns
+title_en: The Museum Interview
+title_vi: Buổi phỏng vấn ở bảo tàng
+words:
+- I|fw
+- you|fw
+- the|fw
+- a|fw
+- to|fw
+- it|fw
+- not|fw
+- that|fw
+- and|fw
+- of|fw
+- what|fw
+- we|fw
+- in|fw
+- this|fw
+- my|fw
+- me|fw
+- no|fw
+- on|fw
+- for|fw
+- your|fw
+theme_title_en: Core Sentence Patterns (1)
+theme_title_vi: Mẫu câu nền tảng (1)
+intro_vi: 'Tập 45: Khoẻ lại rồi, Boy đi phỏng vấn thực tập ở bảo tàng nghệ thuật —
+  ước mơ của cô! Bài này luyện 20 từ nhỏ xuất hiện nhiều nhất trong tiếng Anh (I,
+  you, the, a, to, of…). Chúng ngắn nhưng nói sai là nghe ''lạ'' ngay — hãy luyện
+  cả cụm.'
+authored: true
+chunks:
+- I think…
+- I'm sorry
+- I'd like to…
+- thank you
+- you know
+- how about you?
+- the best
+- the same
+- in the morning
+- a lot of
+- a little
+- an hour
+- want to
+- go to
+- nice to meet you
+- it's fine
+- I love it
+- make it
+- not yet
+- not really
+- why not?
+- that's right
+- I think that…
+- the job that…
+- and then
+- and so on
+- you and me
+- one of
+- the name of
+- what's up?
+- what about…?
+- what do you mean?
+- we need
+- we'll see
+- we're here
+- in Chicago
+- in five minutes
+- this is…
+- this week
+- like this
+- my name is…
+- my friend
+- oh my God
+- tell me
+- excuse me
+- me too
+- no problem
+- no way
+- no idea
+- on Monday
+- on time
+- on the wall
+- thanks for…
+- for a year
+- for you
+- your name
+- your turn
+- on your own
+model_sentences:
+- I'd like to tell you about myself.
+- Thank you for having me.
+- The museum opens at ten.
+- I have a question about the job.
+- I want to work in a museum.
+- I love it here. It's beautiful.
+- I'm not sure, but I'll try.
+- That's a great question.
+- I speak English and Vietnamese.
+- One of my dreams is to work here.
+- What do you know about our museum?
+- We need someone who loves art.
+- I'll call you in a week.
+- This is my first interview in America.
+- My name is Boy Nguyen.
+- Can you tell me more about the job?
+- No problem. I can start any time.
+- Can you start on Monday?
+- I've lived in Chicago for a year.
+- Tell me about your experience.
+model_sentences_vi:
+- Tôi xin giới thiệu về bản thân.
+- Cảm ơn chị đã mời tôi đến.
+- Bảo tàng mở cửa lúc mười giờ.
+- Tôi có một câu hỏi về công việc.
+- Tôi muốn làm việc ở bảo tàng.
+- Tôi thích nơi này. Đẹp quá.
+- Tôi không chắc, nhưng tôi sẽ thử.
+- Câu hỏi rất hay.
+- Tôi nói tiếng Anh và tiếng Việt.
+- Một trong những ước mơ của tôi là làm việc ở đây.
+- Em biết gì về bảo tàng của chúng tôi?
+- Chúng tôi cần một người yêu nghệ thuật.
+- Một tuần nữa tôi sẽ gọi cho em.
+- Đây là buổi phỏng vấn đầu tiên của tôi ở Mỹ.
+- Tên tôi là Nguyễn Boy.
+- Chị có thể kể thêm cho tôi về công việc không?
+- Không vấn đề gì. Tôi có thể bắt đầu bất cứ lúc nào.
+- Em bắt đầu vào thứ Hai được không?
+- Tôi sống ở Chicago được một năm.
+- Kể cho tôi nghe về kinh nghiệm của em.
+conversations:
+- title: Phỏng vấn
+  title_en: The interview
+  situation_vi: Văn phòng giáo dục của bảo tàng nghệ thuật Chicago. Bà Rivera, quản
+    lý, bắt tay Boy.
+  lines:
+  - speaker: Ms. Rivera
+    text: Hi, you must be Boy. I'm Ana Rivera. Please, sit down.
+    vi: Chào em, chắc em là Boy. Tôi là Ana Rivera. Mời em ngồi.
+  - speaker: Boy
+    text: Thank you for having me. And sorry about last week. I was sick.
+    vi: Cảm ơn chị đã mời tôi. Và xin lỗi vụ tuần trước. Tôi bị ốm.
+  - speaker: Ms. Rivera
+    text: No problem. So, tell me about yourself. What do you study?
+    vi: Không sao. Vậy, giới thiệu về bản thân em đi. Em học ngành gì?
+  - speaker: Boy
+    text: I study business and art. I've lived in Chicago for a year.
+    vi: Tôi học kinh doanh và nghệ thuật. Tôi sống ở Chicago được một năm.
+  - speaker: Ms. Rivera
+    text: And why this museum?
+    vi: Còn vì sao lại là bảo tàng này?
+  - speaker: Boy
+    text: It's one of my favorite places in the city. I come here on my days off.
+    vi: Đây là một trong những nơi tôi thích nhất thành phố. Ngày nghỉ tôi hay đến
+      đây.
+  - speaker: Ms. Rivera
+    text: That's nice to hear. We need someone to help with school groups. Kids, mostly.
+    vi: Nghe vậy thật vui. Chúng tôi cần người hỗ trợ các đoàn học sinh. Chủ yếu là
+      trẻ con.
+  - speaker: Boy
+    text: I love kids. In Vietnam, I taught English to my little brother and his friends.
+    vi: Tôi rất thích trẻ con. Ở Việt Nam, tôi dạy tiếng Anh cho em trai và bạn của
+      nó.
+  - speaker: Ms. Rivera
+    text: Great. Do you have any questions for me?
+    vi: Tốt. Em có câu hỏi nào cho tôi không?
+  - speaker: Boy
+    text: Yes. What does a normal day look like for an intern?
+    vi: Có ạ. Một ngày bình thường của thực tập sinh như thế nào ạ?
+  - speaker: Ms. Rivera
+    text: No two days are the same. That's the fun part. Can you start on Monday?
+    vi: Không ngày nào giống ngày nào. Đó là phần thú vị. Thứ Hai em bắt đầu được
+      không?
+  - speaker: Boy
+    text: Really? Yes! I'm not dreaming, right?
+    vi: Thật ạ? Được ạ! Tôi không mơ chứ?
+- title: Báo tin cho Jake
+  title_en: Telling Jake
+  situation_vi: Boy gọi cho Jake ngay khi bước ra khỏi bảo tàng.
+  lines:
+  - speaker: Jake
+    text: Hey! How did it go? Tell me everything.
+    vi: Này! Thế nào rồi? Kể hết cho mình nghe đi.
+  - speaker: Boy
+    text: I got it! I start on Monday!
+    vi: Mình được nhận rồi! Thứ Hai mình bắt đầu!
+  - speaker: Jake
+    text: No way! That's amazing. I'm so proud of you.
+    vi: Không thể nào! Tuyệt vời quá. Mình tự hào về bạn lắm.
+  - speaker: Boy
+    text: Thanks. It's not a lot of money, but it's my dream job.
+    vi: Cảm ơn bạn. Không nhiều tiền lắm, nhưng đó là công việc mơ ước của mình.
+  - speaker: Jake
+    text: We need to celebrate. Pizza tonight? It's on me.
+    vi: Phải ăn mừng thôi. Tối nay ăn pizza nhé? Mình bao.
+  - speaker: Boy
+    text: Your pizza or my pho?
+    vi: Pizza của bạn hay phở của mình?
+  - speaker: Jake
+    text: Ha! Your choice. Today is your day.
+    vi: Ha! Bạn chọn đi. Hôm nay là ngày của bạn mà.
+  - speaker: Boy
+    text: Then pho. And you can tell me what to wear on Monday.
+    vi: Vậy thì phở. Và bạn khuyên mình thứ Hai mặc gì nhé.
+missions:
+- prompt_vi: 'Giới thiệu bản thân trong buổi phỏng vấn (30 giây). Chú ý nói nhẹ các
+    từ nhỏ: a, the, to, of, and.'
+  prompt_en: Introduce yourself at an interview.
+  targets:
+  - I|fw
+  - my|fw
+  - the|fw
+  - a|fw
+  - and|fw
+  - of|fw
+  - for|fw
+  - in|fw
+  sample: My name is Lan. I'm a student of business at the University of Hanoi. I've
+    studied English for ten years, and I love art. One of my dreams is to work in
+    a museum.
+- prompt_vi: Hỏi người phỏng vấn 3 câu về công việc. Dùng What…?, Can you tell me…?,
+    your…
+  prompt_en: Ask the interviewer three questions.
+  targets:
+  - what|fw
+  - you|fw
+  - me|fw
+  - your|fw
+  - we|fw
+  - this|fw
+  sample: What does a normal day look like? Can you tell me more about your team?
+    How many people do we have in this office?
+- prompt_vi: Báo tin vui về một công việc/học bổng cho người thân. Dùng It's not…,
+    but…, No problem, on Monday.
+  prompt_en: Share good news about a job or scholarship.
+  targets:
+  - it|fw
+  - not|fw
+  - that|fw
+  - no|fw
+  - on|fw
+  - to|fw
+  sample: Guess what? I got the job! It's not a lot of money, but that's no problem.
+    I want to learn. I start on Monday!
+extra_vocab:
+  museum: bảo tàng
+  intern: thực tập sinh
+  pho: phở
+word_notes:
+  I|fw:
+    gloss_vi: tôi, mình, tớ
+    note_vi: Luôn viết hoa 'I'. Đọc /aɪ/. 'I'm' = I am, 'I've' = I have, 'I'll' =
+      I will.
+    chunks:
+    - I think…
+    - I'm sorry
+    - I'd like to…
+    example: I'd like to tell you about myself.
+    example_vi: Tôi xin giới thiệu về bản thân.
+  you|fw:
+    gloss_vi: bạn, anh, chị, các bạn
+    chunks:
+    - thank you
+    - you know
+    - how about you?
+    example: Thank you for having me.
+    example_vi: Cảm ơn chị đã mời tôi đến.
+  the|fw:
+    gloss_vi: (mạo từ xác định) cái, con, người… đã biết
+    note_vi: 'Dùng ''the'' khi người nghe biết bạn nói về cái nào: ''the museum''
+      (bảo tàng này). Trước nguyên âm đọc /ði/, trước phụ âm đọc /ðə/.'
+    chunks:
+    - the best
+    - the same
+    - in the morning
+    example: The museum opens at ten.
+    example_vi: Bảo tàng mở cửa lúc mười giờ.
+  a|fw:
+    gloss_vi: (mạo từ) một (dùng trước danh từ đếm được số ít)
+    note_vi: '''a'' trước phụ âm (a job), ''an'' trước nguyên âm (an idea, an hour).
+      Trong câu thường đọc nhẹ /ə/.'
+    chunks:
+    - a lot of
+    - a little
+    - an hour
+    example: I have a question about the job.
+    example_vi: Tôi có một câu hỏi về công việc.
+  to|fw:
+    gloss_vi: đến, tới; (to + động từ) để
+    note_vi: 'Trong câu nói nhanh, ''to'' đọc nhẹ /tə/: ''want to'' → ''wanna'', ''going
+      to'' → ''gonna''.'
+    chunks:
+    - want to
+    - go to
+    - nice to meet you
+    example: I want to work in a museum.
+    example_vi: Tôi muốn làm việc ở bảo tàng.
+  it|fw:
+    gloss_vi: nó, điều đó (vật, sự việc)
+    chunks:
+    - it's fine
+    - I love it
+    - make it
+    example: I love it here. It's beautiful.
+    example_vi: Tôi thích nơi này. Đẹp quá.
+  not|fw:
+    gloss_vi: không
+    chunks:
+    - not yet
+    - not really
+    - why not?
+    example: I'm not sure, but I'll try.
+    example_vi: Tôi không chắc, nhưng tôi sẽ thử.
+  that|fw:
+    gloss_vi: đó, kia; rằng; mà (đại từ quan hệ)
+    chunks:
+    - that's right
+    - I think that…
+    - the job that…
+    example: That's a great question.
+    example_vi: Câu hỏi rất hay.
+  and|fw:
+    gloss_vi: và
+    note_vi: 'Nói nhanh thường chỉ còn /ən/ hoặc /n/: ''rock ''n'' roll'', ''you and
+      me'' → ''you ''n'' me''.'
+    chunks:
+    - and then
+    - and so on
+    - you and me
+    example: I speak English and Vietnamese.
+    example_vi: Tôi nói tiếng Anh và tiếng Việt.
+  of|fw:
+    gloss_vi: của; về
+    note_vi: '''of'' đọc /əv/, nói nhanh còn /ə/: ''a lot of'' → ''a lotta'', ''kind
+      of'' → ''kinda''.'
+    chunks:
+    - a lot of
+    - one of
+    - the name of
+    example: One of my dreams is to work here.
+    example_vi: Một trong những ước mơ của tôi là làm việc ở đây.
+  what|fw:
+    gloss_vi: cái gì, gì
+    chunks:
+    - what's up?
+    - what about…?
+    - what do you mean?
+    example: What do you know about our museum?
+    example_vi: Em biết gì về bảo tàng của chúng tôi?
+  we|fw:
+    gloss_vi: chúng tôi, chúng ta
+    chunks:
+    - we need
+    - we'll see
+    - we're here
+    example: We need someone who loves art.
+    example_vi: Chúng tôi cần một người yêu nghệ thuật.
+  in|fw:
+    gloss_vi: trong, ở; (thời gian) vào, trong vòng
+    chunks:
+    - in the morning
+    - in Chicago
+    - in five minutes
+    example: I'll call you in a week.
+    example_vi: Một tuần nữa tôi sẽ gọi cho em.
+  this|fw:
+    gloss_vi: này, đây
+    chunks:
+    - this is…
+    - this week
+    - like this
+    example: This is my first interview in America.
+    example_vi: Đây là buổi phỏng vấn đầu tiên của tôi ở Mỹ.
+  my|fw:
+    gloss_vi: của tôi
+    chunks:
+    - my name is…
+    - my friend
+    - oh my God
+    example: My name is Boy Nguyen.
+    example_vi: Tên tôi là Nguyễn Boy.
+  me|fw:
+    gloss_vi: tôi (tân ngữ)
+    chunks:
+    - tell me
+    - excuse me
+    - me too
+    example: Can you tell me more about the job?
+    example_vi: Chị có thể kể thêm cho tôi về công việc không?
+  no|fw:
+    gloss_vi: không; không có
+    chunks:
+    - no problem
+    - no way
+    - no idea
+    example: No problem. I can start any time.
+    example_vi: Không vấn đề gì. Tôi có thể bắt đầu bất cứ lúc nào.
+  on|fw:
+    gloss_vi: trên; vào (ngày)
+    chunks:
+    - on Monday
+    - on time
+    - on the wall
+    example: Can you start on Monday?
+    example_vi: Em bắt đầu vào thứ Hai được không?
+  for|fw:
+    gloss_vi: cho, dành cho; trong (khoảng thời gian)
+    chunks:
+    - thanks for…
+    - for a year
+    - for you
+    example: I've lived in Chicago for a year.
+    example_vi: Tôi sống ở Chicago được một năm.
+  your|fw:
+    gloss_vi: của bạn
+    note_vi: Đừng nhầm 'your' (của bạn) với 'you're' (= you are). Đọc gần giống nhau.
+    chunks:
+    - your name
+    - your turn
+    - on your own
+    example: Tell me about your experience.
+    example_vi: Kể cho tôi nghe về kinh nghiệm của em.
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Buổi phỏng vấn ở bảo tàng'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,52 @@
+id: L3-U134-money-2
+level: L3
+theme: money
+title_en: Money & Finance (2)
+title_vi: Tiền bạc & Tài chính (2)
+words:
+- desert|n
+- accuse|v
+- tap|v
+- organization|n
+- saving|n
+- deed|n
+- cost|n
+- recycle|v
+- pattern|n
+- negotiate|v
+- donor|n
+- banker|n
+- stew|n
+authored: false
+chunks:
+- a good desert
+- about this desert
+- a good organization
+- about this organization
+- a good saving
+- about this saving
+- a good deed
+- about this deed
+- a good cost
+- about this cost
+- a good pattern
+- about this pattern
+model_sentences:
+- His hard work deserves a reward equal to desert.
+- Did you accuse him of stealing the money?
+- Can you tap the barrel for me?
+- The organization helps the poor every year.
+- Saving money every week is a smart habit.
+- Helping the poor is a very good deed.
+- What is the total cost of this new car?
+- We recycle paper to save resources.
+- She follows a pattern of virtues.
+- Leaders need to negotiate a peace treaty.
+- The donor gave money to the hospital.
+- The banker approved her savings account.
+- The stew smelled rich and warm.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Tiền bạc & Tài chính (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

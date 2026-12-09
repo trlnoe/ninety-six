@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Cold weather can cause broken pipes.
+  target_ids:
+  - cause|v
+  answer: Cold weather can cause broken pipes.
+- type: shadowing
+  prompt: Do not waste your time watching that boring show.
+  target_ids:
+  - waste|v
+  answer: Do not waste your time watching that boring show.
+- type: shadowing
+  prompt: Few plants can survive in the desert waste.
+  target_ids:
+  - waste|n
+  answer: Few plants can survive in the desert waste.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'pardon' (Tha thứ, tha lỗi, xá tội).
+  target_ids:
+  - pardon|v
+  accept:
+  - pardon
+  - pardon
+  - pardoned
+  - pardoning
+  - pardons
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stretch' (Kéo ra, căng ra, giăng ra, duỗi
+    ra; nong ra; Lợi dụng, lạm dụng; nói phóng đại, nói ngoa).
+  target_ids:
+  - stretch|v
+  accept:
+  - stretch
+  - stretch
+  - stretched
+  - stretches
+  - stretching
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'damn' (Lời nguyền rủa, lời chửi rủa; Chút,
+    tí, ít).
+  target_ids:
+  - damn|r
+  accept:
+  - damn
+  - damn
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''damn''
+    (Chê trách, chỉ trích; kết tội; Chê, la ó (một vở kịch)).'
+  target_ids:
+  - damn|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'murder' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'murder'.
+  target_ids:
+  - murder|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (10)'' (dùng các từ: cause, waste, waste,
+    pardon, stretch) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - cause|v
+  - waste|v
+  - waste|n
+  - pardon|v
+  - stretch|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (10)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - cause|v
+  - waste|v
+  - waste|n
+  time_limit_s: 60

@@ -1,0 +1,65 @@
+id: L2-U058-home-7
+level: L2
+theme: home
+title_en: Home & Daily Living (7)
+title_vi: Nhà cửa & Sinh hoạt (7)
+words:
+- rock|v
+- hook|v
+- contact|n
+- earn|v
+- design|v
+- describe|v
+- design|n
+- elevator|n
+- shove|v
+- mock|v
+- bump|v
+- slowly|r
+- brownie|n
+- transfer|v
+- tag|n
+- damn|n
+- reporter|n
+- bullshit|n
+- pair|n
+- pair|m
+authored: false
+chunks:
+- a good contact
+- about this contact
+- a good design
+- about this design
+- a good elevator
+- about this elevator
+- work slowly
+- speak slowly
+- a good brownie
+- about this brownie
+- a good tag
+- about this tag
+model_sentences:
+- I like to rock my baby to sleep.
+- She hooked the bag to the chair.
+- Our troops are in contact with the enemy now.
+- She works very hard to earn a good living.
+- She will design a simple chair.
+- Can you describe the house to me?
+- I really like the design of this new chair.
+- The elevator lifted the boxes to the top floor.
+- He shoved the chair aside to make space.
+- They mock his accent unfairly.
+- The bird began to bump at dawn.
+- She was very tired, and walked slowly up the stairs to bed.
+- A brownie seemed to guard the old house.
+- We transfer the boxes to the other room.
+- The tag played a key role.
+- The damn played a key role.
+- The reporter played a key role.
+- The bullshit played a key role.
+- She bought a new pair of leather gloves.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Nhà cửa & Sinh hoạt (7)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

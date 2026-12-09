@@ -1,0 +1,28 @@
+- title: 'Video: Weak forms in English (a, the, to, of, and)'
+  url: https://www.youtube.com/results?search_query=weak+forms+english+pronunciation+to+of+and
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video về 'weak forms'. Đọc lại 3 câu mẫu của bài, nói nhẹ các từ
+    nhỏ cho giống người bản xứ.
+  targets:
+  - to|fw
+  - of|fw
+  - and|fw
+  - a|fw
+- title: Nghe người Mỹ nói “tell me about yourself”
+  url: https://youglish.com/pronounce/tell%20me%20about%20yourself/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Chuẩn bị câu trả lời 30 giây cho câu hỏi này và ghi âm.
+  targets:
+  - me|fw
+  - I|fw
+- title: 'Video: Job interview — Tell me about yourself'
+  url: https://www.youtube.com/results?search_query=tell+me+about+yourself+interview+answer+example
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 câu trả lời mẫu. Đếm xem họ dùng 'the' và 'a' bao nhiêu lần — để
+    ý chúng đọc rất nhẹ.
+  targets:
+  - the|fw
+  - a|fw

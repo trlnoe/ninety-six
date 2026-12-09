@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: Hard work led to victory in the race.
+  target_ids:
+  - victory|n
+  answer: Hard work led to victory in the race.
+- type: shadowing
+  prompt: It is nearly time to start our meeting.
+  target_ids:
+  - nearly|r
+  answer: It is nearly time to start our meeting.
+- type: shadowing
+  prompt: His cure took six weeks to work.
+  target_ids:
+  - cure|n
+  answer: His cure took six weeks to work.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'aboard' (Trên tàu, trên boong tàu, trên thuyền,
+    trên xe lửa; trên máy bay; Dọc theo; gần, kế).
+  target_ids:
+  - aboard|r
+  accept:
+  - aboard
+  - aboard
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'entirely' (hoàn toàn; Toàn bộ, toàn vẹn,
+    trọn vẹn; hoàn toàn).
+  target_ids:
+  - entirely|r
+  accept:
+  - entirely
+  - entirely
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'capable' (Có tài, có năng lực giỏi; Có thể,
+    có khả năng, dám, cả gan).
+  target_ids:
+  - capable|j
+  accept:
+  - capable
+  - capable
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''reward''
+    (Sự thưởng, sự thưởng công; sự báo ơn, sự báo oán; Tiền thưởng, vật thưởng (cho
+    ai bắt được tội phạm... )).'
+  target_ids:
+  - reward|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mascot' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'mascot'.
+  target_ids:
+  - mascot|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (2)'' (dùng các từ: victory, nearly, cure,
+    aboard, entirely) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - victory|n
+  - nearly|r
+  - cure|n
+  - aboard|r
+  - entirely|r
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (2)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - victory|n
+  - nearly|r
+  - cure|n
+  time_limit_s: 60

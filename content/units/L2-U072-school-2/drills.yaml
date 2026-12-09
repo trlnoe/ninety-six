@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: She wore a green dress to school.
+  target_ids:
+  - green|j
+  answer: She wore a green dress to school.
+- type: shadowing
+  prompt: Can you suggest a good book for me?
+  target_ids:
+  - suggest|v
+  answer: Can you suggest a good book for me?
+- type: shadowing
+  prompt: I need to study for my final exam tonight.
+  target_ids:
+  - study|v
+  answer: I need to study for my final exam tonight.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Monday' (Ngày thứ hai).
+  target_ids:
+  - Monday|K
+  accept:
+  - Monday
+  - Monday
+  - Mondays
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'difficult' (Khó, khó khăn, gay go; Khó tính,
+    khó làm vừa lòng (người)).
+  target_ids:
+  - difficult|j
+  accept:
+  - difficult
+  - difficult
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'English' (Người Anh; Tiếng Anh).
+  target_ids:
+  - English|K
+  accept:
+  - English
+  - English
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''dick''
+    (chỉ một người đáng khinh; , (từ lóng) mật thám, thám tử).'
+  target_ids:
+  - dick|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'pack' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'pack'.
+  target_ids:
+  - pack|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (2)'' (dùng các từ: green, suggest, study,
+    Monday, difficult) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - green|j
+  - suggest|v
+  - study|v
+  - Monday|K
+  - difficult|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - green|j
+  - suggest|v
+  - study|v
+  time_limit_s: 60

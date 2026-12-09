@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: The farmers' market had a wide variety of chilis, from anchor to jalepeños
+    to habaneros.
+  target_ids:
+  - chili|n
+  answer: The farmers' market had a wide variety of chilis, from anchor to jalepeños
+    to habaneros.
+- type: shadowing
+  prompt: The topic is currently under discussion by the board.
+  target_ids:
+  - discussion|n
+  answer: The topic is currently under discussion by the board.
+- type: shadowing
+  prompt: The entry dice points to die.
+  target_ids:
+  - dice|n
+  answer: The entry dice points to die.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bowl' (Chơi ném bóng gỗ; Lăn (quả bóng)).
+  target_ids:
+  - bowl|v
+  accept:
+  - bowl
+  - bowl
+  - bowled
+  - bowling
+  - bowls
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sofa' (Ghế xôfa, ghế trường kỷ).
+  target_ids:
+  - sofa|n
+  accept:
+  - sofa
+  - sofa
+  - sofas
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mop' (Túi lau sàn, giẻ lau sàn; Lau, chùi).
+  target_ids:
+  - mop|v
+  accept:
+  - mop
+  - mop
+  - mopped
+  - mopping
+  - mops
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''roast''
+    (Thịt quay, thịt nướng; sự quay thịt, sự nướng thịt; Lời phê bình nghiêm khắc,
+    lời giễu cợt cay độc).'
+  target_ids:
+  - roast|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'melon' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'melon'.
+  target_ids:
+  - melon|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (4)'' (dùng các từ: chili, discussion, dice,
+    bowl, sofa) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - chili|n
+  - discussion|n
+  - dice|n
+  - bowl|v
+  - sofa|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (4)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - chili|n
+  - discussion|n
+  - dice|n
+  time_limit_s: 60

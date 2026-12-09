@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: We need to finish this project by next Friday.
+  target_ids:
+  - project|n
+  answer: We need to finish this project by next Friday.
+- type: shadowing
+  prompt: He checked the pressure in the front wheel today.
+  target_ids:
+  - wheel|n
+  answer: He checked the pressure in the front wheel today.
+- type: shadowing
+  prompt: This is super bread from a local bakery.
+  target_ids:
+  - super|r
+  answer: This is super bread from a local bakery.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'complete' (Đầy đủ, trọn vẹn, hoàn toàn; Hoàn
+    thành, xong).
+  target_ids:
+  - complete|j
+  accept:
+  - complete
+  - complete
+  - completer
+  - completest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'emergency' (Tình trạng khẩn cấp; Trường hợp
+    cấp cứu).
+  target_ids:
+  - emergency|n
+  accept:
+  - emergency
+  - emergency
+  - emergencies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sometime' (Một lúc nào đó ((cũng) some_time);
+    Trước kia).
+  target_ids:
+  - sometime|r
+  accept:
+  - sometime
+  - sometime
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''basically''
+    (Cơ bản, về cơ bản).'
+  target_ids:
+  - basically|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'future' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'future'.
+  target_ids:
+  - future|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Work & Career (3)'' (dùng các từ: project, wheel, super,
+    complete, emergency) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - project|n
+  - wheel|n
+  - super|r
+  - complete|j
+  - emergency|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Work & Career (3)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - project|n
+  - wheel|n
+  - super|r
+  time_limit_s: 60

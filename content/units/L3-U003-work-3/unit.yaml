@@ -1,0 +1,68 @@
+id: L3-U003-work-3
+level: L3
+theme: work
+title_en: Work & Career (3)
+title_vi: Công việc & Nghề nghiệp (3)
+words:
+- response|n
+- failure|n
+- casual|j
+- attempt|v
+- offer|n
+- dental|j
+- bonus|n
+- knight|n
+- conclusion|n
+- type|v
+- done|j
+- constant|j
+- magnificent|j
+- maintain|v
+- international|j
+- compromise|v
+- glory|n
+- trim|v
+- importance|n
+- backstage|r
+- leadership|n
+authored: false
+chunks:
+- a good response
+- about this response
+- a good failure
+- about this failure
+- really casual
+- feel casual
+- a good offer
+- about this offer
+- really dental
+- feel dental
+- a good bonus
+- about this bonus
+model_sentences:
+- Her response came after a long pause.
+- The failure to finish on time was disappointing.
+- I had a casual meeting with my old boss.
+- You should attempt to finish your homework now.
+- I offer you my help with the project.
+- She had to go for some dental work today.
+- She got a bonus for good work.
+- The knight wore shining armor.
+- We reached the conclusion at sunset.
+- I need to type a letter for my boss.
+- She had done the work before lunch.
+- She remained constant through hard months.
+- The castle looked magnificent at sunrise.
+- You must maintain friendly relations with your coworkers.
+- The team joined an international program.
+- They compromise to finish the project on time.
+- He won glory for his hard work.
+- Please trim the papers and stack them.
+- This issue is of great importance to our company.
+- The band waited backstage before the show.
+- She showed great leadership during the difficult project.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Công việc & Nghề nghiệp (3)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

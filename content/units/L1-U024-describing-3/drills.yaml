@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: This bike looks really good.
+  target_ids:
+  - good|j
+  answer: This bike looks really good.
+- type: shadowing
+  prompt: The thing is, I don't have much money.
+  target_ids:
+  - thing|n
+  answer: The thing is, I don't have much money.
+- type: shadowing
+  prompt: This bike is too big for me.
+  target_ids:
+  - big|j
+  answer: This bike is too big for me.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bad' (xấu, tệ).
+  target_ids:
+  - bad|j
+  accept:
+  - bad
+  - bad
+  - worse
+  - worst
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'new' (mới).
+  target_ids:
+  - new|j
+  accept:
+  - new
+  - new
+  - newer
+  - newest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'old' (cũ; già).
+  target_ids:
+  - old|j
+  accept:
+  - old
+  - old
+  - older
+  - oldest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''problem''
+    (vấn đề).'
+  target_ids:
+  - problem|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'same' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'same'.
+  target_ids:
+  - same|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Buying a Used Bike'' (dùng các từ: good, thing, big, bad,
+    new) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - good|j
+  - thing|n
+  - big|j
+  - bad|j
+  - new|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Buying a Used Bike' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - good|j
+  - thing|n
+  - big|j
+  time_limit_s: 60

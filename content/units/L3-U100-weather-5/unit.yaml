@@ -1,0 +1,62 @@
+id: L3-U100-weather-5
+level: L3
+theme: weather
+title_en: Weather & Nature (5)
+title_vi: Thời tiết & Thiên nhiên (5)
+words:
+- violent|j
+- rock|j
+- mighty|j
+- unusual|j
+- cinnamon|n
+- bud|n
+- swell|v
+- patch|v
+- sunset|n
+- maple|n
+- feather|n
+- sea|j
+- cliff|n
+- empire|n
+- flood|n
+- infinite|j
+- unlikely|j
+- feces|n
+authored: false
+chunks:
+- really violent
+- feel violent
+- really rock
+- feel rock
+- really mighty
+- feel mighty
+- really unusual
+- feel unusual
+- a good cinnamon
+- about this cinnamon
+- a good bud
+- about this bud
+model_sentences:
+- A violent wind blew down several old trees.
+- The mountain side is made of solid rock.
+- The mighti horse pulled the cart easily.
+- That is an unusual bird in this park.
+- The cinnamon tree grew near the warm path.
+- A small green bud appeared on the tree.
+- The sails began to swell in the strong wind.
+- He needs to patch his old bicycle tyre.
+- We sat by the sea at sunset.
+- A sugar maple tree grows in my garden.
+- A feather drifted down from the bird.
+- The goods were transported by sea last week.
+- The cliff dropped into the sea.
+- The empire grew across the sea.
+- The heavy rain caused a sudden flood last night.
+- The sky seemed infinite above the quiet sea.
+- It's unlikely that it will rain today.
+- The river left dark feces on the rocks.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (5)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

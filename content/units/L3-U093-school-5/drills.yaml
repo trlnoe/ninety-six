@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: A tiger moved quietly through the grass.
+  target_ids:
+  - tiger|n
+  answer: A tiger moved quietly through the grass.
+- type: shadowing
+  prompt: Please do not use any offensive language in class.
+  target_ids:
+  - offensive|j
+  answer: Please do not use any offensive language in class.
+- type: shadowing
+  prompt: His rude joke shocked the whole class.
+  target_ids:
+  - shock|v
+  answer: His rude joke shocked the whole class.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'biology' (Sinh vật học; sinh học).
+  target_ids:
+  - biology|n
+  accept:
+  - biology
+  - biology
+  - biologies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'concept' (Khái niệm, quan niệm).
+  target_ids:
+  - concept|n
+  accept:
+  - concept
+  - concept
+  - concepts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rehearse' (Nhắc lại, kể lại; Diễn tập (vở
+    kịch, bài múa... )).
+  target_ids:
+  - rehearse|v
+  accept:
+  - rehearse
+  - rehearse
+  - rehearsed
+  - rehearses
+  - rehearsing
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''videotape''
+    (Thâu vào băng viđêô).'
+  target_ids:
+  - videotape|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'remarkable' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'remarkable'.
+  target_ids:
+  - remarkable|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (5)'' (dùng các từ: tiger, offensive,
+    shock, biology, concept) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - tiger|n
+  - offensive|j
+  - shock|v
+  - biology|n
+  - concept|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - tiger|n
+  - offensive|j
+  - shock|v
+  time_limit_s: 60

@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: She bought meal for the bread recipe.
+  target_ids:
+  - meal|n
+  answer: She bought meal for the bread recipe.
+- type: shadowing
+  prompt: The famous actor played a very difficult role.
+  target_ids:
+  - actor|n
+  answer: The famous actor played a very difficult role.
+- type: shadowing
+  prompt: He dropped his cigarette in the ashtray.
+  target_ids:
+  - cigarette|n
+  answer: He dropped his cigarette in the ashtray.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'roof' (Mái nhà, nóc; Vòm).
+  target_ids:
+  - roof|n
+  accept:
+  - roof
+  - roof
+  - roofs
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'apology' (Lời biện bạch, lời biện giải; Sự
+    xin lỗi, sự tạ lỗi).
+  target_ids:
+  - apology|n
+  accept:
+  - apology
+  - apology
+  - apologies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'research' (Sự nghiên cứu).
+  target_ids:
+  - research|n
+  accept:
+  - research
+  - research
+  - researches
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''traffic''
+    (Sự đi lại, sự giao thông; Sự vận tải, sự chuyên chở (hàng hoá, hành khách...)).'
+  target_ids:
+  - traffic|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'freak' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'freak'.
+  target_ids:
+  - freak|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (5)'' (dùng các từ: meal, actor, cigarette,
+    roof, apology) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - meal|n
+  - actor|n
+  - cigarette|n
+  - roof|n
+  - apology|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - meal|n
+  - actor|n
+  - cigarette|n
+  time_limit_s: 60

@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: A small ant crawled across the kitchen floor.
+  target_ids:
+  - ant|n
+  answer: A small ant crawled across the kitchen floor.
+- type: shadowing
+  prompt: The Moon's shadow has a dark umbra and a lighter penumbra during a solar
+    eclipse.
+  target_ids:
+  - shadow|n
+  answer: The Moon's shadow has a dark umbra and a lighter penumbra during a solar
+    eclipse.
+- type: shadowing
+  prompt: The sky looked light and clear.
+  target_ids:
+  - light|j
+  answer: The sky looked light and clear.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sketch' (Bức vẽ phác, bức phác hoạ; Bản tóm
+    tắt).
+  target_ids:
+  - sketch|n
+  accept:
+  - sketch
+  - sketch
+  - sketches
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rose' (rose (danh từ)).
+  target_ids:
+  - rose|n
+  accept:
+  - rose
+  - rose
+  - roses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'elbow' (Khuỷu tay; khuỷu tay áo; Góc, khuỷu
+    (giống khuỷu tay)).
+  target_ids:
+  - elbow|n
+  accept:
+  - elbow
+  - elbow
+  - elbows
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''detention''
+    (Sự giam cầm, sự cầm tù; tình trạng bị giam cầm, tình trạng bị cầm tù; Sự phạt
+    ở lại phòng học).'
+  target_ids:
+  - detention|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'crab' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'crab'.
+  target_ids:
+  - crab|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Home & Daily Living (6)'' (dùng các từ: ant, shadow, light,
+    sketch, rose) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - ant|n
+  - shadow|n
+  - light|j
+  - sketch|n
+  - rose|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Home & Daily Living (6)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - ant|n
+  - shadow|n
+  - light|j
+  time_limit_s: 60

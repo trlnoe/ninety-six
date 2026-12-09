@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The minister spoke to the public today.
+  target_ids:
+  - minister|n
+  answer: The minister spoke to the public today.
+- type: shadowing
+  prompt: The cleaning took less time than expected.
+  target_ids:
+  - cleaning|n
+  answer: The cleaning took less time than expected.
+- type: shadowing
+  prompt: I am sorry because I arrived late today.
+  target_ids:
+  - late|r
+  answer: I am sorry because I arrived late today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'schedule' (Kèm danh mục (vào một tư liệu...
+    ); thêm phụ lục (vào một tài liệu... )).
+  target_ids:
+  - schedule|v
+  accept:
+  - schedule
+  - schedule
+  - scheduled
+  - schedules
+  - scheduling
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'shift' (Sự thay đổi vị trí, sự thay đổi tính
+    tình; sự thăng trầm; sự luân phiên; Ca, kíp).
+  target_ids:
+  - shift|n
+  accept:
+  - shift
+  - shift
+  - shifts
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'paperwork' (Công việc giấy tờ).
+  target_ids:
+  - paperwork|n
+  accept:
+  - paperwork
+  - paperwork
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''closure''
+    (Sự bế mạc (phiên họp); Sự kết thúc (cuộc thảo luận) bằng cách cho biểu quyết).'
+  target_ids:
+  - closure|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'rebel' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'rebel'.
+  target_ids:
+  - rebel|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (8)'' (dùng các từ: minister, cleaning,
+    late, schedule, shift) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - minister|n
+  - cleaning|n
+  - late|r
+  - schedule|v
+  - shift|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (8)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - minister|n
+  - cleaning|n
+  - late|r
+  time_limit_s: 60

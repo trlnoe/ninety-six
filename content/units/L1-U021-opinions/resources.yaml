@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “I guess”
+  url: https://youglish.com/pronounce/i%20guess/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Để ý 'I guess' làm câu nghe mềm hơn. Thêm 'I guess' vào 3
+    ý kiến của bạn hôm nay.
+  targets:
+  - guess|v
+- title: 'Video: Agreeing and disagreeing politely in English'
+  url: https://www.youtube.com/results?search_query=agreeing+and+disagreeing+politely+english
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Viết 3 câu đồng ý và 3 câu phản đối lịch sự. Tranh luận vui
+    2 phút với bạn cùng học.
+  targets:
+  - agree|v
+  - think|v
+  - wrong|j
+- title: Vietnamese New Year (Tết) — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/T%E1%BA%BFt
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc bài. Giải thích cho một người nước ngoài 'Vì sao Tết quan trọng?' bằng
+    3 câu, dùng 'The reason is…'.
+  targets:
+  - important|j
+  - reason|n

@@ -1,0 +1,56 @@
+id: L3-U113-actions-12
+level: L3
+theme: actions
+title_en: Everyday Actions (12)
+title_vi: Hành động thường ngày (12)
+words:
+- operate|v
+- resist|v
+- misunderstanding|n
+- dismiss|v
+- press|n
+- wingman|n
+- submit|v
+- dear|n
+- aim|v
+- hiya|u
+- trainer|n
+- married|j
+- spell|n
+- blend|v
+- admission|n
+authored: false
+chunks:
+- a good misunderstanding
+- about this misunderstanding
+- a good press
+- about this press
+- a good wingman
+- about this wingman
+- a good dear
+- about this dear
+- a good trainer
+- about this trainer
+- really married
+- feel married
+model_sentences:
+- Can you show me how to operate this machine?
+- The soldiers had to resist the enemy attack.
+- A misunderstanding caused the meeting to end.
+- The general decided to dismiss the soldiers.
+- Please press the button to start the machine.
+- The wingman stayed close during the flight.
+- I should like to submit it to your inspection.
+- Please sit down next to me, my dear.
+- They aim one's gun at the enemy.
+- Hiya, I am ready to start.
+- The trainer taught the dog to sit.
+- They decided to get married next summer.
+- The old spell was meant to bring luck.
+- Mix the paint to blend the colors.
+- She worked hard to get admission to the university.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (12)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

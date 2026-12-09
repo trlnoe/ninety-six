@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “that makes sense”
+  url: https://youglish.com/pronounce/that%20makes%20sense/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. Câu này dùng để đồng ý/hiểu ra. Lặp lại 3 lần, rồi dùng nó
+    trong lần nói chuyện tiếng Anh tiếp theo.
+  targets:
+  - sense|n
+  - make|v
+- title: 'Video: First date conversation in English'
+  url: https://www.youtube.com/results?search_query=first+date+conversation+in+English
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Viết lại 3 câu hỏi người ta hỏi nhau trong buổi hẹn. Bạn sẽ
+    trả lời các câu đó thế nào?
+  targets:
+  - date|n
+  - place|n
+- title: Horse — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Horse
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: Đọc 2 đoạn đầu. Kể lại cho bạn cùng học 3 điều bạn biết về ngựa, dùng 'can'
+    và 'will'.
+  targets:
+  - horse|n
+  - can|v

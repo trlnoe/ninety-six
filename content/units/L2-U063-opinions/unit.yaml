@@ -1,0 +1,76 @@
+id: L2-U063-opinions
+level: L2
+theme: opinions
+title_en: Opinions & Decisions
+title_vi: Quan điểm & Quyết định
+words:
+- base|v
+- forty|m
+- juice|n
+- fucking|r
+- porn|n
+- ghost|n
+- due|j
+- opinion|n
+- general|j
+- quarter|m
+- option|n
+- version|n
+- effect|n
+- degree|n
+- chew|v
+- grandfather|n
+- cocktail|n
+- mark|n
+- fort|n
+- reference|n
+- mean|j
+- routine|n
+- sand|n
+- label|n
+- false|j
+authored: false
+chunks:
+- a good juice
+- about this juice
+- work fucking
+- speak fucking
+- a good porn
+- about this porn
+- a good ghost
+- about this ghost
+- really due
+- feel due
+- a good opinion
+- about this opinion
+model_sentences:
+- We base our plan on real data.
+- She is a very talented woman of forty.
+- I would like some orange juice.
+- That was a fucking good idea.
+- The porn was important at work.
+- Do you believe in a scary ghost?
+- The monthly bill is due on the first day.
+- What is your opinion on this new plan?
+- This is a matter of general interest today.
+- A quarter of a century passed very quickly.
+- You have only one option left to choose.
+- I read the revised version of the novel.
+- Cause and effect are important in science.
+- I agree with your opinion in some degree.
+- Please chew your food slowly.
+- The grandfather was important at work.
+- She sipped a sweet cocktail at the party.
+- Please put a mark on the right box.
+- The fort was important at work.
+- The case was outside the reference of the tribunal.
+- The athlete is a man of mean stature.
+- Her daily routine starts with a short walk.
+- The sand was important at work.
+- The label was important at work.
+- Do not believe that false idea about us.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Quan điểm & Quyết định'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,76 @@
+id: L2-U073-school-3
+level: L2
+theme: school
+title_en: School & Learning (3)
+title_vi: Học tập & Trường lớp (3)
+words:
+- pen|n
+- tear|v
+- test|v
+- address|n
+- percent|n
+- writer|n
+- subject|n
+- advertisement|n
+- skip|v
+- circle|n
+- honor|v
+- thin|j
+- curious|j
+- section|n
+- moron|n
+- lifetime|n
+- beginning|n
+- mark|v
+- disturb|v
+- psych|v
+- article|n
+- poke|v
+- past|j
+- flirt|v
+- confess|v
+authored: false
+chunks:
+- a good pen
+- about this pen
+- a good address
+- about this address
+- a good percent
+- about this percent
+- a good writer
+- about this writer
+- a good subject
+- about this subject
+- a good advertisement
+- about this advertisement
+model_sentences:
+- He wrote with a pen.
+- Please do not tear the paper into pieces.
+- You must test someone's endurance during training.
+- Please write your address on the form.
+- Fifty percent of the students passed the test.
+- The writer finished a new book.
+- What is your favorite subject for the debate?
+- The advertisement appeared on the morning paper.
+- Please do not skip any pages in this book.
+- Please draw a perfect circle on this paper.
+- We honor the teacher for her patience.
+- She wrote on a thin sheet of paper.
+- I am curious to know what he said.
+- Read the next section of the book.
+- Don't be a moron and forget your keys.
+- He spent a lifetime learning new skills.
+- Please read the book from beginning to end.
+- Please mark the correct answer with a pen.
+- Please do not disturb the class during the test.
+- Don't psych me out before the test.
+- I read an interesting article in today's newspaper.
+- Please do not poke me in my ribs right now.
+- We should learn from the mistakes of the past.
+- He flirted the switch to test it.
+- You must confess your mistake to the teacher.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Học tập & Trường lớp (3)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

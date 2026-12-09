@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: Stars appear after the sun goes down.
+  target_ids:
+  - appear|v
+  answer: Stars appear after the sun goes down.
+- type: shadowing
+  prompt: We went to the theater last night.
+  target_ids:
+  - theater|n
+  answer: We went to the theater last night.
+- type: shadowing
+  prompt: The beach was covered with soft sand.
+  target_ids:
+  - beach|n
+  answer: The beach was covered with soft sand.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'interview' (Sự gặp gỡ, sự gặp mặt; cuộc nói
+    chuyện riêng; Cuộc phỏng vấn; bài phỏng vấn).
+  target_ids:
+  - interview|n
+  accept:
+  - interview
+  - interview
+  - interviews
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'disappoint' (Không làm thoả ước vọng, không
+    làm thoả ý mong đợi (của ai); làm chán ngán, làm thất vọng; Thất ước (với ai)).
+  target_ids:
+  - disappoint|v
+  accept:
+  - disappoint
+  - disappoint
+  - disappoints
+  - disappointing
+  - disappointed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'term' (Hạn, giới hạn, định hạn; Thời hạn,
+    kì hạn).
+  target_ids:
+  - term|n
+  accept:
+  - term
+  - term
+  - terms
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''lousy''
+    (Có rận; có chấy; ghê gớm).'
+  target_ids:
+  - lousy|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'bake' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'bake'.
+  target_ids:
+  - bake|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (1)'' (dùng các từ: appear, theater, beach,
+    interview, disappoint) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - appear|v
+  - theater|n
+  - beach|n
+  - interview|n
+  - disappoint|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - appear|v
+  - theater|n
+  - beach|n
+  time_limit_s: 60

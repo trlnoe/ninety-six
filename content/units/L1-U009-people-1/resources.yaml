@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “uh-oh”
+  url: https://youglish.com/pronounce/uh-oh/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: 'Nghe 5 clip. Để ý ngữ điệu: ''uh'' cao – ''oh'' thấp. Nhại lại thật ''kịch''
+    như diễn viên.'
+  targets:
+  - uh-oh|u
+- title: 'Video: English interjections — wow, oops, ouch, uh-oh…'
+  url: https://www.youtube.com/results?search_query=english+interjections+wow+oops+ouch+uh+oh
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video. Chọn 5 thán từ bạn thích, dán lên màn hình điện thoại, và
+    dùng chúng cả tuần khi tự nói tiếng Anh.
+  targets:
+  - wow|u
+  - oh|u
+  - whoa|u
+- title: Chicago — Simple English Wikipedia
+  url: https://simple.wikipedia.org/wiki/Chicago
+  kind: article
+  source: Simple English Wikipedia
+  task_vi: 'Đọc đoạn đầu. Tìm số dân của thành phố. Phản ứng bằng thán từ + 1 câu
+    (ví dụ: ''Wow, that''s a big city!'').'
+  targets:
+  - city|n
+  - wow|u

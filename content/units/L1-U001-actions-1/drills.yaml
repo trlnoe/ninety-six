@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Be careful, the floor is wet.
+  target_ids:
+  - be|v
+  answer: Be careful, the floor is wet.
+- type: shadowing
+  prompt: Can you get me a glass of water?
+  target_ids:
+  - get|v
+  answer: Can you get me a glass of water?
+- type: shadowing
+  prompt: Look at that dog! It's so big.
+  target_ids:
+  - look|v
+  answer: Look at that dog! It's so big.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'let' (để, cho phép (ai làm gì)).
+  target_ids:
+  - let|v
+  accept:
+  - let
+  - let
+  - lets
+  - letting
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: 'Nói một câu tiếng Anh dùng từ ''shall'' (nhé? (dùng để đề nghị: Shall I/we…?)).'
+  target_ids:
+  - shall|v
+  accept:
+  - shall
+  - shall
+  - should
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'put' (đặt, để, cho vào).
+  target_ids:
+  - put|v
+  accept:
+  - put
+  - put
+  - puts
+  - putting
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''help''
+    (giúp, giúp đỡ).'
+  target_ids:
+  - help|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'stay' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'stay'.
+  target_ids:
+  - stay|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''A Crazy Morning'' (dùng các từ: be, get, look, let, shall)
+    trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - be|v
+  - get|v
+  - look|v
+  - let|v
+  - shall|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'A Crazy Morning' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - be|v
+  - get|v
+  - look|v
+  time_limit_s: 60

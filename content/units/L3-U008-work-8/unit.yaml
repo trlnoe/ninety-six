@@ -1,0 +1,58 @@
+id: L3-U008-work-8
+level: L3
+theme: work
+title_en: Work & Career (8)
+title_vi: Công việc & Nghề nghiệp (8)
+words:
+- nicely|r
+- specifically|r
+- particularly|r
+- precisely|r
+- fully|r
+- motor|n
+- semen|n
+- cocaine|n
+- o'clock|r
+- strongly|r
+- hereby|r
+- secondly|r
+- physically|r
+- ironically|r
+- cough|v
+- scoop|v
+authored: false
+chunks:
+- work nicely
+- speak nicely
+- work specifically
+- speak specifically
+- work particularly
+- speak particularly
+- work precisely
+- speak precisely
+- work fully
+- speak fully
+- a good motor
+- about this motor
+model_sentences:
+- The soup tasted niceli warm and fresh.
+- Please answer specificalli and keep it short.
+- I am particularly fond of spicy Italian food.
+- You spelled it preciseli on the page.
+- The team finished fully and left.
+- The motor started with a soft, steady hum.
+- A semen helped the team.
+- A cocaine helped the team.
+- The o’clock was mentioned in the report.
+- If we work strongly, we can finish everything before night comes.
+- She spoke hereby during the meeting.
+- She spoke secondly during the meeting.
+- She answered physically and smiled.
+- She answered ironically and smiled.
+- The team had to cough the system.
+- The team had to scoop the system.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Công việc & Nghề nghiệp (8)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

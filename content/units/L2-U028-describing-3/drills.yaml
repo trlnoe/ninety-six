@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The play had a short episode between the songs.
+  target_ids:
+  - episode|n
+  answer: The play had a short episode between the songs.
+- type: shadowing
+  prompt: The package weighed nearly a pound.
+  target_ids:
+  - pound|n
+  answer: The package weighed nearly a pound.
+- type: shadowing
+  prompt: Her goodness showed in every kind act.
+  target_ids:
+  - goodness|n
+  answer: Her goodness showed in every kind act.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'laundry' (Chỗ giặt là quần áo; hiệu giặt;
+    Quần áo đưa giặt; quần áo đã giặt là xong).
+  target_ids:
+  - laundry|n
+  accept:
+  - laundry
+  - laundry
+  - laundries
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'birth' (Sự sinh đẻ; Sự ra đời; ngày thành
+    lập).
+  target_ids:
+  - birth|n
+  accept:
+  - birth
+  - birth
+  - births
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nightmare' (Cơn ác mộng).
+  target_ids:
+  - nightmare|n
+  accept:
+  - nightmare
+  - nightmare
+  - nightmares
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''separate''
+    (Làm rời ra, phân ra, chia ra; Tách ra, gạn ra).'
+  target_ids:
+  - separate|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'turd' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'turd'.
+  target_ids:
+  - turd|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (3)'' (dùng các từ: episode, pound, goodness,
+    laundry, birth) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - episode|n
+  - pound|n
+  - goodness|n
+  - laundry|n
+  - birth|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - episode|n
+  - pound|n
+  - goodness|n
+  time_limit_s: 60

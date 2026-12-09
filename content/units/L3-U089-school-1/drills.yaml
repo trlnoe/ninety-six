@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The courtroom drama stars Melissa Gilbert as a young lawyer.
+  target_ids:
+  - drama|n
+  answer: The courtroom drama stars Melissa Gilbert as a young lawyer.
+- type: shadowing
+  prompt: The counselor helped her choose a school.
+  target_ids:
+  - counselor|n
+  answer: The counselor helped her choose a school.
+- type: shadowing
+  prompt: He appreciated her kind treatment at school.
+  target_ids:
+  - treatment|n
+  answer: He appreciated her kind treatment at school.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'badly' (Xấu, tồi, dở, bậy; Ác).
+  target_ids:
+  - badly|r
+  accept:
+  - badly
+  - badly
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scooter' (Xe hẩy (thứ xe hai bánh của trẻ
+    con có chỗ đứng một chân, còn một chân để hẩy)).
+  target_ids:
+  - scooter|n
+  accept:
+  - scooter
+  - scooter
+  - scooters
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'unhappy' (Không có hạnh phúc, khổ sở, khốn
+    khổ; Không may, rủi, bất hạnh, không tốt, không hay).
+  target_ids:
+  - unhappy|j
+  accept:
+  - unhappy
+  - unhappy
+  - unhappier
+  - unhappiest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''way''
+    (Đường, đường đi, lối đi; Đoạn đường, quãng đường, khoảng cách).'
+  target_ids:
+  - way|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'sloppy' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'sloppy'.
+  target_ids:
+  - sloppy|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (1)'' (dùng các từ: drama, counselor,
+    treatment, badly, scooter) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - drama|n
+  - counselor|n
+  - treatment|n
+  - badly|r
+  - scooter|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - drama|n
+  - counselor|n
+  - treatment|n
+  time_limit_s: 60

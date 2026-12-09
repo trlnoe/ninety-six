@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: Many people fear the dark at night.
+  target_ids:
+  - fear|v
+  answer: Many people fear the dark at night.
+- type: shadowing
+  prompt: In former times, people traveled by horse.
+  target_ids:
+  - former|j
+  answer: In former times, people traveled by horse.
+- type: shadowing
+  prompt: We need to study the frame of society.
+  target_ids:
+  - frame|n
+  answer: We need to study the frame of society.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'whoops' (Động từ chia ở ngôi thứ ba số ít
+    của whoop).
+  target_ids:
+  - whoops|u
+  accept:
+  - whoops
+  - whoops
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'eighty' (Tám mươi; Số tám mươi).
+  target_ids:
+  - eighty|m
+  accept:
+  - eighty
+  - eighty
+  - eighties
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'Coke' (, (thông tục) (như) coca-cola; Than
+    cốc).
+  target_ids:
+  - Coke|K
+  accept:
+  - Coke
+  - Coke
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''crowded''
+    (Đông đúc; Đầy, tràn đầy).'
+  target_ids:
+  - crowded|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'blast' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'blast'.
+  target_ids:
+  - blast|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (1)'' (dùng các từ: fear, former, frame,
+    whoops, eighty) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - fear|v
+  - former|j
+  - frame|n
+  - whoops|u
+  - eighty|m
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - fear|v
+  - former|j
+  - frame|n
+  time_limit_s: 60

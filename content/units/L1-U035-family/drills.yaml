@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: My dad always tells bad jokes.
+  target_ids:
+  - dad|n
+  answer: My dad always tells bad jokes.
+- type: shadowing
+  prompt: She's my best friend.
+  target_ids:
+  - friend|n
+  answer: She's my best friend.
+- type: shadowing
+  prompt: Mom, I'm home! What's for dinner?
+  target_ids:
+  - mom|n
+  answer: Mom, I'm home! What's for dinner?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'baby' (em bé; (cách gọi) cưng).
+  target_ids:
+  - baby|n
+  accept:
+  - baby
+  - baby
+  - babies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'family' (gia đình).
+  target_ids:
+  - family|n
+  accept:
+  - family
+  - family
+  - families
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'son' (con trai).
+  target_ids:
+  - son|n
+  accept:
+  - son
+  - son
+  - sons
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''child''
+    (đứa trẻ, con (số nhiều: children)).'
+  target_ids:
+  - child|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'marry' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'marry'.
+  target_ids:
+  - marry|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Chloe''s Wedding'' (dùng các từ: dad, friend, mom, baby,
+    family) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - dad|n
+  - friend|n
+  - mom|n
+  - baby|n
+  - family|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Chloe's Wedding' và cố gắng dùng ít nhất 3 từ
+    mới trong bài.
+  target_ids:
+  - dad|n
+  - friend|n
+  - mom|n
+  time_limit_s: 60

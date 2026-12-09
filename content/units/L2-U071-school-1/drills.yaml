@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: He wore a dark coat to school.
+  target_ids:
+  - coat|n
+  answer: He wore a dark coat to school.
+- type: shadowing
+  prompt: This book belongs to me.
+  target_ids:
+  - belong|v
+  answer: This book belongs to me.
+- type: shadowing
+  prompt: They play baseball after school.
+  target_ids:
+  - baseball|n
+  answer: They play baseball after school.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'assistant' (Người giúp đỡ, người phụ tá;
+    Trợ giáo; (pháp lý) viên phụ thẩm).
+  target_ids:
+  - assistant|n
+  accept:
+  - assistant
+  - assistant
+  - assistants
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'study' (Sự học tập; sự nghiên cứu; Đối tượng
+    nghiên cứu).
+  target_ids:
+  - study|n
+  accept:
+  - study
+  - study
+  - studies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'friendship' (Số nhiều của friendship).
+  target_ids:
+  - friendship|n
+  accept:
+  - friendship
+  - friendship
+  - friendships
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''language''
+    (Tiếng, ngôn ngữ; Lời nói).'
+  target_ids:
+  - language|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'salesman' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'salesman'.
+  target_ids:
+  - salesman|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (1)'' (dùng các từ: coat, belong, baseball,
+    assistant, study) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - coat|n
+  - belong|v
+  - baseball|n
+  - assistant|n
+  - study|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - coat|n
+  - belong|v
+  - baseball|n
+  time_limit_s: 60

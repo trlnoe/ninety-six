@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: Can you show me how to operate this machine?
+  target_ids:
+  - operate|v
+  answer: Can you show me how to operate this machine?
+- type: shadowing
+  prompt: The soldiers had to resist the enemy attack.
+  target_ids:
+  - resist|v
+  answer: The soldiers had to resist the enemy attack.
+- type: shadowing
+  prompt: A misunderstanding caused the meeting to end.
+  target_ids:
+  - misunderstanding|n
+  answer: A misunderstanding caused the meeting to end.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'dismiss' (Giải tán (đám đông tụ tập, quân
+    đội... ); Cho đi).
+  target_ids:
+  - dismiss|v
+  accept:
+  - dismiss
+  - dismiss
+  - dismissed
+  - dismisses
+  - dismissing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'press' (Sự ép, sự nén, sự bóp, sự ấn; Sự
+    đông đúc, sự chen chúc; đám đông chen chúc, đám đông xô lấn).
+  target_ids:
+  - press|n
+  accept:
+  - press
+  - press
+  - presses
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'wingman' (Máy bay yểm trợ, máy bay kèm sau,
+    máy bay số; Phi công yểm trợ, phi công số).
+  target_ids:
+  - wingman|n
+  accept:
+  - wingman
+  - wingman
+  - wingmen
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''submit''
+    (Đệ trình, đưa ra ý kiến là; Chịu, cam chịu, quy phục, đồng ý, chấp nhận).'
+  target_ids:
+  - submit|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'dear' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'dear'.
+  target_ids:
+  - dear|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (12)'' (dùng các từ: operate, resist,
+    misunderstanding, dismiss, press) trong 60 giây — thử lặp lại nhanh hơn ở lần
+    2.'
+  target_ids:
+  - operate|v
+  - resist|v
+  - misunderstanding|n
+  - dismiss|v
+  - press|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (12)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - operate|v
+  - resist|v
+  - misunderstanding|n
+  time_limit_s: 60

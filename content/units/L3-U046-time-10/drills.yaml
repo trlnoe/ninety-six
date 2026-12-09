@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: The farmer rose early to feed the animals.
+  target_ids:
+  - farmer|n
+  answer: The farmer rose early to feed the animals.
+- type: shadowing
+  prompt: My intention is to finish early.
+  target_ids:
+  - intention|n
+  answer: My intention is to finish early.
+- type: shadowing
+  prompt: The car moved at a steady rate today.
+  target_ids:
+  - rate|n
+  answer: The car moved at a steady rate today.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'rally' (Sự tập hợp lại; Sự lấy lại sức).
+  target_ids:
+  - rally|n
+  accept:
+  - rally
+  - rally
+  - rallies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'nudity' (Tình trạng trần truồng, sự trần
+    trụi; Tranh khoả thân; tượng khoả thân).
+  target_ids:
+  - nudity|n
+  accept:
+  - nudity
+  - nudity
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'depressing' (Làm chán nản, làm thất vọng,
+    làm ngã lòng; làm buồn rầu, làm buồn phiền, làm phiền muộn; Làm trì trệ, làm đình
+    trệ).
+  target_ids:
+  - depressing|j
+  accept:
+  - depressing
+  - depressing
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''previous''
+    (Trước; Vội vàng, hấp tấp).'
+  target_ids:
+  - previous|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'toll' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'toll'.
+  target_ids:
+  - toll|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (10)'' (dùng các từ: farmer, intention,
+    rate, rally, nudity) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - farmer|n
+  - intention|n
+  - rate|n
+  - rally|n
+  - nudity|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (10)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - farmer|n
+  - intention|n
+  - rate|n
+  time_limit_s: 60

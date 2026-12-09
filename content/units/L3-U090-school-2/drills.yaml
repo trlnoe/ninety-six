@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: Please satisfy the requirements before you submit it.
+  target_ids:
+  - satisfy|v
+  answer: Please satisfy the requirements before you submit it.
+- type: shadowing
+  prompt: Learning a foreign language takes a lot of time.
+  target_ids:
+  - foreign|j
+  answer: Learning a foreign language takes a lot of time.
+- type: shadowing
+  prompt: The governor approved the new school plan.
+  target_ids:
+  - governor|n
+  answer: The governor approved the new school plan.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'explore' (Thăm dò, thám hiểm; Thông dò).
+  target_ids:
+  - explore|v
+  accept:
+  - explore
+  - explore
+  - explored
+  - explores
+  - exploring
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'essay' (Sự làm thử; sự làm cố gắng; Bài tiểu
+    luận).
+  target_ids:
+  - essay|n
+  accept:
+  - essay
+  - essay
+  - essays
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'correct' (Sửa, sửa chữa, sửa chữa đúng, hiệu
+    chỉnh; Khiển trách, trách mắng; trừng phạt, trừng trị).
+  target_ids:
+  - correct|v
+  accept:
+  - correct
+  - correct
+  - corrected
+  - correcting
+  - corrects
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''homosexual''
+    (Đồng tính luyến ái, thích người cùng giới (chủ yếu hoặc hoàn toàn); Thuộc về,
+    hay liên quan đến, tình dục đồng giới).'
+  target_ids:
+  - homosexual|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'playground' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'playground'.
+  target_ids:
+  - playground|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''School & Learning (2)'' (dùng các từ: satisfy, foreign,
+    governor, explore, essay) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - satisfy|v
+  - foreign|j
+  - governor|n
+  - explore|v
+  - essay|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'School & Learning (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - satisfy|v
+  - foreign|j
+  - governor|n
+  time_limit_s: 60

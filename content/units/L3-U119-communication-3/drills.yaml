@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: The city is famous for its musical heritage.
+  target_ids:
+  - musical|j
+  answer: The city is famous for its musical heritage.
+- type: shadowing
+  prompt: The dog made a loud bump outside.
+  target_ids:
+  - bump|n
+  answer: The dog made a loud bump outside.
+- type: shadowing
+  prompt: He lost his savings to a clever fraud.
+  target_ids:
+  - fraud|n
+  answer: He lost his savings to a clever fraud.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'comic' (Diễn viên kịch vui; , ((thường) số
+    nhiều) trang tranh chuyện vui (ở báo)).
+  target_ids:
+  - comic|n
+  accept:
+  - comic
+  - comic
+  - comics
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'speaker' (Người nói, người diễn thuyết; Người
+    thuyết minh (phim)).
+  target_ids:
+  - speaker|n
+  accept:
+  - speaker
+  - speaker
+  - speakers
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'solo' (Bản nhạc diễn đơn, điệu nhạc diễn
+    đơn; bè diễn đơn, bài đơn ca; Lối chơi bài xôlô).
+  target_ids:
+  - solo|n
+  accept:
+  - solo
+  - solo
+  - soli
+  - solos
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''politics''
+    (Chính trị; Hoạt động chính trị).'
+  target_ids:
+  - politics|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'moo' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'moo'.
+  target_ids:
+  - moo|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (3)'' (dùng các từ: musical, bump,
+    fraud, comic, speaker) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - musical|j
+  - bump|n
+  - fraud|n
+  - comic|n
+  - speaker|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (3)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - musical|j
+  - bump|n
+  - fraud|n
+  time_limit_s: 60

@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: The child folded her panties and placed them away.
+  target_ids:
+  - panties|n
+  answer: The child folded her panties and placed them away.
+- type: shadowing
+  prompt: He gave his friend a friendly slap on the shoulder.
+  target_ids:
+  - slap|n
+  answer: He gave his friend a friendly slap on the shoulder.
+- type: shadowing
+  prompt: The child understood the punishment for breaking rules.
+  target_ids:
+  - punishment|n
+  answer: The child understood the punishment for breaking rules.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'senior' (Senior nhiều tuổi hơn, bố (ghi sau
+    tên họ người, để phân biệt hai bố con cùng tên hay hai ba học sinh cùng tên)).
+  target_ids:
+  - senior|j
+  accept:
+  - senior
+  - senior
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'reunion' (Sự sum họp, sự họp lại, sự hợp
+    nhất lại; tình trạng được sum hợp, tình trạng được hợp nhất).
+  target_ids:
+  - reunion|n
+  accept:
+  - reunion
+  - reunion
+  - reunions
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'curse' (Nguyền rủa, chửi rủa; Báng bổ).
+  target_ids:
+  - curse|v
+  accept:
+  - curse
+  - curse
+  - cursed
+  - curses
+  - cursing
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''succeed''
+    (Kế tiếp, tiếp theo; Kế nghiệp; nối ngôi, kế vị).'
+  target_ids:
+  - succeed|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'shush' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'shush'.
+  target_ids:
+  - shush|u
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Family & Relationships (3)'' (dùng các từ: panties, slap,
+    punishment, senior, reunion) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - panties|n
+  - slap|n
+  - punishment|n
+  - senior|j
+  - reunion|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Family & Relationships (3)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - panties|n
+  - slap|n
+  - punishment|n
+  time_limit_s: 60

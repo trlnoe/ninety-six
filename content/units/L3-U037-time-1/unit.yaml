@@ -1,0 +1,65 @@
+id: L3-U037-time-1
+level: L3
+theme: time
+title_en: Time & Schedule (1)
+title_vi: Thời gian & Lịch trình (1)
+words:
+- shitty|j
+- fascinating|j
+- shy|j
+- ironic|j
+- stinky|j
+- financial|j
+- teenage|j
+- twin|j
+- righty|j
+- grown|j
+- accurate|j
+- wacky|j
+- tacky|j
+- teeny|j
+- juvenile|j
+- pointy|j
+- cocky|j
+- technical|j
+- colorful|j
+authored: false
+chunks:
+- really shitty
+- feel shitty
+- really fascinating
+- feel fascinating
+- really shy
+- feel shy
+- really ironic
+- feel ironic
+- really stinky
+- feel stinky
+- really financial
+- feel financial
+model_sentences:
+- His shirt was shitti after the long hike.
+- The view from the hill was fascinating.
+- Everyone here thinks that this place looks really shy today.
+- Her reply was short and ironic.
+- Everyone here thinks that this place looks really stinky today.
+- The financial report shows a significant increase in profit.
+- Everyone here thinks that this place looks really teenage today.
+- They are twin brothers who look very similar.
+- Everyone here thinks that this place looks really righty today.
+- Everyone here thinks that this place looks really grown today.
+- The precise readings clustered tightly, showing good precision, but a zero offset
+  reduced accuracy and kept them from being accurate.
+- That joke was a little wacki.
+- The glue was still tacki to the touch.
+- He found a teeny shell on the beach.
+- The book is suitable for juvenile readers.
+- Everyone here thinks that this place looks really pointy today.
+- She felt cocki after winning the game.
+- He attends a technical school to learn engineering.
+- Everyone here thinks that this place looks really colorful today.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (1)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

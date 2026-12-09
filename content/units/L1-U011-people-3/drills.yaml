@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: Hi, guys! Sorry I'm late.
+  target_ids:
+  - guy|n
+  answer: Hi, guys! Sorry I'm late.
+- type: shadowing
+  prompt: There were so many people at the party.
+  target_ids:
+  - people|n
+  answer: There were so many people at the party.
+- type: shadowing
+  prompt: Oh boy, that's a lot of food!
+  target_ids:
+  - boy|n
+  answer: Oh boy, that's a lot of food!
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'life' (cuộc sống, cuộc đời).
+  target_ids:
+  - life|n
+  accept:
+  - life
+  - life
+  - lives
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'woman' (người phụ nữ).
+  target_ids:
+  - woman|n
+  accept:
+  - woman
+  - woman
+  - women
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'die' (chết; (be dying to) rất muốn).
+  target_ids:
+  - die|v
+  accept:
+  - die
+  - die
+  - died
+  - dies
+  - dying
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''Christmas''
+    (Giáng sinh, Noel).'
+  target_ids:
+  - Christmas|K
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'kid' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'kid'.
+  target_ids:
+  - kid|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''My First American Christmas'' (dùng các từ: guy, people,
+    boy, life, woman) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - guy|n
+  - people|n
+  - boy|n
+  - life|n
+  - woman|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'My First American Christmas' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - guy|n
+  - people|n
+  - boy|n
+  time_limit_s: 60

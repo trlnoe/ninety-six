@@ -1,0 +1,78 @@
+- type: shadowing
+  prompt: We saw some wild grass in the field.
+  target_ids:
+  - wild|j
+  answer: We saw some wild grass in the field.
+- type: shadowing
+  prompt: That dark forest feels very creepy at night.
+  target_ids:
+  - creepy|j
+  answer: That dark forest feels very creepy at night.
+- type: shadowing
+  prompt: She has the professional skills needed for this job.
+  target_ids:
+  - professional|j
+  answer: She has the professional skills needed for this job.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'negative' (Không; phủ định, phủ nhận, cự
+    tuyệt, phản đối, từ chối; cấm đoán; ; ; Âm).
+  target_ids:
+  - negative|j
+  accept:
+  - negative
+  - negative
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'deliver' (Cứu, cứu khỏi, giải thoát; Phân
+    phát (thư), phân phối, giao (hàng)).
+  target_ids:
+  - deliver|v
+  accept:
+  - deliver
+  - deliver
+  - delivers
+  - delivering
+  - delivered
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'gather' (Tập hợp, tụ họp lại; Hái, lượm,
+    thu thập).
+  target_ids:
+  - gather|v
+  accept:
+  - gather
+  - gather
+  - gathered
+  - gathering
+  - gathers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''chat''
+    (Bàn chuyện, tán gẫu, trò chuyện).'
+  target_ids:
+  - chat|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'pillow' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'pillow'.
+  target_ids:
+  - pillow|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (7)'' (dùng các từ: wild, creepy, professional,
+    negative, deliver) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - wild|j
+  - creepy|j
+  - professional|j
+  - negative|j
+  - deliver|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - wild|j
+  - creepy|j
+  - professional|j
+  time_limit_s: 60

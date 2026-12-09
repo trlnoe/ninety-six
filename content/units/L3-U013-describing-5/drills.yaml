@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: He leaned the pole against the wall.
+  target_ids:
+  - pole|n
+  answer: He leaned the pole against the wall.
+- type: shadowing
+  prompt: He used a pneumatic hammer to break the wall.
+  target_ids:
+  - hammer|n
+  answer: He used a pneumatic hammer to break the wall.
+- type: shadowing
+  prompt: The union of several companies created a large firm.
+  target_ids:
+  - union|n
+  answer: The union of several companies created a large firm.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'worship' (Thờ, thờ phụng, cúng bái; Tôn kính,
+    suy tôn, tôn sùng).
+  target_ids:
+  - worship|v
+  accept:
+  - worship
+  - worship
+  - worshiped
+  - worshiping
+  - worships
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'potential' (Tiềm tàng; (thuộc) điện thế).
+  target_ids:
+  - potential|j
+  accept:
+  - potential
+  - potential
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'motorcycle' (Đi xe mô tô, lái xe mô tô).
+  target_ids:
+  - motorcycle|n
+  accept:
+  - motorcycle
+  - motorcycle
+  - motorcycles
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''identify''
+    (Đồng nhất hoá, coi như nhau; Nhận ra, làm cho nhận ra, nhận biết; nhận diện,
+    nhận dạng).'
+  target_ids:
+  - identify|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'temp' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'temp'.
+  target_ids:
+  - temp|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (5)'' (dùng các từ: pole, hammer, union,
+    worship, potential) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pole|n
+  - hammer|n
+  - union|n
+  - worship|v
+  - potential|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (5)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - pole|n
+  - hammer|n
+  - union|n
+  time_limit_s: 60

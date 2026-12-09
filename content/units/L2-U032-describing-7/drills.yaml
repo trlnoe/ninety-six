@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: They live in a large house near the park.
+  target_ids:
+  - large|j
+  answer: They live in a large house near the park.
+- type: shadowing
+  prompt: She wore a gold ring on her finger.
+  target_ids:
+  - gold|n
+  answer: She wore a gold ring on her finger.
+- type: shadowing
+  prompt: She has a small cut on her lip.
+  target_ids:
+  - lip|n
+  answer: She has a small cut on her lip.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'period' (Kỷ, kỳ, thời kỳ, giai đoạn, thời
+    gian; Thời đại, thời nay).
+  target_ids:
+  - period|n
+  accept:
+  - period
+  - period
+  - periods
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'blanket' (Mền, chăn; Lớp phủ).
+  target_ids:
+  - blanket|n
+  accept:
+  - blanket
+  - blanket
+  - blankets
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'support' (Sự ủng hộ; Người ủng hộ).
+  target_ids:
+  - support|n
+  accept:
+  - support
+  - support
+  - supports
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''surgery''
+    (Khoa phẫu thuật; Việc mổ xẻ; sự mổ xẻ).'
+  target_ids:
+  - surgery|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'fortune' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'fortune'.
+  target_ids:
+  - fortune|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (7)'' (dùng các từ: large, gold, lip,
+    period, blanket) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - large|j
+  - gold|n
+  - lip|n
+  - period|n
+  - blanket|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (7)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - large|j
+  - gold|n
+  - lip|n
+  time_limit_s: 60

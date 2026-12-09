@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: It seems likely that he will miss the meeting.
+  target_ids:
+  - likely|j
+  answer: It seems likely that he will miss the meeting.
+- type: shadowing
+  prompt: Would you like a slice of chocolate cake?
+  target_ids:
+  - slice|n
+  answer: Would you like a slice of chocolate cake?
+- type: shadowing
+  prompt: He spent many happy days of youth by the sea.
+  target_ids:
+  - youth|n
+  answer: He spent many happy days of youth by the sea.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'sacred' (Thánh; thần thánh, của thần; Thiêng
+    liêng, bất khả xâm phạm).
+  target_ids:
+  - sacred|j
+  accept:
+  - sacred
+  - sacred
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'passionate' (Sôi nổi, say sưa, say đắm, nồng
+    nàn, nồng nhiệt, thiết tha; Dễ giận, dễ cáu).
+  target_ids:
+  - passionate|j
+  accept:
+  - passionate
+  - passionate
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'medium' (Trung bình, trung, vừa).
+  target_ids:
+  - medium|j
+  accept:
+  - medium
+  - medium
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tense''
+    (Căng; Căng thẳng, găng).'
+  target_ids:
+  - tense|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'frozen' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'frozen'.
+  target_ids:
+  - frozen|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (2)'' (dùng các từ: likely, slice,
+    youth, sacred, passionate) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - likely|j
+  - slice|n
+  - youth|n
+  - sacred|j
+  - passionate|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - likely|j
+  - slice|n
+  - youth|n
+  time_limit_s: 60

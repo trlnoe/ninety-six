@@ -1,0 +1,61 @@
+id: L2-U017-actions-2
+level: L2
+theme: actions
+title_en: Everyday Actions (2)
+title_vi: Hành động thường ngày (2)
+words:
+- stink|v
+- blame|v
+- warn|v
+- treat|n
+- ignore|v
+- bury|v
+- snake|n
+- rub|v
+- fool|v
+- interrupt|v
+- repeat|v
+- insult|v
+- insist|v
+- bend|v
+- twist|v
+- abandon|v
+- suggestion|n
+- trick|v
+- compete|v
+- offend|v
+authored: false
+chunks:
+- a good treat
+- about this treat
+- a good snake
+- about this snake
+- a good suggestion
+- about this suggestion
+model_sentences:
+- The fish began to stink after noon.
+- Please do not blame me for the mistake.
+- Please warn him of the hidden danger ahead.
+- Please let me give you a treat today.
+- Please do not ignore my messages today.
+- They bury the old box in the garden.
+- A snake slid under the stone.
+- Please rub your hands together to stay warm.
+- Do not let them fool you into buying it.
+- Rain can interrupt our picnic plans.
+- Please repeat the last word slowly.
+- Don't insult her with rude jokes.
+- Please insist on clear instructions.
+- A slender column can buckle or bend when compressed.
+- Turning the ends in opposite directions will twist the rod and produce torsional
+  stress.
+- They abandon the old plan at dawn.
+- Do you have a suggestion for me?
+- Do not let them trick you into buying it.
+- Many companies compete with each other for customers.
+- Please do not offend your host with rude comments.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hành động thường ngày (2)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

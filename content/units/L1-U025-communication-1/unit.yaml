@@ -1,0 +1,426 @@
+id: L1-U025-communication-1
+level: L1
+theme: communication
+title_en: Two Truths and a Lie
+title_vi: Hai sự thật, một lời nói dối
+words:
+- say|v
+- talk|v
+- ask|v
+- sound|v
+- story|n
+- lie|v
+- joke|n
+- truth|n
+- message|n
+- human|j
+- voice|n
+- answer|v
+- bear|v
+- finger|n
+- deep|j
+- honor|n
+- control|n
+- seriously|r
+- absolutely|r
+- nope|r
+theme_title_en: Talking & Information (1)
+theme_title_vi: Trò chuyện & Thông tin (1)
+intro_vi: 'Tập 25: Đêm trò chơi ở nhà ông Walter. Mỗi người kể ba câu về mình — hai
+  câu thật, một câu dối — người khác phải đoán. Ông Walter từng gặp tổng thống? Boy
+  từng hát trên TV? Học cách kể chuyện, hỏi lại, nói đùa và nói thật.'
+authored: true
+chunks:
+- say hi
+- say sorry
+- say that again
+- what did you say?
+- talk to…
+- talk about…
+- we need to talk
+- ask a question
+- ask for help
+- ask someone out
+- sounds good
+- sounds like…
+- that sounds fun
+- tell a story
+- true story
+- long story
+- lie to me
+- don't lie
+- lie down
+- tell a joke
+- it's a joke
+- a bad joke
+- tell the truth
+- the truth is…
+- to tell you the truth
+- leave a message
+- send a message
+- get the message
+- human being
+- I'm only human
+- human nature
+- a deep voice
+- lose your voice
+- in a low voice
+- answer the phone
+- answer a question
+- answer me
+- bear with me
+- I can't bear it
+- fingers crossed
+- point a finger
+- little finger
+- deep water
+- take a deep breath
+- it's an honor
+- in honor of…
+- on my honor
+- out of control
+- remote control
+- under control
+- lose control
+- seriously?
+- take it seriously
+- seriously, …
+- absolutely!
+- absolutely not
+- absolutely right
+- nope
+- nope, not me
+model_sentences:
+- What did you say? I didn't hear you.
+- Can we talk for a minute?
+- Can I ask you something?
+- That sounds like a lie to me!
+- Tell us a funny story about you.
+- Don't lie to me. I know the truth.
+- Is that a joke? I can't tell.
+- To tell you the truth, I was scared.
+- I sent you a message last night.
+- I make mistakes. I'm only human.
+- You have a beautiful voice!
+- Answer the question, please!
+- Bear with me. I'm almost done.
+- Fingers crossed for your test tomorrow!
+- Take a deep breath and relax.
+- It's an honor to meet you.
+- Don't worry, everything is under control.
+- Seriously? You met the president?
+- Can you help me? — Absolutely!
+- Did you eat my cookies? — Nope!
+model_sentences_vi:
+- Bạn nói gì? Mình không nghe.
+- Mình nói chuyện một chút được không?
+- Mình hỏi bạn một chuyện được không?
+- Nghe như nói dối ấy!
+- Kể một chuyện vui về bạn đi.
+- Đừng nói dối mình. Mình biết sự thật rồi.
+- Đó là câu đùa à? Mình không phân biệt được.
+- Nói thật với bạn, mình đã sợ.
+- Tối qua mình nhắn tin cho bạn rồi.
+- Mình cũng có lúc sai. Ai mà chẳng vậy.
+- Bạn có giọng hay quá!
+- Trả lời câu hỏi đi!
+- Chờ mình chút nhé. Mình gần xong rồi.
+- Cầu may cho bài kiểm tra ngày mai của bạn nhé!
+- Hít thở sâu và thư giãn đi.
+- Thật vinh dự được gặp ông.
+- Đừng lo, mọi thứ trong tầm kiểm soát.
+- Thật hả? Ông gặp tổng thống á?
+- Giúp mình được không? — Chắc chắn rồi!
+- Bạn ăn bánh quy của mình à? — Không!
+conversations:
+- title: Luật chơi
+  title_en: The rules
+  situation_vi: Tối thứ Sáu, phòng khách nhà ông Walter. Sarah giải thích trò chơi
+    cho mọi người.
+  lines:
+  - speaker: Sarah
+    text: Okay, here's the game. Say three things about you. Two are true, one is
+      a lie.
+    vi: Rồi, trò chơi thế này. Nói ba điều về bản thân. Hai điều thật, một điều dối.
+  - speaker: Boy
+    text: And we have to guess the lie?
+    vi: Và tụi mình phải đoán điều nào là dối à?
+  - speaker: Sarah
+    text: Exactly. You can ask questions, but they don't have to answer.
+    vi: Chính xác. Mọi người được hỏi, nhưng người kia không bắt buộc trả lời.
+  - speaker: Jake
+    text: Sounds fun. Walter, you go first.
+    vi: Nghe vui đấy. Bác Walter, bác đi trước đi.
+  - speaker: Walter
+    text: 'Alright. One: I met the president. Two: I can sing in a deep voice. Three:
+      I was a cop.'
+    vi: 'Được. Một: tôi từng gặp tổng thống. Hai: tôi hát được giọng trầm. Ba: tôi
+      từng làm cảnh sát.'
+  - speaker: Boy
+    text: Seriously? You met the president?
+    vi: Thật hả bác? Bác gặp tổng thống á?
+  - speaker: Walter
+    text: Ha! I can't say. You have to guess.
+    vi: Ha! Không nói được. Các cháu phải đoán.
+  - speaker: Jake
+    text: Hmm. The cop thing sounds like a lie to me.
+    vi: Ừm. Vụ cảnh sát nghe như nói dối.
+  - speaker: Walter
+    text: Nope! I was a cop for thirty years. The lie is the voice. I sing like a
+      cat.
+    vi: Sai! Tôi làm cảnh sát ba mươi năm. Câu dối là giọng hát. Tôi hát như mèo kêu.
+  - speaker: Boy
+    text: So you really met the president? Tell us the story!
+    vi: Vậy là bác gặp tổng thống thật? Kể tụi cháu nghe đi!
+  - speaker: Walter
+    text: A long time ago. I was his driver for a day. It was an honor.
+    vi: Lâu lắm rồi. Tôi lái xe cho ông ấy một ngày. Đó là một vinh dự.
+- title: Lượt của Boy
+  title_en: Boy's turn
+  situation_vi: Đến lượt Boy. Cô hít một hơi thật sâu.
+  lines:
+  - speaker: Boy
+    text: 'Okay, bear with me. One: I sang on TV. Two: I broke my finger in a dance
+      class.'
+    vi: 'Rồi, chờ mình chút nhé. Một: mình từng hát trên TV. Hai: mình gãy ngón tay
+      trong lớp nhảy.'
+  - speaker: Boy
+    text: 'Three: I once sent a love message to my teacher by mistake.'
+    vi: 'Ba: mình từng gửi nhầm tin nhắn tình cảm cho thầy giáo.'
+  - speaker: Jake
+    text: Ha! Is that a joke? Absolutely number three is true.
+    vi: Ha! Đùa à? Chắc chắn câu ba là thật.
+  - speaker: Sarah
+    text: No way. You're too shy to sing on TV. That's the lie.
+    vi: Không thể nào. Bạn nhút nhát quá, không hát trên TV được đâu. Đó là câu dối.
+  - speaker: Boy
+    text: To tell you the truth… I did sing on TV! At a school show in Da Lat.
+    vi: Nói thật nhé… mình đã hát trên TV thật! Trong một chương trình của trường
+      ở Đà Lạt.
+  - speaker: Walter
+    text: Then the finger is the lie?
+    vi: Vậy câu ngón tay là dối hả?
+  - speaker: Boy
+    text: Yes! I never broke anything. But the message is true. It was out of control.
+    vi: Đúng ạ! Cháu chưa gãy gì bao giờ. Nhưng vụ tin nhắn là thật. Lúc đó loạn hết
+      cả lên.
+  - speaker: Jake
+    text: What did he say? Did he answer?
+    vi: Thầy nói gì? Thầy có trả lời không?
+  - speaker: Boy
+    text: He said, 'Thank you, but please talk to someone your age.' I'm only human!
+    vi: 'Thầy bảo: ''Cảm ơn em, nhưng hãy nói chuyện với người bằng tuổi em.'' Ai
+      mà chẳng có lúc sai!'
+  - speaker: Walter
+    text: Ha! That's the best story tonight. Fingers crossed it never happens again.
+    vi: Ha! Câu chuyện hay nhất tối nay. Cầu mong chuyện đó không bao giờ xảy ra nữa.
+missions:
+- prompt_vi: 'Chơi ''Two truths and a lie'': nói 3 điều về bản thân (2 thật, 1 dối).
+    Ghi âm, rồi cho bạn bè đoán.'
+  prompt_en: Play 'Two truths and a lie' about yourself.
+  targets:
+  - truth|n
+  - lie|v
+  - say|v
+  - story|n
+  - seriously|r
+  sample: 'Okay, let me say three things. One: I can cook pho. Two: I met a famous
+    singer. Three: I have never seen snow. Can you guess the lie? Seriously, think
+    about it. One of these stories is not true.'
+- prompt_vi: Kể về một tin nhắn gửi nhầm hoặc một câu đùa không ai hiểu. Người ta
+    trả lời thế nào?
+  prompt_en: Tell me about a message you sent by mistake, or a joke nobody got.
+  targets:
+  - message|n
+  - joke|n
+  - answer|v
+  - human|j
+  - control|n
+  sample: Once I sent a message to my boss by mistake. It was a joke for my friend!
+    He didn't answer for an hour. Then he said, 'Ha, I'm human too.' Everything was
+    under control.
+- prompt_vi: 'Tập phản ứng nhanh: hỏi lại ''Seriously?'', đồng ý ''Absolutely!'',
+    từ chối ''Nope!'', xin chờ ''Bear with me''. Tạo 4 mẩu đối thoại ngắn.'
+  prompt_en: 'Practice quick reactions: Seriously? Absolutely! Nope! Bear with me.'
+  targets:
+  - absolutely|r
+  - nope|r
+  - bear|v
+  - ask|v
+  - talk|v
+  - sound|v
+  sample: Can I ask you something? — Absolutely! — Did you finish the cake? — Nope!
+    — Can we talk about it? — Sure, bear with me a minute. — That sounds good.
+extra_vocab:
+  shy: nhút nhát
+word_notes:
+  say|v:
+    gloss_vi: nói (ra lời)
+    note_vi: '''Say'' + lời nói: ''She said hi.'' ''Tell'' + người: ''She told me…''.'
+    chunks:
+    - say hi
+    - say sorry
+    - say that again
+    - what did you say?
+    example: What did you say? I didn't hear you.
+    example_vi: Bạn nói gì? Mình không nghe.
+  talk|v:
+    gloss_vi: nói chuyện
+    chunks:
+    - talk to…
+    - talk about…
+    - we need to talk
+    example: Can we talk for a minute?
+    example_vi: Mình nói chuyện một chút được không?
+  ask|v:
+    gloss_vi: hỏi; nhờ
+    chunks:
+    - ask a question
+    - ask for help
+    - ask someone out
+    example: Can I ask you something?
+    example_vi: Mình hỏi bạn một chuyện được không?
+  sound|v:
+    gloss_vi: nghe có vẻ
+    chunks:
+    - sounds good
+    - sounds like…
+    - that sounds fun
+    example: That sounds like a lie to me!
+    example_vi: Nghe như nói dối ấy!
+  story|n:
+    gloss_vi: câu chuyện
+    chunks:
+    - tell a story
+    - true story
+    - long story
+    example: Tell us a funny story about you.
+    example_vi: Kể một chuyện vui về bạn đi.
+  lie|v:
+    gloss_vi: nói dối; nằm
+    note_vi: '''Lie'' = nói dối (lied, lied) hoặc nằm (lay, lain). Văn nói hay dùng:
+      ''Are you lying?'''
+    chunks:
+    - lie to me
+    - don't lie
+    - lie down
+    example: Don't lie to me. I know the truth.
+    example_vi: Đừng nói dối mình. Mình biết sự thật rồi.
+  joke|n:
+    gloss_vi: câu chuyện cười, trò đùa
+    chunks:
+    - tell a joke
+    - it's a joke
+    - a bad joke
+    example: Is that a joke? I can't tell.
+    example_vi: Đó là câu đùa à? Mình không phân biệt được.
+  truth|n:
+    gloss_vi: sự thật
+    chunks:
+    - tell the truth
+    - the truth is…
+    - to tell you the truth
+    example: To tell you the truth, I was scared.
+    example_vi: Nói thật với bạn, mình đã sợ.
+  message|n:
+    gloss_vi: tin nhắn, lời nhắn
+    chunks:
+    - leave a message
+    - send a message
+    - get the message
+    example: I sent you a message last night.
+    example_vi: Tối qua mình nhắn tin cho bạn rồi.
+  human|j:
+    gloss_vi: thuộc về con người
+    note_vi: '''I''m only human'' = ''Ai mà chẳng có lúc sai''.'
+    chunks:
+    - human being
+    - I'm only human
+    - human nature
+    example: I make mistakes. I'm only human.
+    example_vi: Mình cũng có lúc sai. Ai mà chẳng vậy.
+  voice|n:
+    gloss_vi: giọng nói
+    chunks:
+    - a deep voice
+    - lose your voice
+    - in a low voice
+    example: You have a beautiful voice!
+    example_vi: Bạn có giọng hay quá!
+  answer|v:
+    gloss_vi: trả lời
+    chunks:
+    - answer the phone
+    - answer a question
+    - answer me
+    example: Answer the question, please!
+    example_vi: Trả lời câu hỏi đi!
+  bear|v:
+    gloss_vi: chịu đựng; (bear with me) chờ mình chút
+    note_vi: '''Bear with me'' = ''Chờ mình một chút / Kiên nhẫn với mình nhé'' —
+      rất lịch sự.'
+    chunks:
+    - bear with me
+    - I can't bear it
+    example: Bear with me. I'm almost done.
+    example_vi: Chờ mình chút nhé. Mình gần xong rồi.
+  finger|n:
+    gloss_vi: ngón tay
+    note_vi: '''Fingers crossed!'' = ''Cầu may nhé!'' (bắt chéo ngón tay để cầu may).'
+    chunks:
+    - fingers crossed
+    - point a finger
+    - little finger
+    example: Fingers crossed for your test tomorrow!
+    example_vi: Cầu may cho bài kiểm tra ngày mai của bạn nhé!
+  deep|j:
+    gloss_vi: sâu; (giọng) trầm
+    chunks:
+    - a deep voice
+    - deep water
+    - take a deep breath
+    example: Take a deep breath and relax.
+    example_vi: Hít thở sâu và thư giãn đi.
+  honor|n:
+    gloss_vi: danh dự; vinh dự
+    chunks:
+    - it's an honor
+    - in honor of…
+    - on my honor
+    example: It's an honor to meet you.
+    example_vi: Thật vinh dự được gặp ông.
+  control|n:
+    gloss_vi: sự kiểm soát; điều khiển
+    chunks:
+    - out of control
+    - remote control
+    - under control
+    - lose control
+    example: Don't worry, everything is under control.
+    example_vi: Đừng lo, mọi thứ trong tầm kiểm soát.
+  seriously|r:
+    gloss_vi: nghiêm túc; (Seriously?) Thật hả?
+    chunks:
+    - seriously?
+    - take it seriously
+    - seriously, …
+    example: Seriously? You met the president?
+    example_vi: Thật hả? Ông gặp tổng thống á?
+  absolutely|r:
+    gloss_vi: hoàn toàn; (Absolutely!) Chắc chắn rồi!
+    chunks:
+    - absolutely!
+    - absolutely not
+    - absolutely right
+    example: Can you help me? — Absolutely!
+    example_vi: Giúp mình được không? — Chắc chắn rồi!
+  nope|r:
+    gloss_vi: không (văn nói, thân mật)
+    chunks:
+    - nope
+    - nope, not me
+    example: Did you eat my cookies? — Nope!
+    example_vi: Bạn ăn bánh quy của mình à? — Không!
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Hai sự thật, một lời nói dối'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

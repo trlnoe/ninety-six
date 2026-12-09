@@ -1,0 +1,176 @@
+unit: L1-U016-work-2
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Ngày đầu đi làm"
+title_en: "First Day at Work"
+intro_vi: "Tập 16: Ngày đầu Boy làm ở quán cà phê. Đồng nghiệp Sam dẫn cô đi một vòng: cái gì ở đâu, làm thế nào. Học cách hỏi đường trong chỗ làm, xin phép và chỉ vị trí — rất nhiều từ nhỏ như here, there, back, down, away."
+cast: [Boy, Sam, Linda, Customer]
+names: []
+extra_vocab:
+  cups: "cốc, ly"
+  latte: "cà phê sữa kiểu Ý (latte)"
+  muffin: "bánh muffin (bánh nướng nhỏ)"
+words:
+  so|r:
+    gloss_vi: "rất, quá; (So,…) vậy thì"
+    chunks: ["so good", "so much", "so, …", "I think so"]
+    example: "So, how was your first day?"
+    example_vi: "Vậy, ngày đầu của bạn thế nào?"
+  here|r:
+    gloss_vi: "ở đây"
+    chunks: ["over here", "here you go", "come here", "here it is"]
+    example: "Here you go. One hot tea."
+    example_vi: "Của bạn đây. Một trà nóng."
+  how|r:
+    gloss_vi: "như thế nào, bao nhiêu"
+    chunks: ["how are you?", "how about…?", "how much…?", "how to…"]
+    example: "Can you show me how to do it?"
+    example_vi: "Bạn chỉ mình cách làm được không?"
+  there|r:
+    gloss_vi: "ở đó"
+    chunks: ["over there", "there you go", "I'll be there"]
+    example: "The bathroom is over there."
+    example_vi: "Nhà vệ sinh ở đằng kia."
+  back|r:
+    gloss_vi: "trở lại; phía sau"
+    chunks: ["be right back", "come back", "in the back", "call you back"]
+    example: "I'll be right back."
+    example_vi: "Mình quay lại ngay."
+  where|r:
+    gloss_vi: "ở đâu"
+    chunks: ["where is…?", "where are you from?", "where to?"]
+    example: "Where do you keep the extra cups?"
+    example_vi: "Cốc dự trữ để ở đâu vậy?"
+  down|r:
+    gloss_vi: "xuống, ở dưới"
+    chunks: ["sit down", "calm down", "slow down", "down there"]
+    example: "Sit down and take a break."
+    example_vi: "Ngồi xuống nghỉ một chút đi."
+  again|r:
+    gloss_vi: "lại, lần nữa"
+    chunks: ["again?", "say that again", "never again", "once again"]
+    example: "Sorry, can you say that again?"
+    example_vi: "Xin lỗi, bạn nói lại được không?"
+  only|r:
+    gloss_vi: "chỉ"
+    chunks: ["only one", "the only…", "if only"]
+    example: "It only takes five minutes."
+    example_vi: "Chỉ mất năm phút thôi."
+  away|r:
+    gloss_vi: "đi xa, khỏi; cách (bao xa)"
+    chunks: ["go away", "put away", "right away", "far away"]
+    example: "Please put the milk away after you use it."
+    example_vi: "Dùng xong làm ơn cất sữa đi nhé."
+  else|r:
+    gloss_vi: "khác, nữa"
+    chunks: ["anything else?", "someone else", "what else?", "or else"]
+    example: "Anything else I can get you?"
+    example_vi: "Bạn có cần gì thêm không ạ?"
+  already|r:
+    gloss_vi: "đã… rồi"
+    chunks: ["already done", "I already…", "already?"]
+    example: "You finished already? That was fast!"
+    example_vi: "Bạn xong rồi à? Nhanh thế!"
+  also|r:
+    gloss_vi: "cũng"
+    chunks: ["also, …", "I also…"]
+    example: "I also need a pen, please."
+    example_vi: "Mình cũng cần một cây bút nữa."
+  OK|r:
+    gloss_vi: "ổn, tốt (= okay)"
+    note_vi: "'OK' và 'okay' là một. Dùng như trạng từ: 'Did it go OK?' = 'Mọi việc ổn chứ?'"
+    chunks: ["it went OK", "doing OK", "is that OK?"]
+    example: "Did the first day go OK?"
+    example_vi: "Ngày đầu suôn sẻ chứ?"
+  ahead|r:
+    gloss_vi: "phía trước; (go ahead) cứ tự nhiên, làm đi"
+    chunks: ["go ahead", "straight ahead", "plan ahead"]
+    example: "Can I use this? — Sure, go ahead."
+    example_vi: "Mình dùng cái này được không? — Được, cứ tự nhiên."
+  hundred|m:
+    gloss_vi: "trăm"
+    note_vi: "'A hundred percent' = 'một trăm phần trăm' — văn nói = 'chắc chắn luôn'."
+    chunks: ["a hundred", "hundreds of…", "a hundred percent"]
+    example: "We make about a hundred drinks every morning."
+    example_vi: "Mỗi sáng tụi mình pha khoảng một trăm ly."
+  obviously|r:
+    gloss_vi: "rõ ràng là, hiển nhiên"
+    chunks: ["obviously", "obviously not"]
+    example: "Obviously, I was nervous on my first day."
+    example_vi: "Rõ ràng là ngày đầu mình hồi hộp rồi."
+  office|n:
+    gloss_vi: "văn phòng"
+    chunks: ["in the office", "office hours", "the doctor's office"]
+    example: "Linda is in her office if you need her."
+    example_vi: "Cần gì thì chị Linda đang ở văn phòng."
+  definitely|r:
+    gloss_vi: "chắc chắn"
+    chunks: ["definitely", "definitely not", "I'll definitely…"]
+    example: "I'll definitely come back here."
+    example_vi: "Mình chắc chắn sẽ quay lại đây."
+  inside|r:
+    gloss_vi: "bên trong"
+    chunks: ["come inside", "stay inside", "inside out"]
+    example: "It's cold. Let's go inside."
+    example_vi: "Lạnh quá. Vào trong đi."
+dialogues:
+  - title_vi: "Đi một vòng quanh quán"
+    title_en: "The tour"
+    situation_vi: "7 giờ sáng thứ Hai. Sam, nhân viên lâu năm, dẫn Boy đi một vòng trước giờ mở cửa."
+    lines:
+      - {speaker: Sam, en: "Hey, you must be Boy! Come inside, it's freezing out there.", vi: "Chào, chắc bạn là Boy! Vào trong đi, ngoài đó lạnh cóng."}
+      - {speaker: Boy, en: "Thanks! So, where do I start?", vi: "Cảm ơn! Vậy, mình bắt đầu từ đâu?"}
+      - {speaker: Sam, en: "Here's the coffee machine. Milk is down here, and cups are over there.", vi: "Đây là máy pha cà phê. Sữa ở dưới này, còn cốc ở đằng kia."}
+      - {speaker: Boy, en: "And where's Linda's office?", vi: "Còn văn phòng chị Linda ở đâu?"}
+      - {speaker: Sam, en: "In the back. Only go there if it's important. She's always busy.", vi: "Ở phía sau. Chỉ vào đó khi có việc quan trọng thôi. Chị ấy lúc nào cũng bận."}
+      - {speaker: Boy, en: "Got it. Is there anything else I should know?", vi: "Hiểu rồi. Còn gì khác mình cần biết không?"}
+      - {speaker: Sam, en: "Always put the milk away. Obviously, warm milk is bad news.", vi: "Luôn cất sữa đi. Rõ ràng là sữa để ấm thì toi."}
+      - {speaker: Sam, en: "Also, we make about a hundred drinks before ten. So, be ready!", vi: "Còn nữa, trước mười giờ tụi mình pha khoảng một trăm ly. Nên chuẩn bị tinh thần nhé!"}
+      - {speaker: Boy, en: "A hundred? Wow. Can you show me how to make a latte again?", vi: "Một trăm ư? Trời. Bạn chỉ lại mình cách pha latte được không?"}
+      - {speaker: Sam, en: "Sure. Go ahead, you try. I'm right here.", vi: "Được. Bạn làm thử đi. Mình ở ngay đây."}
+  - title_vi: "Khách đầu tiên"
+    title_en: "The first customer"
+    situation_vi: "Quán mở cửa. Khách đầu tiên bước vào, Boy đứng quầy."
+    lines:
+      - {speaker: Boy, en: "Hi! What can I get you?", vi: "Chào anh! Anh dùng gì ạ?"}
+      - {speaker: Customer, en: "A large coffee, please. And a muffin, if you still have one.", vi: "Một cà phê cỡ lớn. Và một bánh muffin, nếu còn."}
+      - {speaker: Boy, en: "Sorry, could you say that again?", vi: "Xin lỗi, anh nói lại được không ạ?"}
+      - {speaker: Customer, en: "Large coffee and a muffin.", vi: "Cà phê lớn và một bánh muffin."}
+      - {speaker: Boy, en: "Got it. Anything else?", vi: "Dạ rồi. Anh cần gì nữa không ạ?"}
+      - {speaker: Customer, en: "No, that's it. Is it your first day? You're doing OK.", vi: "Không, vậy thôi. Hôm nay ngày đầu của em à? Em làm ổn mà."}
+      - {speaker: Boy, en: "Is it that obvious? Yes, it is! Here you go.", vi: "Lộ thế ạ? Dạ đúng ạ! Của anh đây."}
+      - {speaker: Customer, en: "Thanks. I'll definitely be back tomorrow.", vi: "Cảm ơn. Mai anh chắc chắn sẽ quay lại."}
+      - {speaker: Sam, en: "See? You already have a fan!", vi: "Thấy chưa? Bạn đã có fan rồi kìa!"}
+      - {speaker: Boy, en: "Ha! Only one. I need a hundred more!", vi: "Ha! Mới có một. Còn cần thêm một trăm người nữa!"}
+missions:
+  - prompt_vi: "Chỉ đường trong nhà bạn (hoặc lớp học) cho một người bạn mới đến: cái gì ở đâu?"
+    prompt_en: "Give a new friend a tour of your home or classroom. Where is everything?"
+    targets: [here|r, there|r, where|r, back|r, down|r, inside|r]
+    sample: "Come inside! Here's the kitchen. The bathroom is over there, in the back. Cups are down here. Where's my room? It's right there."
+  - prompt_vi: "Đóng vai nhân viên quán: chào khách, nhận món, hỏi 'Anything else?', đưa món."
+    prompt_en: "Role-play: you work at a coffee shop. Take an order."
+    targets: [else|r, again|r, here|r, also|r, ahead|r]
+    sample: "Hi, what can I get you? Sorry, can you say that again? One tea. Anything else? You also want a cookie? Okay. Here you go! Go ahead and sit anywhere."
+  - prompt_vi: "Kể về ngày đầu tiên của bạn ở một nơi mới (trường, chỗ làm). Dùng obviously, already, definitely."
+    prompt_en: "Tell me about your first day somewhere new."
+    targets: [obviously|r, already|r, definitely|r, only|r, OK|r]
+    sample: "On my first day at university, I was obviously nervous. But by lunch I already had two friends. It went OK. I'll definitely remember that day."
+resources:
+  - title: "Nghe người Mỹ nói “I'll be right back”"
+    url: "https://youglish.com/pronounce/i%27ll%20be%20right%20back/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Người Mỹ nối cả câu thành một hơi. Nhại lại 5 lần cho trôi."
+    targets: [back|r]
+  - title: "Video: Ordering at a coffee shop in English"
+    url: "https://www.youtube.com/results?search_query=ordering+coffee+in+english+conversation"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Đứng ở vai nhân viên: ghi lại 3 câu nhân viên nói, rồi đóng vai với bạn cùng học."
+    targets: [else|r, here|r]
+  - title: "Nghe người Mỹ nói “definitely”"
+    url: "https://youglish.com/pronounce/definitely/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Trọng âm ở âm đầu: /ˈdefɪnətli/. Trả lời 3 câu hỏi của bạn bè bằng 'Definitely!'."
+    targets: [definitely|r]

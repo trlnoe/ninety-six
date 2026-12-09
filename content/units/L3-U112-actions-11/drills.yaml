@@ -1,0 +1,75 @@
+- type: shadowing
+  prompt: Please stand in front of the white gate.
+  target_ids:
+  - front|j
+  answer: Please stand in front of the white gate.
+- type: shadowing
+  prompt: The lamb stayed close to its mother.
+  target_ids:
+  - lamb|n
+  answer: The lamb stayed close to its mother.
+- type: shadowing
+  prompt: The deal was a scam from the start.
+  target_ids:
+  - scam|n
+  answer: The deal was a scam from the start.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hold' (Khoang (của tàu thuỷ); Sự cầm, sự
+    nắm giữ, sự nắm chặt).
+  target_ids:
+  - hold|n
+  accept:
+  - hold
+  - hold
+  - holds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'try' (Sự thử, sự làm thử).
+  target_ids:
+  - try|n
+  accept:
+  - try
+  - try
+  - tries
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'proper' (Đúng, thích đáng, thích hợp; Đúng,
+    đúng đắn, chính xác).
+  target_ids:
+  - proper|j
+  accept:
+  - proper
+  - proper
+  - properer
+  - properest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''stand''
+    (Sự dừng lại, sự đứng lại; Sự chống cự, sự đấu tranh chống lại).'
+  target_ids:
+  - stand|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'torture' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'torture'.
+  target_ids:
+  - torture|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (11)'' (dùng các từ: front, lamb, scam,
+    hold, try) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - front|j
+  - lamb|n
+  - scam|n
+  - hold|n
+  - try|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (11)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - front|j
+  - lamb|n
+  - scam|n
+  time_limit_s: 60

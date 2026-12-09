@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: The country faced a state of total war.
+  target_ids:
+  - total|j
+  answer: The country faced a state of total war.
+- type: shadowing
+  prompt: Government requires strong leadership to succeed.
+  target_ids:
+  - government|n
+  answer: Government requires strong leadership to succeed.
+- type: shadowing
+  prompt: Do not stare at people in the street.
+  target_ids:
+  - stare|v
+  answer: Do not stare at people in the street.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'North' (Hướng bắc, phương bắc, phía bắc;
+    Miền bắc).
+  target_ids:
+  - North|n
+  accept:
+  - North
+  - North
+  - north
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'society' (xã hội; Xã hội).
+  target_ids:
+  - society|n
+  accept:
+  - society
+  - society
+  - societies
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'talent' (Tài, tài ba, tài năng, tài cán;
+    Người có tài, nhân tài).
+  target_ids:
+  - talent|n
+  accept:
+  - talent
+  - talent
+  - talents
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''avoid''
+    (Tránh, tránh xa; Huỷ bỏ, thủ tiêu (bản án); bác bỏ (lý lẽ, lời biện hộ)).'
+  target_ids:
+  - avoid|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'online' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'online'.
+  target_ids:
+  - online|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''People & Society (2)'' (dùng các từ: total, government,
+    stare, North, society) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - total|j
+  - government|n
+  - stare|v
+  - North|n
+  - society|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'People & Society (2)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - total|j
+  - government|n
+  - stare|v
+  time_limit_s: 60

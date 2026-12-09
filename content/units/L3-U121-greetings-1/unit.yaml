@@ -1,0 +1,70 @@
+id: L3-U121-greetings-1
+level: L3
+theme: greetings
+title_en: Greetings & Socializing (1)
+title_vi: Chào hỏi & Giao tiếp (1)
+words:
+- pin|n
+- pass|n
+- inform|v
+- delete|v
+- select|v
+- post|v
+- raise|n
+- spoon|n
+- confirm|v
+- greetings|u
+- complete|v
+- receptionist|n
+- shoo|u
+- list|v
+- fax|v
+- buckle|v
+- polish|v
+- receipt|n
+- trash|v
+- autograph|v
+- center|j
+- reverse|v
+authored: false
+chunks:
+- a good pin
+- about this pin
+- a good pass
+- about this pass
+- a good raise
+- about this raise
+- a good spoon
+- about this spoon
+- a good receptionist
+- about this receptionist
+- a good receipt
+- about this receipt
+model_sentences:
+- Please pin the note to the board.
+- Can you pass the salt please?
+- Please inform me of any change.
+- Please delete the last line.
+- Please select the note for me.
+- Please post the notice on the board.
+- Please raise your glass for the toast.
+- Please pass me a spoon for the soup.
+- Please confirm my statement about the event.
+- Greetings, Tom!
+- Please complete the form before leaving.
+- The receptionist smiled and checked my name.
+- Please shoo the birds away from my garden.
+- She will list the curtain with red cloth.
+- Please fax the form before noon.
+- Please buckle your seat belt.
+- Please polish the glass until it shines.
+- Please show me your receipt for the cake.
+- Please trash the extra branches today.
+- Please autograph this page for me.
+- Please meet me at the center of town.
+- Please reverse the sweater before washing it.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Chào hỏi & Giao tiếp (1)'. Hãy
+  dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: The children played in a small pool.
+  target_ids:
+  - pool|n
+  answer: The children played in a small pool.
+- type: shadowing
+  prompt: The queen wore a beautiful gold crown.
+  target_ids:
+  - queen|n
+  answer: The queen wore a beautiful gold crown.
+- type: shadowing
+  prompt: She drew a square on the board.
+  target_ids:
+  - square|n
+  answer: She drew a square on the board.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'stage' (Bệ, dài; Giàn (thợ xây tường... )).
+  target_ids:
+  - stage|n
+  accept:
+  - stage
+  - stage
+  - stages
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'perform' (Làm (công việc... ); thực hiện
+    (lời hứa... ); thi hành (lệnh); cử hành (lễ); hoàn thành (nhiệm vụ)).
+  target_ids:
+  - perform|v
+  accept:
+  - perform
+  - perform
+  - performs
+  - performing
+  - performed
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'guard' (Sự thủ thế, sự giữ miếng (đấu gươm,
+    quyền Anh... ); Sự đề phòng).
+  target_ids:
+  - guard|n
+  accept:
+  - guard
+  - guard
+  - guards
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''row''
+    (Hàng, dây; Dãy nhà phố).'
+  target_ids:
+  - row|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'mirror' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'mirror'.
+  target_ids:
+  - mirror|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Describing Things (1)'' (dùng các từ: pool, queen, square,
+    stage, perform) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - pool|n
+  - queen|n
+  - square|n
+  - stage|n
+  - perform|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Describing Things (1)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - pool|n
+  - queen|n
+  - square|n
+  time_limit_s: 60

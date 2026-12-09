@@ -1,0 +1,77 @@
+- type: shadowing
+  prompt: She believed fate would guide her to the right job.
+  target_ids:
+  - fate|n
+  answer: She believed fate would guide her to the right job.
+- type: shadowing
+  prompt: The footage showed the train arriving late.
+  target_ids:
+  - footage|n
+  answer: The footage showed the train arriving late.
+- type: shadowing
+  prompt: They finished the race at a run.
+  target_ids:
+  - run|n
+  answer: They finished the race at a run.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'trip' (Bước nhẹ, đi nhẹ bước, nhảy múa nhẹ
+    nhàng; Trật bước, hụt chân, bước hụt, vấp).
+  target_ids:
+  - trip|v
+  accept:
+  - trip
+  - trip
+  - tripped
+  - tripping
+  - trips
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mud' (Bùn ((nghĩa đen) & (nghĩa bóng))).
+  target_ids:
+  - mud|n
+  accept:
+  - mud
+  - mud
+  - muds
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'riot' (Sự náo động, sự náo loạn, sự tụ tập
+    phá rối (trật tự công cộng... ); Cuộc nổi loạn, cuộc dấy loạn).
+  target_ids:
+  - riot|n
+  accept:
+  - riot
+  - riot
+  - riots
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''ship''
+    (Xếp (hàng) xuống tàu, cho (hành khách, thuỷ thủ) xuống tàu; Gửi bằng tàu thuỷ,
+    chở bằng tàu thuỷ).'
+  target_ids:
+  - ship|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'Mafia' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'Mafia'.
+  target_ids:
+  - Mafia|K
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Travel & Transportation (1)'' (dùng các từ: fate, footage,
+    run, trip, mud) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - fate|n
+  - footage|n
+  - run|n
+  - trip|v
+  - mud|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Travel & Transportation (1)' và cố gắng dùng
+    ít nhất 3 từ mới trong bài.
+  target_ids:
+  - fate|n
+  - footage|n
+  - run|n
+  time_limit_s: 60

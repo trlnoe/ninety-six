@@ -1,0 +1,27 @@
+- title: Nghe người Mỹ nói “I'd rather”
+  url: https://youglish.com/pronounce/i%27d%20rather/english/us
+  kind: pronunciation
+  source: YouGlish
+  task_vi: Nghe 5 clip. 'I'd' rất nhẹ, gần như chỉ nghe 'I rather'. Đặt 3 câu so sánh
+    sở thích với 'I'd rather… than…'.
+  targets:
+  - rather|r
+- title: 'Video: Baseball rules explained simply'
+  url: https://www.youtube.com/results?search_query=baseball+rules+explained+simply+for+beginners
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Xem 1 video ngắn. Giải thích lại luật bóng chày cho bạn cùng học trong
+    30 giây.
+  targets:
+  - ball|n
+  - hit|v
+  - game|n
+- title: 'Video: “Take Me Out to the Ball Game” (sing-along)'
+  url: https://www.youtube.com/results?search_query=take+me+out+to+the+ball+game+lyrics
+  kind: search
+  source: YouTube (tìm kiếm)
+  task_vi: Đây là bài hát mọi người hát giữa trận bóng chày. Hát theo 2 lần, chú ý
+    nối âm.
+  targets:
+  - sing|v
+  - song|n

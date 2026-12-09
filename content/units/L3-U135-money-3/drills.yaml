@@ -1,0 +1,72 @@
+- type: shadowing
+  prompt: The next radioactive decay is random, although the average rate is predictable.
+  target_ids:
+  - random|j
+  answer: The next radioactive decay is random, although the average rate is predictable.
+- type: shadowing
+  prompt: The sky looked gray after noon.
+  target_ids:
+  - gray|j
+  answer: The sky looked gray after noon.
+- type: shadowing
+  prompt: It feels so drunken when we spend time together at home.
+  target_ids:
+  - drunken|j
+  answer: It feels so drunken when we spend time together at home.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'mysterious' (Thần bí, huyền bí; Khó giải
+    thích, khó hiểu, bí ẩn).
+  target_ids:
+  - mysterious|j
+  accept:
+  - mysterious
+  - mysterious
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'scientific' (Khoa học; có hệ thống; chính
+    xác; Có kỹ thuật).
+  target_ids:
+  - scientific|j
+  accept:
+  - scientific
+  - scientific
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'retarded' (Chậm phát triển thể chất, chậm
+    phát triển tinh thần).
+  target_ids:
+  - retarded|j
+  accept:
+  - retarded
+  - retarded
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''tasty''
+    (Ngon; Nhã, nền).'
+  target_ids:
+  - tasty|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'radioactive' bằng tiếng Anh đơn giản mà KHÔNG nói
+    trực tiếp từ 'radioactive'.
+  target_ids:
+  - radioactive|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Money & Finance (3)'' (dùng các từ: random, gray, drunken,
+    mysterious, scientific) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - random|j
+  - gray|j
+  - drunken|j
+  - mysterious|j
+  - scientific|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Money & Finance (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - random|j
+  - gray|j
+  - drunken|j
+  time_limit_s: 60

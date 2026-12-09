@@ -1,0 +1,73 @@
+- type: shadowing
+  prompt: I will be on holiday next week.
+  target_ids:
+  - holiday|n
+  answer: I will be on holiday next week.
+- type: shadowing
+  prompt: I often drink coffee in the morning.
+  target_ids:
+  - often|r
+  answer: I often drink coffee in the morning.
+- type: shadowing
+  prompt: A stranger is not always an alien.
+  target_ids:
+  - alien|n
+  answer: A stranger is not always an alien.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'today' (Hôm nay, ngày này, ngày hôm nay;
+    Ngày nay, thời kỳ hiện nay, thời đại này).
+  target_ids:
+  - today|n
+  accept:
+  - today
+  - today
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'local' (Địa phương; Bộ phận, cục bộ).
+  target_ids:
+  - local|j
+  accept:
+  - local
+  - local
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'climb' (Leo, trèo, leo trèo; Lên, lên cao).
+  target_ids:
+  - climb|v
+  accept:
+  - climb
+  - climb
+  - climbs
+  - climbing
+  - climbed
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''match''
+    (Diêm; Ngòi (châm súng hoả mai... )).'
+  target_ids:
+  - match|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'fourteen' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'fourteen'.
+  target_ids:
+  - fourteen|m
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Time & Schedule (3)'' (dùng các từ: holiday, often, alien,
+    today, local) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - holiday|n
+  - often|r
+  - alien|n
+  - today|n
+  - local|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Time & Schedule (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - holiday|n
+  - often|r
+  - alien|n
+  time_limit_s: 60

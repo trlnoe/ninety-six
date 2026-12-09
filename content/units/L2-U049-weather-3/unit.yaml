@@ -1,0 +1,66 @@
+id: L2-U049-weather-3
+level: L2
+theme: weather
+title_en: Weather & Nature (3)
+title_vi: Thời tiết & Thiên nhiên (3)
+words:
+- soup|n
+- bottom|n
+- dig|v
+- nature|n
+- outfit|n
+- ocean|n
+- tub|n
+- bee|n
+- victim|n
+- bum|n
+- wind|v
+- disaster|n
+- depend|v
+- river|n
+- smooth|j
+- gentle|j
+- flush|v
+- source|n
+- picnic|n
+- mountain|n
+authored: false
+chunks:
+- a good soup
+- about this soup
+- a good bottom
+- about this bottom
+- a good nature
+- about this nature
+- a good outfit
+- about this outfit
+- a good ocean
+- about this ocean
+- a good tub
+- about this tub
+model_sentences:
+- I would like a bowl of hot soup.
+- There is a cat at the bottom of the street.
+- They need to dig a hole for the tree.
+- We must respect the power of nature around us.
+- He bought a new outfit for the mountain trip.
+- The blue ocean looks beautiful from the shore.
+- She filled the tub with warm water.
+- A bee landed on the bright flower.
+- He fell victim to a very common cold.
+- The cat hid behind my bum.
+- The dog winded the trail quickly.
+- The heavy rain caused a terrible disaster.
+- Our success does not depend on the weather today.
+- We can sail up the river by boat.
+- We treated the polished track as smooth and ignored friction.
+- She has a very gentle nature.
+- Please flush the tiles into place.
+- The spring is the source of the river.
+- We had a picnic near the river.
+- We visited that mountain last year. The scenery was beautiful.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời tiết & Thiên nhiên (3)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

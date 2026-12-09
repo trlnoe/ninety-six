@@ -1,0 +1,66 @@
+id: L2-U039-time-3
+level: L2
+theme: time
+title_en: Time & Schedule (3)
+title_vi: Thời gian & Lịch trình (3)
+words:
+- holiday|n
+- often|r
+- alien|n
+- today|n
+- local|j
+- climb|v
+- match|n
+- fourteen|m
+- half|n
+- booze|n
+- bachelor|n
+- challenge|v
+- generation|n
+- training|n
+- announce|v
+- accent|n
+- print|v
+- discount|n
+- damage|n
+- lost|j
+authored: false
+chunks:
+- a good holiday
+- about this holiday
+- work often
+- speak often
+- a good alien
+- about this alien
+- a good today
+- about this today
+- really local
+- feel local
+- a good match
+- about this match
+model_sentences:
+- I will be on holiday next week.
+- I often drink coffee in the morning.
+- A stranger is not always an alien.
+- Today is perfect for a short walk.
+- We must contact the local authorities for help.
+- We climb the hill every weekend.
+- He struck a match and lit the candle.
+- He is fourteen years old now.
+- We will be there in half an hour.
+- They went out for some booze on Friday night.
+- The bachelor was useful in class.
+- The guard will challenge anyone at night.
+- The generation of new ideas took time.
+- The soldiers need more training before the mission.
+- They will announce the new results tomorrow morning.
+- The accent fell on the second word.
+- The newspaper will print the story tomorrow.
+- We got a discount for paying early.
+- Late buses cause damage to the schedule.
+- I lost my wallet yesterday.
+conversations: []
+missions: []
+speaking_task: Nói liên tục trong 60 giây về chủ đề 'Thời gian & Lịch trình (3)'.
+  Hãy dùng ít nhất 5 từ mới trong bài và kể một tình huống thật của bản thân.
+reviewed: false

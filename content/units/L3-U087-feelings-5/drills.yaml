@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: A gentle touch can calm a child.
+  target_ids:
+  - touch|n
+  answer: A gentle touch can calm a child.
+- type: shadowing
+  prompt: She does not have any religious beliefs.
+  target_ids:
+  - religious|j
+  answer: She does not have any religious beliefs.
+- type: shadowing
+  prompt: The couple discussed love without mentioning orgasm.
+  target_ids:
+  - orgasm|n
+  answer: The couple discussed love without mentioning orgasm.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'awful' (Đáng kinh sợ; uy nghi, oai nghiêm;
+    Dễ sợ, khủng khiếp).
+  target_ids:
+  - awful|r
+  accept:
+  - awful
+  - awful
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'combination' (Sự kết hợp, sự phối hợp; Sự
+    hoá hợp).
+  target_ids:
+  - combination|n
+  accept:
+  - combination
+  - combination
+  - combinations
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'slutty' (Đĩ thoã, dâm dật, lăng loàn).
+  target_ids:
+  - slutty|j
+  accept:
+  - slutty
+  - slutty
+  - sluttier
+  - sluttiest
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''genetic''
+    (Căn nguyên, (thuộc) nguồn gốc; Di truyền học).'
+  target_ids:
+  - genetic|j
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'wooden' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'wooden'.
+  target_ids:
+  - wooden|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Feelings & Emotions (5)'' (dùng các từ: touch, religious,
+    orgasm, awful, combination) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - touch|n
+  - religious|j
+  - orgasm|n
+  - awful|r
+  - combination|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Feelings & Emotions (5)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - touch|n
+  - religious|j
+  - orgasm|n
+  time_limit_s: 60

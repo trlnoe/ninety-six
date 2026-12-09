@@ -1,0 +1,69 @@
+- type: shadowing
+  prompt: Do you want to come along?
+  target_ids:
+  - along|fw
+  answer: Do you want to come along?
+- type: shadowing
+  prompt: We're open till five today.
+  target_ids:
+  - till|fw
+  answer: We're open till five today.
+- type: shadowing
+  prompt: Everyone is here except Kevin.
+  target_ids:
+  - except|fw
+  answer: Everyone is here except Kevin.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'unless' (trừ khi).
+  target_ids:
+  - unless|fw
+  accept:
+  - unless
+  - unless
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'half' (một nửa).
+  target_ids:
+  - half|fw
+  accept:
+  - half
+  - half
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'less' (ít hơn).
+  target_ids:
+  - less|fw
+  accept:
+  - less
+  - less
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''none''
+    (không cái nào, không ai).'
+  target_ids:
+  - none|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'himself' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'himself'.
+  target_ids:
+  - himself|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Family Day'' (dùng các từ: along, till, except, unless,
+    half) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - along|fw
+  - till|fw
+  - except|fw
+  - unless|fw
+  - half|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Family Day' và cố gắng dùng ít nhất 3 từ mới
+    trong bài.
+  target_ids:
+  - along|fw
+  - till|fw
+  - except|fw
+  time_limit_s: 60

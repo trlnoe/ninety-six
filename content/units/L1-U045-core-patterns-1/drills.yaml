@@ -1,0 +1,71 @@
+- type: shadowing
+  prompt: I'd like to tell you about myself.
+  target_ids:
+  - I|fw
+  answer: I'd like to tell you about myself.
+- type: shadowing
+  prompt: Thank you for having me.
+  target_ids:
+  - you|fw
+  answer: Thank you for having me.
+- type: shadowing
+  prompt: The museum opens at ten.
+  target_ids:
+  - the|fw
+  answer: The museum opens at ten.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'a' ((mạo từ) một (dùng trước danh từ đếm
+    được số ít)).
+  target_ids:
+  - a|fw
+  accept:
+  - a
+  - a
+  - an
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'to' (đến, tới; (to + động từ) để).
+  target_ids:
+  - to|fw
+  accept:
+  - to
+  - to
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'it' (nó, điều đó (vật, sự việc)).
+  target_ids:
+  - it|fw
+  accept:
+  - it
+  - it
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''not''
+    (không).'
+  target_ids:
+  - not|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'that' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'that'.
+  target_ids:
+  - that|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''The Museum Interview'' (dùng các từ: I, you, the, a, to)
+    trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - I|fw
+  - you|fw
+  - the|fw
+  - a|fw
+  - to|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'The Museum Interview' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - I|fw
+  - you|fw
+  - the|fw
+  time_limit_s: 60

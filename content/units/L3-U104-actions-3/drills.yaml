@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: We haunt the library when exams begin.
+  target_ids:
+  - haunt|v
+  answer: We haunt the library when exams begin.
+- type: shadowing
+  prompt: She works behind the counter at the bakery.
+  target_ids:
+  - counter|n
+  answer: She works behind the counter at the bakery.
+- type: shadowing
+  prompt: You should plant some flowers in the garden.
+  target_ids:
+  - plant|v
+  answer: You should plant some flowers in the garden.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'firm' (Chắc, rắn chắc; Vững chắc; bền vững).
+  target_ids:
+  - firm|j
+  accept:
+  - firm
+  - firm
+  - firmer
+  - firmest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'reduce' (Giảm, giảm bớt, hạ; Làm nhỏ đi,
+    làm gầy đi, làm yếu đi).
+  target_ids:
+  - reduce|v
+  accept:
+  - reduce
+  - reduce
+  - reduced
+  - reduces
+  - reducing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hay' (Cỏ khô (cho súc vật ăn)).
+  target_ids:
+  - hay|n
+  accept:
+  - hay
+  - hay
+  - hays
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''plug''
+    (bít lại bằng nút; nút lại).'
+  target_ids:
+  - plug|v
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'blessing' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'blessing'.
+  target_ids:
+  - blessing|n
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Everyday Actions (3)'' (dùng các từ: haunt, counter, plant,
+    firm, reduce) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - haunt|v
+  - counter|n
+  - plant|v
+  - firm|j
+  - reduce|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Everyday Actions (3)' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - haunt|v
+  - counter|n
+  - plant|v
+  time_limit_s: 60

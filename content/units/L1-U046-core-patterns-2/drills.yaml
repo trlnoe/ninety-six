@@ -1,0 +1,69 @@
+- type: shadowing
+  prompt: That's Kevin's desk, and this is mine.
+  target_ids:
+  - '''s|fw'
+  answer: That's Kevin's desk, and this is mine.
+- type: shadowing
+  prompt: I was on my feet all day.
+  target_ids:
+  - all|fw
+  answer: I was on my feet all day.
+- type: shadowing
+  prompt: Do you want to have lunch with us?
+  target_ids:
+  - with|fw
+  answer: Do you want to have lunch with us?
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'he' (anh ấy, ông ấy, cậu ấy).
+  target_ids:
+  - he|fw
+  accept:
+  - he
+  - he
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'but' (nhưng).
+  target_ids:
+  - but|fw
+  accept:
+  - but
+  - but
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'about' (về; khoảng).
+  target_ids:
+  - about|fw
+  accept:
+  - about
+  - about
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''at''
+    (ở, tại; lúc).'
+  target_ids:
+  - at|fw
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'they' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'they'.
+  target_ids:
+  - they|fw
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''First Day at the Museum'' (dùng các từ: ''s, all, with,
+    he, but) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - '''s|fw'
+  - all|fw
+  - with|fw
+  - he|fw
+  - but|fw
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'First Day at the Museum' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - '''s|fw'
+  - all|fw
+  - with|fw
+  time_limit_s: 60

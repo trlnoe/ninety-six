@@ -1,0 +1,192 @@
+unit: L1-U021-opinions
+reviewed: false
+source: "machine-authored (claude-opus-5-5), 2026-12-08 — needs teacher review"
+title_vi: "Về quê ăn Tết hay ở lại?"
+title_en: "Go Home for Tet or Stay?"
+intro_vi: "Tập 21: Vé máy bay về Việt Nam dịp Tết đắt khủng khiếp. Boy phân vân: về quê hay ở lại học lớp mùa đông? Cả nhà Jake và ông Walter mỗi người một ý. Học cách nêu ý kiến, đồng ý, phản đối và đưa ra quyết định."
+cast: [Boy, Jake, Chloe, Walter]
+names: [Tet, Vietnam]
+extra_vocab:
+  winter: "mùa đông"
+words:
+  think|v:
+    gloss_vi: "nghĩ, cho rằng"
+    chunks: ["I think…", "I don't think so", "what do you think?", "think about"]
+    example: "What do you think I should do?"
+    example_vi: "Bạn nghĩ mình nên làm gì?"
+  right|j:
+    gloss_vi: "đúng; phải (bên phải)"
+    chunks: ["you're right", "the right answer", "on the right"]
+    example: "You're right. I should call my mom."
+    example_vi: "Bạn nói đúng. Mình nên gọi cho mẹ."
+  really|r:
+    gloss_vi: "thật sự, rất; (Really?) Thật à?"
+    chunks: ["really?", "really good", "not really", "I really want…"]
+    example: "I really want to go home this year."
+    example_vi: "Năm nay mình thật sự muốn về nhà."
+  mean|v:
+    gloss_vi: "có nghĩa là; ý là"
+    note_vi: "'I mean…' dùng để nói rõ hơn ý mình: 'Nó đắt. Ý mình là, rất đắt.' 'What do you mean?' = 'Ý bạn là sao?'"
+    chunks: ["I mean…", "what do you mean?", "I didn't mean it"]
+    example: "What do you mean? I don't understand."
+    example_vi: "Ý bạn là sao? Mình không hiểu."
+  maybe|r:
+    gloss_vi: "có lẽ"
+    chunks: ["maybe", "maybe not", "maybe next time"]
+    example: "Maybe we can go next year."
+    example_vi: "Có lẽ sang năm tụi mình đi được."
+  right|u:
+    gloss_vi: "(Right?) đúng không?; (Right.) ừ, đúng rồi"
+    note_vi: "Cuối câu, 'right?' = 'đúng không?'. Đứng một mình 'Right.' = 'Ừ/Đúng rồi' (đang nghe, đồng ý)."
+    chunks: ["…, right?", "right!", "oh, right"]
+    example: "You're coming tonight, right?"
+    example_vi: "Tối nay bạn đến chứ, đúng không?"
+  right|r:
+    gloss_vi: "ngay; đúng (chỗ)"
+    chunks: ["right now", "right here", "right away", "right back"]
+    example: "I need an answer right now."
+    example_vi: "Mình cần câu trả lời ngay bây giờ."
+  believe|v:
+    gloss_vi: "tin"
+    chunks: ["I can't believe…", "believe me", "believe in"]
+    example: "I can't believe the price!"
+    example_vi: "Không thể tin nổi cái giá!"
+  guess|v:
+    gloss_vi: "đoán; (I guess) chắc là, thôi thì"
+    note_vi: "'I guess' rất hay dùng để nói ý kiến nhẹ nhàng, không chắc lắm: 'I guess you're right.' = 'Chắc bạn đúng.'"
+    chunks: ["I guess so", "guess what?", "I guess…"]
+    example: "I guess you're right."
+    example_vi: "Chắc bạn nói đúng."
+  wrong|j:
+    gloss_vi: "sai; có vấn đề"
+    chunks: ["what's wrong?", "the wrong way", "you're wrong", "go wrong"]
+    example: "Sorry, I think you're wrong about that."
+    example_vi: "Xin lỗi, mình nghĩ bạn sai chỗ đó rồi."
+  idea|n:
+    gloss_vi: "ý tưởng, ý kiến"
+    chunks: ["good idea", "no idea", "I have an idea"]
+    example: "That's a great idea!"
+    example_vi: "Ý hay đấy!"
+  real|j:
+    gloss_vi: "thật, thực sự"
+    chunks: ["for real?", "real life", "the real problem"]
+    example: "The real problem is money."
+    example_vi: "Vấn đề thực sự là tiền."
+  probably|r:
+    gloss_vi: "có lẽ, có khả năng"
+    chunks: ["probably", "probably not", "I'll probably…"]
+    example: "I'll probably stay here for the winter."
+    example_vi: "Có lẽ mùa đông mình sẽ ở lại đây."
+  important|j:
+    gloss_vi: "quan trọng"
+    chunks: ["very important", "the most important thing", "it's important to…"]
+    example: "Family is the most important thing."
+    example_vi: "Gia đình là điều quan trọng nhất."
+  reason|n:
+    gloss_vi: "lý do"
+    chunks: ["for some reason", "the reason is…", "no reason"]
+    example: "The reason is simple: I miss my family."
+    example_vi: "Lý do đơn giản thôi: mình nhớ gia đình."
+  decide|v:
+    gloss_vi: "quyết định"
+    chunks: ["decide to…", "I can't decide", "it's up to you to decide"]
+    example: "I can't decide what to do."
+    example_vi: "Mình không quyết được nên làm gì."
+  matter|v:
+    gloss_vi: "quan trọng, có ý nghĩa"
+    chunks: ["it doesn't matter", "what matters is…", "does it matter?"]
+    example: "It doesn't matter. We can eat anywhere."
+    example_vi: "Không quan trọng. Ăn ở đâu cũng được."
+  agree|v:
+    gloss_vi: "đồng ý"
+    chunks: ["I agree", "I don't agree", "agree with you"]
+    example: "I agree with you a hundred percent."
+    example_vi: "Mình đồng ý với bạn một trăm phần trăm."
+  matter|n:
+    gloss_vi: "vấn đề, chuyện; (What's the matter?) Có chuyện gì vậy?"
+    chunks: ["what's the matter?", "no matter what", "as a matter of fact"]
+    example: "What's the matter? You look sad."
+    example_vi: "Có chuyện gì vậy? Trông bạn buồn thế."
+  ridiculous|j:
+    gloss_vi: "lố bịch, vô lý"
+    chunks: ["that's ridiculous", "a ridiculous price"]
+    example: "Two thousand dollars? That's ridiculous!"
+    example_vi: "Hai nghìn đô á? Vô lý quá!"
+  shit|n:
+    gloss_vi: "(từ tục) cứt; dùng để chửi khi bực"
+    note_vi: "Từ tục. Phim Mỹ dùng rất nhiều ('Oh, shit!' = 'Chết tiệt!'), nhưng đừng nói ở trường, chỗ làm hay với người lớn. Thay bằng 'Oh no!' hoặc 'Shoot!'."
+    dialogue_exempt: true
+    chunks: ["(chỉ cần nghe hiểu)"]
+    example: "In movies people say 'shit' when they're angry."
+    example_vi: "Trong phim người ta nói từ này khi bực mình."
+  decision|n:
+    gloss_vi: "quyết định"
+    chunks: ["make a decision", "a big decision", "the right decision"]
+    example: "It's a big decision. Take your time."
+    example_vi: "Đây là một quyết định lớn. Cứ từ từ."
+  right|n:
+    gloss_vi: "quyền; (bên) phải"
+    chunks: ["you have the right to…", "on your right", "the right to vote"]
+    example: "You have the right to change your mind."
+    example_vi: "Bạn có quyền đổi ý mà."
+dialogues:
+  - title_vi: "Vé máy bay đắt quá"
+    title_en: "The ticket price"
+    situation_vi: "Tối thứ Năm trong căn hộ. Boy nhìn màn hình điện thoại, mặt buồn so."
+    lines:
+      - {speaker: Jake, en: "What's the matter? You look sad.", vi: "Có chuyện gì vậy? Trông bạn buồn thế."}
+      - {speaker: Boy, en: "I'm looking at tickets home for Tet. I can't believe the price.", vi: "Mình đang xem vé về quê ăn Tết. Không tin nổi cái giá."}
+      - {speaker: Jake, en: "How much?", vi: "Bao nhiêu?"}
+      - {speaker: Boy, en: "Two thousand dollars. That's ridiculous, right?", vi: "Hai nghìn đô. Vô lý quá, đúng không?"}
+      - {speaker: Jake, en: "Wow. Yeah, that's a lot. But is it really that important to go?", vi: "Trời. Ừ, nhiều thật. Nhưng về quê có thật sự quan trọng đến vậy không?"}
+      - {speaker: Boy, en: "Tet is like Christmas for us. I mean, it's the most important time for family.", vi: "Tết giống Giáng sinh của tụi mình. Ý mình là, đó là dịp quan trọng nhất với gia đình."}
+      - {speaker: Jake, en: "Right. Then maybe money doesn't matter so much.", vi: "Đúng rồi. Vậy có lẽ tiền không quan trọng lắm."}
+      - {speaker: Boy, en: "But there's a winter class I want to take. That's the other reason.", vi: "Nhưng có một lớp mùa đông mình muốn học. Đó là lý do còn lại."}
+      - {speaker: Jake, en: "Hmm. I have no idea what I'd do. It's a big decision.", vi: "Ừm. Mình cũng không biết mình sẽ làm gì. Quyết định lớn đấy."}
+      - {speaker: Boy, en: "I know. I need to decide right now, before the price goes up again.", vi: "Biết mà. Mình phải quyết ngay bây giờ, trước khi giá lại tăng."}
+  - title_vi: "Mỗi người một ý"
+    title_en: "Everyone has an opinion"
+    situation_vi: "Hôm sau, Chloe ghé qua chơi. Ông Walter cũng sang mượn ít đường. Boy hỏi ý kiến cả hai."
+    lines:
+      - {speaker: Chloe, en: "I think you should go home. Family comes first.", vi: "Chị nghĩ em nên về nhà. Gia đình là trên hết."}
+      - {speaker: Walter, en: "I don't agree. You're young. Take the class and go home in summer.", vi: "Tôi không đồng ý. Cháu còn trẻ. Cứ học lớp đó rồi hè hãy về."}
+      - {speaker: Chloe, en: "Sorry, Walter, but I think you're wrong. She misses her mom!", vi: "Xin lỗi bác Walter, nhưng cháu nghĩ bác sai rồi. Con bé nhớ mẹ mà!"}
+      - {speaker: Walter, en: "Of course she does. But what does her mom want? That's the real question.", vi: "Đương nhiên rồi. Nhưng mẹ con bé muốn gì? Đó mới là câu hỏi thật sự."}
+      - {speaker: Boy, en: "That's a great idea. I'll call her and ask.", vi: "Ý hay đấy ạ. Cháu sẽ gọi hỏi mẹ."}
+      - {speaker: Boy, en: "(later) She said I should take the class. She believes in me.", vi: "(lát sau) Mẹ bảo con nên học lớp đó. Mẹ tin con."}
+      - {speaker: Chloe, en: "Really? Well, I guess she's right. Moms usually are.", vi: "Thật à? À, chắc là mẹ em đúng. Mẹ thì thường là đúng mà."}
+      - {speaker: Walter, en: "So you'll probably stay for the winter?", vi: "Vậy chắc cháu sẽ ở lại qua mùa đông?"}
+      - {speaker: Boy, en: "Yes. But I'll go home in summer, for sure.", vi: "Dạ. Nhưng hè cháu chắc chắn sẽ về."}
+      - {speaker: Walter, en: "Good. And remember, you always have the right to change your mind.", vi: "Tốt. Và nhớ nhé, cháu luôn có quyền đổi ý."}
+missions:
+  - prompt_vi: "Nêu ý kiến của bạn: 'Du học có thật sự đáng không?' Dùng I think / I mean / The reason is."
+    prompt_en: "Give your opinion: Is studying abroad really worth it?"
+    targets: [think|v, really|r, mean|v, reason|n, important|j]
+    sample: "I think studying abroad is really important. I mean, you learn a new language and a new way of life. The reason is simple: you grow up fast."
+  - prompt_vi: "Bạn A nói: 'Tiền là quan trọng nhất.' Bạn đồng ý hay phản đối? Trả lời lịch sự bằng 3–4 câu."
+    prompt_en: "Someone says, 'Money is the most important thing.' Agree or disagree politely."
+    targets: [agree|v, wrong|j, right|j, matter|v, guess|v]
+    sample: "Sorry, but I don't agree. I guess money is important, but you're wrong about one thing. Family and health matter more. I think I'm right about that."
+  - prompt_vi: "Kể về một quyết định lớn bạn đã đưa ra (chọn trường, chọn ngành…). Ai giúp bạn quyết định?"
+    prompt_en: "Tell me about a big decision you made. Who helped you decide?"
+    targets: [decision|n, decide|v, maybe|r, probably|r, believe|v, idea|n]
+    sample: "My biggest decision was my university. I couldn't decide. Maybe business, maybe English? My dad believed in me. In the end, his idea was right. I'll probably thank him forever."
+resources:
+  - title: "Nghe người Mỹ nói “I guess”"
+    url: "https://youglish.com/pronounce/i%20guess/english/us"
+    kind: pronunciation
+    source: "YouGlish"
+    task_vi: "Nghe 5 clip. Để ý 'I guess' làm câu nghe mềm hơn. Thêm 'I guess' vào 3 ý kiến của bạn hôm nay."
+    targets: [guess|v]
+  - title: "Video: Agreeing and disagreeing politely in English"
+    url: "https://www.youtube.com/results?search_query=agreeing+and+disagreeing+politely+english"
+    kind: search
+    source: "YouTube (tìm kiếm)"
+    task_vi: "Xem 1 video. Viết 3 câu đồng ý và 3 câu phản đối lịch sự. Tranh luận vui 2 phút với bạn cùng học."
+    targets: [agree|v, think|v, wrong|j]
+  - title: "Vietnamese New Year (Tết) — Simple English Wikipedia"
+    url: "https://simple.wikipedia.org/wiki/T%E1%BA%BFt"
+    kind: article
+    source: "Simple English Wikipedia"
+    task_vi: "Đọc bài. Giải thích cho một người nước ngoài 'Vì sao Tết quan trọng?' bằng 3 câu, dùng 'The reason is…'."
+    targets: [important|j, reason|n]

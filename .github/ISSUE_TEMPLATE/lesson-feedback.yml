@@ -1,0 +1,32 @@
+name: Góp ý bài học / Lesson feedback
+description: Nghĩa sai, câu ví dụ gượng, hội thoại không tự nhiên, link hỏng…
+labels: [content]
+body:
+  - type: input
+    id: unit
+    attributes:
+      label: Bài học / Unit
+      description: Mã bài, ví dụ L1-U041-food (xem trên URL)
+      placeholder: L1-U041-food
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Loại góp ý / Kind
+      options:
+        - Nghĩa tiếng Việt chưa đúng / Wrong gloss
+        - Câu ví dụ không tự nhiên / Unnatural example
+        - Hội thoại / Dialogue
+        - Nhiệm vụ nói / Speaking mission
+        - Link tài nguyên hỏng / Broken resource link
+        - Khác / Other
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Chi tiết / Details
+      description: Câu hiện tại và đề xuất sửa (nếu có).
+    validations:
+      required: true

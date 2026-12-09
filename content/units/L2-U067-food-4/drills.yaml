@@ -1,0 +1,74 @@
+- type: shadowing
+  prompt: He swung the mall with both hands.
+  target_ids:
+  - mall|n
+  answer: He swung the mall with both hands.
+- type: shadowing
+  prompt: I ate a banana after breakfast.
+  target_ids:
+  - banana|n
+  answer: I ate a banana after breakfast.
+- type: shadowing
+  prompt: They planted many vegetables in the small garden.
+  target_ids:
+  - garden|n
+  answer: They planted many vegetables in the small garden.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'punish' (Phạt, trừng phạt, trừng trị).
+  target_ids:
+  - punish|v
+  accept:
+  - punish
+  - punish
+  - punished
+  - punishes
+  - punishing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'grape' (Quả nho; Grape-shot).
+  target_ids:
+  - grape|n
+  accept:
+  - grape
+  - grape
+  - grapes
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'hamburger' (Thịt băm viên; Xúc xích hambua).
+  target_ids:
+  - hamburger|n
+  accept:
+  - hamburger
+  - hamburger
+  - hamburgers
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''comedy''
+    (Kịch vui, hài kịch; Thể kịch nói thông thường).'
+  target_ids:
+  - comedy|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'ring' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'ring'.
+  target_ids:
+  - ring|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Food & Eating (4)'' (dùng các từ: mall, banana, garden,
+    punish, grape) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - mall|n
+  - banana|n
+  - garden|n
+  - punish|v
+  - grape|n
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Food & Eating (4)' và cố gắng dùng ít nhất 3
+    từ mới trong bài.
+  target_ids:
+  - mall|n
+  - banana|n
+  - garden|n
+  time_limit_s: 60

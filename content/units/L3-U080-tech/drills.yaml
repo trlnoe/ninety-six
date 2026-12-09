@@ -1,0 +1,79 @@
+- type: shadowing
+  prompt: Please send us a sample of your product.
+  target_ids:
+  - sample|n
+  answer: Please send us a sample of your product.
+- type: shadowing
+  prompt: They need to search the house for any weapons.
+  target_ids:
+  - search|v
+  answer: They need to search the house for any weapons.
+- type: shadowing
+  prompt: Technology changes the way we study.
+  target_ids:
+  - technology|n
+  answer: Technology changes the way we study.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'capture' (Bắt giữ, bắt; Đoạt được, lấy được,
+    chiếm được, giành được, thu hút).
+  target_ids:
+  - capture|v
+  accept:
+  - capture
+  - capture
+  - captured
+  - captures
+  - capturing
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'record' (Ghi, ghi chép; Thu, thâu, ghi (vào
+    đĩa hát, máy ghi âm)).
+  target_ids:
+  - record|v
+  accept:
+  - record
+  - record
+  - recorded
+  - recording
+  - records
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'calendar' (Lịch (ghi năm tháng); Lịch công
+    tác).
+  target_ids:
+  - calendar|n
+  accept:
+  - calendar
+  - calendar
+  - calendars
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''joint''
+    (Chỗ nối, mối nối, đầu nối; Khớp (xương)).'
+  target_ids:
+  - joint|n
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'intimate' bằng tiếng Anh đơn giản mà KHÔNG nói trực
+    tiếp từ 'intimate'.
+  target_ids:
+  - intimate|j
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Technology & Media'' (dùng các từ: sample, search, technology,
+    capture, record) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - sample|n
+  - search|v
+  - technology|n
+  - capture|v
+  - record|v
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Technology & Media' và cố gắng dùng ít nhất
+    3 từ mới trong bài.
+  target_ids:
+  - sample|n
+  - search|v
+  - technology|n
+  time_limit_s: 60

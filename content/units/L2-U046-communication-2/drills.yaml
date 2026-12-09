@@ -1,0 +1,76 @@
+- type: shadowing
+  prompt: Do not say such silly things in public.
+  target_ids:
+  - silly|j
+  answer: Do not say such silly things in public.
+- type: shadowing
+  prompt: His statement was a complete lie.
+  target_ids:
+  - lie|n
+  answer: His statement was a complete lie.
+- type: shadowing
+  prompt: The ship crossed the channel at dawn.
+  target_ids:
+  - channel|n
+  answer: The ship crossed the channel at dawn.
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'bald' (Hói (đầu); Trọc trụi).
+  target_ids:
+  - bald|j
+  accept:
+  - bald
+  - bald
+  - balder
+  - baldest
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'fabulous' (Thần thoại, (thuộc) truyện cổ
+    tích; bịa đặt, hoang đường; Chuyên về thần thoại, chuyên về truyện cổ tích).
+  target_ids:
+  - fabulous|j
+  accept:
+  - fabulous
+  - fabulous
+  time_limit_s: 15
+- type: cue_to_sentence
+  prompt: Nói một câu tiếng Anh dùng từ 'receive' (Nhận, lĩnh, thu; Tiếp, tiếp đón,
+    tiếp đãi).
+  target_ids:
+  - receive|v
+  accept:
+  - receive
+  - receive
+  - receives
+  - receiving
+  - received
+  time_limit_s: 15
+- type: rapid_qa
+  prompt: 'Trả lời nhanh trong 10 giây: kể một việc thật của bạn hôm nay có dùng ''truly''
+    (Thật, sự thật, đúng; Thành thật, thành khẩn, chân thành).'
+  target_ids:
+  - truly|r
+  time_limit_s: 10
+- type: taboo
+  prompt: Giải thích nghĩa của 'lift' bằng tiếng Anh đơn giản mà KHÔNG nói trực tiếp
+    từ 'lift'.
+  target_ids:
+  - lift|v
+  time_limit_s: 30
+- type: four_three_two
+  prompt: 'Nói về chủ đề ''Talking & Information (2)'' (dùng các từ: silly, lie, channel,
+    bald, fabulous) trong 60 giây — thử lặp lại nhanh hơn ở lần 2.'
+  target_ids:
+  - silly|j
+  - lie|n
+  - channel|n
+  - bald|j
+  - fabulous|j
+  time_limit_s: 60
+- type: roleplay
+  prompt: Đóng vai hội thoại ngắn về 'Talking & Information (2)' và cố gắng dùng ít
+    nhất 3 từ mới trong bài.
+  target_ids:
+  - silly|j
+  - lie|n
+  - channel|n
+  time_limit_s: 60
