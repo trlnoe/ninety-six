@@ -124,6 +124,7 @@ def export_web_bundles(
 
     unit_summaries: list[dict] = []
     authored_gloss: dict[str, str] = {}
+    authored_example: dict[str, str] = {}
     for u_dir in sorted(units_dir.iterdir()):
         unit_file = u_dir / "unit.yaml"
         if not unit_file.exists():
@@ -145,6 +146,8 @@ def export_web_bundles(
             note = notes.get(wid)
             if note:
                 authored_gloss[wid] = note.get("gloss_vi", w["gloss_vi"])
+                if note.get("example"):
+                    authored_example[wid] = note["example"]
                 w["gloss_vi"] = note.get("gloss_vi", w["gloss_vi"])
                 w["natural_example"] = note.get("example", w.get("natural_example"))
                 w["example_vi"] = note.get("example_vi")
@@ -190,6 +193,10 @@ def export_web_bundles(
             "unit": summary["id"],
             "ipa": lexicon[wid]["ipa"],
             "gloss_vi": authored_gloss.get(wid, lexicon[wid]["gloss_vi"]),
+            "inflections": lexicon[wid].get("inflections", [lexicon[wid]["lemma"]]),
+            "example": authored_example.get(wid)
+            or lexicon[wid].get("natural_example")
+            or lexicon[wid].get("example"),
         }
         for summary in unit_summaries
         for wid in sorted(

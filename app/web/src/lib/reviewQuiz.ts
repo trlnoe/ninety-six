@@ -11,6 +11,8 @@ export interface ReviewWord {
   unit: string;
   ipa: string;
   gloss_vi: string;
+  inflections?: string[];
+  example?: string | null;
 }
 
 export type Direction = "en2vi" | "vi2en";
@@ -95,14 +97,75 @@ export function buildReviewRound(
   learned: ReviewWord[],
   distractorPool: ReviewWord[],
   mode: DirectionMode,
-  size = 10,
+  size?: number,
   rand: () => number = Math.random
 ): ReviewQuestion[] {
-  const window = learned.slice(0, Math.max(size * 2, Math.ceil(learned.length / 2)));
-  return shuffle(window, rand)
-    .slice(0, size)
-    .map((w) => {
-      const direction: Direction = mode === "mixed" ? (rand() < 0.5 ? "en2vi" : "vi2en") : mode;
-      return makeQuestion(w, direction, distractorPool, rand);
-    });
+  const pool =
+    size && size < learned.length
+      ? shuffle(learned.slice(0, Math.max(size * 2, Math.ceil(learned.length / 2))), rand).slice(0, size)
+      : shuffle(learned, rand);
+  return pool.map((w) => {
+    const direction: Direction = mode === "mixed" ? (rand() < 0.5 ? "en2vi" : "vi2en") : mode;
+    return makeQuestion(w, direction, distractorPool, rand);
+  });
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function getExpectedForms(word: ReviewWord): string[] {
+  const forms = new Set<string>([word.lemma.trim()]);
+  for (const inf of word.inflections ?? []) {
+    if (inf.trim()) forms.add(inf.trim());
+  }
+  return Array.from(forms).sort((a, b) => b.length - a.length);
+}
+
+/** Mask the target word (or its inflection) in `word.example` for fill-in-the-blank. */
+export function makeClozePrompt(word: ReviewWord): { masked: string; answer: string; expectedForms: string[] } {
+  const expectedForms = getExpectedForms(word);
+  const sentence = (word.example ?? "").trim();
+  if (sentence) {
+    for (const form of expectedForms) {
+      const re = new RegExp(`\\b(${escapeRegExp(form)})\\b`, "i");
+      const m = sentence.match(re);
+      if (m) {
+        return {
+          masked: sentence.replace(re, "_____"),
+          answer: m[1],
+          expectedForms,
+        };
+      }
+    }
+  }
+  return {
+    masked: `Hãy điền từ tiếng Anh có nghĩa là "${shortGloss(word.gloss_vi)}": _____`,
+    answer: word.lemma,
+    expectedForms,
+  };
+}
+
+/** Check that a learner's written sentence has >= 4 words and uses the target word. */
+export function validateWrittenSentence(
+  sentence: string,
+  word: ReviewWord
+): { ok: boolean; reason?: string } {
+  const trimmed = sentence.trim();
+  const tokens: string[] = trimmed.toLowerCase().match(/[a-z']+/g) ?? [];
+  if (tokens.length < 4) {
+    return { ok: false, reason: "Hãy viết một câu đầy đủ ít nhất 4 từ tiếng Anh." };
+  }
+  const expected = getExpectedForms(word).map((f) => f.toLowerCase());
+  const normalized = trimmed.toLowerCase();
+  const used = expected.some((form) =>
+    form.includes(" ") ? normalized.includes(form) : tokens.includes(form)
+  );
+  if (!used) {
+    return {
+      ok: false,
+      reason: `Câu chưa có từ "${word.lemma}" (hoặc dạng biến đổi của nó).`,
+    };
+  }
+  return { ok: true };
 }
