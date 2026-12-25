@@ -6,14 +6,22 @@ import type { Point } from "./aiming";
 import { Chick, Chicken, Duck, Egg, Heart, Pig } from "./art";
 import { ring } from "./ring";
 
-export const CRITTERS: Record<Animal, { Art: (props: { hit?: boolean; wings?: boolean }) => React.ReactNode; says: string[] }> = {
-  pig: { Art: Pig, says: ["Ụt ịt?!", "Chóng mặt quá!", "Ủa alo?!", "Xì hơi rồiii!"] },
-  duck: { Art: Duck, says: ["Yêu quá đi!", "Quạc quạc, moa!", "Thương ghê!"] },
-  chicken: { Art: Chicken, says: ["Cục ta cục tác!", "Ơ, đẻ trứng!"] },
+interface Look {
+  Art: (props: { hit?: boolean }) => React.ReactNode;
+  says: string[];
+  /** How far below its centre it says so: clear of what it does next. */
+  sayBelow: number;
+}
+
+export const CRITTERS: Record<Animal, Look> = {
+  pig: { Art: (props) => <Pig wings {...props} />, sayBelow: 118, says: ["Ụt ịt?!", "Chóng mặt quá!", "Ủa alo?!", "Xì hơi rồiii!"] },
+  duck: { Art: Duck, sayBelow: -43, says: ["Yêu quá đi!", "Quạc quạc, moa!", "Thương ghê!"] },
+  chicken: { Art: Chicken, sayBelow: -43, says: ["Cục ta cục tác!", "Ơ, đẻ trứng!"] },
 };
 
-/** Drawings are this wide and high at most, around the Critter's centre. */
+/** From a Critter's centre to the edge of its drawing. */
 const HALF = CRITTER_SIZE / 2 + 4;
+/** As in balloon.css: the egg drops, hatches and fades. */
 const EGG_SECONDS = 2.6;
 /** After a hit, the duck and the chicken stroll on a little slower. */
 const STROLL = 0.65;
@@ -51,7 +59,7 @@ export function hitLasts(critter: Critter, sky: Sky): number {
 }
 
 /** Off the screen, with room for three ducklings behind. */
-function walk({ x, way }: Critter, sky: Sky) {
+function walk({ x, way }: Pick<Critter, "x" | "way">, sky: Sky) {
   const distance = (way === 1 ? sky.width - x : x) + 170;
   return { distance, seconds: distance / (critterSpeed(sky) * STROLL) };
 }
@@ -70,7 +78,7 @@ export function CritterHit({ critter, sky, calm }: { critter: Critter; sky: Sky;
         { duration: (flight.length / FPS) * 1000, fill: "forwards" }
       );
     } else {
-      const { distance, seconds } = walk({ animal, way, x, y } as Critter, sky);
+      const { distance, seconds } = walk({ x, way }, sky);
       mover.current!.animate([{ transform: at({ x, y }) }, { transform: at({ x: x + way * distance, y }) }], {
         duration: seconds * 1000,
         fill: "forwards",
@@ -109,7 +117,7 @@ export function CritterHit({ critter, sky, calm }: { critter: Critter; sky: Sky;
               </div>
             ))}
           <div className={animal === "pig" ? "" : "bln-hop"}>
-            <Art hit wings />
+            <Art hit />
           </div>
         </div>
       </div>

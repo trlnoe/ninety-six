@@ -56,6 +56,10 @@ _Avoid_: Point, XP
 The rarer play money, earned by several correct answers in a row.
 _Avoid_: Gem
 
+**Help** (trợ giúp):
+What the learner can buy during a Stage: slow motion, a hint, or one more life.
+_Avoid_: Power-up, booster
+
 **Shop** (cửa hàng):
 Where **Coins** and **Diamonds** buy looks for the **Hero** and its gun. No real money is involved.
 _Avoid_: Store, market

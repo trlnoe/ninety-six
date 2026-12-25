@@ -1,7 +1,7 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import { MAX_STARS, STAGES } from "./balloon/engine";
-import { ITEMS, type ItemId, type Outfit } from "./shop";
+import { HEROES, ITEMS, NO_MONEY, type ItemId, type Outfit } from "./shop";
 import type { GameSettings, LearnerStats, Money, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
@@ -134,7 +134,7 @@ const isItem = (v: unknown) => ITEMS.some((i) => i.id === v);
 /** Every part known, and owned according to the same file. */
 const isOutfit = (v: unknown, owned: unknown[]) =>
   isObject(v) &&
-  ["pig", "duck", "chicken"].includes(v.hero as string) &&
+  HEROES.some((h) => h.id === v.hero) &&
   (v.hat === null || ITEMS.some((i) => i.kind === "hat" && i.id === v.hat && owned.includes(i.id))) &&
   (v.sunglasses === false || (v.sunglasses === true && owned.includes("sunglasses"))) &&
   (v.gun === "bubble" || ITEMS.some((i) => i.kind === "gun" && i.id === v.gun && owned.includes(i.id)));
@@ -159,7 +159,7 @@ const noGames: GamesSection = {
   untickedWords: [],
   settings: null,
   balloonStars: [],
-  money: { coins: 0, diamonds: 0 },
+  money: NO_MONEY,
   items: [],
   outfit: null,
   lastGiftDay: null,

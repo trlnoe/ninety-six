@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ListChecks, Lock } from "lucide-react";
-import { Star } from "@/components/balloon/art";
+import { Coin, Diamond, Star } from "@/components/balloon/art";
+import { HeroArt } from "@/components/balloon/HeroArt";
 import { MAX_STARS, STAGES, openStages } from "@/lib/balloon/engine";
-import { getBalloonStars, getGameWordIds } from "@/lib/db";
+import { getBalloonStars, getBelongings, getGameWordIds } from "@/lib/db";
+import type { Belongings } from "@/lib/shop";
 
 const Bubbles = () => (
   <svg viewBox="0 0 200 100" className="h-full" aria-hidden>
@@ -88,10 +90,12 @@ const GAMES = [
 
 export default function GamesPage() {
   const [count, setCount] = useState<number | null>(null);
+  const [has, setHas] = useState<Belongings | null>(null);
   const [stars, setStars] = useState<number[] | null>(null);
 
   useEffect(() => {
     getGameWordIds().then((t) => setCount(t.size)).catch(() => {});
+    getBelongings().then(setHas).catch(() => {});
     getBalloonStars().then(setStars).catch(() => {});
   }, []);
 
@@ -127,6 +131,28 @@ export default function GamesPage() {
           </div>
         ))}
       </section>
+
+      <Link
+        href="/games/shop"
+        className="flex items-center gap-4 rounded-2xl border border-pink-200 bg-pink-50/70 p-5 hover:border-pink-400"
+      >
+        {has && (
+          <span className="shrink-0" style={{ zoom: 0.7 }}>
+            <HeroArt outfit={has.outfit} />
+          </span>
+        )}
+        <div className="min-w-0 flex-1">
+          <h2 className="font-bold text-slate-900">Cửa hàng</h2>
+          <p className="text-sm text-slate-600">Chọn nhân vật, sắm mũ, kính và súng. Mỗi ngày có một phần quà.</p>
+          {has && (
+            <p className="mt-1 flex items-center gap-1 text-sm font-bold text-slate-900">
+              <Coin size={18} /> {has.money.coins} <span className="sr-only">xu</span>
+              <Diamond size={18} /> {has.money.diamonds} <span className="sr-only">kim cương</span>
+            </p>
+          )}
+        </div>
+        <ArrowRight className="h-5 w-5 shrink-0 text-pink-600" />
+      </Link>
 
       <Link
         href="/games/words"

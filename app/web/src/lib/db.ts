@@ -221,7 +221,7 @@ export async function recordStars(stage: number, stars: number): Promise<void> {
 
 const MONEY = "money";
 const moneyIn = (row: { value: unknown } | undefined) =>
-  (row?.value as Money | undefined) ?? { coins: 0, diamonds: 0 };
+  (row?.value as Money | undefined) ?? shop.NO_MONEY;
 
 export async function getMoney(): Promise<Money> {
   return moneyIn(await (await getDB()).get("meta", MONEY));
@@ -262,11 +262,13 @@ export async function getBelongings(): Promise<Belongings> {
 /** One deal, all of it or none: nothing can come between looking at the money and taking it. */
 async function deal(make: (has: Belongings) => Belongings | null): Promise<Belongings | null> {
   const tx = (await getDB()).transaction("meta", "readwrite");
-  const after = make(await belongingsIn((key) => tx.store.get(key)));
+  const has = await belongingsIn((key) => tx.store.get(key));
+  const after = make(has);
   if (after) {
     await tx.store.put({ key: MONEY, value: after.money });
     await tx.store.put({ key: ITEMS, value: after.items });
-    await tx.store.put({ key: OUTFIT, value: after.outfit });
+    // Never the first outfit by itself: importing on a new computer must still bring the learner's own.
+    if (after.outfit !== has.outfit) await tx.store.put({ key: OUTFIT, value: after.outfit });
     if (after.lastGiftDay) await tx.store.put({ key: LAST_GIFT_DAY, value: after.lastGiftDay });
   }
   await tx.done;
@@ -278,10 +280,8 @@ export const buyItem = (id: ItemId) => deal((has) => shop.buyItem(has, id));
 export const openGiftBox = (random = Math.random) => deal((has) => shop.openGiftBox(has, random));
 export const takeDailyGift = (random = Math.random) => deal((has) => shop.takeDailyGift(has, today(), random));
 export const buyDiamond = () => deal(shop.buyDiamond);
-
-export async function saveOutfit(outfit: Outfit): Promise<void> {
-  await (await getDB()).put("meta", { key: OUTFIT, value: outfit });
-}
+export const wearItem = (id: ItemId, on: boolean) => deal((has) => shop.wearItem(has, id, on));
+export const chooseHero = (hero: Outfit["hero"]) => deal((has) => shop.chooseHero(has, hero));
 
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();

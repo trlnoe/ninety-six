@@ -4,6 +4,7 @@
  */
 
 import { shuffle } from "../games";
+import { NO_MONEY } from "../shop";
 import type { MapWord, Money } from "../types";
 
 /** A word as the game sees it. */
@@ -22,7 +23,7 @@ export interface Sky {
 }
 
 /** Anything in the sky that can be shot. */
-export interface Target {
+export interface Shootable {
   id: number;
   /** Centre, in pixels from the top left of the sky. */
   x: number;
@@ -31,7 +32,7 @@ export interface Target {
 }
 
 /** Something drifting up in a lane. */
-interface Floating extends Target {
+interface Floating extends Shootable {
   /** The path it sways around, and how far along the sway it is. */
   lane: number;
   sway: number;
@@ -48,7 +49,7 @@ export interface Treat extends Floating {
 
 export type Animal = "pig" | "duck" | "chicken";
 
-export interface Critter extends Target {
+export interface Critter extends Shootable {
   animal: Animal;
   /** Flying right (1) or left (-1). */
   way: 1 | -1;
@@ -56,6 +57,9 @@ export interface Critter extends Target {
   height: number;
   age: number;
 }
+
+/** Bronze, silver and gold. */
+export type CoinValue = 5 | 10 | 20;
 
 /** Help that can be bought during a Stage. */
 export type Help = "slow" | "hint" | "revive";
@@ -69,6 +73,8 @@ export type StageEvent =
   | { type: "tick"; seconds: number }
   | { type: "shoot"; id: number }
   | { type: Help }
+  /** The learner's money changed elsewhere, such as in the Shop in another tab. */
+  | { type: "recount"; money: Money }
   | { type: "resize"; sky: Sky };
 
 export type Happening =
@@ -81,7 +87,7 @@ export type Happening =
   | { type: "right"; bubble: Bubble; firstTry: boolean; helped: boolean; xp: number; coins: number }
   /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
   | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
-  | { type: "critter"; critter: Critter; coins: number }
+  | { type: "critter"; critter: Critter; coins: CoinValue }
   | { type: "treat"; treat: Treat }
   /** A Diamond bubble is on its way. */
   | { type: "diamondDue" }
@@ -163,6 +169,10 @@ const SLOW_SPEED = 0.4;
 const HINT_SECONDS = 4;
 const TREAT_SIZE = 72;
 export const CRITTER_SIZE = 84;
+const CRITTER_EVERY = { least: 5, most: 8 };
+/** The rest of the Critters drop gold. */
+const BRONZE_SHARE = 0.6;
+const SILVER_SHARE = 0.3;
 /** How busy and how fast each Stage is: bubbles on screen, and seconds to cross it. */
 const TUNING = [
   { bubbles: 5, crossing: 12 },
@@ -213,7 +223,7 @@ export const isListening = (s: Stage): boolean => s.number >= LISTENING_FROM && 
 /** What is written on a bubble. */
 export const bubbleText = (s: Stage, b: Bubble): string => (isListening(s) ? shownMeaning(b.word) : b.word.lemma);
 
-export const inSky = (s: Stage): Target[] => [...s.bubbles, ...s.treats, ...s.critters];
+export const inSky = (s: Stage): Shootable[] => [...s.bubbles, ...s.treats, ...s.critters];
 
 /** The right bubble shows itself: after a miss, or thanks to a hint. */
 export const isGlowing = (s: Stage): boolean => s.missedPrompt || s.hintFor > 0;
@@ -303,7 +313,7 @@ export function createStage({ number, words, newFrom, money, sky, random }: Stag
     total: STAGE_WORDS,
     xp: 0,
     money,
-    earned: { coins: 0, diamonds: 0 },
+    earned: NO_MONEY,
     combo: 0,
     bestCombo: 0,
     missed: [],
@@ -349,6 +359,9 @@ export function step(stage: Stage, event: StageEvent): { stage: Stage; happened:
     case "shoot":
       if (s.phase === "play") shoot(s, event.id, happened);
       break;
+    case "recount":
+      s.money = event.money;
+      break;
     case "slow":
     case "hint":
     case "revive":
@@ -375,6 +388,8 @@ function buy(s: Stage, help: Help, happened: Happening[]) {
   else {
     s.lives = 1;
     s.phase = "play";
+    // Time to find the word again: the right bubble may be about to escape.
+    s.promptAge = 0;
   }
 }
 
@@ -429,7 +444,7 @@ function treatDue(s: Stage): Treat["holds"] | null {
   return s.lives < MAX_LIVES && !heartUp && s.random() < HEART_CHANCE ? "heart" : null;
 }
 
-const untilCritter = (random: () => number) => 5 + random() * 3;
+const untilCritter = (random: () => number) => CRITTER_EVERY.least + random() * (CRITTER_EVERY.most - CRITTER_EVERY.least);
 
 /** The Critters take turns, from either side, over the top of the sky. */
 function launchCritter(s: Stage) {
@@ -518,7 +533,7 @@ function shoot(s: Stage, id: number, happened: Happening[]) {
 function hitCritter(s: Stage, critter: Critter, happened: Happening[]) {
   s.critters = s.critters.filter((c) => c !== critter);
   const luck = s.random();
-  const coins = luck < 0.6 ? 5 : luck < 0.9 ? 10 : 20;
+  const coins: CoinValue = luck < BRONZE_SHARE ? 5 : luck < BRONZE_SHARE + SILVER_SHARE ? 10 : 20;
   happened.push({ type: "critter", critter, coins });
   pay(s, { coins, diamonds: 0 }, happened);
 }

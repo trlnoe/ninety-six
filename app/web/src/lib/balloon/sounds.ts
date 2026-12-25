@@ -18,6 +18,12 @@ function tone(from: number, to: number, seconds: number, type: OscillatorType = 
   pitch.stop(start + seconds + 0.02);
 }
 
+/** Cut off whatever is still sounding or about to. */
+export function hush() {
+  void ctx?.close();
+  ctx = null;
+}
+
 export const sounds = {
   shot: () => tone(1500, 300, 0.09, "triangle", 0.12),
   /** Rises with every right answer in a row. */

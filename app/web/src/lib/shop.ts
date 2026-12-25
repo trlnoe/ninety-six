@@ -22,6 +22,7 @@ export type Item = { name: string; price: Money } & (
   | { id: Exclude<Gun, "bubble">; kind: "gun" }
 );
 
+export const NO_MONEY: Money = { coins: 0, diamonds: 0 };
 const coins = (n: number): Money => ({ coins: n, diamonds: 0 });
 
 export const ITEMS: Item[] = [
@@ -37,6 +38,11 @@ export const GIFT_BOX_PRICE = coins(80);
 export const DIAMOND_PRICE = coins(50);
 export const DAILY_GIFTS = [10, 15, 20, 30];
 
+export const HEROES: { id: Animal; name: string }[] = [
+  { id: "pig", name: "Lợn" },
+  { id: "duck", name: "Vịt" },
+  { id: "chicken", name: "Gà" },
+];
 export const FIRST_OUTFIT: Outfit = { hero: "pig", hat: null, sunglasses: false, gun: "bubble" };
 
 /** Everything of the learner's that the Shop can change. */
@@ -80,6 +86,13 @@ export function buyItem(has: Belongings, id: ItemId): Belongings | null {
   const item = notOwned(has.items).find((i) => i.id === id);
   return item ? take(has, item, item.price) : null;
 }
+
+export function wearItem(has: Belongings, id: ItemId, on: boolean): Belongings | null {
+  const item = has.items.includes(id) && ITEMS.find((i) => i.id === id);
+  return item ? { ...has, outfit: wear(has.outfit, item, on) } : null;
+}
+
+export const chooseHero = (has: Belongings, hero: Animal): Belongings => ({ ...has, outfit: { ...has.outfit, hero } });
 
 /** One of the items not yet owned, all equally likely. */
 export function openGiftBox(has: Belongings, random: () => number): Belongings | null {

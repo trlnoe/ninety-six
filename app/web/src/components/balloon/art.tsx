@@ -1,5 +1,7 @@
 /** Hand-drawn SVG art for the Balloon Game. All of it is decoration. */
 
+import type { CoinValue } from "@/lib/balloon/engine";
+
 export const Heart = ({ size = 22, off = false }: { size?: number; off?: boolean }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
     <path
@@ -33,9 +35,9 @@ export const Diamond = ({ size = 22 }: { size?: number }) => (
 );
 
 /** Bronze for 5, silver for 10, gold for 20: rim and face. */
-const METAL: Record<number, [string, string]> = { 5: ["#b45309", "#f0a868"], 10: ["#64748b", "#e2e8f0"], 20: ["#f59e0b", "#fcd34d"] };
+const METAL: Record<CoinValue, [string, string]> = { 5: ["#b45309", "#f0a868"], 10: ["#64748b", "#e2e8f0"], 20: ["#f59e0b", "#fcd34d"] };
 
-export const Coin = ({ size = 22, value = 20 }: { size?: number; value?: number }) => (
+export const Coin = ({ size = 22, value = 20 }: { size?: number; value?: CoinValue }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="10.5" fill={METAL[value][0]} />
     <circle cx="12" cy="11.3" r="9.5" fill={METAL[value][1]} />
     <circle cx="12" cy="11.3" r="6.8" fill="none" stroke={METAL[value][0]} strokeWidth="1.5" />
@@ -119,15 +121,4 @@ export const Chick = () => (
     <path d="M21 23h6l-3 4z" fill="#fb923c" />
     <circle cx="14" cy="24" r="2.5" fill="#fb7185" opacity=".6" />
     <circle cx="34" cy="24" r="2.5" fill="#fb7185" opacity=".6" /></svg>
-);
-
-/** Turns around (15, 50), the middle of its round handle. */
-export const Gun = () => (
-  <svg width="30" height="64" viewBox="0 0 30 64" aria-hidden>
-    <rect x="8" y="10" width="14" height="38" rx="6" fill="#ec4899" />
-    <rect x="10.5" y="12" width="4" height="32" rx="2" fill="#f9a8d4" />
-    <rect x="5" y="4" width="20" height="10" rx="5" fill="#8b5cf6" />
-    <circle cx="15" cy="50" r="12" fill="#8b5cf6" />
-    <circle cx="15" cy="50" r="6" fill="#ffffffaa" />
-  </svg>
 );

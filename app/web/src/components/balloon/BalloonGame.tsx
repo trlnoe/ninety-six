@@ -21,15 +21,17 @@ import {
   shownMeaning,
   step,
 } from "@/lib/balloon/engine";
-import { sounds } from "@/lib/balloon/sounds";
+import { hush, sounds } from "@/lib/balloon/sounds";
 import { stopAudio } from "@/lib/audio";
-import { changeMoney, markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
+import { changeMoney, chooseHero, getMoney, markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
 import { speakAndWait, speakEnglish } from "@/lib/speech";
+import type { Outfit } from "@/lib/shop";
 import type { Money } from "@/lib/types";
 import { CRITTERS, hitLasts } from "./CritterHit";
-import { EffectView, type Effect, type NewEffect, hue } from "./Effects";
+import { Beams, EffectView, type Effect, type NewEffect, hue } from "./Effects";
 import { GUN_X, type Point, aimAt, nearest, towards, under } from "./aiming";
-import { Coin, Diamond, Gun, Heart, Pig } from "./art";
+import { Coin, Diamond, Heart } from "./art";
+import { GunArt, HeroArt } from "./HeroArt";
 import { EndPanel, IntroPanel, Overlay, PausedPanel } from "./panels";
 
 const font = Baloo_2({ subsets: ["latin", "vietnamese"], weight: ["600", "700"], variable: "--bln-font" });
@@ -66,6 +68,8 @@ export interface BalloonGameProps {
   newFrom: string[];
   /** What the learner has to spend. */
   money: Money;
+  /** The Hero, dressed as the learner left it. */
+  outfit: Outfit;
   /** Nothing is saved, and no XP is shown. */
   trial: boolean;
   newWordsOn: boolean;
@@ -90,6 +94,7 @@ export function BalloonGame(props: BalloonGameProps) {
   const live = useRef<Stage>(first);
   const [stage, setStage] = useState<Stage>(first);
   const [effects, setEffects] = useState<Effect[]>([]);
+  const [outfit, setOutfit] = useState(props.outfit);
   const [saveFailed, setSaveFailed] = useState(false);
   const aim = useRef<Aim>(null);
   const mute = useRef(muted);
@@ -172,10 +177,10 @@ export function BalloonGame(props: BalloonGameProps) {
             const { animal, x, y } = critter;
             const box = root.current!.getBoundingClientRect();
             const to = purse.current!.getBoundingClientRect();
-            const { says } = CRITTERS[animal];
+            const { says, sayBelow } = CRITTERS[animal];
             show({ kind: "critter", at: critter, critter, sky, calm: calm() }, hitLasts(critter, sky));
-            show({ kind: "say", at: { x, y: animal === "pig" ? y + 118 : y - 43 }, text: says[Math.floor(Math.random() * says.length)] }, 1300);
-            show({ kind: "text", at: { x, y: y + 34 }, gain: { count: coins, of: "coin" } });
+            show({ kind: "say", at: { x, y: Math.min(y + sayBelow, sky.height - 30) }, text: says[Math.floor(Math.random() * says.length)] }, 1300);
+            show({ kind: "text", at: { x, y: y + 34 }, gain: { count: coins, of: "coin", value: coins } });
             show({ kind: "coins", at: critter, value: coins, to: { x: to.x - box.x + 18, y: to.y - box.y + 16 } });
             play(sounds[animal]);
             play(sounds.coins);
@@ -221,7 +226,7 @@ export function BalloonGame(props: BalloonGameProps) {
     (id: number) => {
       const hit = inSky(live.current).find((t) => t.id === id);
       if (!hit || live.current.phase !== "play") return;
-      show({ kind: "shot", at: aimAt(hit, live.current.sky).mouth, to: { x: hit.x, y: hit.y } });
+      show({ kind: "shot", at: aimAt(hit, live.current.sky).mouth, to: { x: hit.x, y: hit.y }, gun: outfit.gun });
       if (!calm()) {
         recoil.current?.animate(
           [{ transform: "none" }, { transform: "translateY(13px) scale(1.18, .8)" }, { transform: "none" }],
@@ -231,7 +236,7 @@ export function BalloonGame(props: BalloonGameProps) {
       if (!mute.current) sounds.shot();
       send({ type: "shoot", id });
     },
-    [send, show]
+    [send, show, outfit.gun]
   );
 
   // The sky is whatever the screen leaves above the dock.
@@ -246,13 +251,17 @@ export function BalloonGame(props: BalloonGameProps) {
 
   // Leaving the tab pauses, so that nobody loses lives while away.
   useEffect(() => {
-    const away = () => document.hidden && send({ type: "pause" });
+    const away = () => {
+      if (document.hidden) send({ type: "pause" });
+      else save(async () => send({ type: "recount", money: await getMoney() }));
+    };
     document.addEventListener("visibilitychange", away);
     return () => {
       document.removeEventListener("visibilitychange", away);
       stopAudio();
+      hush();
     };
-  }, [send]);
+  }, [send, save]);
 
   // The game loop: advance the engine, then move elements directly.
   useEffect(() => {
@@ -372,11 +381,17 @@ export function BalloonGame(props: BalloonGameProps) {
   }, [send, shoot]);
 
   const promptText = listening ? prompt.lemma : shownMeaning(prompt);
+  const setHero = (hero: Outfit["hero"]) => {
+    setOutfit({ ...outfit, hero });
+    save(() => chooseHero(hero));
+    if (!muted) sounds[hero]();
+  };
   const keep = (id: number) => (el: HTMLElement | null) => {
     if (el) els.current.set(id, el);
     else els.current.delete(id);
   };
   const pill = "flex items-center gap-1 rounded-full bg-indigo-950/45 px-2.5 py-1 text-base font-bold text-white";
+  const small = "max-[480px]:py-0 max-[480px]:text-sm";
 
   return (
     <div
@@ -426,7 +441,7 @@ export function BalloonGame(props: BalloonGameProps) {
         return (
           <div key={c.id} ref={keep(c.id)} data-critter={c.animal} className="bln-bubble pointer-events-none" style={{ width: c.size, height: c.size, ...AWAY }}>
             <div style={{ transform: `scaleX(${c.way})` }}>
-              <Art wings />
+              <Art />
             </div>
           </div>
         );
@@ -438,9 +453,7 @@ export function BalloonGame(props: BalloonGameProps) {
           <circle ref={target} fill="none" stroke="#fde047" strokeWidth="4" strokeDasharray="14 8" style={{ opacity: 0 }} />
           {effects.map(
             (e) =>
-              e.kind === "shot" && (
-                <line key={e.id} className="bln-beam" x1={e.at.x} y1={e.at.y} x2={e.to.x} y2={e.to.y} stroke="#fbcfe8" strokeWidth="9" strokeLinecap="round" />
-              )
+              e.kind === "shot" && <Beams key={e.id} at={e.at} to={e.to} gun={e.gun} />
           )}
         </svg>
         {effects.map((e) => (
@@ -456,17 +469,23 @@ export function BalloonGame(props: BalloonGameProps) {
             ))}
           </div>
           <div className="flex items-center gap-1.5" data-ui>
-            <div ref={purse} className={pill} role="img" aria-label={`${stage.money.coins} xu`}>
-              <Coin /> {stage.money.coins}
-            </div>
-            <div className={pill} role="img" aria-label={`${stage.money.diamonds} kim cương`}>
-              <Diamond /> {stage.money.diamonds}
+            {/* One above the other on a phone, where savings of any size must not push the buttons off the screen. */}
+            <div ref={purse} className="flex gap-1.5 max-[480px]:flex-col max-[480px]:gap-0.5">
+              <div className={`${pill} ${small}`} role="img" aria-label={`${stage.money.coins} xu`}>
+                <Coin size={20} /> {stage.money.coins}
+              </div>
+              <div className={`${pill} ${small}`} role="img" aria-label={`${stage.money.diamonds} kim cương`}>
+                <Diamond size={20} /> {stage.money.diamonds}
+              </div>
             </div>
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
               onClick={(e) => {
-                if (!muted) stopAudio();
+                if (!muted) {
+                  stopAudio();
+                  hush();
+                }
                 setMuted(!muted);
                 e.currentTarget.blur();
               }}
@@ -512,11 +531,11 @@ export function BalloonGame(props: BalloonGameProps) {
         </svg>
         <div className="absolute inset-0 top-1 bg-gradient-to-b from-emerald-400 to-emerald-600" />
         <div className="pointer-events-none absolute -top-6 left-1">
-          <Pig />
+          <HeroArt outfit={outfit} />
         </div>
         <div ref={gun} className="pointer-events-none absolute -top-2 left-[74px]" style={{ transformOrigin: "15px 50px" }}>
           <div ref={recoil} style={{ transformOrigin: "15px 50px" }}>
-            <Gun />
+            <GunArt gun={outfit.gun} />
           </div>
         </div>
         <div className="absolute inset-y-0 left-[124px] right-3 mx-auto flex max-w-xl flex-col justify-center gap-2 pt-1">
@@ -566,12 +585,19 @@ export function BalloonGame(props: BalloonGameProps) {
       {phase !== "play" && (
         <Overlay>
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
-            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} start={() => send({ type: "start" })} />}
+            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} outfit={outfit} setHero={setHero} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
             {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} revive={() => send({ type: "revive" })} playAgain={playAgain} playNext={playNext} />}
-            <Link href="/games" className="mt-3 inline-block px-4 py-2 font-bold text-indigo-600">
-              Về trang trò chơi
-            </Link>
+            <div className="mt-3 flex justify-center gap-2 font-bold text-indigo-600">
+              <Link href="/games" className="px-3 py-2">
+                Về trang trò chơi
+              </Link>
+              {!trial && (
+                <Link href="/games/shop" className="px-3 py-2">
+                  Cửa hàng
+                </Link>
+              )}
+            </div>
           </div>
         </Overlay>
       )}

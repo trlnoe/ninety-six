@@ -163,10 +163,18 @@ describe("the Shop", () => {
   });
 
   it("swaps hats and guns, and keeps the Hero", async () => {
-    await store.saveOutfit({ hero: "duck", hat: null, sunglasses: false, gun: "bubble" });
+    await store.chooseHero("duck");
     await store.changeMoney({ coins: 300, diamonds: 0 });
     for (const id of ["party", "sunglasses", "star", "conical", "carrot"] as const) await store.buyItem(id);
     expect((await store.getBelongings()).outfit).toEqual({ hero: "duck", hat: "conical", sunglasses: true, gun: "carrot" });
+
+    await store.wearItem("star", true);
+    await store.wearItem("conical", false);
+    await store.wearItem("sunglasses", false);
+    expect((await store.getBelongings()).outfit).toEqual({ hero: "duck", hat: null, sunglasses: false, gun: "star" });
+    await store.wearItem("star", false);
+    expect(await store.wearItem("crown", true)).toBeNull();
+    expect((await store.getBelongings()).outfit).toEqual({ ...PIG, hero: "duck" });
   });
 
   it("puts a new item in every gift box, until everything is owned", async () => {
@@ -491,6 +499,10 @@ describe("importing a progress file", () => {
     const file = await store.exportProgressJson();
 
     await openNewComputer();
+    // Not a choice of clothes, so the file's still come.
+    onDay("2026-12-03");
+    await store.takeDailyGift(() => 0);
+    onDay("2026-12-04");
     await store.importProgressJson(file);
     const party = { hero: "pig", hat: "party", sunglasses: false, gun: "bubble" };
     expect(await store.getBelongings()).toEqual({ money: { coins: 90, diamonds: 0 }, items: ["party"], outfit: party, lastGiftDay: "2026-12-04" });

@@ -1,6 +1,6 @@
 /** What the learner is aiming at. Pure functions. */
 
-import type { Sky, Target } from "@/lib/balloon/engine";
+import type { Sky, Shootable } from "@/lib/balloon/engine";
 
 export type Point = { x: number; y: number };
 
@@ -19,21 +19,21 @@ export function aimAt(to: Point, sky: Sky): { angle: number; mouth: Point } {
 }
 
 /** The ID of the target under a point, or just beside it. */
-export function under(targets: Target[], at: Point): number | null {
-  const edge = (t: Target) => Math.hypot(t.x - at.x, t.y - at.y) - t.size / 2;
+export function under(targets: Shootable[], at: Point): number | null {
+  const edge = (t: Shootable) => Math.hypot(t.x - at.x, t.y - at.y) - t.size / 2;
   const best = closest(targets, edge);
   return best && edge(best) < FORGIVENESS ? best.id : null;
 }
 
-function closest(targets: Target[], distance: (t: Target) => number): Target | undefined {
-  return targets.reduce<Target | undefined>((best, t) => (!best || distance(t) < distance(best) ? t : best), undefined);
+function closest(targets: Shootable[], distance: (t: Shootable) => number): Shootable | undefined {
+  return targets.reduce<Shootable | undefined>((best, t) => (!best || distance(t) < distance(best) ? t : best), undefined);
 }
-export const nearest = (targets: Target[], at: Point) => closest(targets, (t) => Math.hypot(t.x - at.x, t.y - at.y));
+export const nearest = (targets: Shootable[], at: Point) => closest(targets, (t) => Math.hypot(t.x - at.x, t.y - at.y));
 
 /** The next target in the direction of an arrow key, straight ahead before off to the side. */
-export function towards(targets: Target[], current: number | null, from: Point, way: Point) {
-  const ahead = (t: Target) => (t.x - from.x) * way.x + (t.y - from.y) * way.y;
-  const aside = (t: Target) => Math.abs((t.x - from.x) * way.y) + Math.abs((t.y - from.y) * way.x);
+export function towards(targets: Shootable[], current: number | null, from: Point, way: Point) {
+  const ahead = (t: Shootable) => (t.x - from.x) * way.x + (t.y - from.y) * way.y;
+  const aside = (t: Shootable) => Math.abs((t.x - from.x) * way.y) + Math.abs((t.y - from.y) * way.x);
   return closest(
     targets.filter((t) => t.id !== current && ahead(t) > 10),
     (t) => ahead(t) + aside(t) * 2

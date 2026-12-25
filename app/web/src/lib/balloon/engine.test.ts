@@ -914,4 +914,22 @@ describe("Coins and Diamonds", () => {
     expect(game.send({ type: "revive" })).toEqual([]);
     expect(game.stage.phase).toBe("lost");
   });
+
+  it("do not let a learner just brought back lose at once to a bubble already on its way out", () => {
+    const game = rich();
+    game.shootWrong();
+    game.shootWrong();
+    game.until(() => !!game.right && game.right.y < 0);
+    game.shootWrong();
+    game.send({ type: "revive" });
+    game.until(() => !game.right);
+    expect(game.stage).toMatchObject({ phase: "play", lives: 1 });
+  });
+
+  it("count the learner's money again when it changed elsewhere", () => {
+    const game = rich();
+    game.send({ type: "recount", money: { coins: 9, diamonds: 0 } });
+    expect(canBuy(game.stage, "slow")).toBe(false);
+    expect(game.stage).toMatchObject({ money: { coins: 9, diamonds: 0 }, earned: NOTHING });
+  });
 });

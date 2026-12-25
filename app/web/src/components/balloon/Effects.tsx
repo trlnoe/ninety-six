@@ -1,33 +1,37 @@
 /** One-off effects over the sky: shots, pops and praise. */
 
-import type { Critter, Sky, Target } from "@/lib/balloon/engine";
+import type { CoinValue, Critter, Sky, Shootable } from "@/lib/balloon/engine";
 import type { Point } from "./aiming";
+import type { Gun } from "@/lib/shop";
 import { Coin, Diamond, Heart, Star } from "./art";
 import { CritterHit } from "./CritterHit";
+import { Ammo, GUNS } from "./HeroArt";
 import { ring } from "./ring";
 
 /** Something won, shown as a number and its picture. */
 interface Gain {
   count: number;
   of: "coin" | "diamond" | "heart";
+  /** For a Coin: which metal. */
+  value?: CoinValue;
 }
-const PICTURE = { coin: Coin, diamond: Diamond, heart: Heart };
+const PICTURE: Record<Gain["of"], typeof Coin> = { coin: Coin, diamond: Diamond, heart: Heart };
 
 export type Effect = { id: number; at: Point } & (
-  | { kind: "shot"; to: Point }
-  | { kind: "pop"; bubble: Target; right: boolean }
+  | { kind: "shot"; to: Point; gun: Gun }
+  | { kind: "pop"; bubble: Shootable; right: boolean }
   | { kind: "text"; text?: string; gain?: Gain; bad?: boolean }
   | { kind: "praise"; text: string }
   | { kind: "hurt" }
   | { kind: "critter"; critter: Critter; sky: Sky; calm: boolean }
   | { kind: "say"; text: string }
   /** Coins of this value flying into the purse. */
-  | { kind: "coins"; value: number; to: Point }
+  | { kind: "coins"; value: CoinValue; to: Point }
 );
 export type NewEffect = Effect extends infer E ? (E extends Effect ? Omit<E, "id"> : never) : never;
 
 /** Each bubble keeps its own colour. */
-export const hue = (b: Target) => (b.id * 137) % 360;
+export const hue = (b: Shootable) => (b.id * 137) % 360;
 
 export function EffectView({ effect: e }: { effect: Effect }) {
   const at = { left: e.at.x, top: e.at.y };
@@ -38,7 +42,9 @@ export function EffectView({ effect: e }: { effect: Effect }) {
       return (
         <>
           <div className="bln-flash" style={at} />
-          <div className="bln-ammo" style={{ ...at, "--dx": `${e.to.x - e.at.x}px`, "--dy": `${e.to.y - e.at.y}px` } as React.CSSProperties} />
+          <div className="bln-ammo" style={{ ...at, "--dx": `${e.to.x - e.at.x}px`, "--dy": `${e.to.y - e.at.y}px` } as React.CSSProperties}>
+            <Ammo gun={e.gun} />
+          </div>
         </>
       );
     case "text":
@@ -108,12 +114,36 @@ export function EffectView({ effect: e }: { effect: Effect }) {
   }
 }
 
-function GainView({ count, of }: Gain) {
+function GainView({ count, of, value }: Gain) {
   const Picture = PICTURE[of];
   return (
     <span className="ml-1 flex items-center gap-1">
       +{count}
-      <Picture size={24} />
+      <Picture size={24} value={value} />
     </span>
   );
+}
+
+/** The lines a shot leaves behind, side by side. Drawn in the aiming line's own SVG. */
+export function Beams({ at, to, gun }: { at: Point; to: Point; gun: Gun }) {
+  const { beam } = GUNS[gun];
+  const length = Math.hypot(to.x - at.x, to.y - at.y) || 1;
+  return beam.map((colour, i) => {
+    const aside = (i - (beam.length - 1) / 2) * 5;
+    const x = (-(to.y - at.y) / length) * aside;
+    const y = ((to.x - at.x) / length) * aside;
+    return (
+      <line
+        key={colour}
+        className="bln-beam"
+        x1={at.x + x}
+        y1={at.y + y}
+        x2={to.x + x}
+        y2={to.y + y}
+        stroke={colour}
+        strokeWidth={beam.length > 1 ? 5 : 9}
+        strokeLinecap="round"
+      />
+    );
+  });
 }
