@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Coin, Diamond } from "@/components/balloon/art";
-import { Accessory, Ammo, GiftBox, GunArt, HeroArt, HeroPicker } from "@/components/balloon/HeroArt";
+import { Ammo, GiftBox, GunArt, HeroArt, HeroPicker, Wearable } from "@/components/balloon/HeroArt";
 import { sounds } from "@/lib/balloon/sounds";
 import { buyDiamond, buyItem, chooseHero, getBelongings, openGiftBox, takeDailyGift, wearItem } from "@/lib/db";
+import { canPay } from "@/lib/money";
 import {
   type Belongings,
   DAILY_GIFTS,
@@ -13,7 +14,6 @@ import {
   GIFT_BOX_PRICE,
   ITEMS,
   type Item,
-  canPay,
   isWorn,
   notOwned,
 } from "@/lib/shop";
@@ -21,7 +21,7 @@ import { today } from "@/lib/day";
 import type { Money } from "@/lib/types";
 
 const TABS = [
-  { id: "clothes", name: "Trang trí" },
+  { id: "wearables", name: "Trang trí" },
   { id: "guns", name: "Súng" },
   { id: "gifts", name: "Quà" },
 ] as const;
@@ -47,31 +47,42 @@ const button = "flex min-h-11 w-full items-center justify-center gap-1 rounded-x
 
 export default function ShopPage() {
   const [has, setHas] = useState<Belongings | null>(null);
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("clothes");
-  const [note, setNote] = useState("");
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("wearables");
+  const [note, setNote] = useState({ text: "", number: 0 });
+  /** Numbered, so that the same words twice are still read out twice. */
+  const tell = (text: string) => setNote((last) => ({ text, number: last.number + 1 }));
   const busy = useRef(false);
 
   useEffect(() => {
-    getBelongings().then(setHas).catch(() => setNote("Không mở được cửa hàng. Bạn hãy tải lại trang."));
+    const look = () => {
+      getBelongings().then(setHas).catch(() => tell("Không mở được cửa hàng. Bạn hãy tải lại trang."));
+    };
+    look();
+    // Back from another tab: Coins may have been earned there, or a new day begun.
+    const back = () => document.hidden || look();
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
   }, []);
 
   /** Make a deal and tell the learner what came of it. */
-  const act = async (deal: () => Promise<Belongings | null>, say: (after: Belongings) => string, sound = sounds.bought) => {
+  const act = async (deal: () => Promise<Belongings | null>, say: (after: Belongings, before: Belongings) => string, sound = sounds.bought) => {
     if (busy.current) return;
     busy.current = true;
     setTimeout(() => (busy.current = false), DOUBLE_TAP_MS);
     try {
+      // Not what is on the screen: another tab may have changed it since.
+      const before = await getBelongings();
       const after = await deal();
       // Refused only if something changed in another tab: show how things are now.
-      setHas(after ?? (await getBelongings()));
-      setNote(after ? say(after) : "Chưa đổi được. Bạn thử lại nhé!");
+      setHas(after ?? before);
+      tell(after ? say(after, before) : "Chưa đổi được. Bạn thử lại nhé!");
       if (after) sound();
     } catch {
-      setNote("Không lưu được. Xu và kim cương của bạn vẫn còn nguyên.");
+      tell("Không lưu được. Xu và kim cương của bạn vẫn còn nguyên.");
     }
   };
 
-  if (!has) return <p className="text-sm text-slate-500">{note || "Đang mở cửa hàng..."}</p>;
+  if (!has) return <p className="text-sm text-slate-500">{note.text || "Đang mở cửa hàng..."}</p>;
 
   const { money, items, outfit } = has;
   const left = notOwned(items);
@@ -83,7 +94,7 @@ export default function ShopPage() {
     return (
       <div key={item.id} data-item={item.id} className={`${card} ${worn ? "bg-pink-100" : "bg-indigo-50"}`}>
         <span className="flex h-12 items-center">
-          {item.kind === "gun" ? <Ammo gun={item.id} size={42} /> : <Accessory id={item.id} />}
+          {item.kind === "gun" ? <Ammo gun={item.id} size={42} /> : <Wearable id={item.id} />}
         </span>
         {item.name}
         {owned ? (
@@ -128,7 +139,7 @@ export default function ShopPage() {
         <HeroArt outfit={outfit} />
         <GunArt gun={outfit.gun} />
       </div>
-      <HeroPicker outfit={outfit} choose={(hero) => act(() => chooseHero(hero), () => "", sounds[hero])} />
+      <HeroPicker hero={outfit.hero} choose={(hero) => act(() => chooseHero(hero), () => "", sounds[hero])} />
 
       <div className="flex gap-1 rounded-2xl bg-slate-100 p-1 text-sm font-bold" role="group" aria-label="Quầy hàng">
         {TABS.map(({ id, name }) => (
@@ -144,8 +155,8 @@ export default function ShopPage() {
         ))}
       </div>
       {/* Just below the site's header, so that it is seen even from the last card. */}
-      <p role="status" className={`sticky top-16 z-10 mx-auto min-h-7 w-fit rounded-full px-4 py-1 text-center text-sm font-bold text-pink-700 ${note && "bg-white shadow"}`}>
-        {note}
+      <p role="status" className={`sticky top-16 z-10 mx-auto min-h-7 w-fit rounded-full px-4 py-1 text-center text-sm font-bold text-pink-700 ${note.text && "bg-white shadow"}`}>
+        <span key={note.number}>{note.text}</span>
       </p>
 
       {tab === "gifts" ? (
@@ -161,7 +172,7 @@ export default function ShopPage() {
               aria-label={`Mở hộp quà, ${words(GIFT_BOX_PRICE)}`}
               disabled={!left.length || !canPay(money, GIFT_BOX_PRICE)}
               onClick={() =>
-                act(openGiftBox, (after) => `Hộp quà có: ${ITEMS.find((i) => after.items.includes(i.id) && !items.includes(i.id))?.name}!`)
+                act(openGiftBox, (after, before) => `Hộp quà có: ${notOwned(before.items).find((i) => after.items.includes(i.id))?.name}!`)
               }
               className={`${button} bg-amber-200`}
             >
@@ -181,7 +192,7 @@ export default function ShopPage() {
             <button
               type="button"
               disabled={giftTaken}
-              onClick={() => act(takeDailyGift, (after) => `Quà hôm nay: +${after.money.coins - money.coins} xu`, sounds.coins)}
+              onClick={() => act(takeDailyGift, (after, before) => `Quà hôm nay: +${after.money.coins - before.money.coins} xu`, sounds.coins)}
               className={`${button} bg-emerald-200`}
             >
               {giftTaken ? "Đã nhận" : "Nhận quà"}

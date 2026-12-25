@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Volume2 } from "lucide-react";
 import { LISTENING_FROM, MAX_STARS, NEW_WORDS, PRICES, type Stage, canBuy, shownMeaning } from "@/lib/balloon/engine";
 import { speakEnglish } from "@/lib/speech";
-import type { Outfit } from "@/lib/shop";
+import type { Hero } from "@/lib/shop";
 import { Coin, Diamond, Star } from "./art";
 import { HeroPicker } from "./HeroArt";
 
@@ -39,12 +39,12 @@ interface IntroProps {
   trial: boolean;
   newWordsOn: boolean;
   setNewWordsOn: (on: boolean) => void;
-  outfit: Outfit;
-  setHero: (hero: Outfit["hero"]) => void;
+  hero: Hero;
+  setHero: (hero: Hero) => void;
   start: () => void;
 }
 
-export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, outfit, setHero, start }: IntroProps) {
+export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, hero, setHero, start }: IntroProps) {
   return (
     <>
       <h1 className="text-3xl font-bold">Bắn bóng</h1>
@@ -57,7 +57,7 @@ export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, outfit, se
           : "Đọc nghĩa tiếng Việt, rồi bắn quả bóng mang từ tiếng Anh đúng."}
         {stage.number >= LISTENING_FROM && " Nửa sau thì ngược lại: nghe từ tiếng Anh, rồi bắn nghĩa tiếng Việt."}
       </p>
-      <HeroPicker outfit={outfit} choose={setHero} />
+      <HeroPicker hero={hero} choose={setHero} />
       {!trial && (
         <label className="mb-3 flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-indigo-50 px-4 py-3 text-left font-bold">
           <span>

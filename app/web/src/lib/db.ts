@@ -14,8 +14,9 @@ import {
   type ProgressFile,
   type UnitLinks,
 } from "./progressFile";
+import { NO_MONEY } from "./money";
 import * as shop from "./shop";
-import type { Belongings, ItemId, Outfit } from "./shop";
+import type { Belongings, Hero, ItemId, Outfit } from "./shop";
 import type {
   GameSettings,
   LearnerStats,
@@ -221,7 +222,7 @@ export async function recordStars(stage: number, stars: number): Promise<void> {
 
 const MONEY = "money";
 const moneyIn = (row: { value: unknown } | undefined) =>
-  (row?.value as Money | undefined) ?? shop.NO_MONEY;
+  (row?.value as Money | undefined) ?? NO_MONEY;
 
 export async function getMoney(): Promise<Money> {
   return moneyIn(await (await getDB()).get("meta", MONEY));
@@ -281,7 +282,7 @@ export const openGiftBox = (random = Math.random) => deal((has) => shop.openGift
 export const takeDailyGift = (random = Math.random) => deal((has) => shop.takeDailyGift(has, today(), random));
 export const buyDiamond = () => deal(shop.buyDiamond);
 export const wearItem = (id: ItemId, on: boolean) => deal((has) => shop.wearItem(has, id, on));
-export const chooseHero = (hero: Outfit["hero"]) => deal((has) => shop.chooseHero(has, hero));
+export const chooseHero = (hero: Hero) => deal((has) => shop.chooseHero(has, hero));
 
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();

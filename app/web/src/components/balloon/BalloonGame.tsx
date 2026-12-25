@@ -23,9 +23,9 @@ import {
 } from "@/lib/balloon/engine";
 import { hush, sounds } from "@/lib/balloon/sounds";
 import { stopAudio } from "@/lib/audio";
-import { changeMoney, chooseHero, getMoney, markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
+import { changeMoney, chooseHero, getBelongings, markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
 import { speakAndWait, speakEnglish } from "@/lib/speech";
-import type { Outfit } from "@/lib/shop";
+import type { Hero, Outfit } from "@/lib/shop";
 import type { Money } from "@/lib/types";
 import { CRITTERS, hitLasts } from "./CritterHit";
 import { Beams, EffectView, type Effect, type NewEffect, hue } from "./Effects";
@@ -70,6 +70,7 @@ export interface BalloonGameProps {
   money: Money;
   /** The Hero, dressed as the learner left it. */
   outfit: Outfit;
+  setOutfit: (outfit: Outfit) => void;
   /** Nothing is saved, and no XP is shown. */
   trial: boolean;
   newWordsOn: boolean;
@@ -88,13 +89,12 @@ const HELP = [
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BalloonGame(props: BalloonGameProps) {
-  const { number, words, newFrom, money, trial, muted, setMuted, playAgain, playNext } = props;
+  const { number, words, newFrom, money, outfit, setOutfit, trial, muted, setMuted, playAgain, playNext } = props;
   const [first] = useState(() => createStage({ number, words, newFrom, money, sky: { width: 375, height: 560 }, random: Math.random }));
   // The engine runs every frame, far more often than React needs to draw, so the live Stage is a ref.
   const live = useRef<Stage>(first);
   const [stage, setStage] = useState<Stage>(first);
   const [effects, setEffects] = useState<Effect[]>([]);
-  const [outfit, setOutfit] = useState(props.outfit);
   const [saveFailed, setSaveFailed] = useState(false);
   const aim = useRef<Aim>(null);
   const mute = useRef(muted);
@@ -249,19 +249,24 @@ export function BalloonGame(props: BalloonGameProps) {
     return () => observer.disconnect();
   }, [send]);
 
-  // Leaving the tab pauses, so that nobody loses lives while away.
+  // Leaving the tab pauses, so that nobody loses lives while away. The Shop may have been visited meanwhile.
   useEffect(() => {
-    const away = () => {
+    const leftOrBack = () => {
       if (document.hidden) send({ type: "pause" });
-      else save(async () => send({ type: "recount", money: await getMoney() }));
+      else
+        save(async () => {
+          const has = await getBelongings();
+          send({ type: "recount", money: has.money });
+          setOutfit(has.outfit);
+        });
     };
-    document.addEventListener("visibilitychange", away);
+    document.addEventListener("visibilitychange", leftOrBack);
     return () => {
-      document.removeEventListener("visibilitychange", away);
+      document.removeEventListener("visibilitychange", leftOrBack);
       stopAudio();
       hush();
     };
-  }, [send, save]);
+  }, [send, save, setOutfit]);
 
   // The game loop: advance the engine, then move elements directly.
   useEffect(() => {
@@ -381,7 +386,7 @@ export function BalloonGame(props: BalloonGameProps) {
   }, [send, shoot]);
 
   const promptText = listening ? prompt.lemma : shownMeaning(prompt);
-  const setHero = (hero: Outfit["hero"]) => {
+  const setHero = (hero: Hero) => {
     setOutfit({ ...outfit, hero });
     save(() => chooseHero(hero));
     if (!muted) sounds[hero]();
@@ -585,7 +590,7 @@ export function BalloonGame(props: BalloonGameProps) {
       {phase !== "play" && (
         <Overlay>
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
-            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} outfit={outfit} setHero={setHero} start={() => send({ type: "start" })} />}
+            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} hero={outfit.hero} setHero={setHero} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
             {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} revive={() => send({ type: "revive" })} playAgain={playAgain} playNext={playNext} />}
             <div className="mt-3 flex justify-center gap-2 font-bold text-indigo-600">

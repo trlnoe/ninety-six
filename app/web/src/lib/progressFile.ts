@@ -1,7 +1,8 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import { MAX_STARS, STAGES } from "./balloon/engine";
-import { HEROES, ITEMS, NO_MONEY, type ItemId, type Outfit } from "./shop";
+import { NO_MONEY } from "./money";
+import { HEROES, ITEMS, type ItemId, type Outfit } from "./shop";
 import type { GameSettings, LearnerStats, Money, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 

@@ -16,7 +16,8 @@ import {
   getBelongings,
   saveGameSettings,
 } from "@/lib/db";
-import { NO_MONEY, type Outfit } from "@/lib/shop";
+import { NO_MONEY } from "@/lib/money";
+import { FIRST_OUTFIT } from "@/lib/shop";
 import type { MapWord, Money, UnitSummary } from "@/lib/types";
 
 /** What the next Stage is made from. */
@@ -26,7 +27,6 @@ interface Setup {
   number: number;
   words: GameWord[];
   money: Money;
-  outfit: Outfit;
   newFrom: string[];
   newWordsOn: boolean;
   trial: boolean;
@@ -48,6 +48,7 @@ function Balloon() {
   const [asked] = useState(() => Number(params.get("stage")));
   const published = useRef<{ map: MapWord[]; units: UnitSummary[] } | null>(null);
   const [setup, setSetup] = useState<Setup | null>(null);
+  const [outfit, setOutfit] = useState(FIRST_OUTFIT);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
 
@@ -56,7 +57,7 @@ function Balloon() {
     try {
       published.current ??= await loadPublished();
       const { map, units } = published.current;
-      const [playable, progress, missed, lessons, { newWords }, stars, { money, outfit }] = await Promise.all([
+      const [playable, progress, missed, lessons, { newWords }, stars, has] = await Promise.all([
         getGameWordIds(),
         getAllWordProgress(),
         getMissedWords(),
@@ -65,13 +66,14 @@ function Balloon() {
         getBalloonStars(),
         getBelongings(),
       ]);
+      // A trial saves nothing, so there the Hero just chosen is known only here.
+      if (!trial) setOutfit(has.outfit);
       const open = openStages(stars);
       setSetup((last) => ({
         key: (last?.key ?? 0) + 1,
         number: trial ? 1 : Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
         words: trial ? trialWords(map, units) : gameWords(map, units, { playable, progress, missed }),
-        outfit,
-        money: trial ? NO_MONEY : money,
+        money: trial ? NO_MONEY : has.money,
         newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
         newWordsOn: newWords,
         trial,
@@ -122,7 +124,8 @@ function Balloon() {
       words={setup.words}
       newFrom={setup.newFrom}
       money={setup.money}
-      outfit={setup.outfit}
+      outfit={outfit}
+      setOutfit={setOutfit}
       trial={setup.trial}
       newWordsOn={setup.newWordsOn}
       setNewWordsOn={(newWords) =>

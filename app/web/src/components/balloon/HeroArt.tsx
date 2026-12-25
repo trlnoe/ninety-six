@@ -1,12 +1,11 @@
 /** The Hero, what it can wear, and its guns. All of it is decoration. */
 
-import type { Animal } from "@/lib/balloon/engine";
-import { HEROES, type Gun, type Hat, type Outfit } from "@/lib/shop";
+import { FIRST_OUTFIT, HEROES, type Gun, type Hat, type Hero, type Outfit } from "@/lib/shop";
 import { Chicken, Duck, Pig, Star } from "./art";
 
 /** Each Hero stands in a box this big; its head top and eyes are where hats and glasses go. */
 const BOX = { width: 92, height: 84 };
-const HEROES_ART: Record<Animal, { Art: (props: { hit?: boolean }) => React.ReactNode; left: number; top: number; head: string; eyes: string }> = {
+const BODIES: Record<Hero, { Art: (props: { hit?: boolean }) => React.ReactNode; left: number; top: number; head: string; eyes: string }> = {
   pig: { Art: Pig, left: 0, top: 0, head: "64, 11", eyes: "66, 24" },
   duck: { Art: Duck, left: 0, top: 0, head: "58, 10", eyes: "66, 23" },
   chicken: { Art: Chicken, left: 3, top: 14, head: "67, 25", eyes: "71, 35" },
@@ -46,7 +45,7 @@ const Sunglasses = () => (
 );
 
 export function HeroArt({ outfit: { hero, hat, sunglasses } }: { outfit: Outfit }) {
-  const { Art, left, top, head, eyes } = HEROES_ART[hero];
+  const { Art, left, top, head, eyes } = BODIES[hero];
   return (
     <div className="relative" style={BOX}>
       <div className="absolute" style={{ left, top }}>
@@ -65,7 +64,7 @@ export function HeroArt({ outfit: { hero, hat, sunglasses } }: { outfit: Outfit 
 }
 
 /** A hat or the sunglasses alone, for the Shop. */
-export const Accessory = ({ id }: { id: Hat | "sunglasses" }) => (
+export const Wearable = ({ id }: { id: Hat | "sunglasses" }) => (
   <svg width="70" height="46" viewBox="-35 -36 70 46" aria-hidden>
     {id === "sunglasses" ? (
       <g transform="translate(0, -10)">
@@ -126,21 +125,21 @@ export const GiftBox = () => (
   </svg>
 );
 
-export function HeroPicker({ outfit, choose }: { outfit: Outfit; choose: (hero: Animal) => void }) {
+export function HeroPicker({ hero, choose }: { hero: Hero; choose: (hero: Hero) => void }) {
   return (
     <div role="group" aria-label="Nhân vật" className="mb-3 flex gap-2">
       {HEROES.map(({ id, name }) => (
         <button
           key={id}
           type="button"
-          aria-pressed={outfit.hero === id}
+          aria-pressed={hero === id}
           onClick={() => choose(id)}
           className={`flex flex-1 flex-col items-center rounded-2xl border-4 pt-1 text-sm font-bold ${
-            outfit.hero === id ? "border-pink-500 bg-pink-50" : "border-transparent bg-indigo-50"
+            hero === id ? "border-pink-500 bg-pink-50" : "border-transparent bg-indigo-50"
           }`}
         >
           <span style={{ zoom: 0.6 }}>
-            <HeroArt outfit={{ hero: id, hat: null, sunglasses: false, gun: "bubble" }} />
+            <HeroArt outfit={{ ...FIRST_OUTFIT, hero: id }} />
           </span>
           {name}
         </button>

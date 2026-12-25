@@ -49,7 +49,7 @@ A pig, duck or chicken that flies past in the **Balloon Game** and drops **Coins
 _Avoid_: Target, enemy
 
 **Coin** (xu):
-Play money earned in **Games** and kept between them, spent on help during play and in the **Shop**. It says nothing about learning; XP does.
+Play money earned in **Games** and kept between them, spent on **Help** during play and in the **Shop**. It says nothing about learning; XP does.
 _Avoid_: Point, XP
 
 **Diamond** (kim cương):
@@ -61,8 +61,16 @@ What the learner can buy during a Stage: slow motion, a hint, or one more life.
 _Avoid_: Power-up, booster
 
 **Shop** (cửa hàng):
-Where **Coins** and **Diamonds** buy looks for the **Hero** and its gun. No real money is involved.
+Where **Coins** and **Diamonds** buy **Items**. It also gives a few free Coins once a day, and changes Coins into Diamonds. No real money is involved.
 _Avoid_: Store, market
+
+**Item** (món đồ):
+A hat, sunglasses or a gun from the **Shop**, bought once and kept. It changes looks only, never how a **Game** plays.
+_Avoid_: Accessory, product, skin
+
+**Outfit** (bộ đồ):
+The **Hero** the learner chose and the **Items** it has on.
+_Avoid_: Clothes, costume
 
 **Monster** (quái vật):
 The opponent in a **Sentence Battle**: a zombie or a worm.

@@ -4,7 +4,7 @@
  */
 
 import { shuffle } from "../games";
-import { NO_MONEY } from "../shop";
+import { NO_MONEY, canPay } from "../money";
 import type { MapWord, Money } from "../types";
 
 /** A word as the game sees it. */
@@ -230,8 +230,7 @@ export const isGlowing = (s: Stage): boolean => s.missedPrompt || s.hintFor > 0;
 
 /** Enough money, and not already in effect. */
 export function canBuy(s: Stage, help: Help): boolean {
-  const price = PRICES[help];
-  if (s.money.coins < price.coins || s.money.diamonds < price.diamonds) return false;
+  if (!canPay(s.money, PRICES[help])) return false;
   if (help === "revive") return s.phase === "lost";
   return s.phase === "play" && (help === "slow" ? s.slowFor <= 0 : !isGlowing(s));
 }
