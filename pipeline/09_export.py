@@ -197,6 +197,8 @@ def export_web_bundles(
             "example": authored_example.get(wid)
             or lexicon[wid].get("natural_example")
             or lexicon[wid].get("example"),
+            # Our own labels (pipeline/lib/flags.txt); games use them to filter words.
+            "flags": lexicon[wid]["flags"],
         }
         for summary in unit_summaries
         for wid in sorted(

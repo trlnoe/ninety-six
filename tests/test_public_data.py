@@ -31,3 +31,23 @@ def test_word_map_keeps_all_5062_ids() -> None:
     ids = [w["id"] for w in words]
     assert len(ids) == 5062
     assert len(set(ids)) == 5062
+
+
+def test_word_map_carries_the_curated_flags() -> None:
+    """Games use these to keep offensive words out."""
+    curated: dict[str, set[str]] = {}
+    for line in (ROOT / "pipeline" / "lib" / "flags.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            lemma, flag = line.split("\t")
+            curated.setdefault(lemma, set()).add(flag)
+
+    words = json.loads((WEB_DATA / "word_map.json").read_text(encoding="utf-8"))
+    published = {w["id"]: w["flags"] for w in words}
+    for w in words:
+        assert set(w["flags"]) == curated.get(w["lemma"].lower(), set()), w["id"]
+
+    # Spot checks that do not depend on how the list above is read.
+    assert published["shit|n"] == ["offensive"]
+    assert published["beer|n"] == ["sensitive"]
+    assert published["dude|n"] == ["slang"]
+    assert published["water|n"] == []
