@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Download, Upload, Search, Sparkles, BookOpen, Volume2, Link2, ArrowRight } from "lucide-react";
 import {
+  ProgressFileError,
   exportProgressJson,
   getAllUnitProgress,
   getAllWordProgress,
@@ -22,6 +23,7 @@ export default function HomePage() {
   const [levelFilter, setLevelFilter] = useState<"ALL" | "L1" | "L2" | "L3">("L1");
   const [query, setQuery] = useState("");
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/data/index.json")
@@ -69,18 +71,31 @@ export default function HomePage() {
     a.download = `ninety-six-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    setImportError(null);
     setStatusMsg("Đã xuất tiến độ (progress.json). Hãy lưu lại để sao lưu hoặc chuyển máy.");
   }
 
   async function handleImportProgress(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    const count = await importProgressJson(text);
+    e.target.value = ""; // so choosing the same file again still works
+    setStatusMsg(null);
+    setImportError(null);
+    let count: number;
+    try {
+      count = await importProgressJson(await file.text());
+    } catch (err) {
+      setImportError(
+        err instanceof ProgressFileError
+          ? "File này bị hỏng hoặc không phải file tiến độ của Ninety-Six. Tiến độ trên máy vẫn giữ nguyên, bạn hãy chọn file khác."
+          : "Không nhập được file. Tiến độ trên máy vẫn giữ nguyên, bạn hãy thử lại."
+      );
+      return;
+    }
     setProgress(await getAllWordProgress());
     setUnitProgress(await getAllUnitProgress());
     setLastUnitId(await getLastActiveUnitId());
-    setStatusMsg(`Đã nhập tiến độ cho ${count} từ thành công!`);
+    setStatusMsg(`Đã gộp tiến độ của ${count} từ vào máy này. Chỗ nào máy này tốt hơn thì được giữ nguyên.`);
   }
 
   const lastUnit = lastUnitId ? units.find((u) => u.id === lastUnitId) : null;
@@ -136,7 +151,8 @@ export default function HomePage() {
             Nhập tiến độ
             <input type="file" accept=".json" className="hidden" onChange={handleImportProgress} />
           </label>
-          {statusMsg && <span className="ml-2 text-emerald-200">{statusMsg}</span>}
+          {statusMsg && <span role="status" className="ml-2 text-emerald-200">{statusMsg}</span>}
+          {importError && <span role="alert" className="ml-2 font-semibold text-amber-200">{importError}</span>}
         </div>
       </section>
 

@@ -1,0 +1,125 @@
+/** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
+
+import type { LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
+
+export const PROGRESS_FILE_VERSION = 3;
+
+export const STATE_ORDER: WordState[] = ["new", "seen", "recognised", "recalled", "used"];
+
+export interface UnitLinks {
+  unitId: string;
+  items: ResourceItem[];
+}
+
+export interface UnitDoneResources {
+  unitId: string;
+  urls: string[];
+}
+
+export interface ProgressFile {
+  schemaVersion: number;
+  exportedAt: string;
+  lastUnitId: string | null;
+  wordProgress: WordProgress[];
+  unitProgress: UnitProgress[];
+  /** Links the learner added themselves. */
+  customResources: UnitLinks[];
+  /** Resource tasks ticked off. Missing from files older than version 3. */
+  doneResources: UnitDoneResources[];
+  stats: LearnerStats | null;
+}
+
+// Each merge keeps the better or fuller of the two sides, so importing never takes
+// progress away and importing the same file twice changes nothing.
+
+const later = (a: string, b: string) => (a > b ? a : b);
+
+export function union<T>(here: T[], file: T[]): T[] {
+  return Array.from(new Set([...here, ...file]));
+}
+
+export function mergeWord(here: WordProgress | undefined, file: WordProgress): WordProgress {
+  if (!here) return file;
+  const spokenDays = union(here.spokenDays, file.spokenDays).sort();
+  const best = Math.max(STATE_ORDER.indexOf(here.state), STATE_ORDER.indexOf(file.state));
+  return {
+    ...file,
+    ...here,
+    state: spokenDays.length >= 2 ? "used" : STATE_ORDER[best],
+    spokenDays,
+    lastPracticedAt: later(here.lastPracticedAt, file.lastPracticedAt),
+  };
+}
+
+export function mergeUnit(here: UnitProgress | undefined, file: UnitProgress): UnitProgress {
+  if (!here) return file;
+  const recent = file.updatedAt > here.updatedAt ? file : here;
+  return {
+    ...recent,
+    completedSteps: union(here.completedSteps, file.completedSteps).sort((a, b) => a - b),
+  };
+}
+
+export function mergeLinks(here: ResourceItem[], file: ResourceItem[]): ResourceItem[] {
+  const known = new Set(here.map((r) => r.url));
+  return [...here, ...file.filter((r) => !known.has(r.url))];
+}
+
+/** The higher XP wins whole, with its own streak; on a tie, the more recent practice day. */
+export function mergeStats(here: LearnerStats | undefined, file: LearnerStats): LearnerStats {
+  if (!here || file.xp > here.xp) return file;
+  return file.xp === here.xp && (file.lastDay ?? "") > (here.lastDay ?? "") ? file : here;
+}
+
+/** The chosen file is damaged, or is not a progress file at all. */
+export class ProgressFileError extends Error {}
+
+type Fields = Record<string, unknown>;
+const isObject = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v);
+const isText = (v: unknown): v is string => typeof v === "string" && v !== "";
+const isDay = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const isTime = (v: unknown) => typeof v === "string" && !Number.isNaN(Date.parse(v));
+const isCount = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+const isListOf = (v: unknown, ok: (item: unknown) => boolean) => Array.isArray(v) && v.every(ok);
+
+const isWord = (v: unknown) =>
+  isObject(v) &&
+  isText(v.id) &&
+  STATE_ORDER.includes(v.state as WordState) &&
+  isListOf(v.spokenDays, isDay) &&
+  isTime(v.lastPracticedAt);
+
+const isUnit = (v: unknown) =>
+  isObject(v) && isText(v.unitId) && isCount(v.currentStep) && isListOf(v.completedSteps, isCount) && isTime(v.updatedAt);
+
+const isLinks = (v: unknown) =>
+  isObject(v) && isText(v.unitId) && isListOf(v.items, (r) => isObject(r) && isText(r.url) && isText(r.title));
+
+const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.urls, isText);
+
+const isStats = (v: unknown) =>
+  isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
+
+/** Check a whole progress file before any of it is used. Throws ProgressFileError. */
+export function parseProgressFile(rawJson: string): ProgressFile {
+  let data: unknown;
+  try {
+    data = JSON.parse(rawJson);
+  } catch {
+    throw new ProgressFileError("not JSON");
+  }
+  if (!isObject(data)) throw new ProgressFileError("not a progress file");
+  // Only words are in every version; other sections may be missing, but never malformed.
+  const file = { lastUnitId: null, unitProgress: [], customResources: [], doneResources: [], stats: null, ...data };
+  const checks: [string, boolean][] = [
+    ["wordProgress", isListOf(data.wordProgress, isWord)],
+    ["lastUnitId", file.lastUnitId === null || isText(file.lastUnitId)],
+    ["unitProgress", isListOf(file.unitProgress, isUnit)],
+    ["customResources", isListOf(file.customResources, isLinks)],
+    ["doneResources", isListOf(file.doneResources, isDone)],
+    ["stats", file.stats === null || isStats(file.stats)],
+  ];
+  const broken = checks.find(([, ok]) => !ok);
+  if (broken) throw new ProgressFileError(`bad ${broken[0]}`);
+  return file as unknown as ProgressFile;
+}

@@ -1,4 +1,17 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import {
+  PROGRESS_FILE_VERSION,
+  STATE_ORDER,
+  mergeLinks,
+  mergeStats,
+  mergeUnit,
+  mergeWord,
+  parseProgressFile,
+  union,
+  type ProgressFile,
+} from "./progressFile";
+
+export { ProgressFileError } from "./progressFile";
 import type {
   LearnerStats,
   RecordingEntry,
@@ -64,8 +77,6 @@ export function getDB(): Promise<IDBPDatabase<NinetySixDB>> {
 }
 
 export const XP_PER_WRITTEN_SENTENCE = 3;
-
-const STATE_ORDER: WordState[] = ["new", "seen", "recognised", "recalled", "used"];
 
 export async function getAllWordProgress(): Promise<Record<string, WordProgress>> {
   const db = await getDB();
@@ -182,67 +193,73 @@ export async function getLastActiveUnitId(): Promise<string | null> {
   return typeof row?.value === "string" ? row.value : null;
 }
 
+const DONE_RESOURCES = "doneResources:";
+
 export async function exportProgressJson(): Promise<string> {
   const db = await getDB();
-  const wordProgress = await db.getAll("wordProgress");
-  const unitProgress = await db.getAll("unitProgress");
-  const customResources = await db.getAll("customResources");
-  const lastUnitId = await getLastActiveUnitId();
-  const statsRow = await db.get("meta", "stats");
-  return JSON.stringify(
-    {
-      schemaVersion: 2,
-      exportedAt: new Date().toISOString(),
-      lastUnitId,
-      wordProgress,
-      unitProgress,
-      customResources,
-      stats: statsRow?.value ?? null,
-    },
-    null,
-    2
-  );
+  const doneKeys = IDBKeyRange.bound(DONE_RESOURCES, `${DONE_RESOURCES}\uffff`);
+  const file: ProgressFile = {
+    schemaVersion: PROGRESS_FILE_VERSION,
+    exportedAt: new Date().toISOString(),
+    lastUnitId: await getLastActiveUnitId(),
+    wordProgress: await db.getAll("wordProgress"),
+    unitProgress: await db.getAll("unitProgress"),
+    customResources: await db.getAll("customResources"),
+    doneResources: (await db.getAll("meta", doneKeys)).map((row) => ({
+      unitId: row.key.slice(DONE_RESOURCES.length),
+      urls: row.value as string[],
+    })),
+    stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
+  };
+  return JSON.stringify(file, null, 2);
 }
 
+/**
+ * Merge a progress file into this browser, all or nothing. Returns how many words the file held.
+ * Throws ProgressFileError if it is damaged or not a progress file.
+ */
 export async function importProgressJson(rawJson: string): Promise<number> {
-  const data = JSON.parse(rawJson) as {
-    lastUnitId?: string | null;
-    wordProgress?: WordProgress[];
-    unitProgress?: UnitProgress[];
-    customResources?: { unitId: string; items: ResourceItem[] }[];
-    stats?: LearnerStats | null;
-  };
+  const file = parseProgressFile(rawJson);
   const db = await getDB();
-  let count = 0;
-  if (Array.isArray(data.wordProgress)) {
-    const tx = db.transaction("wordProgress", "readwrite");
-    for (const wp of data.wordProgress) {
-      await tx.store.put(wp);
-      count++;
+  const tx = db.transaction(["wordProgress", "unitProgress", "customResources", "meta"], "readwrite");
+  const words = tx.objectStore("wordProgress");
+  const units = tx.objectStore("unitProgress");
+  const links = tx.objectStore("customResources");
+  const meta = tx.objectStore("meta");
+  try {
+    // Before units are merged: which side opened a lesson last?
+    const lastHere = (await meta.get("lastUnitId"))?.value as string | undefined;
+    const openedHere = lastHere ? ((await units.get(lastHere))?.updatedAt ?? "") : "";
+    const openedInFile = file.unitProgress.find((u) => u.unitId === file.lastUnitId)?.updatedAt ?? "";
+    if (file.lastUnitId && (!lastHere || openedInFile > openedHere)) {
+      await meta.put({ key: "lastUnitId", value: file.lastUnitId });
+    }
+
+    for (const w of file.wordProgress) await words.put(mergeWord(await words.get(w.id), w));
+    for (const u of file.unitProgress) await units.put(mergeUnit(await units.get(u.unitId), u));
+    for (const { unitId, items } of file.customResources) {
+      await links.put({ unitId, items: mergeLinks((await links.get(unitId))?.items ?? [], items) });
+    }
+    for (const { unitId, urls } of file.doneResources) {
+      const key = DONE_RESOURCES + unitId;
+      const here = ((await meta.get(key))?.value as string[] | undefined) ?? [];
+      await meta.put({ key, value: union(here, urls) });
+    }
+    if (file.stats) {
+      const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
+      await meta.put({ key: "stats", value: mergeStats(here, file.stats) });
     }
     await tx.done;
-  }
-  if (Array.isArray(data.unitProgress)) {
-    const tx = db.transaction("unitProgress", "readwrite");
-    for (const up of data.unitProgress) {
-      await tx.store.put(up);
+  } catch (e) {
+    tx.done.catch(() => {});
+    try {
+      tx.abort();
+    } catch {
+      // The browser already aborted it.
     }
-    await tx.done;
+    throw e;
   }
-  if (Array.isArray(data.customResources)) {
-    const tx = db.transaction("customResources", "readwrite");
-    for (const cr of data.customResources) {
-      await tx.store.put(cr);
-    }
-    await tx.done;
-  }
-  if (data.lastUnitId) {
-    await db.put("meta", { key: "lastUnitId", value: data.lastUnitId });
-  }
-  if (data.stats && typeof data.stats.xp === "number") {
-    await db.put("meta", { key: "stats", value: data.stats });
-  }
-  return count;
+  return file.wordProgress.length;
 }
 
 // --- XP & daily streak (kept in the "meta" store, never leaves the browser) ---------
@@ -278,7 +295,7 @@ export async function addXp(amount: number): Promise<LearnerStats> {
 /** Resource tasks the learner ticked off, per unit (keyed by URL). */
 export async function getDoneResources(unitId: string): Promise<string[]> {
   const db = await getDB();
-  const row = await db.get("meta", `doneResources:${unitId}`);
+  const row = await db.get("meta", DONE_RESOURCES + unitId);
   return (row?.value as string[] | undefined) ?? [];
 }
 
@@ -288,6 +305,6 @@ export async function toggleDoneResource(unitId: string, url: string): Promise<s
   if (done.has(url)) done.delete(url);
   else done.add(url);
   const next = Array.from(done);
-  await db.put("meta", { key: `doneResources:${unitId}`, value: next });
+  await db.put("meta", { key: DONE_RESOURCES + unitId, value: next });
   return next;
 }

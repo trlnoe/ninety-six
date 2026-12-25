@@ -5,12 +5,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 type Store = typeof import("./db");
 let store: Store;
 
-/** Each test starts as a learner opening the site for the first time. */
-beforeEach(async () => {
-  vi.useFakeTimers({ toFake: ["Date"] });
+/** From here on the learner is on another computer: an empty browser. */
+async function openNewComputer() {
   vi.stubGlobal("indexedDB", new IDBFactory());
   vi.resetModules();
   store = await import("./db");
+}
+
+beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  await openNewComputer();
 });
 
 afterEach(() => {
@@ -62,5 +66,219 @@ describe("speaking a self-made sentence", () => {
     onDay("2026-12-02");
     await speak("fix|v");
     expect((await store.getAllWordProgress())["fix|v"].state).toBe("used");
+  });
+});
+
+describe("importing a progress file", () => {
+  const word = async (id: string) => (await store.getAllWordProgress())[id];
+
+  it("never lowers a word this computer knows better", async () => {
+    onDay("2026-12-01");
+    await store.markWordState("fix|v", "seen");
+    await store.markWordState("help|v", "recalled");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-05");
+    await store.markWordState("fix|v", "recalled");
+    await store.importProgressJson(file);
+
+    expect(await word("fix|v")).toMatchObject({ state: "recalled", lastPracticedAt: "2026-12-05T12:00:00.000Z" });
+    expect((await word("help|v")).state).toBe("recalled");
+  });
+
+  it("takes the better state and later practice from the file", async () => {
+    await openNewComputer();
+    onDay("2026-12-05");
+    await store.markWordState("fix|v", "recalled");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-01");
+    await store.markWordState("fix|v", "seen");
+    await store.importProgressJson(file);
+
+    expect(await word("fix|v")).toMatchObject({ state: "recalled", lastPracticedAt: "2026-12-05T12:00:00.000Z" });
+  });
+
+  it("adds up spoken days, so one day on each computer makes a word used", async () => {
+    onDay("2026-12-02");
+    await speak("fix|v");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-01");
+    await speak("fix|v");
+    await store.importProgressJson(file);
+
+    expect(await word("fix|v")).toMatchObject({ state: "used", spokenDays: ["2026-12-01", "2026-12-02"] });
+  });
+
+  it("does not count the same spoken day twice", async () => {
+    onDay("2026-12-01");
+    await speak("fix|v");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await speak("fix|v");
+    await store.importProgressJson(file);
+
+    expect(await word("fix|v")).toMatchObject({ state: "recalled", spokenDays: ["2026-12-01"] });
+  });
+
+  const LESSON = "L1-U001-actions-1";
+  const link = (url: string) => ({ url, title: url, kind: "article" as const, source: "Link" });
+
+  it("keeps completed steps from both sides and the more recent current step", async () => {
+    onDay("2026-12-05");
+    await store.saveUnitStep(LESSON, 3, 2);
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-01");
+    await store.saveUnitStep(LESSON, 5, 1);
+    await store.importProgressJson(file);
+
+    expect(await store.getUnitProgress(LESSON)).toMatchObject({ currentStep: 3, completedSteps: [1, 2] });
+  });
+
+  it("continues with whichever lesson was opened last on either side", async () => {
+    onDay("2026-12-01");
+    await store.saveUnitStep(LESSON, 2);
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-05");
+    await store.saveUnitStep("L1-U002-actions-2", 1);
+    await store.importProgressJson(file);
+
+    expect(await store.getLastActiveUnitId()).toBe("L1-U002-actions-2");
+  });
+
+  it("keeps added links and finished resource tasks from both sides, without repeats", async () => {
+    await store.addCustomResource(LESSON, link("https://a.example"));
+    await store.addCustomResource(LESSON, link("https://both.example"));
+    await store.toggleDoneResource(LESSON, "https://a.example");
+    await store.toggleDoneResource(LESSON, "https://both.example");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.addCustomResource(LESSON, link("https://b.example"));
+    await store.addCustomResource(LESSON, link("https://both.example"));
+    await store.toggleDoneResource(LESSON, "https://b.example");
+    await store.toggleDoneResource(LESSON, "https://both.example");
+    await store.importProgressJson(file);
+
+    const all = ["https://a.example", "https://b.example", "https://both.example"];
+    expect((await store.getCustomResources(LESSON)).map((r) => r.url).sort()).toEqual(all);
+    expect((await store.getDoneResources(LESSON)).sort()).toEqual(all);
+  });
+
+  it("keeps the higher XP with its own streak, and never adds them up", async () => {
+    onDay("2026-12-04");
+    await store.addXp(20);
+    onDay("2026-12-05");
+    await store.addXp(10);
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.addXp(5);
+    await store.importProgressJson(file);
+    expect(await store.getStats()).toEqual({ xp: 30, streak: 2, lastDay: "2026-12-05" });
+
+    await store.addXp(100);
+    await store.importProgressJson(file);
+    expect((await store.getStats()).xp).toBe(130);
+  });
+
+  /** Everything a learner can build up, as it would be exported. */
+  async function playEverything() {
+    onDay("2026-12-04");
+    await speak("fix|v");
+    await store.markWordState("help|v", "seen");
+    await store.saveUnitStep(LESSON, 3, 2);
+    await store.addCustomResource(LESSON, link("https://a.example"));
+    await store.toggleDoneResource(LESSON, "https://a.example");
+    await store.addXp(20);
+  }
+  const contents = async () => ({ ...JSON.parse(await store.exportProgressJson()), exportedAt: null });
+
+  it("gives an empty browser exactly the exported progress", async () => {
+    await playEverything();
+    const [file, before] = [await store.exportProgressJson(), await contents()];
+
+    await openNewComputer();
+    expect(await store.importProgressJson(file)).toBe(2);
+    expect(await contents()).toEqual(before);
+  });
+
+  it("changes nothing the second time", async () => {
+    await playEverything();
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-06");
+    await speak("fix|v");
+    await store.addCustomResource(LESSON, link("https://b.example"));
+    await store.addXp(5);
+    await store.importProgressJson(file);
+    const once = await contents();
+    await store.importProgressJson(file);
+
+    expect(await contents()).toEqual(once);
+  });
+
+  it("reads a file exported before finished tasks were included", async () => {
+    // As written by the site up to 2026-12-25.
+    const old = {
+      schemaVersion: 2,
+      exportedAt: "2026-12-10T03:00:00.000Z",
+      lastUnitId: LESSON,
+      wordProgress: [
+        { id: "fix|v", state: "recalled", spokenDays: ["2026-12-09"], lastPracticedAt: "2026-12-09T03:00:00.000Z", fsrsCard: { reps: 1 } },
+      ],
+      unitProgress: [{ unitId: LESSON, currentStep: 2, completedSteps: [1], updatedAt: "2026-12-09T03:00:00.000Z" }],
+      customResources: [],
+      stats: null,
+    };
+
+    expect(await store.importProgressJson(JSON.stringify(old))).toBe(1);
+    expect((await word("fix|v")).state).toBe("recalled");
+    expect(await store.getLastActiveUnitId()).toBe(LESSON);
+  });
+
+  describe("refuses, and changes nothing, when the file", () => {
+    const good = { id: "fix|v", state: "used", spokenDays: [], lastPracticedAt: "2026-12-09T03:00:00.000Z" };
+    const unit = { unitId: LESSON, currentStep: 2, completedSteps: [1], updatedAt: "2026-12-09T03:00:00.000Z" };
+    const whole = { schemaVersion: 3, lastUnitId: null, wordProgress: [good], unitProgress: [unit], customResources: [], doneResources: [], stats: null };
+    const file = (part: object) => JSON.stringify({ ...whole, ...part });
+
+    it("(but takes it when nothing is wrong)", async () => {
+      expect(await store.importProgressJson(file({}))).toBe(1);
+    });
+
+    it.each([
+      ["is not JSON", "hello"],
+      ["was cut short", file({}).slice(0, -5)],
+      ["is empty", ""],
+      ["is JSON of another kind", '{"name":"package","version":"1.0.0"}'],
+      ["is a bare list", "[]"],
+      ["is null", "null"],
+      ["has a word without an ID", file({ wordProgress: [good, { ...good, id: undefined }] })],
+      ["has an unknown word state", file({ wordProgress: [good, { ...good, id: "help|v", state: "mastered" }] })],
+      ["has a broken spoken day", file({ wordProgress: [good, { ...good, id: "help|v", spokenDays: ["yesterday"] }] })],
+      ["has a broken practice time", file({ wordProgress: [{ ...good, lastPracticedAt: 5 }] })],
+      ["has broken lesson steps", file({ unitProgress: [{ ...unit, completedSteps: "1,2" }] })],
+      ["has a link without a URL", file({ customResources: [{ unitId: LESSON, items: [{ title: "x" }] }] })],
+      ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],
+      ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
+    ])("%s", async (_, raw) => {
+      await playEverything();
+      const before = await contents();
+
+      expect(store.ProgressFileError).toBeDefined();
+      await expect(store.importProgressJson(raw)).rejects.toThrow(store.ProgressFileError);
+      expect(await contents()).toEqual(before);
+    });
   });
 });
