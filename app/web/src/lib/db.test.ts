@@ -69,6 +69,43 @@ describe("speaking a self-made sentence", () => {
   });
 });
 
+describe("a day runs from midnight to midnight in Vietnam (GMT+7)", () => {
+  const at = (time: string) => vi.setSystemTime(new Date(`${time}+07:00`));
+  const fix = async () => (await store.getAllWordProgress())["fix|v"];
+
+  it("counts one morning as one spoken day", async () => {
+    at("2026-12-02T06:50:00");
+    await speak("fix|v");
+    at("2026-12-02T07:10:00");
+    await speak("fix|v");
+
+    expect(await fix()).toMatchObject({ state: "recalled", spokenDays: ["2026-12-02"] });
+  });
+
+  it("starts a new spoken day at midnight", async () => {
+    at("2026-12-01T23:50:00");
+    await speak("fix|v");
+    at("2026-12-02T00:10:00");
+    await speak("fix|v");
+
+    expect(await fix()).toMatchObject({ state: "used", spokenDays: ["2026-12-01", "2026-12-02"] });
+  });
+
+  it("counts the streak in the same days", async () => {
+    at("2026-12-01T20:00:00");
+    await store.addXp(1);
+    at("2026-12-02T06:50:00");
+    await store.addXp(1);
+    at("2026-12-02T07:10:00");
+    expect(await store.addXp(1)).toEqual({ xp: 3, streak: 2, lastDay: "2026-12-02" });
+
+    at("2026-12-03T23:50:00");
+    expect((await store.getStats()).streak).toBe(2);
+    at("2026-12-04T00:10:00");
+    expect((await store.getStats()).streak).toBe(0);
+  });
+});
+
 describe("importing a progress file", () => {
   const word = async (id: string) => (await store.getAllWordProgress())[id];
 

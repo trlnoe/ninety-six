@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
   STATE_ORDER,
@@ -89,9 +90,8 @@ export async function getAllWordProgress(): Promise<Record<string, WordProgress>
 export async function markWordState(id: string, targetState: WordState, spokenToday = false): Promise<WordProgress> {
   const db = await getDB();
   const existing = await db.get("wordProgress", id);
-  const today = new Date().toISOString().slice(0, 10);
   const spokenDays = new Set(existing?.spokenDays ?? []);
-  if (spokenToday) spokenDays.add(today);
+  if (spokenToday) spokenDays.add(today());
 
   // Rule: "used" only when produced in spoken sentence on 2 different days
   let finalState: WordState = targetState;
@@ -130,7 +130,7 @@ export async function getCustomResources(unitId: string): Promise<ResourceItem[]
 export async function addCustomResource(unitId: string, item: ResourceItem): Promise<ResourceItem[]> {
   const db = await getDB();
   const existing = await getCustomResources(unitId);
-  const next = [{ ...item, isCustom: true, checked_at: new Date().toISOString().slice(0, 10) }, ...existing];
+  const next = [{ ...item, isCustom: true, checked_at: today() }, ...existing];
   await db.put("customResources", { unitId, items: next });
   return next;
 }
@@ -264,30 +264,23 @@ export async function importProgressJson(rawJson: string): Promise<number> {
 
 // --- XP & daily streak (kept in the "meta" store, never leaves the browser) ---------
 
-function dayString(d = new Date()): string {
-  return d.toISOString().slice(0, 10);
-}
-
 export async function getStats(): Promise<LearnerStats> {
   const db = await getDB();
   const row = await db.get("meta", "stats");
   const stats = (row?.value as LearnerStats | undefined) ?? { xp: 0, streak: 0, lastDay: null };
   // A streak is broken if the last practice day is before yesterday.
-  const yesterday = dayString(new Date(Date.now() - 86_400_000));
-  if (stats.lastDay && stats.lastDay < yesterday) return { ...stats, streak: 0 };
+  if (stats.lastDay && stats.lastDay < yesterday()) return { ...stats, streak: 0 };
   return stats;
 }
 
 export async function addXp(amount: number): Promise<LearnerStats> {
   const db = await getDB();
   const current = await getStats();
-  const today = dayString();
-  const yesterday = dayString(new Date(Date.now() - 86_400_000));
   let streak = current.streak;
-  if (current.lastDay !== today) {
-    streak = current.lastDay === yesterday ? streak + 1 : 1;
+  if (current.lastDay !== today()) {
+    streak = current.lastDay === yesterday() ? streak + 1 : 1;
   }
-  const next: LearnerStats = { xp: current.xp + amount, streak, lastDay: today };
+  const next: LearnerStats = { xp: current.xp + amount, streak, lastDay: today() };
   await db.put("meta", { key: "stats", value: next });
   return next;
 }

@@ -11,6 +11,7 @@ import {
   getLastActiveUnitId,
   importProgressJson,
 } from "@/lib/db";
+import { today } from "@/lib/day";
 import type { UnitProgress, UnitSummary, WordProgress } from "@/lib/types";
 
 export default function HomePage() {
@@ -68,7 +69,7 @@ export default function HomePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ninety-six-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `ninety-six-progress-${today()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setImportError(null);

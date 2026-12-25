@@ -131,7 +131,7 @@ export interface UnitSummary {
 export interface WordProgress {
   id: string;
   state: WordState;
-  spokenDays: string[]; // YYYY-MM-DD dates when produced in speech
+  spokenDays: string[]; // YYYY-MM-DD dates (GMT+7) when produced in speech
   lastPracticedAt: string;
   fsrsCard?: unknown;
 }
