@@ -64,3 +64,6 @@ test-results/
 Thumbs.db
 .vercel
 .env*
+
+# ── Agent skills: local specs & tickets ─────────────────
+.scratch/

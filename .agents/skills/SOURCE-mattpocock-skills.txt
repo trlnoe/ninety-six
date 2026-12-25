@@ -1,0 +1,2 @@
+mattpocock/skills @ 688f28b1fffc493a91d0d92f4a41ec1a8a853194 (v1.3.2 + 72 commits, 2026-12-23)
+Local change: code-review renamed to mp-code-review (and references to it), to avoid clashing with Claude Code's built-in /code-review.

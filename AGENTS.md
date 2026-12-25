@@ -66,3 +66,19 @@ Offline (local / GitHub Actions) -> Vercel (Next.js static pages ~250 lessons, V
 | 5 | Engagement | Role-play, word map, badges, streaks, `/teacher` page | Learners use ≥ 70% of each unit's words when speaking |
 
 Work milestone by milestone. At the end of each, update `docs/progress.md` with what was done, what's left and any decisions taken.
+
+---
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as local markdown files under `.scratch/<feature-slug>/` (git-ignored). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` at the repo root; decisions live in `docs/decisions.md`. See `docs/agents/domain.md`.
