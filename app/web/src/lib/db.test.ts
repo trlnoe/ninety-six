@@ -19,6 +19,7 @@ afterEach(() => {
 });
 
 const onDay = (day: string) => vi.setSystemTime(new Date(`${day}T12:00:00Z`));
+const speak = (id: string) => store.markWordState(id, "recalled", true);
 
 describe("writing a sentence in review", () => {
   it("never counts as a spoken day, even on two different days", async () => {
@@ -34,7 +35,7 @@ describe("writing a sentence in review", () => {
 
   it("keeps the spoken days and state the learner already earned by speaking", async () => {
     onDay("2026-12-01");
-    await store.markWordState("fix|v", "recalled", true);
+    await speak("fix|v");
     onDay("2026-12-02");
     await store.recordWrittenSentence("fix|v");
 
@@ -54,12 +55,12 @@ describe("writing a sentence in review", () => {
 describe("speaking a self-made sentence", () => {
   it("makes a word used only on the second different day", async () => {
     onDay("2026-12-01");
-    await store.markWordState("fix|v", "recalled", true);
-    await store.markWordState("fix|v", "recalled", true);
+    await speak("fix|v");
+    await speak("fix|v");
     expect((await store.getAllWordProgress())["fix|v"].state).toBe("recalled");
 
     onDay("2026-12-02");
-    await store.markWordState("fix|v", "recalled", true);
+    await speak("fix|v");
     expect((await store.getAllWordProgress())["fix|v"].state).toBe("used");
   });
 });
