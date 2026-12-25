@@ -119,6 +119,43 @@ export async function markWordState(id: string, targetState: WordState, spokenTo
   return next;
 }
 
+const UNTICKED = "untickedWords";
+
+/** Met Words the Games may use: every word above "new" that the learner has not unticked. */
+export async function getTickedWords(): Promise<Set<string>> {
+  const tx = (await getDB()).transaction(["wordProgress", "meta"]);
+  const [rows, row] = await Promise.all([
+    tx.objectStore("wordProgress").getAll(),
+    tx.objectStore("meta").get(UNTICKED),
+  ]);
+  const unticked = new Set((row?.value as string[] | undefined) ?? []);
+  return new Set(rows.filter((w) => w.state !== "new" && !unticked.has(w.id)).map((w) => w.id));
+}
+
+/** The learner says they have met these words: new ones become "seen", better-known ones stay as they are. */
+export async function tickWords(ids: string[]): Promise<void> {
+  const tx = (await getDB()).transaction(["wordProgress", "meta"], "readwrite");
+  const words = tx.objectStore("wordProgress");
+  const meta = tx.objectStore("meta");
+  for (const id of ids) {
+    const existing = await words.get(id);
+    if (existing && existing.state !== "new") continue;
+    await words.put({ spokenDays: [], ...existing, id, state: "seen", lastPracticedAt: new Date().toISOString() });
+  }
+  const back = new Set(ids);
+  const unticked = ((await meta.get(UNTICKED))?.value as string[] | undefined) ?? [];
+  await meta.put({ key: UNTICKED, value: unticked.filter((id) => !back.has(id)) });
+  await tx.done;
+}
+
+/** Keep these words out of the Games. Their progress and review are not touched. */
+export async function untickWords(ids: string[]): Promise<void> {
+  await updateRow("meta", UNTICKED, (row) => ({
+    key: UNTICKED,
+    value: union((row?.value as string[] | undefined) ?? [], ids),
+  }));
+}
+
 /** The learner wrote a valid sentence with this word in review. Writing is not speaking: no spoken day. */
 export async function recordWrittenSentence(id: string): Promise<WordProgress> {
   const next = await markWordState(id, "recalled");
@@ -218,6 +255,7 @@ export async function exportProgressJson(): Promise<string> {
       unitId: row.key.slice(DONE_RESOURCES.length),
       urls: row.value as string[],
     })),
+    games: { untickedWords: ((await db.get("meta", UNTICKED))?.value as string[] | undefined) ?? [] },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
   return JSON.stringify(file, null, 2);
@@ -254,6 +292,8 @@ export async function importProgressJson(rawJson: string): Promise<number> {
       const here = ((await meta.get(key))?.value as string[] | undefined) ?? [];
       await meta.put({ key, value: union(here, urls) });
     }
+    const untickedHere = ((await meta.get(UNTICKED))?.value as string[] | undefined) ?? [];
+    await meta.put({ key: UNTICKED, value: union(untickedHere, file.games.untickedWords) });
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
       await meta.put({ key: "stats", value: mergeStats(here, file.stats) });

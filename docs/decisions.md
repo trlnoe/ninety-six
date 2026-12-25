@@ -45,11 +45,11 @@
 - Level labels (L1 = top 1,000, etc.) and the unit order still reflect the list's ordering at a coarse level; this is the remaining dependency on the list.
 
 ## 2026-12-25 — Games: Balloon Game and Sentence Battle
-Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Not built yet.
+Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Built so far: the section with its ticking screen (`/games/words`). The games themselves are not built yet.
 
 - **Milestone exception:** the games are engagement work (milestone 5), but the maintainer chose to build them now, before the M2 gate (teacher rating of the 10 sample units) is recorded as passed. The gate itself still stands.
 - **Own section:** a "Trò chơi" menu entry opens `/games`, with both games and the screen for ticking Met Words. Separate from `/review`. Build order: ticking + Balloon Game, then Sentence Battle.
-- **Ticking:** by whole lesson, or word by word inside a lesson, with search. A tick moves a new word to `seen`, never higher. Unticking only keeps the word out of the games; progress is not erased.
+- **Ticking:** by whole lesson, or word by word inside a lesson, with search. A tick moves a new word to `seen`, never higher. Unticking only keeps the word out of the games; progress and review are not touched. Unticked words are in `progress.json`, and a word unticked on either side stays unticked after an import.
 - **Changing computers:** no server sync (Hard Rule 2). Learners re-tick or import `progress.json`. Import **merges** (since 2026-12-25; it used to overwrite), keeping the higher state per word, and refuses a damaged file without changing anything. The lesson to continue is the one opened last on either side. XP is the higher total with its own streak, never a sum. Added links and finished resource tasks (in the file since version 3) are kept from both sides, so one removed or unticked on only one side comes back. Stages opened, stars and the chosen Hero are included; the better result wins; old files still import.
 - **Progress rule:** a correct answer gives `recognised` (Balloon Game) or `recalled` (Sentence Battle). Games never add a spoken day (Product goal 1). `/review` sentence *writing* used to add a spoken day, which broke the same rule; fixed on 2026-12-25. Spoken days already given that way cannot be told apart from real ones and were left alone.
 - **A day** runs from midnight to midnight in Vietnam (GMT+7) for every learner, whatever their device says: spoken days, the streak and the daily gift. Until 2026-12-25 days were counted in UTC, so a new one began at 07:00 in Vietnam and one morning could count as two. Days already recorded are left as they are.

@@ -15,6 +15,11 @@ export interface UnitDoneResources {
   urls: string[];
 }
 
+export interface GamesSection {
+  /** Met Words the learner keeps out of the Games. */
+  untickedWords: string[];
+}
+
 export interface ProgressFile {
   schemaVersion: number;
   exportedAt: string;
@@ -25,6 +30,8 @@ export interface ProgressFile {
   customResources: UnitLinks[];
   /** Resource tasks ticked off. Missing from files older than version 3. */
   doneResources: UnitDoneResources[];
+  /** Missing from files older than version 3. */
+  games: GamesSection;
   stats: LearnerStats | null;
 }
 
@@ -98,6 +105,8 @@ const isLinks = (v: unknown) =>
 
 const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.urls, isText);
 
+const isGames = (v: unknown) => isObject(v) && isListOf(v.untickedWords, isText);
+
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
 
@@ -111,7 +120,15 @@ export function parseProgressFile(rawJson: string): ProgressFile {
   }
   if (!isObject(data)) throw new ProgressFileError("not a progress file");
   // Only words are in every version; other sections may be missing, but never malformed.
-  const file = { lastUnitId: null, unitProgress: [], customResources: [], doneResources: [], stats: null, ...data };
+  const file = {
+    lastUnitId: null,
+    unitProgress: [],
+    customResources: [],
+    doneResources: [],
+    games: { untickedWords: [] },
+    stats: null,
+    ...data,
+  };
   // Typed by section, so a new one cannot be added to the file without a check.
   const ok: Record<Exclude<keyof ProgressFile, "exportedAt">, boolean> = {
     schemaVersion: isCount(data.schemaVersion),
@@ -120,6 +137,7 @@ export function parseProgressFile(rawJson: string): ProgressFile {
     unitProgress: isListOf(file.unitProgress, isUnit),
     customResources: isListOf(file.customResources, isLinks),
     doneResources: isListOf(file.doneResources, isDone),
+    games: isGames(file.games),
     stats: file.stats === null || isStats(file.stats),
   };
   const broken = Object.entries(ok).find(([, fine]) => !fine);

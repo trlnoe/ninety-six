@@ -1,6 +1,7 @@
 import "fake-indexeddb/auto";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { learnedWords } from "./reviewQuiz";
 
 type Store = typeof import("./db");
 let store: Store;
@@ -103,6 +104,60 @@ describe("a day runs from midnight to midnight in Vietnam (GMT+7)", () => {
     expect((await store.getStats()).streak).toBe(2);
     at("2026-12-04T00:10:00");
     expect((await store.getStats()).streak).toBe(0);
+  });
+});
+
+describe("ticking Met Words", () => {
+  const word = async (id: string) => (await store.getAllWordProgress())[id];
+  const ticked = async () => [...(await store.getTickedWords())].sort();
+
+  it("moves new words to seen, without a spoken day", async () => {
+    await store.tickWords(["fix|v", "help|v"]);
+
+    expect(await word("fix|v")).toMatchObject({ state: "seen", spokenDays: [] });
+    expect(await ticked()).toEqual(["fix|v", "help|v"]);
+  });
+
+  it("leaves a better-known word exactly as it was", async () => {
+    onDay("2026-12-01");
+    await speak("fix|v");
+    const before = await word("fix|v");
+    onDay("2026-12-02");
+    await store.tickWords(["fix|v"]);
+
+    expect(await word("fix|v")).toEqual(before);
+  });
+
+  it("counts words met in lessons as ticked already", async () => {
+    await store.markWordState("fix|v", "recognised");
+
+    expect(await ticked()).toEqual(["fix|v"]);
+  });
+
+  it("unticks a word without touching its progress, and ticking brings it back", async () => {
+    onDay("2026-12-01");
+    await speak("fix|v");
+    await store.tickWords(["help|v"]);
+    const before = await store.getAllWordProgress();
+
+    await store.untickWords(["fix|v"]);
+    expect(await ticked()).toEqual(["help|v"]);
+    expect(await store.getAllWordProgress()).toEqual(before);
+
+    await store.tickWords(["fix|v"]);
+    expect(await ticked()).toEqual(["fix|v", "help|v"]);
+    expect(await store.getAllWordProgress()).toEqual(before);
+  });
+
+  it("puts ticked words in review, and keeps unticked ones there", async () => {
+    await store.tickWords(["fix|v", "help|v"]);
+    await store.untickWords(["help|v"]);
+    const all = ["fix|v", "help|v", "be|v"].map((id) => ({
+      id, lemma: id, pos: "v", level: "L1", unit: "", ipa: "", gloss_vi: id,
+    }));
+
+    const review = learnedWords(all, await store.getAllWordProgress()).map((w) => w.id);
+    expect(review.sort()).toEqual(["fix|v", "help|v"]);
   });
 });
 
@@ -228,11 +283,26 @@ describe("importing a progress file", () => {
     expect((await store.getStats()).xp).toBe(130);
   });
 
+  it("keeps a word unticked if either side unticked it", async () => {
+    const all = ["be|v", "fix|v", "help|v"];
+    await store.tickWords(all);
+    await store.untickWords(["fix|v"]);
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.tickWords(all);
+    await store.untickWords(["help|v"]);
+    await store.importProgressJson(file);
+
+    expect([...(await store.getTickedWords())]).toEqual(["be|v"]);
+  });
+
   /** Everything a learner can build up, as it would be exported. */
   async function playEverything() {
     onDay("2026-12-04");
     await speak("fix|v");
     await store.markWordState("help|v", "seen");
+    await store.untickWords(["help|v"]);
     await store.saveUnitStep(LESSON, 3, 2);
     await store.addCustomResource(LESSON, link("https://a.example"));
     await store.toggleDoneResource(LESSON, "https://a.example");
@@ -346,6 +416,8 @@ describe("importing a progress file", () => {
       ["has broken lesson steps", file({ unitProgress: [{ ...unit, completedSteps: "1,2" }] })],
       ["has a link without a URL", file({ customResources: [{ unitId: LESSON, items: [{ title: "x" }] }] })],
       ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],
+      ["has broken unticked words", file({ games: { untickedWords: "fix|v" } })],
+      ["has a broken games section", file({ games: 5 })],
       ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
     ])("%s", async (_, raw) => {
       await playEverything();
