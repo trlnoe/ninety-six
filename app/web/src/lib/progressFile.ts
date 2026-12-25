@@ -1,6 +1,6 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
-import { MAX_LIVES, STAGES } from "./balloon/engine";
+import { MAX_STARS, STAGES } from "./balloon/engine";
 import type { GameSettings, LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
@@ -119,7 +119,7 @@ const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.url
 const isGames = (v: unknown) =>
   isObject(v) &&
   isListOf(v.untickedWords, isText) &&
-  isListOf(v.balloonStars, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= MAX_LIVES) &&
+  isListOf(v.balloonStars, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= MAX_STARS) &&
   (v.balloonStars as number[]).length <= STAGES &&
   (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
 

@@ -40,7 +40,8 @@ export default function BalloonPage() {
 }
 
 function Balloon() {
-  const asked = Number(useSearchParams().get("stage"));
+  const params = useSearchParams();
+  const [asked] = useState(() => Number(params.get("stage")));
   const published = useRef<{ map: MapWord[]; units: UnitSummary[] } | null>(null);
   const [setup, setSetup] = useState<Setup | null>(null);
   const [failed, setFailed] = useState(false);
@@ -74,6 +75,12 @@ function Balloon() {
   }, []);
 
   useEffect(() => void prepare(false, asked), [prepare, asked]);
+
+  const playNext = (number: number) => {
+    // So that reloading the page stays on it.
+    window.history.replaceState(null, "", `?stage=${number}`);
+    void prepare(false, number);
+  };
 
   if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
   if (!setup) return <Loading />;
@@ -116,9 +123,8 @@ function Balloon() {
       }
       muted={muted}
       setMuted={setMuted}
-      replay={() => prepare(setup.trial, setup.number)}
-      // Changing the address prepares it, and reloading the page then stays on it.
-      next={setup.number < STAGES ? () => window.history.replaceState(null, "", `?stage=${setup.number + 1}`) : null}
+      playAgain={() => prepare(setup.trial, setup.number)}
+      playNext={setup.number < STAGES ? () => playNext(setup.number + 1) : null}
     />
   );
 }

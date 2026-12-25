@@ -12,7 +12,7 @@ export interface GameWord extends MapWord {
   standing: "met" | "new" | "unticked";
   /** Its lesson is finished being written. */
   authored: boolean;
-  /** Missed in an earlier Stage and not right first time since: sure to be asked. */
+  /** Missed in an earlier Stage and not right first time since: chosen before other words. */
   missedBefore: boolean;
 }
 
@@ -94,6 +94,8 @@ export interface Stage {
 }
 
 export const MAX_LIVES = 3;
+/** One for each life left. */
+export const MAX_STARS = MAX_LIVES;
 const STAGE_WORDS = 20;
 export const NEW_WORDS = 4;
 /** New Words come early, to leave time to meet them again. */
@@ -123,6 +125,8 @@ const CLOSE_SHARE = 0.75;
 /** From here on, the learner hears the words of the second half instead of reading their meaning. */
 export const LISTENING_FROM = 7;
 const LISTENING_AFTER = 10;
+/** In letters: a longer meaning would be cut off on a bubble. */
+const LONGEST_MEANING = 40;
 /** An escape is a miss only once the prompt was up for this share of the crossing. */
 const FAIR_SHARE = 0.55;
 /** This many more words than bubbles, so that the sky does not keep repeating what was just seen. */
@@ -178,6 +182,7 @@ export function createStage({ number, words, newFrom, sky, random }: StageSetup)
     const spelling = w.lemma.toLowerCase();
     const all = senses(w).map((s) => s.toLowerCase());
     if (!all.length || spellings.has(spelling) || known.has(all[0]) || all.some((s) => shown.has(s))) return false;
+    if (number >= LISTENING_FROM && all[0].length > LONGEST_MEANING) return false;
     // "See" and "sea" would both be right for the ear.
     if (number >= LISTENING_FROM && sound(w) && heard.has(sound(w))) return false;
     heard.add(sound(w));
@@ -336,7 +341,8 @@ function tick(s: Stage, seconds: number, happened: Happening[]) {
   const wasUp = !!rightBubble(s);
   const rise = ((s.sky.height + 100) / crossing) * seconds;
   s.promptAge += seconds;
-  s.spawnIn -= seconds;
+  // Bubbles come faster while the sky is short of them, so a quick learner still has some to choose from.
+  s.spawnIn -= seconds * (bubbles / Math.max(1, s.bubbles.length));
   s.bubbles = s.bubbles
     .map((b) => ({ ...b, y: b.y - rise, sway: b.sway + seconds, x: swayed(b.lane, b.sway + seconds) }))
     .filter((b) => b.y > -b.size / 2);

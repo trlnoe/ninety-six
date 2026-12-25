@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ListChecks, Lock } from "lucide-react";
 import { Star } from "@/components/balloon/art";
-import { MAX_LIVES, STAGES, openStages } from "@/lib/balloon/engine";
+import { MAX_STARS, STAGES, openStages } from "@/lib/balloon/engine";
 import { getBalloonStars, getGameWordIds } from "@/lib/db";
 
 const Bubbles = () => (
@@ -43,12 +43,12 @@ function StageList({ stars }: { stars: number[] }) {
           {i < open ? (
             <Link
               href={`/games/balloon?stage=${i + 1}`}
-              aria-label={`Màn ${i + 1}, ${stars[i] ? `${stars[i]} trên ${MAX_LIVES} sao` : "chưa qua"}`}
+              aria-label={`Màn ${i + 1}, ${stars[i] ? `${stars[i]} trên ${MAX_STARS} sao` : "chưa qua"}`}
               className="flex h-14 flex-col items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-700 hover:bg-indigo-100"
             >
               {i + 1}
               <span className="flex">
-                {Array.from({ length: MAX_LIVES }, (_, s) => (
+                {Array.from({ length: MAX_STARS }, (_, s) => (
                   <Star key={s} size={14} fill={s < (stars[i] ?? 0) ? "#fbbf24" : "#cbd5e1"} />
                 ))}
               </span>

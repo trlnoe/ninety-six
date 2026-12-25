@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Volume2 } from "lucide-react";
-import { LISTENING_FROM, MAX_LIVES, NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
+import { LISTENING_FROM, MAX_STARS, NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
 import { speakEnglish } from "@/lib/speech";
 import { Star } from "./art";
 
@@ -130,25 +130,25 @@ interface EndProps {
   stage: Stage;
   trial: boolean;
   saveFailed: boolean;
-  replay: () => void;
+  playAgain: () => void;
   /** Null after the last Stage. */
-  next: (() => void) | null;
+  playNext: (() => void) | null;
 }
 
-export function EndPanel({ stage, trial, saveFailed, replay, next }: EndProps) {
+export function EndPanel({ stage, trial, saveFailed, playAgain, playNext }: EndProps) {
   const won = stage.phase === "won";
   return (
     <>
       <h1 className="text-3xl font-bold">{won ? "Qua màn!" : "Hết mạng rồi"}</h1>
       {won && !trial && (
-        <div className="my-2 flex justify-center gap-1" role="img" aria-label={`Được ${stage.lives} trên ${MAX_LIVES} sao`}>
-          {Array.from({ length: MAX_LIVES }, (_, i) => (
+        <div className="my-2 flex justify-center gap-1" role="img" aria-label={`Được ${stage.lives} trên ${MAX_STARS} sao`}>
+          {Array.from({ length: MAX_STARS }, (_, i) => (
             <Star key={i} size={48} fill={i < stage.lives ? "#fbbf24" : "#e2e8f0"} />
           ))}
         </div>
       )}
       <p className="mt-1 text-sm">
-        {won ? (trial || next ? "Bạn đã bắn đúng tất cả các từ." : "Bạn đã qua màn cuối cùng!") : `Bạn đã trả lời ${stage.done} từ.`}{" "}
+        {won ? (trial || playNext ? "Bạn đã bắn đúng tất cả các từ." : "Bạn đã qua màn cuối cùng!") : `Bạn đã trả lời ${stage.done} từ.`}{" "}
         {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
       </p>
       <dl className="my-4 flex justify-center gap-10">
@@ -179,15 +179,15 @@ export function EndPanel({ stage, trial, saveFailed, replay, next }: EndProps) {
         </p>
       )}
       {/* Not focused: a last press of Space must not skip this screen. */}
-      {won && !trial && next ? (
+      {won && !trial && playNext ? (
         <>
-          <MainButton onClick={next}>Màn tiếp theo</MainButton>
-          <button type="button" onClick={replay} className="mt-3 w-full rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">
+          <MainButton onClick={playNext}>Màn tiếp theo</MainButton>
+          <button type="button" onClick={playAgain} className="mt-3 w-full rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">
             Chơi lại
           </button>
         </>
       ) : (
-        <MainButton onClick={replay}>Chơi lại</MainButton>
+        <MainButton onClick={playAgain}>Chơi lại</MainButton>
       )}
       {trial && (
         <Link href="/games/words" className="mt-3 block rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">

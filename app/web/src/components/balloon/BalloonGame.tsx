@@ -55,14 +55,14 @@ export interface BalloonGameProps {
   setNewWordsOn: (on: boolean) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
-  replay: () => void;
+  playAgain: () => void;
   /** Play the Stage this one opens. Null after the last. */
-  next: (() => void) | null;
+  playNext: (() => void) | null;
 }
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BalloonGame(props: BalloonGameProps) {
-  const { number, words, newFrom, trial, muted, setMuted, replay, next } = props;
+  const { number, words, newFrom, trial, muted, setMuted, playAgain, playNext } = props;
   const [first] = useState(() => createStage({ number, words, newFrom, sky: { width: 375, height: 560 }, random: Math.random }));
   // The engine runs every frame, far more often than React needs to draw, so the live Stage is a ref.
   const live = useRef<Stage>(first);
@@ -238,7 +238,7 @@ export function BalloonGame(props: BalloonGameProps) {
   // Without sound, the English word is shown instead.
   const hears = listening && !muted && "speechSynthesis" in window;
 
-  // Say each word to listen for: when it comes up, after a miss, and when play goes on after a pause.
+  // Say each word to listen for: when it comes up, after its first miss, and when play goes on after a pause.
   useEffect(() => {
     if (!hears || phase !== "play") return;
     let current = true;
@@ -465,7 +465,7 @@ export function BalloonGame(props: BalloonGameProps) {
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
             {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
-            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} replay={replay} next={next} />}
+            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} playAgain={playAgain} playNext={playNext} />}
             <Link href="/games" className="mt-3 inline-block px-4 py-2 font-bold text-indigo-600">
               Về trang trò chơi
             </Link>

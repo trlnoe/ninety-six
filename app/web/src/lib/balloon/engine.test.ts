@@ -256,10 +256,11 @@ describe("lives", () => {
       if (game.stage.phase !== "play") continue;
       game.shootRight();
       const { prompt, lives } = game.stage;
-      let [seen, age] = [!!game.right, 0];
-      while (game.stage.phase === "play" && (!seen || game.right)) {
+      // Another right bubble may rise the moment this one is gone.
+      let [seen, age] = [game.right?.id, 0];
+      while (game.stage.phase === "play" && (!seen || game.right?.id === seen)) {
         game.send({ type: "tick", seconds: FRAME });
-        seen ||= !!game.right;
+        seen ||= game.right?.id;
         age += FRAME;
       }
       if (Math.abs(age - 0.55 * CROSSING) < 0.1) continue;
@@ -571,6 +572,34 @@ describe("the ten Stages", () => {
     }
     const mean = counts.reduce((a, b) => a + b) / counts.length;
     expect(Math.abs(mean - bubbles)).toBeLessThan(0.7);
+  });
+
+  it.each(TABLE)("Stage %i keeps its sky busy, with something to choose from, for a quick learner", (number, bubbles) => {
+    let answers = 0;
+    let alone = 0;
+    let up = 0;
+    for (let seed = 0; seed < 10; seed++) {
+      const game = at(number, metWords(40), seed);
+      const inSight = () => game.stage.bubbles.filter((b) => b.y < PHONE.height - 20);
+      for (let i = 0; i < 20; i++) {
+        game.wait(0.8);
+        game.until(() => inSight().some((b) => b.word.id === game.stage.prompt.id));
+        game.wait(0.7);
+        answers++;
+        up += game.stage.bubbles.length;
+        if (inSight().length < 2) alone++;
+        game.shootRight();
+      }
+    }
+    expect(alone / answers).toBeLessThan(0.05);
+    expect(up / answers).toBeGreaterThan(bubbles * 0.65);
+  });
+
+  it("leave out meanings too long for a bubble when bubbles carry meanings", () => {
+    const words = [...metWords(30), word(50, { gloss_vi: "Một miếng vật liệu nhỏ để dính vào vật và cho biết" })];
+    const has = (number: number) =>
+      createStage({ number, words, newFrom: [], sky: PHONE, random: seeded(1) }).pool.some((w) => w.id === "w50|n");
+    expect([has(6), has(7)]).toEqual([true, false]);
   });
 
   it("send up more wrong bubbles of the same part of speech from Stage 4", () => {
