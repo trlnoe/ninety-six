@@ -88,5 +88,5 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
 - **Flag list** (2026-12-25): the maintainer approved 136 more entries in `pipeline/lib/flags.txt`. Mild insults (*dumb, jerk, loser*…) are `slang`; words for people (*gay, lesbian, homosexual, queer*) are not flagged. The export reads the list directly, so changing it needs only `make export`.
 - **Too few words:** a game needs 10 Met Words. Below that, offer ticking a lesson or a trial with lesson 1's words that saves nothing.
 - **Art and sound:** own SVG drawings and Web Audio effects with a mute button; correct answers are read aloud. No game library.
-- **Prototype:** `prototype/balloon-game` branch (local, throwaway), `/prototype/ban-bong?variant=D`. Rising balloons per question, a sideways gallery and inflating balloons (A–C) were tried and dropped, because restarting the balloons for each word felt jerky. Rewrite it for the real game.
+- **Prototype:** a throwaway build, variant D; its local branch was deleted on 2026-12-25, once the real game was in `main`. Rising balloons per question, a sideways gallery and inflating balloons (A–C) were tried and dropped, because restarting the balloons for each word felt jerky. The real game was written from scratch.
 - **Tests:** Vitest for the web logic (word choice, marking, hearts and XP, progress merge), run in CI.
