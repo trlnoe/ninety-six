@@ -4,7 +4,7 @@ import type { MapWord, UnitProgress, UnitSummary, WordProgress } from "../types"
 import { isMet } from "../wordState";
 import type { GameWord } from "./engine";
 
-/** Steps in a lesson; it is finished once all are done. */
+/** Steps in a lesson; it is finished once all are done. Old progress may hold a sixth step. */
 const LESSON_STEPS = 5;
 
 interface Learner {
@@ -38,7 +38,7 @@ export function lessonsForNewWords(
   progress: Record<string, UnitProgress>
 ): string[] {
   const opened = Object.values(progress).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  const finished = (u: UnitProgress) => new Set(u.completedSteps).size >= LESSON_STEPS;
+  const finished = (u: UnitProgress) => new Set(u.completedSteps.filter((s) => s >= 1 && s <= LESSON_STEPS)).size >= LESSON_STEPS;
   const place = (u: UnitProgress | undefined) => units.findIndex((x) => x.id === u?.unitId);
   const unfinished = opened.find((u) => !finished(u));
   // With none open, go on after the last one; with nothing opened at all, start at the first.

@@ -470,7 +470,7 @@ describe("a second chance", () => {
       expect(game.stage).toMatchObject({ phase: "play", promptKind: "replay", done: 20, total: 22, lives: 1 });
 
       const again = [game.stage.prompt];
-      expect(game.shootRight()).toMatchObject([{ type: "right", xp: 0, replay: true }]);
+      expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: false, xp: 0 }]);
       again.push(game.stage.prompt);
       game.shootRight();
       expect(new Set(again)).toEqual(new Set(missed));

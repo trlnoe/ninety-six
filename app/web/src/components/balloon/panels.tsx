@@ -34,12 +34,12 @@ export function Overlay({ children }: { children: React.ReactNode }) {
 interface IntroProps {
   stage: Stage;
   trial: boolean;
-  newWords: boolean;
-  setNewWords: (on: boolean) => void;
+  newWordsOn: boolean;
+  setNewWordsOn: (on: boolean) => void;
   start: () => void;
 }
 
-export function IntroPanel({ stage, trial, newWords, setNewWords, start }: IntroProps) {
+export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, start }: IntroProps) {
   return (
     <>
       <h1 className="text-3xl font-bold">Bắn bóng</h1>
@@ -56,7 +56,7 @@ export function IntroPanel({ stage, trial, newWords, setNewWords, start }: Intro
           <span>
             Học thêm từ mới
             <span className="block text-sm font-normal">
-              {newWords && stage.newWords.length === 0
+              {newWordsOn && stage.newWords.length === 0
                 ? "Các bài tiếp theo không còn từ mới."
                 : `Tối đa ${NEW_WORDS} từ mỗi màn, được nhiều XP hơn.`}
             </span>
@@ -64,8 +64,8 @@ export function IntroPanel({ stage, trial, newWords, setNewWords, start }: Intro
           <input
             type="checkbox"
             role="switch"
-            checked={newWords}
-            onChange={(e) => setNewWords(e.target.checked)}
+            checked={newWordsOn}
+            onChange={(e) => setNewWordsOn(e.target.checked)}
             className="h-6 w-6 shrink-0 accent-pink-600"
           />
         </label>

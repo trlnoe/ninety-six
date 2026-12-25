@@ -8,11 +8,11 @@ import type { MapWord } from "../types";
 
 /** A word as the game sees it. */
 export interface GameWord extends MapWord {
-  /** Met Words are asked. New Words may fill the sky. A Met Word the learner unticked is kept out. */
+  /** Stages ask Met Words and a few New ones. A Met Word the learner unticked is kept out altogether. */
   standing: "met" | "new" | "unticked";
   /** Its lesson is finished being written. */
   authored: boolean;
-  /** Missed in an earlier Stage and not yet right since: asked first. */
+  /** Missed in an earlier Stage and not right first time since: sure to be asked. */
   missedBefore: boolean;
 }
 
@@ -46,8 +46,8 @@ export type StageEvent =
 export type Happening =
   /** The learner has seen the cards of these New Words. */
   | { type: "introduced"; words: GameWord[] }
-  /** `firstTry`: shot without missing it before. XP is paid once per word. */
-  | { type: "right"; bubble: Bubble; firstTry: boolean; replay: boolean; xp: number }
+  /** `firstTry`: without a miss, and not in the second chance at the end. XP is paid once per word. */
+  | { type: "right"; bubble: Bubble; firstTry: boolean; xp: number }
   /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
   | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
   | { type: "lost" }
@@ -120,7 +120,7 @@ const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random
 /** A Stage needs this many words to ask (see `askableWords`). */
 export const MIN_MET_WORDS = 10;
 
-/** Words a Stage may ask: met, and never offensive. */
+/** Met Words a Stage may ask: never offensive ones. */
 export const askableWords = (words: GameWord[]) => words.filter((w) => w.standing === "met" && !w.flags.includes("offensive"));
 
 export interface StageSetup {
@@ -168,7 +168,7 @@ export function createStage({ words, newFrom, sky, random }: StageSetup): Stage 
     phase: "intro",
     sky,
     prompt,
-    promptKind: newAt.has(0) ? "new" : "met",
+    promptKind: kindOf(0, newAt),
     bubbles: [],
     lives: MAX_LIVES,
     done: 0,
@@ -219,6 +219,10 @@ export function step(stage: Stage, event: StageEvent): { stage: Stage; happened:
   }
   return { stage: s, happened };
 }
+
+/** What kind of word prompt number `n` asks for. */
+const kindOf = (n: number, newAt: ReadonlySet<number>): Stage["promptKind"] =>
+  n >= STAGE_WORDS ? "replay" : newAt.has(n) ? "new" : "met";
 
 function start(s: Stage, happened: Happening[]) {
   s.phase = "play";
@@ -295,17 +299,16 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
   s.bubbles = s.bubbles.filter((b) => b.id !== bubble.id);
   if (bubble.word.id !== s.prompt.id) return miss(s, bubble, happened);
 
-  const firstTry = !s.missedPrompt;
-  const replay = s.promptKind === "replay";
+  const firstTry = !s.missedPrompt && s.promptKind !== "replay";
   const pays = firstTry && s.timesAsked.get(s.prompt.id) === 1;
   const xp = !pays ? 0 : s.promptKind === "new" ? XP_NEW_WORD : XP_MET_WORD;
   s.xp += xp;
   s.done++;
-  if (firstTry && !replay) {
+  if (firstTry) {
     s.combo++;
     s.bestCombo = Math.max(s.bestCombo, s.combo);
   }
-  happened.push({ type: "right", bubble, firstTry, replay, xp });
+  happened.push({ type: "right", bubble, firstTry, xp });
   if (s.done === s.total) {
     s.phase = "won";
     happened.push({ type: "won" });
@@ -339,7 +342,7 @@ function ask(s: Stage) {
   const away = next.filter((w) => !up.has(w.id));
   s.prompt = pick(low.length ? low : away.length ? away : next, s.random);
   s.timesAsked = new Map(s.timesAsked).set(s.prompt.id, (s.timesAsked.get(s.prompt.id) ?? 0) + 1);
-  s.promptKind = s.done >= STAGE_WORDS ? "replay" : s.newAt.has(s.done) ? "new" : "met";
+  s.promptKind = kindOf(s.done, s.newAt);
   if (s.promptKind === "replay") s.replays = s.replays.filter((w) => w !== s.prompt);
   s.promptAge = 0;
   s.missedPrompt = false;

@@ -15,18 +15,19 @@ import {
 } from "@/lib/db";
 import type { MapWord, UnitSummary } from "@/lib/types";
 
-interface Round {
+/** What the next Stage is made from. */
+interface Setup {
   /** A new one makes a new Stage. */
   key: number;
   words: GameWord[];
   newFrom: string[];
-  newWords: boolean;
+  newWordsOn: boolean;
   trial: boolean;
 }
 
 export default function BalloonPage() {
   const published = useRef<{ map: MapWord[]; units: UnitSummary[] } | null>(null);
-  const [round, setRound] = useState<Round | null>(null);
+  const [setup, setSetup] = useState<Setup | null>(null);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
 
@@ -42,11 +43,11 @@ export default function BalloonPage() {
         getAllUnitProgress(),
         getGameSettings(),
       ]);
-      setRound((last) => ({
+      setSetup((last) => ({
         key: (last?.key ?? 0) + 1,
         words: trial ? trialWords(map, units) : gameWords(map, units, { playable, progress, missed }),
         newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
-        newWords,
+        newWordsOn: newWords,
         trial,
       }));
     } catch {
@@ -57,10 +58,10 @@ export default function BalloonPage() {
   useEffect(() => void prepare(false), [prepare]);
 
   if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
-  if (!round) return <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
+  if (!setup) return <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
 
-  const count = askableWords(round.words).length;
-  if (!round.trial && count < MIN_MET_WORDS) {
+  const count = askableWords(setup.words).length;
+  if (!setup.trial && count < MIN_MET_WORDS) {
     return (
       <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">Bắn bóng</h1>
@@ -84,19 +85,19 @@ export default function BalloonPage() {
   }
   return (
     <BalloonGame
-      key={round.key}
-      words={round.words}
-      newFrom={round.newFrom}
-      trial={round.trial}
-      newWords={round.newWords}
-      setNewWords={(newWords) =>
+      key={setup.key}
+      words={setup.words}
+      newFrom={setup.newFrom}
+      trial={setup.trial}
+      newWordsOn={setup.newWordsOn}
+      setNewWordsOn={(newWords) =>
         saveGameSettings({ newWords })
           .then(() => prepare(false))
           .catch(() => setFailed(true))
       }
       muted={muted}
       setMuted={setMuted}
-      replay={() => prepare(round.trial)}
+      replay={() => prepare(setup.trial)}
     />
   );
 }

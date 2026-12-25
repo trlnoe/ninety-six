@@ -47,8 +47,8 @@ export interface BalloonGameProps {
   newFrom: string[];
   /** Nothing is saved, and no XP is shown. */
   trial: boolean;
-  newWords: boolean;
-  setNewWords: (on: boolean) => void;
+  newWordsOn: boolean;
+  setNewWordsOn: (on: boolean) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
   replay: () => void;
@@ -99,14 +99,13 @@ export function BalloonGame(props: BalloonGameProps) {
           const { combo } = live.current;
           show({ kind: "pop", at: h.bubble, bubble: h.bubble, right: true });
           show({ kind: "text", at: h.bubble, text: h.xp && !trial ? `+${h.xp} XP` : "Đúng rồi!" });
-          const counts = h.firstTry && !h.replay;
-          if (counts) {
+          if (h.firstTry) {
             save(() => recordGameAnswer(h.bubble.word.id, h.xp));
             if (PRAISE[combo]) show({ kind: "praise", at: { x: live.current.sky.width / 2, y: live.current.sky.height * 0.36 }, text: PRAISE[combo] });
           }
           if (sound) {
             sounds.right(combo);
-            if (counts && PRAISE[combo]) sounds.praise();
+            if (h.firstTry && PRAISE[combo]) sounds.praise();
             speakEnglish(h.bubble.word.lemma);
           }
         } else if (h.type === "missed") {
@@ -418,7 +417,7 @@ export function BalloonGame(props: BalloonGameProps) {
       {phase !== "play" && (
         <Overlay>
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
-            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWords={props.newWords} setNewWords={props.setNewWords} start={() => send({ type: "start" })} />}
+            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
             {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} replay={replay} />}
             <Link href="/games" className="mt-3 inline-block px-4 py-2 font-bold text-indigo-600">
