@@ -36,8 +36,8 @@ import { EndPanel, IntroPanel, Overlay, PausedPanel } from "./panels";
 
 const font = Baloo_2({ subsets: ["latin", "vietnamese"], weight: ["600", "700"], variable: "--bln-font" });
 
-/** The strip of grass at the bottom, with the Hero, the prompt and the help for sale. */
-const DOCK = 136;
+/** The strip of grass at the bottom, with the Hero, the help for sale and how far the Stage has come. */
+const DOCK = 104;
 /** A slow frame must not throw the bubbles forward. */
 const LONGEST_FRAME = 0.05;
 
@@ -163,7 +163,7 @@ export function BalloonGame(props: BalloonGameProps) {
             break;
           }
           case "missed": {
-            const at = h.bubble ?? { x: middle.x, y: 120 };
+            const at = h.bubble ?? { x: middle.x, y: 170 };
             if (h.bubble) show({ kind: "pop", at, bubble: h.bubble, right: false });
             show({ kind: "text", at, text: `${h.bubble ? "" : "Bay mất rồi! "}${h.free ? "Thử lại nhé!" : "−1 mạng"}`, bad: !h.free });
             if (!h.free) show({ kind: "hurt", at });
@@ -508,20 +508,31 @@ export function BalloonGame(props: BalloonGameProps) {
             </button>
           </div>
         </div>
-        <div className="mt-2 flex items-center gap-2 text-sm font-bold text-white">
-          <div
-            className="h-3 flex-1 overflow-hidden rounded-full bg-indigo-950/35"
-            role="progressbar"
-            aria-label="Số từ đã xong"
-            aria-valuenow={stage.done}
-            aria-valuemax={stage.total}
-          >
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-amber-300 to-pink-400 transition-all duration-500"
-              style={{ width: `${(stage.done / stage.total) * 100}%` }}
-            />
-          </div>
-          {trial ? "Chơi thử" : `${stage.xp} XP`}
+        <div
+          key={`${prompt.id}-${stage.done}`}
+          data-ui
+          aria-live="polite"
+          className="bln-prompt pointer-events-auto mx-auto mt-2 flex min-h-12 w-fit min-w-48 max-w-md items-center justify-center rounded-2xl bg-white px-3 py-1 text-center font-bold leading-tight text-indigo-950 shadow-lg"
+          style={{ fontSize: promptText.length > 28 ? 15 : promptText.length > 16 ? 19 : 24 }}
+        >
+          {phase !== "intro" && stage.promptKind !== "met" && (
+            <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">
+              {stage.promptKind === "new" ? "Từ mới" : "Hỏi lại"}
+            </span>
+          )}
+          {phase === "intro" ? (
+            "..."
+          ) : hears ? (
+            <button
+              type="button"
+              {...onPress(() => speakEnglish(prompt.lemma))}
+              className="inline-flex min-h-11 items-center gap-2 text-pink-600"
+            >
+              <Volume2 className="h-7 w-7" /> Nghe lại
+            </button>
+          ) : (
+            <span className="line-clamp-3">{promptText}</span>
+          )}
         </div>
         {stage.combo >= 2 && (
           <div key={stage.combo} className="bln-prompt mt-1 text-center text-lg font-bold text-amber-200" style={{ textShadow: "0 2px 4px #312e81" }}>
@@ -544,31 +555,6 @@ export function BalloonGame(props: BalloonGameProps) {
           </div>
         </div>
         <div className="absolute inset-y-0 left-[124px] right-3 mx-auto flex max-w-xl flex-col justify-center gap-2 pt-1">
-          <div
-            key={`${prompt.id}-${stage.done}`}
-            aria-live="polite"
-            className="bln-prompt flex min-h-14 w-full items-center justify-center rounded-2xl bg-white px-3 py-1 text-center font-bold leading-tight text-indigo-950 shadow-lg"
-            style={{ fontSize: promptText.length > 28 ? 15 : promptText.length > 16 ? 19 : 24 }}
-          >
-            {phase !== "intro" && stage.promptKind !== "met" && (
-              <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">
-                {stage.promptKind === "new" ? "Từ mới" : "Hỏi lại"}
-              </span>
-            )}
-            {phase === "intro" ? (
-              "..."
-            ) : hears ? (
-              <button
-                type="button"
-                {...onPress(() => speakEnglish(prompt.lemma))}
-                className="inline-flex min-h-11 items-center gap-2 text-pink-600"
-              >
-                <Volume2 className="h-7 w-7" /> Nghe lại
-              </button>
-            ) : (
-              <span className="line-clamp-3">{promptText}</span>
-            )}
-          </div>
           <div className="flex gap-2 text-sm">
             {HELP.map(({ help, name, look }) => (
               <button
@@ -583,6 +569,21 @@ export function BalloonGame(props: BalloonGameProps) {
                 <Coin size={16} />
               </button>
             ))}
+          </div>
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <div
+              className="h-3 flex-1 overflow-hidden rounded-full bg-indigo-950/35"
+              role="progressbar"
+              aria-label="Số từ đã xong"
+              aria-valuenow={stage.done}
+              aria-valuemax={stage.total}
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-300 to-pink-400 transition-all duration-500"
+                style={{ width: `${(stage.done / stage.total) * 100}%` }}
+              />
+            </div>
+            {trial ? "Chơi thử" : `${stage.xp} XP`}
           </div>
         </div>
       </div>

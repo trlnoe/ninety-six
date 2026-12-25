@@ -445,12 +445,12 @@ function treatDue(s: Stage): Treat["holds"] | null {
 
 const untilCritter = (random: () => number) => CRITTER_EVERY.least + random() * (CRITTER_EVERY.most - CRITTER_EVERY.least);
 
-/** The Critters take turns, from either side, over the top of the sky. */
+/** The Critters take turns, from either side, high in the sky but below the prompt. */
 function launchCritter(s: Stage) {
   const [animal, ...others] = s.turns;
   s.turns = [...others, animal];
   const way = s.random() < 0.5 ? 1 : -1;
-  const height = Math.min(100 + s.random() * s.sky.height * 0.22, s.sky.height * 0.7);
+  const height = Math.min(155 + s.random() * s.sky.height * 0.22, s.sky.height * 0.7);
   const x = way === 1 ? -CRITTER_SIZE / 2 : s.sky.width + CRITTER_SIZE / 2;
   s.critters = [...s.critters, { id: s.nextId, animal, way, size: CRITTER_SIZE, x, y: height, height, age: 0 }];
   s.nextId++;

@@ -60,7 +60,7 @@ export function EffectView({ effect: e }: { effect: Effect }) {
       );
     case "say":
       return (
-        <div className="bln-say" style={{ left: `clamp(80px, ${e.at.x}px, 100% - 80px)`, top: Math.max(118, e.at.y) }}>
+        <div className="bln-say" style={{ left: `clamp(80px, ${e.at.x}px, 100% - 80px)`, top: Math.max(160, e.at.y) }}>
           {e.text}
         </div>
       );
