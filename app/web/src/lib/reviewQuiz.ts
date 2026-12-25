@@ -2,6 +2,7 @@
 
 import { shortGloss, shuffle } from "./games";
 import type { WordProgress } from "./types";
+import { isMet } from "./wordState";
 
 export interface ReviewWord {
   id: string;
@@ -42,7 +43,7 @@ export const POS_VI: Record<string, string> = {
 /** Words the learner has met at least once (state above "new"), oldest-practised first. */
 export function learnedWords(all: ReviewWord[], progress: Record<string, WordProgress>): ReviewWord[] {
   return all
-    .filter((w) => progress[w.id] && progress[w.id].state !== "new")
+    .filter((w) => isMet(progress[w.id]))
     .sort((a, b) => progress[a.id].lastPracticedAt.localeCompare(progress[b.id].lastPracticedAt));
 }
 

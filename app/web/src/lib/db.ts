@@ -19,7 +19,7 @@ import type {
   WordProgress,
   WordState,
 } from "./types";
-import { SPOKEN_DAYS_TO_LEARN, higherState } from "./wordState";
+import { SPOKEN_DAYS_TO_LEARN, higherState, isMet } from "./wordState";
 
 export { ProgressFileError } from "./progressFile";
 
@@ -121,15 +121,18 @@ export async function markWordState(id: string, targetState: WordState, spokenTo
 
 const UNTICKED = "untickedWords";
 
-/** Met Words the Games may use: every word above "new" that the learner has not unticked. */
-export async function getTickedWords(): Promise<Set<string>> {
+/** A list kept in the "meta" store; empty until something is saved. */
+const listIn = (row: { value: unknown } | undefined) => (row?.value as string[] | undefined) ?? [];
+
+/** Met Words the learner lets the Games use: all of them, except those they unticked. */
+export async function getGameWordIds(): Promise<Set<string>> {
   const tx = (await getDB()).transaction(["wordProgress", "meta"]);
   const [rows, row] = await Promise.all([
     tx.objectStore("wordProgress").getAll(),
     tx.objectStore("meta").get(UNTICKED),
   ]);
-  const unticked = new Set((row?.value as string[] | undefined) ?? []);
-  return new Set(rows.filter((w) => w.state !== "new" && !unticked.has(w.id)).map((w) => w.id));
+  const unticked = new Set(listIn(row));
+  return new Set(rows.filter((w) => isMet(w) && !unticked.has(w.id)).map((w) => w.id));
 }
 
 /** The learner says they have met these words: new ones become "seen", better-known ones stay as they are. */
@@ -139,11 +142,11 @@ export async function tickWords(ids: string[]): Promise<void> {
   const meta = tx.objectStore("meta");
   for (const id of ids) {
     const existing = await words.get(id);
-    if (existing && existing.state !== "new") continue;
+    if (isMet(existing)) continue;
     await words.put({ spokenDays: [], ...existing, id, state: "seen", lastPracticedAt: new Date().toISOString() });
   }
   const back = new Set(ids);
-  const unticked = ((await meta.get(UNTICKED))?.value as string[] | undefined) ?? [];
+  const unticked = listIn(await meta.get(UNTICKED));
   await meta.put({ key: UNTICKED, value: unticked.filter((id) => !back.has(id)) });
   await tx.done;
 }
@@ -152,7 +155,7 @@ export async function tickWords(ids: string[]): Promise<void> {
 export async function untickWords(ids: string[]): Promise<void> {
   await updateRow("meta", UNTICKED, (row) => ({
     key: UNTICKED,
-    value: union((row?.value as string[] | undefined) ?? [], ids),
+    value: union(listIn(row), ids),
   }));
 }
 
@@ -253,9 +256,9 @@ export async function exportProgressJson(): Promise<string> {
     customResources: await db.getAll("customResources"),
     doneResources: (await db.getAll("meta", doneKeys)).map((row) => ({
       unitId: row.key.slice(DONE_RESOURCES.length),
-      urls: row.value as string[],
+      urls: listIn(row),
     })),
-    games: { untickedWords: ((await db.get("meta", UNTICKED))?.value as string[] | undefined) ?? [] },
+    games: { untickedWords: listIn(await db.get("meta", UNTICKED)) },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
   return JSON.stringify(file, null, 2);
@@ -289,10 +292,10 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     }
     for (const { unitId, urls } of file.doneResources) {
       const key = DONE_RESOURCES + unitId;
-      const here = ((await meta.get(key))?.value as string[] | undefined) ?? [];
+      const here = listIn(await meta.get(key));
       await meta.put({ key, value: union(here, urls) });
     }
-    const untickedHere = ((await meta.get(UNTICKED))?.value as string[] | undefined) ?? [];
+    const untickedHere = listIn(await meta.get(UNTICKED));
     await meta.put({ key: UNTICKED, value: union(untickedHere, file.games.untickedWords) });
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
@@ -343,14 +346,14 @@ export async function addXp(amount: number): Promise<LearnerStats> {
 export async function getDoneResources(unitId: string): Promise<string[]> {
   const db = await getDB();
   const row = await db.get("meta", DONE_RESOURCES + unitId);
-  return (row?.value as string[] | undefined) ?? [];
+  return listIn(row);
 }
 
 export async function toggleDoneResource(unitId: string, url: string): Promise<string[]> {
   const key = DONE_RESOURCES + unitId;
   let urls: string[] = [];
   await updateRow("meta", key, (row) => {
-    const done = new Set((row?.value as string[] | undefined) ?? []);
+    const done = new Set(listIn(row));
     if (!done.delete(url)) done.add(url);
     urls = Array.from(done);
     return { key, value: urls };

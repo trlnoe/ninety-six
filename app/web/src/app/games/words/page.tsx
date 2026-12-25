@@ -3,17 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronDown, Search } from "lucide-react";
-import { getTickedWords, tickWords, untickWords } from "@/lib/db";
-import type { UnitSummary } from "@/lib/types";
+import { getGameWordIds, tickWords, untickWords } from "@/lib/db";
+import type { MapWord, UnitSummary } from "@/lib/types";
 import { searchWords } from "@/lib/wordSearch";
-
-interface Word {
-  id: string;
-  lemma: string;
-  pos: string;
-  unit: string;
-  gloss_vi: string;
-}
 
 type Level = UnitSummary["level"];
 const LEVELS: Level[] = ["L1", "L2", "L3"];
@@ -21,7 +13,7 @@ const MAX_RESULTS = 60;
 
 export default function TickWordsPage() {
   const [units, setUnits] = useState<UnitSummary[]>([]);
-  const [words, setWords] = useState<Word[]>([]);
+  const [words, setWords] = useState<MapWord[]>([]);
   const [ticked, setTicked] = useState<Set<string> | null>(null);
   const [level, setLevel] = useState<Level>("L1");
   const [query, setQuery] = useState("");
@@ -32,12 +24,12 @@ export default function TickWordsPage() {
     Promise.all([
       fetch("/data/index.json").then((r) => r.json()),
       fetch("/data/word_map.json").then((r) => r.json()),
-      getTickedWords(),
+      getGameWordIds(),
     ])
-      .then(([index, map, met]: [{ units: UnitSummary[] }, Word[], Set<string>]) => {
+      .then(([index, map, ids]: [{ units: UnitSummary[] }, MapWord[], Set<string>]) => {
         setUnits(index.units);
         setWords(map);
-        setTicked(met);
+        setTicked(ids);
       })
       .catch(() => setError("Không tải được danh sách từ. Bạn hãy tải lại trang."));
   }, []);
@@ -50,13 +42,13 @@ export default function TickWordsPage() {
     setError(null);
     try {
       await (on ? tickWords(ids) : untickWords(ids));
-      setTicked(await getTickedWords());
+      setTicked(await getGameWordIds());
     } catch {
       setError("Không lưu được. Bạn hãy thử lại.");
     }
   }
 
-  const wordBox = (w: Word, where?: string) => (
+  const wordBox = (w: MapWord, where?: string) => (
     <label
       key={w.id}
       className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 hover:border-indigo-300"
@@ -82,9 +74,9 @@ export default function TickWordsPage() {
         <Link href="/games" className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700">
           <ArrowLeft className="h-4 w-4" /> Trò chơi
         </Link>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">Chọn từ đã gặp</h1>
+        <h1 className="mt-1 text-2xl font-bold text-slate-900">Đánh dấu từ đã gặp</h1>
         <p className="text-sm text-slate-600">
-          Từ được đánh dấu sẽ có trong trò chơi và phần ôn tập. Bỏ đánh dấu chỉ đưa từ ra khỏi trò chơi, tiến độ
+          Trò chơi và phần ôn tập sẽ dùng những từ bạn đánh dấu. Riêng từ tục thì không bao giờ có trong trò chơi. Bỏ đánh dấu chỉ đưa từ ra khỏi trò chơi, tiến độ
           của bạn vẫn còn nguyên.
         </p>
       </div>
@@ -142,7 +134,7 @@ export default function TickWordsPage() {
               ))}
             </div>
             <span className="text-sm text-slate-600">
-              Đã chọn <b className="text-slate-900">{ticked.size}</b> từ
+              Đã đánh dấu <b className="text-slate-900">{ticked.size}</b> từ
             </span>
           </div>
 
@@ -150,8 +142,8 @@ export default function TickWordsPage() {
             {units
               .filter((u) => u.level === level)
               .map((u) => {
-                const met = u.word_ids.filter((id) => ticked.has(id));
-                const all = met.length === u.word_ids.length;
+                const inGames = u.word_ids.filter((id) => ticked.has(id));
+                const all = inGames.length === u.word_ids.length;
                 const isOpen = open === u.id;
                 return (
                   <li key={u.id} className="rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -160,7 +152,7 @@ export default function TickWordsPage() {
                         <LessonBox
                           label={`Đã gặp cả bài ${u.title_vi}`}
                           checked={all}
-                          some={met.length > 0 && !all}
+                          some={inGames.length > 0 && !all}
                           onChange={() => setTicks(all ? u.word_ids : u.word_ids.filter((id) => !ticked.has(id)), !all)}
                         />
                       </label>
@@ -175,7 +167,7 @@ export default function TickWordsPage() {
                           <span className="block text-xs text-slate-500">{u.title_en}</span>
                         </span>
                         <span className="shrink-0 text-sm tabular-nums text-slate-600">
-                          {met.length}/{u.word_ids.length} từ
+                          {inGames.length}/{u.word_ids.length} từ
                         </span>
                         <ChevronDown
                           className={`h-5 w-5 shrink-0 text-slate-400 transition ${isOpen ? "rotate-180" : ""}`}

@@ -13,6 +13,7 @@ import {
 } from "@/lib/db";
 import { today } from "@/lib/day";
 import type { UnitProgress, UnitSummary, WordProgress } from "@/lib/types";
+import { isMet } from "@/lib/wordState";
 
 export default function HomePage() {
   const [units, setUnits] = useState<UnitSummary[]>([]);
@@ -42,7 +43,7 @@ export default function HomePage() {
 
   const stats = useMemo(() => {
     const values = Object.values(progress);
-    const seen = values.filter((v) => v.state !== "new").length;
+    const seen = values.filter(isMet).length;
     const spoken = values.filter((v) => v.state === "recalled" || v.state === "used").length;
     const used = values.filter((v) => v.state === "used").length;
     return { seen, spoken, used };

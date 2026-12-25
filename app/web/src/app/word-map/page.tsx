@@ -4,17 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getAllWordProgress } from "@/lib/db";
 import { speakEnglish } from "@/lib/speech";
-import type { WordProgress, WordState } from "@/lib/types";
-
-interface MapWord {
-  id: string;
-  lemma: string;
-  pos: string;
-  unit: string;
-  level: "L1" | "L2" | "L3";
-  ipa: string;
-  gloss_vi: string;
-}
+import type { MapWord, WordProgress, WordState } from "@/lib/types";
 
 const STATE_COLOR: Record<WordState, string> = {
   new: "bg-slate-200",

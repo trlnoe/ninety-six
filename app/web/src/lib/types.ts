@@ -24,6 +24,20 @@ export interface WordItem {
   reviewed: boolean;
 }
 
+/** One row of word_map.json. */
+export interface MapWord {
+  id: string;
+  lemma: string;
+  pos: string;
+  unit: string;
+  level: UnitBundle["level"];
+  ipa: string;
+  gloss_vi: string;
+  inflections: string[];
+  example: string | null;
+  flags: string[];
+}
+
 export interface DrillItem {
   type:
     | "shadowing"

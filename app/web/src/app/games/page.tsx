@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ListChecks } from "lucide-react";
-import { getTickedWords } from "@/lib/db";
+import { getGameWordIds } from "@/lib/db";
 
 const Bubbles = () => (
   <svg viewBox="0 0 200 100" className="h-full" aria-hidden>
@@ -50,7 +50,7 @@ export default function GamesPage() {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    getTickedWords().then((t) => setCount(t.size)).catch(() => {});
+    getGameWordIds().then((t) => setCount(t.size)).catch(() => {});
   }, []);
 
   return (
@@ -85,10 +85,10 @@ export default function GamesPage() {
       >
         <ListChecks className="h-8 w-8 shrink-0 text-indigo-600" />
         <div className="min-w-0 flex-1">
-          <h2 className="font-bold text-slate-900">Chọn từ đã gặp</h2>
+          <h2 className="font-bold text-slate-900">Đánh dấu từ đã gặp</h2>
           <p className="text-sm text-slate-600">
-            {count !== null && <>Đang có {count} từ để chơi. </>}
-            Mới đổi máy? Đánh dấu nhanh cả bài bạn đã học.
+            {count !== null && <>Bạn đã đánh dấu {count} từ. </>}
+            Mới đổi máy? Chạm một lần để đánh dấu cả bài.
           </p>
         </div>
         <ArrowRight className="h-5 w-5 shrink-0 text-indigo-600" />

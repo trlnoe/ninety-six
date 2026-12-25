@@ -109,7 +109,7 @@ describe("a day runs from midnight to midnight in Vietnam (GMT+7)", () => {
 
 describe("ticking Met Words", () => {
   const word = async (id: string) => (await store.getAllWordProgress())[id];
-  const ticked = async () => [...(await store.getTickedWords())].sort();
+  const ticked = async () => [...(await store.getGameWordIds())].sort();
 
   it("moves new words to seen, without a spoken day", async () => {
     await store.tickWords(["fix|v", "help|v"]);
@@ -294,7 +294,7 @@ describe("importing a progress file", () => {
     await store.untickWords(["help|v"]);
     await store.importProgressJson(file);
 
-    expect([...(await store.getTickedWords())]).toEqual(["be|v"]);
+    expect([...(await store.getGameWordIds())]).toEqual(["be|v"]);
   });
 
   /** Everything a learner can build up, as it would be exported. */
