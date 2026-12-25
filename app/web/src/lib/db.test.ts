@@ -265,6 +265,40 @@ describe("importing a progress file", () => {
     expect(await contents()).toEqual(once);
   });
 
+  it("loses nothing when the learner is still saving as the import starts", async () => {
+    await playEverything();
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    onDay("2026-12-05");
+    await Promise.all([
+      speak("fix|v"),
+      store.addXp(5),
+      store.addCustomResource(LESSON, link("https://b.example")),
+      store.toggleDoneResource(LESSON, "https://b.example"),
+      store.saveUnitStep(LESSON, 1, 1),
+      store.importProgressJson(file),
+    ]);
+
+    const all = ["https://a.example", "https://b.example"];
+    expect(await word("fix|v")).toMatchObject({ state: "used", spokenDays: ["2026-12-04", "2026-12-05"] });
+    expect((await store.getStats()).xp).toBeGreaterThanOrEqual(20);
+    expect((await store.getCustomResources(LESSON)).map((r) => r.url).sort()).toEqual(all);
+    expect((await store.getDoneResources(LESSON)).sort()).toEqual(all);
+    expect((await store.getUnitProgress(LESSON))?.completedSteps).toEqual([1, 2]);
+  });
+
+  it("applies the two-day rule to a word this computer has never seen", async () => {
+    const days = ["2026-12-02", "2026-12-01", "2026-12-02"];
+    const file = {
+      schemaVersion: 3,
+      wordProgress: [{ id: "fix|v", state: "recalled", spokenDays: days, lastPracticedAt: "2026-12-02T03:00:00.000Z" }],
+    };
+    await store.importProgressJson(JSON.stringify(file));
+
+    expect(await word("fix|v")).toMatchObject({ state: "used", spokenDays: ["2026-12-01", "2026-12-02"] });
+  });
+
   it("reads a file exported before finished tasks were included", async () => {
     // As written by the site up to 2026-12-25.
     const old = {
@@ -304,7 +338,11 @@ describe("importing a progress file", () => {
       ["has a word without an ID", file({ wordProgress: [good, { ...good, id: undefined }] })],
       ["has an unknown word state", file({ wordProgress: [good, { ...good, id: "help|v", state: "mastered" }] })],
       ["has a broken spoken day", file({ wordProgress: [good, { ...good, id: "help|v", spokenDays: ["yesterday"] }] })],
+      ["has a spoken day that does not exist", file({ wordProgress: [{ ...good, spokenDays: ["2026-02-31"] }] })],
       ["has a broken practice time", file({ wordProgress: [{ ...good, lastPracticedAt: 5 }] })],
+      ["has a practice time in another format", file({ wordProgress: [{ ...good, lastPracticedAt: "9" }] })],
+      ["has half a lesson step", file({ unitProgress: [{ ...unit, currentStep: 2.5 }] })],
+      ["has a broken version", file({ schemaVersion: "three" })],
       ["has broken lesson steps", file({ unitProgress: [{ ...unit, completedSteps: "1,2" }] })],
       ["has a link without a URL", file({ customResources: [{ unitId: LESSON, items: [{ title: "x" }] }] })],
       ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],

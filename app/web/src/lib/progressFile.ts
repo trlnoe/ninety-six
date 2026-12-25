@@ -38,14 +38,15 @@ export function union<T>(here: T[], file: T[]): T[] {
 }
 
 export function mergeWord(here: WordProgress | undefined, file: WordProgress): WordProgress {
-  if (!here) return file;
-  const spokenDays = union(here.spokenDays, file.spokenDays).sort();
+  const mine = here ?? file;
+  const spokenDays = union(mine.spokenDays, file.spokenDays).sort();
   return {
     ...file,
-    ...here,
-    state: spokenDays.length >= SPOKEN_DAYS_TO_LEARN ? "used" : higherState(here.state, file.state),
+    ...mine,
+    state: spokenDays.length >= SPOKEN_DAYS_TO_LEARN ? "used" : higherState(mine.state, file.state),
     spokenDays,
-    lastPracticedAt: later(here.lastPracticedAt, file.lastPracticedAt),
+    lastPracticedAt: later(mine.lastPracticedAt, file.lastPracticedAt),
+    fsrsCard: mine.fsrsCard ?? file.fsrsCard,
   };
 }
 
@@ -75,9 +76,11 @@ export class ProgressFileError extends Error {}
 type Fields = Record<string, unknown>;
 const isObject = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === "string" && v !== "";
-const isDay = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
-const isTime = (v: unknown) => typeof v === "string" && !Number.isNaN(Date.parse(v));
-const isCount = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+// Days and times are compared as text, so only the exact format the site writes will do.
+const isTime = (v: unknown) =>
+  typeof v === "string" && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString() === v;
+const isDay = (v: unknown) => typeof v === "string" && isTime(`${v}T00:00:00.000Z`);
+const isCount = (v: unknown) => Number.isInteger(v) && (v as number) >= 0;
 const isListOf = (v: unknown, ok: (item: unknown) => boolean) => Array.isArray(v) && v.every(ok);
 
 const isWord = (v: unknown) =>
@@ -110,7 +113,8 @@ export function parseProgressFile(rawJson: string): ProgressFile {
   // Only words are in every version; other sections may be missing, but never malformed.
   const file = { lastUnitId: null, unitProgress: [], customResources: [], doneResources: [], stats: null, ...data };
   // Typed by section, so a new one cannot be added to the file without a check.
-  const ok: Record<Exclude<keyof ProgressFile, "schemaVersion" | "exportedAt">, boolean> = {
+  const ok: Record<Exclude<keyof ProgressFile, "exportedAt">, boolean> = {
+    schemaVersion: isCount(data.schemaVersion),
     wordProgress: isListOf(data.wordProgress, isWord),
     lastUnitId: file.lastUnitId === null || isText(file.lastUnitId),
     unitProgress: isListOf(file.unitProgress, isUnit),

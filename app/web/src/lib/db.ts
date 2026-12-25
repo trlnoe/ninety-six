@@ -1,4 +1,4 @@
-import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { openDB, type DBSchema, type IDBPDatabase, type StoreNames } from "idb";
 import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
@@ -78,6 +78,20 @@ export function getDB(): Promise<IDBPDatabase<NinetySixDB>> {
   return dbPromise;
 }
 
+/**
+ * Change one row, reading and writing it in one transaction: a change made in between
+ * (an import, another tab) can then never be overwritten.
+ */
+async function updateRow<S extends StoreNames<NinetySixDB>>(
+  store: S,
+  key: string,
+  change: (row: NinetySixDB[S]["value"] | undefined) => NinetySixDB[S]["value"]
+): Promise<void> {
+  const tx = (await getDB()).transaction(store, "readwrite");
+  await tx.store.put(change(await tx.store.get(key)));
+  await tx.done;
+}
+
 export const XP_PER_WRITTEN_SENTENCE = 3;
 
 export async function getAllWordProgress(): Promise<Record<string, WordProgress>> {
@@ -89,20 +103,19 @@ export async function getAllWordProgress(): Promise<Record<string, WordProgress>
 }
 
 export async function markWordState(id: string, targetState: WordState, spokenToday = false): Promise<WordProgress> {
-  const db = await getDB();
-  const existing = await db.get("wordProgress", id);
-  const spokenDays = new Set(existing?.spokenDays ?? []);
-  if (spokenToday) spokenDays.add(today());
-
-  const learned = spokenToday && spokenDays.size >= SPOKEN_DAYS_TO_LEARN;
-  const next: WordProgress = {
-    id,
-    state: learned ? "used" : higherState(existing?.state ?? "new", targetState),
-    spokenDays: Array.from(spokenDays),
-    lastPracticedAt: new Date().toISOString(),
-    fsrsCard: existing?.fsrsCard,
-  };
-  await db.put("wordProgress", next);
+  let next!: WordProgress;
+  await updateRow("wordProgress", id, (existing) => {
+    const spokenDays = new Set(existing?.spokenDays ?? []);
+    if (spokenToday) spokenDays.add(today());
+    const learned = spokenToday && spokenDays.size >= SPOKEN_DAYS_TO_LEARN;
+    return (next = {
+      id,
+      state: learned ? "used" : higherState(existing?.state ?? "new", targetState),
+      spokenDays: Array.from(spokenDays),
+      lastPracticedAt: new Date().toISOString(),
+      fsrsCard: existing?.fsrsCard,
+    });
+  });
   return next;
 }
 
@@ -120,19 +133,21 @@ export async function getCustomResources(unitId: string): Promise<ResourceItem[]
 }
 
 export async function addCustomResource(unitId: string, item: ResourceItem): Promise<ResourceItem[]> {
-  const db = await getDB();
-  const existing = await getCustomResources(unitId);
-  const next = [{ ...item, isCustom: true, checked_at: today() }, ...existing];
-  await db.put("customResources", { unitId, items: next });
-  return next;
+  let items: ResourceItem[] = [];
+  await updateRow("customResources", unitId, (row) => {
+    items = [{ ...item, isCustom: true, checked_at: today() }, ...(row?.items ?? [])];
+    return { unitId, items };
+  });
+  return items;
 }
 
 export async function removeCustomResource(unitId: string, url: string): Promise<ResourceItem[]> {
-  const db = await getDB();
-  const existing = await getCustomResources(unitId);
-  const next = existing.filter((r) => r.url !== url);
-  await db.put("customResources", { unitId, items: next });
-  return next;
+  let items: ResourceItem[] = [];
+  await updateRow("customResources", unitId, (row) => {
+    items = (row?.items ?? []).filter((r) => r.url !== url);
+    return { unitId, items };
+  });
+  return items;
 }
 
 export async function saveRecording(entry: RecordingEntry): Promise<void> {
@@ -163,8 +178,9 @@ export async function saveUnitStep(
   currentStep: number,
   completedStep?: number
 ): Promise<UnitProgress> {
-  const db = await getDB();
-  const existing = await db.get("unitProgress", unitId);
+  const tx = (await getDB()).transaction(["unitProgress", "meta"], "readwrite");
+  const units = tx.objectStore("unitProgress");
+  const existing = await units.get(unitId);
   const doneSet = new Set(existing?.completedSteps ?? []);
   if (completedStep !== undefined) doneSet.add(completedStep);
 
@@ -174,8 +190,9 @@ export async function saveUnitStep(
     completedSteps: Array.from(doneSet).sort((a, b) => a - b),
     updatedAt: new Date().toISOString(),
   };
-  await db.put("unitProgress", next);
-  await db.put("meta", { key: "lastUnitId", value: unitId });
+  await units.put(next);
+  await tx.objectStore("meta").put({ key: "lastUnitId", value: unitId });
+  await tx.done;
   return next;
 }
 
@@ -258,22 +275,27 @@ export async function importProgressJson(rawJson: string): Promise<number> {
 
 export async function getStats(): Promise<LearnerStats> {
   const db = await getDB();
-  const row = await db.get("meta", "stats");
-  const stats = (row?.value as LearnerStats | undefined) ?? { xp: 0, streak: 0, lastDay: null };
+  return currentStats((await db.get("meta", "stats"))?.value);
+}
+
+function currentStats(saved: unknown): LearnerStats {
+  const stats = (saved as LearnerStats | undefined) ?? { xp: 0, streak: 0, lastDay: null };
   // A streak is broken if the last practice day is before yesterday.
   if (stats.lastDay && stats.lastDay < yesterday()) return { ...stats, streak: 0 };
   return stats;
 }
 
 export async function addXp(amount: number): Promise<LearnerStats> {
-  const db = await getDB();
-  const current = await getStats();
-  let streak = current.streak;
-  if (current.lastDay !== today()) {
-    streak = current.lastDay === yesterday() ? streak + 1 : 1;
-  }
-  const next: LearnerStats = { xp: current.xp + amount, streak, lastDay: today() };
-  await db.put("meta", { key: "stats", value: next });
+  let next!: LearnerStats;
+  await updateRow("meta", "stats", (row) => {
+    const current = currentStats(row?.value);
+    let streak = current.streak;
+    if (current.lastDay !== today()) {
+      streak = current.lastDay === yesterday() ? streak + 1 : 1;
+    }
+    next = { xp: current.xp + amount, streak, lastDay: today() };
+    return { key: "stats", value: next };
+  });
   return next;
 }
 
@@ -285,11 +307,13 @@ export async function getDoneResources(unitId: string): Promise<string[]> {
 }
 
 export async function toggleDoneResource(unitId: string, url: string): Promise<string[]> {
-  const db = await getDB();
-  const done = new Set(await getDoneResources(unitId));
-  if (done.has(url)) done.delete(url);
-  else done.add(url);
-  const next = Array.from(done);
-  await db.put("meta", { key: DONE_RESOURCES + unitId, value: next });
-  return next;
+  const key = DONE_RESOURCES + unitId;
+  let urls: string[] = [];
+  await updateRow("meta", key, (row) => {
+    const done = new Set((row?.value as string[] | undefined) ?? []);
+    if (!done.delete(url)) done.add(url);
+    urls = Array.from(done);
+    return { key, value: urls };
+  });
+  return urls;
 }
