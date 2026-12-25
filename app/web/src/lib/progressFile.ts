@@ -1,10 +1,9 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import type { LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
+import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
 export const PROGRESS_FILE_VERSION = 3;
-
-export const STATE_ORDER: WordState[] = ["new", "seen", "recognised", "recalled", "used"];
 
 export interface UnitLinks {
   unitId: string;
@@ -41,11 +40,10 @@ export function union<T>(here: T[], file: T[]): T[] {
 export function mergeWord(here: WordProgress | undefined, file: WordProgress): WordProgress {
   if (!here) return file;
   const spokenDays = union(here.spokenDays, file.spokenDays).sort();
-  const best = Math.max(STATE_ORDER.indexOf(here.state), STATE_ORDER.indexOf(file.state));
   return {
     ...file,
     ...here,
-    state: spokenDays.length >= 2 ? "used" : STATE_ORDER[best],
+    state: spokenDays.length >= SPOKEN_DAYS_TO_LEARN ? "used" : higherState(here.state, file.state),
     spokenDays,
     lastPracticedAt: later(here.lastPracticedAt, file.lastPracticedAt),
   };
@@ -111,15 +109,16 @@ export function parseProgressFile(rawJson: string): ProgressFile {
   if (!isObject(data)) throw new ProgressFileError("not a progress file");
   // Only words are in every version; other sections may be missing, but never malformed.
   const file = { lastUnitId: null, unitProgress: [], customResources: [], doneResources: [], stats: null, ...data };
-  const checks: [string, boolean][] = [
-    ["wordProgress", isListOf(data.wordProgress, isWord)],
-    ["lastUnitId", file.lastUnitId === null || isText(file.lastUnitId)],
-    ["unitProgress", isListOf(file.unitProgress, isUnit)],
-    ["customResources", isListOf(file.customResources, isLinks)],
-    ["doneResources", isListOf(file.doneResources, isDone)],
-    ["stats", file.stats === null || isStats(file.stats)],
-  ];
-  const broken = checks.find(([, ok]) => !ok);
+  // Typed by section, so a new one cannot be added to the file without a check.
+  const ok: Record<Exclude<keyof ProgressFile, "schemaVersion" | "exportedAt">, boolean> = {
+    wordProgress: isListOf(data.wordProgress, isWord),
+    lastUnitId: file.lastUnitId === null || isText(file.lastUnitId),
+    unitProgress: isListOf(file.unitProgress, isUnit),
+    customResources: isListOf(file.customResources, isLinks),
+    doneResources: isListOf(file.doneResources, isDone),
+    stats: file.stats === null || isStats(file.stats),
+  };
+  const broken = Object.entries(ok).find(([, fine]) => !fine);
   if (broken) throw new ProgressFileError(`bad ${broken[0]}`);
   return file as unknown as ProgressFile;
 }

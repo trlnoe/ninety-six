@@ -2,7 +2,6 @@ import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
-  STATE_ORDER,
   mergeLinks,
   mergeStats,
   mergeUnit,
@@ -10,9 +9,8 @@ import {
   parseProgressFile,
   union,
   type ProgressFile,
+  type UnitLinks,
 } from "./progressFile";
-
-export { ProgressFileError } from "./progressFile";
 import type {
   LearnerStats,
   RecordingEntry,
@@ -21,6 +19,9 @@ import type {
   WordProgress,
   WordState,
 } from "./types";
+import { SPOKEN_DAYS_TO_LEARN, higherState } from "./wordState";
+
+export { ProgressFileError } from "./progressFile";
 
 interface NinetySixDB extends DBSchema {
   wordProgress: {
@@ -33,7 +34,7 @@ interface NinetySixDB extends DBSchema {
   };
   customResources: {
     key: string; // unitId
-    value: { unitId: string; items: ResourceItem[] };
+    value: UnitLinks;
   };
   recordings: {
     key: string;
@@ -93,19 +94,10 @@ export async function markWordState(id: string, targetState: WordState, spokenTo
   const spokenDays = new Set(existing?.spokenDays ?? []);
   if (spokenToday) spokenDays.add(today());
 
-  // Rule: "used" only when produced in spoken sentence on 2 different days
-  let finalState: WordState = targetState;
-  if (spokenToday && spokenDays.size >= 2) {
-    finalState = "used";
-  } else if (existing) {
-    const oldIdx = STATE_ORDER.indexOf(existing.state);
-    const newIdx = STATE_ORDER.indexOf(finalState);
-    if (oldIdx > newIdx) finalState = existing.state;
-  }
-
+  const learned = spokenToday && spokenDays.size >= SPOKEN_DAYS_TO_LEARN;
   const next: WordProgress = {
     id,
-    state: finalState,
+    state: learned ? "used" : higherState(existing?.state ?? "new", targetState),
     spokenDays: Array.from(spokenDays),
     lastPracticedAt: new Date().toISOString(),
     fsrsCard: existing?.fsrsCard,
