@@ -43,3 +43,47 @@
 - `data/processed/lexicon.jsonl` is no longer tracked in git (`.gitignore`). It stays the pipeline's local working file. Tests and the lesson gate that need it skip when it is absent, so **CI now checks only the web build, the published data (5,062 IDs, no rank/freq fields), text rules and schemas**; run `make test check-lessons` locally before pushing lessons.
 - Old commits still contain `lexicon.jsonl`. Removing it from history needs a history rewrite and force push; not done, maintainer's call.
 - Level labels (L1 = top 1,000, etc.) and the unit order still reflect the list's ordering at a coarse level; this is the remaining dependency on the list.
+
+## 2026-12-25 — Games: Balloon Game and Sentence Battle
+Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Not built yet.
+
+- **Milestone exception:** the games are engagement work (milestone 5), but the maintainer chose to build them now, before the M2 gate (teacher rating of the 10 sample units) is recorded as passed. The gate itself still stands.
+- **Own section:** a "Trò chơi" menu entry opens `/games`, with both games and the screen for ticking Met Words. Separate from `/review`. Build order: ticking + Balloon Game, then Sentence Battle.
+- **Ticking:** by whole lesson, or word by word inside a lesson, with search. A tick moves a new word to `seen`, never higher. Unticking only keeps the word out of the games; progress is not erased.
+- **Changing computers:** no server sync (Hard Rule 2). Learners re-tick or import `progress.json`. Import must **merge**, keeping the higher state per word, instead of overwriting as it does today. Stages opened, stars and the chosen Hero are included; the better result wins; old files still import.
+- **Progress rule:** a correct answer gives `recognised` (Balloon Game) or `recalled` (Sentence Battle). Games never add a spoken day (Product goal 1). `/review` sentence *writing* currently adds a spoken day, which breaks the same rule; fix it with this work.
+- **Stages:** 10 per game, 3 lives (hearts), 1–3 stars by hearts left; finishing one opens the next, and old ones can be replayed. Stages change difficulty only, never the L1/L2/L3 word band.
+- **Balloon Game** (updated after playing the prototype): 20 words per stage. Soap bubbles drift up in one **continuous stream**; a new word changes only the prompt, and bubbles in the air carry on. The next word is preferably one already on screen. Two bubbles must never both be correct (148 L1 words share a first gloss with another).
+
+  | Stage | Bubbles on screen | Seconds to cross | New element |
+  |---|---|---|---|
+  | 1 | 5 | 12 | Vietnamese meaning → English word |
+  | 4 | 7 | 10 | distractors with the same part of speech |
+  | 7 | 8 | 8.5 | the last 10 words are audio only, bubbles carry Vietnamese meanings |
+  | 10 | 10 | 7 | as stage 7, fastest |
+
+  The stages in between step evenly. A wrong pop costs a life every time, except the first miss on a New Word and the replay at the end; the right bubble then glows until it is popped. Letting the right bubble escape costs a life only if its prompt was up for more than 55% of the crossing time.
+- **Aiming:** the Hero (pig by default) holds a gun. Hold to aim along a dotted line to the bubble, slide to change target, release to shoot; with a mouse, hover and click.
+- **Critters:** a pig, a duck and a chicken fly past in turn. A hit drops a Coin worth 5 (bronze, 60%), 10 (silver, 30%) or 20 (gold, 10%) and is never harmful: the pig swells, spins and whizzes off like a leaking balloon; the duck bursts into hearts with ducklings behind it; the chicken lays an egg that hatches.
+- **Coins and Diamonds:** kept across games, in the browser and `progress.json`; separate from XP, which rewards learning only. A correct word gives 1 Coin; every 4 in a row release a Diamond bubble. In play, Coins buy slow motion (10) or a hint (15), and 2 Diamonds buy one more life. A heart bubble sometimes appears when lives are missing.
+- **Shop:** in-game currency only, never real money, and what it sells is decoration only. Party hat 20 Coins, conical hat 50, sunglasses 80, crown 5 Diamonds; star gun 50, carrot gun 100, rainbow gun 200; 50 Coins buy 1 Diamond. The gift box (80) always holds an item not yet owned. One free daily gift of 10–30 Coins.
+
+- **Sentence Battle:** 6 sentences per stage; each correct one takes 1 of the Monster's 6 health, each mistake costs a heart. Heroes: chicken, duck or pig, equal in strength. Monsters: worm in stages 1–5, zombie in 6–10, cartoon style without gore.
+
+  | Stage | Sentence | New element |
+  |---|---|---|
+  | 1–3 | up to 5 words | correct tiles only |
+  | 4–6 | 6–7 words | 2 distractor tiles |
+  | 7–9 | 8+ words | 3–4 distractor tiles; the Monster advances and costs a heart on arrival |
+  | 10 | mixed | type the whole sentence; the Monster advances |
+
+- **Sentences:** only the 1,056 L1 model sentences, the only ones with Vietnamese translations. L2/L3 open as lessons are authored.
+- **Marking sentences:** tiles accept any order on the sentence's accepted-answers list (default: the model sentence). Typing ignores case and punctuation and treats contractions as equal. A miss shows the model sentence and a "Câu của tui cũng đúng" button that spares the heart. No AI marking.
+- **New Words:** about 20% of a stage (4 of 20 words; 1 of 6 sentences), with an off switch. Taken from the unfinished lesson, then the next one, authored lessons only; no offensive, sensitive or slang words. An intro card comes first and moves the word to `seen`; the first miss costs no heart.
+- **XP:** Balloon Game 2 per Met Word, 5 per New Word; Sentence Battle 3 and 8. The New Word bonus is paid once per word.
+- **Misses:** asked once more at the end of the stage without costing a heart, listed with audio, and favoured in the next stage.
+- **Word safety:** offensive words never appear in a game. Sensitive and slang words appear only once met. The export must therefore carry `flags` in `word_map.json`.
+- **Too few words:** a game needs 10 Met Words. Below that, offer ticking a lesson or a trial with lesson 1's words that saves nothing.
+- **Art and sound:** own SVG drawings and Web Audio effects with a mute button; correct answers are read aloud. No game library.
+- **Prototype:** `prototype/balloon-game` branch (local, throwaway), `/prototype/ban-bong?variant=D`. Rising balloons per question, a sideways gallery and inflating balloons (A–C) were tried and dropped, because restarting the balloons for each word felt jerky. Rewrite it for the real game.
+- **Tests:** Vitest for the web logic (word choice, marking, hearts and XP, progress merge), run in CI.
