@@ -1,7 +1,7 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import { MAX_STARS, STAGES } from "./balloon/engine";
-import type { GameSettings, LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
+import type { GameSettings, LearnerStats, Money, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
 export const PROGRESS_FILE_VERSION = 3;
@@ -23,6 +23,7 @@ export interface GamesSection {
   settings: GameSettings | null;
   /** The best stars of each Balloon Game Stage won, from Stage 1 up. */
   balloonStars: number[];
+  money: Money;
 }
 
 export interface ProgressFile {
@@ -61,6 +62,12 @@ export function mergeWord(here: WordProgress | undefined, file: WordProgress): W
     fsrsCard: mine.fsrsCard ?? file.fsrsCard,
   };
 }
+
+/** The higher of each, never added up: importing a file twice gives nothing. */
+export const mergeMoney = (here: Money, file: Money): Money => ({
+  coins: Math.max(here.coins, file.coins),
+  diamonds: Math.max(here.diamonds, file.diamonds),
+});
 
 /** The better result of each Stage. */
 export function mergeStars(here: number[], file: number[]): number[] {
@@ -121,12 +128,15 @@ const isGames = (v: unknown) =>
   isListOf(v.untickedWords, isText) &&
   isListOf(v.balloonStars, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= MAX_STARS) &&
   (v.balloonStars as number[]).length <= STAGES &&
+  isObject(v.money) &&
+  isCount(v.money.coins) &&
+  isCount(v.money.diamonds) &&
   (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
 
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
 
-const noGames: GamesSection = { untickedWords: [], settings: null, balloonStars: [] };
+const noGames: GamesSection = { untickedWords: [], settings: null, balloonStars: [], money: { coins: 0, diamonds: 0 } };
 
 /** Check a whole progress file before any of it is used. Throws ProgressFileError. */
 export function parseProgressFile(rawJson: string): ProgressFile {

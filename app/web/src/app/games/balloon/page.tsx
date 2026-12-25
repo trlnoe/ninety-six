@@ -13,9 +13,10 @@ import {
   getGameSettings,
   getGameWordIds,
   getMissedWords,
+  getMoney,
   saveGameSettings,
 } from "@/lib/db";
-import type { MapWord, UnitSummary } from "@/lib/types";
+import type { MapWord, Money, UnitSummary } from "@/lib/types";
 
 /** What the next Stage is made from. */
 interface Setup {
@@ -23,6 +24,7 @@ interface Setup {
   key: number;
   number: number;
   words: GameWord[];
+  money: Money;
   newFrom: string[];
   newWordsOn: boolean;
   trial: boolean;
@@ -52,19 +54,21 @@ function Balloon() {
     try {
       published.current ??= await loadPublished();
       const { map, units } = published.current;
-      const [playable, progress, missed, lessons, { newWords }, stars] = await Promise.all([
+      const [playable, progress, missed, lessons, { newWords }, stars, money] = await Promise.all([
         getGameWordIds(),
         getAllWordProgress(),
         getMissedWords(),
         getAllUnitProgress(),
         getGameSettings(),
         getBalloonStars(),
+        getMoney(),
       ]);
       const open = openStages(stars);
       setSetup((last) => ({
         key: (last?.key ?? 0) + 1,
         number: trial ? 1 : Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
         words: trial ? trialWords(map, units) : gameWords(map, units, { playable, progress, missed }),
+        money: trial ? { coins: 0, diamonds: 0 } : money,
         newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
         newWordsOn: newWords,
         trial,
@@ -114,6 +118,7 @@ function Balloon() {
       number={setup.number}
       words={setup.words}
       newFrom={setup.newFrom}
+      money={setup.money}
       trial={setup.trial}
       newWordsOn={setup.newWordsOn}
       setNewWordsOn={(newWords) =>

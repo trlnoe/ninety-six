@@ -4,7 +4,7 @@
  */
 
 import { shuffle } from "../games";
-import type { MapWord } from "../types";
+import type { MapWord, Money } from "../types";
 
 /** A word as the game sees it. */
 export interface GameWord extends MapWord {
@@ -21,17 +21,44 @@ export interface Sky {
   height: number;
 }
 
-export interface Bubble {
+/** Anything in the sky that can be shot. */
+export interface Target {
   id: number;
-  word: GameWord;
   /** Centre, in pixels from the top left of the sky. */
   x: number;
   y: number;
   size: number;
+}
+
+/** Something drifting up in a lane. */
+interface Floating extends Target {
   /** The path it sways around, and how far along the sway it is. */
   lane: number;
   sway: number;
 }
+
+export interface Bubble extends Floating {
+  word: GameWord;
+}
+
+/** A bubble with a Diamond or a life in it. */
+export interface Treat extends Floating {
+  holds: "diamond" | "heart";
+}
+
+export type Animal = "pig" | "duck" | "chicken";
+
+export interface Critter extends Target {
+  animal: Animal;
+  /** Flying right (1) or left (-1). */
+  way: 1 | -1;
+  /** The height it bobs around, and for how long it has flown. */
+  height: number;
+  age: number;
+}
+
+/** Help that can be bought during a Stage. */
+export type Help = "slow" | "hint" | "revive";
 
 export type Phase = "intro" | "play" | "paused" | "lost" | "won";
 
@@ -41,6 +68,7 @@ export type StageEvent =
   | { type: "resume" }
   | { type: "tick"; seconds: number }
   | { type: "shoot"; id: number }
+  | { type: Help }
   | { type: "resize"; sky: Sky };
 
 export type Happening =
@@ -50,9 +78,16 @@ export type Happening =
    * `firstTry`: a word not missed in this Stage. `helped`: the right bubble was glowing after a miss.
    * XP is paid once per word.
    */
-  | { type: "right"; bubble: Bubble; firstTry: boolean; helped: boolean; xp: number }
+  | { type: "right"; bubble: Bubble; firstTry: boolean; helped: boolean; xp: number; coins: number }
   /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
   | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
+  | { type: "critter"; critter: Critter; coins: number }
+  | { type: "treat"; treat: Treat }
+  /** A Diamond bubble is on its way. */
+  | { type: "diamondDue" }
+  | { type: "bought"; help: Help }
+  /** Follows everything earned or paid: what to add to the learner's money. */
+  | { type: "money"; change: Money }
   | { type: "lost" }
   /** Stars are the lives left. */
   | { type: "won"; stars: number };
@@ -66,11 +101,16 @@ export interface Stage {
   /** `replay`: a missed word, asked once more at the end. */
   promptKind: "met" | "new" | "replay";
   bubbles: Bubble[];
+  treats: Treat[];
+  critters: Critter[];
   lives: number;
   /** Prompts answered, out of how many the Stage asks. Each word missed adds one. */
   done: number;
   total: number;
   xp: number;
+  /** All the learner has, and how much of it this Stage gave. */
+  money: Money;
+  earned: Money;
   combo: number;
   bestCombo: number;
   /** Each word missed, once. */
@@ -87,6 +127,13 @@ export interface Stage {
   pool: GameWord[];
   /** Missed words still to be asked again. */
   replays: GameWord[];
+  /** Seconds left of slow motion and of a hint. */
+  slowFor: number;
+  hintFor: number;
+  diamondsDue: number;
+  /** Seconds until the next Critter, and whose turn it is. */
+  critterIn: number;
+  turns: Animal[];
   promptAge: number;
   spawnIn: number;
   nextId: number;
@@ -102,6 +149,20 @@ export const NEW_WORDS = 4;
 const NEW_WORDS_WITHIN = 10;
 const XP_MET_WORD = 2;
 const XP_NEW_WORD = 5;
+const COINS_PER_WORD = 1;
+/** This many right in a row release a Diamond. */
+const COMBO_FOR_DIAMOND = 4;
+const HEART_CHANCE = 0.05;
+export const PRICES: Record<Help, Money> = {
+  slow: { coins: 10, diamonds: 0 },
+  hint: { coins: 15, diamonds: 0 },
+  revive: { coins: 0, diamonds: 2 },
+};
+const SLOW_SECONDS = 6;
+const SLOW_SPEED = 0.4;
+const HINT_SECONDS = 4;
+const TREAT_SIZE = 72;
+export const CRITTER_SIZE = 84;
 /** How busy and how fast each Stage is: bubbles on screen, and seconds to cross it. */
 const TUNING = [
   { bubbles: 5, crossing: 12 },
@@ -152,6 +213,19 @@ export const isListening = (s: Stage): boolean => s.number >= LISTENING_FROM && 
 /** What is written on a bubble. */
 export const bubbleText = (s: Stage, b: Bubble): string => (isListening(s) ? shownMeaning(b.word) : b.word.lemma);
 
+export const inSky = (s: Stage): Target[] => [...s.bubbles, ...s.treats, ...s.critters];
+
+/** The right bubble shows itself: after a miss, or thanks to a hint. */
+export const isGlowing = (s: Stage): boolean => s.missedPrompt || s.hintFor > 0;
+
+/** Enough money, and not already in effect. */
+export function canBuy(s: Stage, help: Help): boolean {
+  const price = PRICES[help];
+  if (s.money.coins < price.coins || s.money.diamonds < price.diamonds) return false;
+  if (help === "revive") return s.phase === "lost";
+  return s.phase === "play" && (help === "slow" ? s.slowFor <= 0 : !isGlowing(s));
+}
+
 const sound = (w: MapWord): string => w.ipa.replace(/[ˈˌ/]/g, "");
 
 const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
@@ -168,11 +242,13 @@ export interface StageSetup {
   words: GameWord[];
   /** Lessons to take New Words from, best first. Empty for a Stage without them. */
   newFrom: string[];
+  /** What the learner has before the Stage. */
+  money: Money;
   sky: Sky;
   random: () => number;
 }
 
-export function createStage({ number, words, newFrom, sky, random }: StageSetup): Stage {
+export function createStage({ number, words, newFrom, money, sky, random }: StageSetup): Stage {
   const pool: GameWord[] = [];
   const spellings = new Set<string>();
   const shown = new Set<string>();
@@ -220,10 +296,14 @@ export function createStage({ number, words, newFrom, sky, random }: StageSetup)
     prompt,
     promptKind: kindOf(0, newAt),
     bubbles: [],
+    treats: [],
+    critters: [],
     lives: MAX_LIVES,
     done: 0,
     total: STAGE_WORDS,
     xp: 0,
+    money,
+    earned: { coins: 0, diamonds: 0 },
     combo: 0,
     bestCombo: 0,
     missed: [],
@@ -234,6 +314,11 @@ export function createStage({ number, words, newFrom, sky, random }: StageSetup)
     timesAsked: new Map([[prompt.id, 1]]),
     pool,
     replays: [],
+    slowFor: 0,
+    hintFor: 0,
+    diamondsDue: 0,
+    critterIn: untilCritter(random),
+    turns: shuffle<Animal>(["pig", "duck", "chicken"], random),
     promptAge: 0,
     spawnIn: 0,
     nextId: 1,
@@ -261,13 +346,36 @@ export function step(stage: Stage, event: StageEvent): { stage: Stage; happened:
     case "tick":
       if (s.phase === "play") tick(s, event.seconds, happened);
       break;
-    case "shoot": {
-      const bubble = s.bubbles.find((b) => b.id === event.id);
-      if (s.phase === "play" && bubble) shoot(s, bubble, happened);
+    case "shoot":
+      if (s.phase === "play") shoot(s, event.id, happened);
       break;
-    }
+    case "slow":
+    case "hint":
+    case "revive":
+      if (canBuy(s, event.type)) buy(s, event.type, happened);
+      break;
   }
   return { stage: s, happened };
+}
+
+function pay(s: Stage, change: Money, happened: Happening[]) {
+  s.money = { coins: s.money.coins + change.coins, diamonds: s.money.diamonds + change.diamonds };
+  s.earned = {
+    coins: s.earned.coins + Math.max(0, change.coins),
+    diamonds: s.earned.diamonds + Math.max(0, change.diamonds),
+  };
+  happened.push({ type: "money", change });
+}
+
+function buy(s: Stage, help: Help, happened: Happening[]) {
+  happened.push({ type: "bought", help });
+  pay(s, { coins: 0 - PRICES[help].coins, diamonds: 0 - PRICES[help].diamonds }, happened);
+  if (help === "slow") s.slowFor = SLOW_SECONDS;
+  else if (help === "hint") s.hintFor = HINT_SECONDS;
+  else {
+    s.lives = 1;
+    s.phase = "play";
+  }
 }
 
 /** What kind of word prompt number `n` asks for. */
@@ -287,25 +395,56 @@ const lanes = (sky: Sky) => Math.max(2, Math.min(7, Math.floor(sky.width / LANE_
 const swayed = (lane: number, sway: number) => lane + Math.sin(sway * 1.3) * SWAY;
 const rightBubble = (s: Stage) => s.bubbles.find((b) => b.word.id === s.prompt.id);
 
-/** Send up one more bubble, if some lane has room at that height. */
+/** Send up one more bubble, with a word or a treat, if some lane has room at that height. */
 function spawn(s: Stage, y = s.sky.height + 50): boolean {
   const count = lanes(s.sky);
   const room: number[] = [];
   for (let i = 0; i < count; i++) {
     const lane = (i + 0.5) * (s.sky.width / count);
-    if (!s.bubbles.some((b) => Math.abs(b.lane - lane) < LANE_WIDTH / 2 && Math.abs(b.y - y) < GAP)) room.push(lane);
+    if (![...s.bubbles, ...s.treats].some((b) => Math.abs(b.lane - lane) < LANE_WIDTH / 2 && Math.abs(b.y - y) < GAP)) room.push(lane);
   }
   if (!room.length) return false;
 
   const lane = pick(room, s.random);
-  const word = rightBubble(s) ? wrongWord(s) : s.prompt;
-  if (!word) return false;
   const sway = s.random() * 6;
-  const size = word.lemma.length > 7 ? 92 : 84;
-  s.bubbles = [...s.bubbles, { id: s.nextId, word, x: swayed(lane, sway), y, size, lane, sway }];
+  const at = { id: s.nextId, x: swayed(lane, sway), y, lane, sway };
+  const holds = treatDue(s);
+  if (holds) {
+    s.treats = [...s.treats, { ...at, holds, size: TREAT_SIZE }];
+    if (holds === "diamond") s.diamondsDue--;
+  } else {
+    const word = rightBubble(s) ? wrongWord(s) : s.prompt;
+    if (!word) return false;
+    s.bubbles = [...s.bubbles, { ...at, word, size: word.lemma.length > 7 ? 92 : 84 }];
+  }
   s.nextId++;
   return true;
 }
+
+/** Treats wait until the right bubble is up. */
+function treatDue(s: Stage): Treat["holds"] | null {
+  if (!rightBubble(s)) return null;
+  if (s.diamondsDue > 0) return "diamond";
+  const heartUp = s.treats.some((t) => t.holds === "heart");
+  return s.lives < MAX_LIVES && !heartUp && s.random() < HEART_CHANCE ? "heart" : null;
+}
+
+const untilCritter = (random: () => number) => 5 + random() * 3;
+
+/** The Critters take turns, from either side, over the top of the sky. */
+function launchCritter(s: Stage) {
+  const [animal, ...others] = s.turns;
+  s.turns = [...others, animal];
+  const way = s.random() < 0.5 ? 1 : -1;
+  const height = Math.min(100 + s.random() * s.sky.height * 0.22, s.sky.height * 0.7);
+  const x = way === 1 ? -CRITTER_SIZE / 2 : s.sky.width + CRITTER_SIZE / 2;
+  s.critters = [...s.critters, { id: s.nextId, animal, way, size: CRITTER_SIZE, x, y: height, height, age: 0 }];
+  s.nextId++;
+  s.critterIn = untilCritter(s.random);
+}
+
+/** Pixels a second. */
+export const critterSpeed = (sky: Sky) => Math.max(75, sky.width / 7);
 
 function wrongWord(s: Stage): GameWord | undefined {
   const up = new Set(s.bubbles.map((b) => b.word.id));
@@ -336,36 +475,81 @@ function upcoming(s: Stage, n: number): GameWord[] {
   return others.filter((w) => times(w) === least);
 }
 
-function tick(s: Stage, seconds: number, happened: Happening[]) {
+function tick(s: Stage, real: number, happened: Happening[]) {
+  const seconds = s.slowFor > 0 ? real * SLOW_SPEED : real;
+  s.slowFor = Math.max(0, s.slowFor - real);
+  // A hint waits for the right bubble, so that none of it is lost.
+  if (rightBubble(s)) s.hintFor = Math.max(0, s.hintFor - real);
   const { bubbles, crossing } = tuning(s);
   const wasUp = !!rightBubble(s);
   const rise = ((s.sky.height + 100) / crossing) * seconds;
   s.promptAge += seconds;
   // Bubbles come faster while the sky is short of them, so a quick learner still has some to choose from.
   s.spawnIn -= seconds * (bubbles / Math.max(1, s.bubbles.length));
-  s.bubbles = s.bubbles
-    .map((b) => ({ ...b, y: b.y - rise, sway: b.sway + seconds, x: swayed(b.lane, b.sway + seconds) }))
-    .filter((b) => b.y > -b.size / 2);
+  const drift = <T extends Floating>(floating: T[]) =>
+    floating
+      .map((b) => ({ ...b, y: b.y - rise, sway: b.sway + seconds, x: swayed(b.lane, b.sway + seconds) }))
+      .filter((b) => b.y > -b.size / 2);
+  s.bubbles = drift(s.bubbles);
+  s.treats = drift(s.treats);
+  s.critters = s.critters
+    .map((c) => {
+      const age = c.age + seconds;
+      return { ...c, age, x: c.x + c.way * critterSpeed(s.sky) * seconds, y: c.height + Math.sin(age * 3) * 9 };
+    })
+    .filter((c) => c.x > -c.size && c.x < s.sky.width + c.size);
+  s.critterIn -= seconds;
+  if (s.critterIn <= 0) launchCritter(s);
   if (wasUp && !rightBubble(s) && s.promptAge > crossing * FAIR_SHARE) miss(s, undefined, happened);
   if (s.phase !== "play") return;
   if (!rightBubble(s)) s.spawnIn = Math.min(s.spawnIn, 0.35);
   if (s.spawnIn <= 0 && spawn(s)) s.spawnIn = crossing / bubbles;
 }
 
-function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
+function shoot(s: Stage, id: number, happened: Happening[]) {
+  const critter = s.critters.find((c) => c.id === id);
+  const treat = s.treats.find((t) => t.id === id);
+  const bubble = s.bubbles.find((b) => b.id === id);
+  if (critter) hitCritter(s, critter, happened);
+  else if (treat) takeTreat(s, treat, happened);
+  else if (bubble) answer(s, bubble, happened);
+}
+
+function hitCritter(s: Stage, critter: Critter, happened: Happening[]) {
+  s.critters = s.critters.filter((c) => c !== critter);
+  const luck = s.random();
+  const coins = luck < 0.6 ? 5 : luck < 0.9 ? 10 : 20;
+  happened.push({ type: "critter", critter, coins });
+  pay(s, { coins, diamonds: 0 }, happened);
+}
+
+function takeTreat(s: Stage, treat: Treat, happened: Happening[]) {
+  s.treats = s.treats.filter((t) => t !== treat);
+  happened.push({ type: "treat", treat });
+  if (treat.holds === "diamond") pay(s, { coins: 0, diamonds: 1 }, happened);
+  else s.lives = Math.min(MAX_LIVES, s.lives + 1);
+}
+
+function answer(s: Stage, bubble: Bubble, happened: Happening[]) {
   s.bubbles = s.bubbles.filter((b) => b.id !== bubble.id);
   if (bubble.word.id !== s.prompt.id) return miss(s, bubble, happened);
 
   const firstTry = !s.missed.includes(s.prompt);
   const pays = firstTry && s.timesAsked.get(s.prompt.id) === 1;
   const xp = !pays ? 0 : s.promptKind === "new" ? XP_NEW_WORD : XP_MET_WORD;
+  const coins = pays ? COINS_PER_WORD : 0;
   s.xp += xp;
   s.done++;
   if (firstTry) {
     s.combo++;
     s.bestCombo = Math.max(s.bestCombo, s.combo);
   }
-  happened.push({ type: "right", bubble, firstTry, helped: s.missedPrompt, xp });
+  happened.push({ type: "right", bubble, firstTry, helped: s.missedPrompt, xp, coins });
+  if (coins) pay(s, { coins, diamonds: 0 }, happened);
+  if (firstTry && s.combo % COMBO_FOR_DIAMOND === 0 && s.done < s.total) {
+    s.diamondsDue++;
+    happened.push({ type: "diamondDue" });
+  }
   if (s.done === s.total) {
     s.phase = "won";
     happened.push({ type: "won", stars: s.lives });
@@ -403,22 +587,29 @@ function ask(s: Stage) {
   if (s.promptKind === "replay") s.replays = s.replays.filter((w) => w !== s.prompt);
   s.promptAge = 0;
   s.missedPrompt = false;
+  s.hintFor = 0;
 }
 
-/** Fit the bubbles to a new sky. Those with no room left are let go; the right one is kept first. */
+/** Fit everything to a new sky. Bubbles with no room left are let go; the right one is kept first, then treats. */
 function resize(s: Stage, sky: Sky) {
   const before = s.sky;
   s.sky = sky;
   const count = lanes(sky);
   const width = sky.width / count;
-  const kept: Bubble[] = [];
-  const right = rightBubble(s);
-  for (const b of right ? [right, ...s.bubbles.filter((x) => x !== right)] : s.bubbles) {
+  const kept: Floating[] = [];
+  const fit = <T extends Floating>(b: T): T[] => {
     const i = Math.min(count - 1, Math.floor((b.lane / before.width) * count));
     const lane = (i + 0.5) * width;
     const y = (b.y / before.height) * sky.height;
-    if (kept.some((k) => k.lane === lane && Math.abs(k.y - y) < GAP)) continue;
-    kept.push({ ...b, lane, y, x: swayed(lane, b.sway) });
-  }
-  s.bubbles = kept;
+    if (kept.some((k) => k.lane === lane && Math.abs(k.y - y) < GAP)) return [];
+    const moved = { ...b, lane, y, x: swayed(lane, b.sway) };
+    kept.push(moved);
+    return [moved];
+  };
+  const right = rightBubble(s);
+  const first = right ? fit(right) : [];
+  s.treats = s.treats.flatMap(fit);
+  s.bubbles = [...first, ...s.bubbles.filter((b) => b !== right).flatMap(fit)];
+  const [wide, high] = [sky.width / before.width, sky.height / before.height];
+  s.critters = s.critters.map((c) => ({ ...c, x: c.x * wide, y: c.y * high, height: c.height * high }));
 }

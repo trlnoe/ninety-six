@@ -121,6 +121,12 @@ export interface Mission {
   sample: string;
 }
 
+/** What the learner has to spend in the Games and the Shop. */
+export interface Money {
+  coins: number;
+  diamonds: number;
+}
+
 export interface GameSettings {
   /** Mix a few New Words into each Stage. */
   newWords: boolean;

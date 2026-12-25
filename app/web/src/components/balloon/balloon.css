@@ -13,6 +13,9 @@
 @keyframes bln-aim { to { stroke-dashoffset: -14; } }
 .bln-prompt { animation: bln-prompt .28s cubic-bezier(.3, 1.7, .6, 1); }
 @keyframes bln-prompt { from { transform: scale(.82); opacity: .3; } }
+.bln-wing { transform-origin: 38px 30px; animation: bln-wing .22s ease-in-out infinite alternate; }
+@keyframes bln-wing { from { transform: rotate(-22deg) scaleY(1.1); } to { transform: rotate(16deg) scaleY(.7); } }
+.bln-button:disabled { opacity: .5; }
 .bln-button { border-radius: 16px; font-weight: 700; box-shadow: 0 4px 0 #0000002e; }
 .bln-button:active { transform: translateY(3px); box-shadow: none; }
 
@@ -33,13 +36,34 @@
 @keyframes bln-flash { from { transform: scale(.3); } to { transform: scale(1.3); opacity: 0; } }
 .bln-hurt { position: absolute; inset: 0; box-shadow: inset 0 0 90px 24px #f43f5e; animation: bln-hurt .5s ease-out forwards; }
 @keyframes bln-hurt { to { opacity: 0; } }
+.bln-coin { position: absolute; margin: -13px; animation: bln-coin .75s cubic-bezier(.5, -.35, .7, 1) both; }
+@keyframes bln-coin { 0% { transform: scale(.4); } 30% { transform: translate(var(--sx), var(--sy)) scale(1.15); } 100% { transform: translate(var(--dx), var(--dy)) scale(.55); opacity: 0; } }
+.bln-say { position: absolute; transform: translate(-50%, -110%); background: #fff; color: #1e1b4b; border-radius: 16px; padding: 3px 11px; font-weight: 700; font-size: 17px; white-space: nowrap; box-shadow: 0 4px 12px #312e8144; animation: bln-say 1.3s ease-out forwards; }
+@keyframes bln-say { 0% { transform: translate(-50%, -60%) scale(.2); } 14% { transform: translate(-50%, -115%) scale(1.12); } 22%, 80% { transform: translate(-50%, -110%); opacity: 1; } 100% { transform: translate(-50%, -150%); opacity: 0; } }
+
+/* Critters after a hit (see CritterHit). */
+.bln-puff { position: absolute; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #fbcfe8; box-shadow: 9px -5px 0 -3px #fce7f3, -8px 4px 0 -4px #fff; opacity: 0; animation: bln-puff .6s ease-out; }
+@keyframes bln-puff { from { opacity: 1; } to { transform: scale(2.1); opacity: 0; } }
+.bln-hop { animation: bln-hop .35s ease-in-out infinite alternate; }
+@keyframes bln-hop { from { transform: translateY(5px) rotate(-10deg); } to { transform: translateY(-9px) rotate(10deg); } }
+.bln-baby { position: absolute; top: 34px; transform-origin: 0 0; transform: scale(.42); animation: bln-baby .3s ease-in-out infinite alternate; }
+@keyframes bln-baby { from { transform: scale(.42) translateY(8px) rotate(-6deg); } to { transform: scale(.42) translateY(-12px) rotate(6deg); } }
+.bln-egg { position: absolute; animation: bln-egg 2.6s ease-in forwards; }
+@keyframes bln-egg { 0% { transform: translate(-50%, 0); } 12% { transform: translate(-50%, 45px) rotate(-14deg); } 25% { transform: translate(-50%, 85px) rotate(12deg); } 38%, 86% { transform: translate(-50%, 115px); opacity: 1; } 100% { transform: translate(-50%, 95px); opacity: 0; } }
+.bln-shell { position: absolute; transform: translateX(-50%); animation: bln-shell 2.6s forwards; }
+@keyframes bln-shell { 0%, 30% { transform: translateX(-50%); } 33% { transform: translateX(-50%) rotate(-14deg); } 37% { transform: translateX(-50%) rotate(14deg); opacity: 1; } 41%, 100% { transform: translateX(-50%) scale(1.4); opacity: 0; } }
+.bln-chick { position: absolute; top: -6px; transform: translateX(-50%); animation: bln-chick 2.6s forwards; }
+@keyframes bln-chick { 0%, 38% { transform: translateX(-50%) scale(0); } 45% { transform: translateX(-50%) scale(1.35); } 52%, 64%, 76%, 100% { transform: translateX(-50%); } 58%, 70% { transform: translateX(-50%) translateY(-9px) scale(1.06, .96); } }
 
 /* Fewer moving things for learners who ask for it. The bubbles still rise: that is the game. */
 @media (prefers-reduced-motion: reduce) {
-  .bln-skin, .bln-cloud, .bln-aim, .bln-prompt { animation: none; }
-  .bln-hurt, .bln-flash, .bln-ammo, .bln-drop, .bln-fling { display: none; }
+  .bln-skin, .bln-cloud, .bln-aim, .bln-prompt, .bln-wing, .bln-hop, .bln-baby, .bln-chick { animation: none; }
+  .bln-hurt, .bln-flash, .bln-ammo, .bln-drop, .bln-fling, .bln-coin, .bln-shell { display: none; }
+  .bln-egg { transform: translate(-50%, 60px); animation: bln-fade 2.6s forwards; }
+  .bln-say { animation-name: bln-fade; }
   .bln-float { animation-name: bln-fade; transform: translate(-50%, -110%); }
   .bln-ring { animation-name: bln-fade; transform: translate(-50%, -50%); }
   .bln-button:active { transform: none; }
 }
+.bln-fade { animation: bln-fade 2.6s ease-in forwards; }
 @keyframes bln-fade { from { opacity: 1; } to { opacity: 0; } }

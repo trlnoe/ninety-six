@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Volume2 } from "lucide-react";
-import { LISTENING_FROM, MAX_STARS, NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
+import { LISTENING_FROM, MAX_STARS, NEW_WORDS, PRICES, type Stage, canBuy, shownMeaning } from "@/lib/balloon/engine";
 import { speakEnglish } from "@/lib/speech";
-import { Star } from "./art";
+import { Coin, Diamond, Star } from "./art";
 
 /**
  * Covers the game. It can appear under a finger that was still shooting, so a click counts
@@ -104,6 +104,8 @@ export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, start }: I
           </li>
           <li>Bắn nhầm hoặc để bóng đúng bay mất thì mất một mạng. Lần nhầm đầu tiên ở mỗi từ mới được tha.</li>
           {stage.number >= LISTENING_FROM && <li>Nếu bạn tắt âm thanh, từ cần nghe sẽ hiện thành chữ.</li>}
+          <li>Mỗi từ đúng được 1 xu. Bắn trúng lợn, vịt, gà bay ngang thì được nhiều xu hơn.</li>
+          <li>Đúng 4 từ liền thì có bóng kim cương bay lên. Xu mua được trợ giúp, kim cương mua được thêm một mạng.</li>
           <li>Từ nào nhầm sẽ được hỏi lại ở cuối màn, không mất mạng.</li>
         </ul>
       </details>
@@ -130,12 +132,13 @@ interface EndProps {
   stage: Stage;
   trial: boolean;
   saveFailed: boolean;
+  revive: () => void;
   playAgain: () => void;
   /** Null after the last Stage. */
   playNext: (() => void) | null;
 }
 
-export function EndPanel({ stage, trial, saveFailed, playAgain, playNext }: EndProps) {
+export function EndPanel({ stage, trial, saveFailed, revive, playAgain, playNext }: EndProps) {
   const won = stage.phase === "won";
   return (
     <>
@@ -149,11 +152,13 @@ export function EndPanel({ stage, trial, saveFailed, playAgain, playNext }: EndP
       )}
       <p className="mt-1 text-sm">
         {won ? (trial || playNext ? "Bạn đã bắn đúng tất cả các từ." : "Bạn đã qua màn cuối cùng!") : `Bạn đã trả lời ${stage.done} từ.`}{" "}
-        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
+        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP, xu và kim cương vẫn được giữ."}
       </p>
-      <dl className="my-4 flex justify-center gap-10">
+      <dl className="my-4 flex flex-wrap justify-center gap-x-7 gap-y-2">
         {!trial && <Score name="XP" value={`+${stage.xp}`} />}
-        <Score name="Combo dài nhất" value={stage.bestCombo} />
+        {!trial && <Score name={<Coin size={26} />} label="Xu" value={`+${stage.earned.coins}`} />}
+        {!trial && <Score name={<Diamond size={26} />} label="Kim cương" value={`+${stage.earned.diamonds}`} />}
+        <Score name="Combo" value={stage.bestCombo} />
       </dl>
       {stage.missed.length > 0 && (
         <div className="mb-4 rounded-2xl bg-indigo-50 p-3 text-left">
@@ -177,6 +182,16 @@ export function EndPanel({ stage, trial, saveFailed, playAgain, playNext }: EndP
         <p role="alert" className="mb-3 text-sm font-bold text-red-600">
           Trình duyệt không lưu được một phần tiến độ của màn này.
         </p>
+      )}
+      {!won && (
+        <button
+          type="button"
+          disabled={!canBuy(stage, "revive")}
+          onClick={revive}
+          className="bln-button mb-3 flex w-full items-center justify-center gap-1.5 bg-sky-200 py-3 text-lg text-sky-950"
+        >
+          Hồi sinh {PRICES.revive.diamonds} <Diamond /> <span className="text-sm">(bạn có {stage.money.diamonds})</span>
+        </button>
       )}
       {/* Not focused: a last press of Space must not skip this screen. */}
       {won && !trial && playNext ? (
@@ -204,9 +219,11 @@ const MainButton = ({ onClick, focus, children }: { onClick: () => void; focus?:
   </button>
 );
 
-const Score = ({ name, value }: { name: string; value: React.ReactNode }) => (
+const Score = ({ name, label, value }: { name: React.ReactNode; label?: string; value: React.ReactNode }) => (
   <div className="flex flex-col-reverse">
-    <dt className="text-sm">{name}</dt>
+    <dt className="flex h-7 items-center justify-center text-sm" aria-label={label}>
+      {name}
+    </dt>
     <dd className="text-3xl font-bold text-pink-600">{value}</dd>
   </div>
 );

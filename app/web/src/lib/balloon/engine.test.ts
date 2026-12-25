@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { MapWord } from "../types";
-import { type Bubble, type GameWord, type Happening, type Stage, askableWords, bubbleText, createStage, isListening, shownMeaning, step } from "./engine";
+import { type Bubble, type GameWord, type Happening, type Stage, askableWords, bubbleText, canBuy, createStage, isGlowing, isListening, shownMeaning, step } from "./engine";
 
 /** The same "random" numbers every run (mulberry32). */
 function seeded(seed: number): () => number {
@@ -13,6 +13,7 @@ function seeded(seed: number): () => number {
   };
 }
 
+const NOTHING = { coins: 0, diamonds: 0 };
 const PHONE = { width: 375, height: 560 };
 const FRAME = 1 / 30;
 const CROSSING = 12; // Stage 1, seconds
@@ -29,8 +30,8 @@ class Play {
   log: Happening[] = [];
   /** Every word that was ever on a bubble. */
   shown = new Map<string, GameWord>();
-  constructor(words: GameWord[], seed = 1, sky = PHONE, newFrom: string[] = [], number = 1) {
-    this.stage = createStage({ number, words, newFrom, sky, random: seeded(seed) });
+  constructor(words: GameWord[], seed = 1, sky = PHONE, newFrom: string[] = [], number = 1, money = { coins: 0, diamonds: 0 }) {
+    this.stage = createStage({ number, words, newFrom, money, sky, random: seeded(seed) });
   }
   send(event: Parameters<typeof step>[1]): Happening[] {
     const { stage, happened } = step(this.stage, event);
@@ -84,9 +85,10 @@ const expectFairSky = (stage: Stage) => {
   if (new Set(meanings).size !== meanings.length) throw new Error(`same meaning: ${meanings}`);
   const sounds = stage.bubbles.map((b) => b.word.ipa.replace(/[ˈˌ]/g, "")).filter(Boolean);
   if (isListening(stage) && new Set(sounds).size !== sounds.length) throw new Error(`same sound: ${sounds}`);
-  for (const a of stage.bubbles) {
+  const floating = [...stage.bubbles, ...stage.treats];
+  for (const a of floating) {
     if (a.x - a.size / 2 < 0 || a.x + a.size / 2 > stage.sky.width) throw new Error("bubble outside the sky");
-    for (const b of stage.bubbles) {
+    for (const b of floating) {
       if (a.id < b.id && Math.hypot(a.x - b.x, a.y - b.y) < (a.size + b.size) / 2) throw new Error("bubbles overlap");
     }
   }
@@ -285,7 +287,7 @@ describe("winning and earning", () => {
   });
 
   it("gives 2 XP for a word right first time, and nothing after a miss", () => {
-    expect(play.shootRight()).toMatchObject([{ type: "right", firstTry: true, xp: 2 }]);
+    expect(play.shootRight()).toMatchObject([{ type: "right", firstTry: true, xp: 2, coins: 1 }, { type: "money" }]);
     play.shootWrong();
     expect(play.shootRight()).toMatchObject([{ type: "right", firstTry: false, xp: 0 }]);
     expect(play.stage).toMatchObject({ xp: 2, done: 2 });
@@ -443,7 +445,7 @@ describe("New Words", () => {
 
   it("earn 5 XP right first time", () => {
     const game = untilNew(1);
-    expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: true, xp: 5 }]);
+    expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: true, xp: 5, coins: 1 }, { type: "money" }]);
   });
 
   it("forgive the first miss, but not the next ones", () => {
@@ -532,7 +534,7 @@ describe("words missed before", () => {
       word(51, { gloss_vi: "cho phép", standing: "new", unit: "U2" }),
     ];
     for (let seed = 0; seed < 20; seed++) {
-      const { toAsk, newWords } = createStage({ number: 1, words, newFrom: ["U2"], sky: PHONE, random: seeded(seed) });
+      const { toAsk, newWords } = createStage({ number: 1, words, newFrom: ["U2"], money: NOTHING, sky: PHONE, random: seeded(seed) });
       expect(toAsk.map((w) => w.id)).toContain("w50|n");
       expect(newWords).toEqual([]);
     }
@@ -598,7 +600,7 @@ describe("the ten Stages", () => {
   it("leave out meanings too long for a bubble when bubbles carry meanings", () => {
     const words = [...metWords(30), word(50, { gloss_vi: "Một miếng vật liệu nhỏ để dính vào vật và cho biết" })];
     const has = (number: number) =>
-      createStage({ number, words, newFrom: [], sky: PHONE, random: seeded(1) }).pool.some((w) => w.id === "w50|n");
+      createStage({ number, words, newFrom: [], money: NOTHING, sky: PHONE, random: seeded(1) }).pool.some((w) => w.id === "w50|n");
     expect([has(6), has(7)]).toEqual([true, false]);
   });
 
@@ -662,7 +664,7 @@ describe("the ten Stages", () => {
     const seen = (number: number) => {
       const together = new Set<number>();
       for (let seed = 0; seed < 20; seed++) {
-        const { pool } = createStage({ number, words, newFrom: [], sky: PHONE, random: seeded(seed) });
+        const { pool } = createStage({ number, words, newFrom: [], money: NOTHING, sky: PHONE, random: seeded(seed) });
         together.add(pool.filter((w) => w.ipa).length);
       }
       return [...together];
@@ -678,5 +680,238 @@ describe("the ten Stages", () => {
       while (game.stage.phase === "play") game.shootRight();
       expect(game.happenings("won")).toEqual([{ type: "won", stars: 3 - misses }]);
     }
+  });
+});
+
+describe("Critters", () => {
+  /** A long look at the sky, without shooting a word. Lives do not matter here. */
+  const watch = (game: Play, seconds: number, each: () => void) => {
+    for (let t = 0; t < seconds; t += FRAME) {
+      game.stage = { ...game.stage, lives: 3 };
+      game.send({ type: "tick", seconds: FRAME });
+      each();
+    }
+  };
+
+  it("fly right across, one every 5 to 8 seconds, taking turns", () => {
+    for (let seed = 0; seed < 5; seed++) {
+      const game = new Play(metWords(40), seed).begin();
+      const passed = new Map<number, { animal: string; at: number; from: number; to: number }>();
+      let clock = 0;
+      watch(game, 70, () => {
+        clock += FRAME;
+        for (const c of game.stage.critters) {
+          const known = passed.get(c.id) ?? { animal: c.animal, at: clock, from: c.x, to: c.x };
+          passed.set(c.id, { ...known, to: c.x });
+          expect(c.y).toBeGreaterThan(0);
+          expect(c.y).toBeLessThan(PHONE.height * 0.6);
+        }
+      });
+      const all = [...passed.values()];
+      const waits = all.map((c, i) => c.at - (all[i - 1]?.at ?? 0));
+      expect(Math.min(...waits)).toBeGreaterThan(4.9);
+      expect(Math.max(...waits)).toBeLessThan(8.1);
+      for (let i = 3; i < all.length; i++) expect(all[i].animal).toBe(all[i - 3].animal);
+      expect(new Set(all.slice(0, 3).map((c) => c.animal))).toEqual(new Set(["pig", "duck", "chicken"]));
+      const { from, to } = all[0];
+      expect(Math.abs(to - from)).toBeGreaterThan(PHONE.width);
+    }
+  });
+
+  it("cost nothing when they get away", () => {
+    // No bubble may escape meanwhile, so words are answered.
+    let gone = false;
+    let seen = false;
+    for (let i = 0; i < 19 && !gone; i++) {
+      for (let t = 0; t < 2 && !gone; t += FRAME) {
+        play.send({ type: "tick", seconds: FRAME });
+        gone = seen && !play.stage.critters.length;
+        seen ||= play.stage.critters.length > 0;
+      }
+      if (!gone) play.shootRight();
+    }
+    expect(gone).toBe(true);
+    expect(play.stage).toMatchObject({ lives: 3, missed: [] });
+    expect(play.stage.combo).toBe(play.stage.done);
+  });
+
+  it("drop 5 Coins (60%), 10 (30%) or 20 (10%), and leave the words alone", () => {
+    const drops: number[] = [];
+    for (let seed = 0; seed < 400; seed++) {
+      const game = new Play(metWords(40), seed).begin();
+      game.shootRight();
+      game.until(() => game.stage.critters.length > 0);
+      const { combo, lives, prompt, bubbles, money } = game.stage;
+      const [critter] = game.stage.critters;
+      const [hit, paid] = game.send({ type: "shoot", id: critter.id });
+      if (hit.type !== "critter") throw new Error(hit.type);
+      expect(hit.critter).toEqual(critter);
+      expect(paid).toEqual({ type: "money", change: { coins: hit.coins, diamonds: 0 } });
+      expect(game.stage).toMatchObject({ combo, lives, prompt, bubbles, critters: [], money: { coins: money.coins + hit.coins } });
+      drops.push(hit.coins);
+    }
+    const share = (coins: number) => drops.filter((d) => d === coins).length / drops.length;
+    expect(share(5) + share(10) + share(20)).toBe(1);
+    expect(share(5)).toBeCloseTo(0.6, 1);
+    expect(share(10)).toBeCloseTo(0.3, 1);
+    expect(share(20)).toBeCloseTo(0.1, 1);
+  });
+});
+
+describe("Coins and Diamonds", () => {
+  const RICH = { coins: 100, diamonds: 10 };
+  const rich = (seed = 1, money = RICH) => new Play(metWords(40), seed, PHONE, [], 1, money).begin();
+
+  it("give 1 Coin for each word right first time, and nothing after a miss", () => {
+    play.shootRight();
+    expect(play.stage.money.coins).toBe(1);
+    play.shootWrong();
+    play.shootRight();
+    expect(play.stage.money.coins).toBe(1);
+  });
+
+  it("give a Coin only once for a word that comes round again", () => {
+    const game = new Play(metWords(10)).begin();
+    while (game.stage.phase === "play") game.shootRight();
+    expect(game.stage.money.coins).toBe(10);
+  });
+
+  it("send up one Diamond bubble for every 4 right in a row", () => {
+    for (let i = 0; i < 3; i++) play.shootRight();
+    expect(play.stage.diamondsDue).toBe(0);
+    play.shootRight();
+    play.until(() => play.stage.treats.length > 0);
+    const [treat] = play.stage.treats;
+    expect(treat.holds).toBe("diamond");
+
+    const { combo, lives, prompt } = play.stage;
+    expect(play.send({ type: "shoot", id: treat.id })).toEqual([
+      { type: "treat", treat },
+      { type: "money", change: { coins: 0, diamonds: 1 } },
+    ]);
+    expect(play.stage).toMatchObject({ combo, lives, prompt, treats: [], money: { diamonds: 1 } });
+    play.wait(2);
+    expect(play.stage.treats).toEqual([]);
+
+    play.shootWrong();
+    for (let i = 0; i < 4; i++) play.shootRight();
+    expect(play.happenings("diamondDue")).toHaveLength(1);
+    play.shootRight();
+    expect(play.happenings("diamondDue")).toHaveLength(2);
+  });
+
+  it("keep a Diamond bubble clear of the others when the phone is turned", () => {
+    let kept = 0;
+    for (let seed = 0; seed < 20; seed++) {
+      const game = new Play(metWords(40), seed, { width: 700, height: 300 }).begin();
+      for (let i = 0; i < 4; i++) game.shootRight();
+      game.until(() => game.stage.treats.some((t) => t.y < 250));
+      game.send({ type: "resize", sky: { width: 320, height: 500 } });
+      expectFairSky(game.stage);
+      kept += game.stage.treats.length;
+    }
+    expect(kept).toBeGreaterThan(10);
+  });
+
+  it("send hearts only when lives are missing, and never above 3", () => {
+    let hearts = 0;
+    for (let seed = 0; seed < 60; seed++) {
+      const game = new Play(metWords(40), seed).begin();
+      if (seed % 2) game.shootWrong();
+      while (game.stage.phase === "play") {
+        game.wait(1.5);
+        game.shootRight();
+        const heart = game.stage.treats.find((t) => t.holds === "heart");
+        if (!heart) continue;
+        expect(seed % 2).toBe(1);
+        hearts++;
+        expect(game.stage.lives).toBe(2);
+        game.send({ type: "shoot", id: heart.id });
+        expect(game.stage.lives).toBe(3);
+        break;
+      }
+    }
+    expect(hearts).toBeGreaterThan(5);
+  });
+
+  it("report every change, so that what is saved adds up", () => {
+    const game = rich();
+    game.send({ type: "slow" });
+    game.send({ type: "hint" });
+    while (game.stage.phase === "play") {
+      game.shootRight();
+      for (const t of [...game.stage.treats, ...game.stage.critters]) game.send({ type: "shoot", id: t.id });
+    }
+    const total = game.happenings("money").reduce(
+      (sum, { change }) => ({ coins: sum.coins + change.coins, diamonds: sum.diamonds + change.diamonds }),
+      RICH
+    );
+    expect(game.stage.money).toEqual(total);
+    expect(game.stage.earned).toEqual({ coins: total.coins - 100 + 25, diamonds: total.diamonds - 10 });
+  });
+
+  it("buy 6 seconds at 40% speed for 10 Coins", () => {
+    const game = rich();
+    const speed = () => {
+      const { id, y } = game.stage.bubbles.at(-1)!;
+      game.send({ type: "tick", seconds: FRAME });
+      return (y - game.stage.bubbles.find((b) => b.id === id)!.y) / FRAME;
+    };
+    const normal = speed();
+    expect(game.send({ type: "slow" })).toMatchObject([{ type: "bought", help: "slow" }, { change: { coins: -10, diamonds: 0 } }]);
+    expect(speed() / normal).toBeCloseTo(0.4, 5);
+    expect(canBuy(game.stage, "slow")).toBe(false);
+    game.wait(5.8);
+    expect(speed() / normal).toBeCloseTo(0.4, 5);
+    game.wait(0.3);
+    expect(speed() / normal).toBeCloseTo(1, 5);
+    expect(game.stage.money.coins).toBe(90);
+  });
+
+  it("buy a 4-second hint for 15 Coins, which ends with the word", () => {
+    const game = rich();
+    expect(isGlowing(game.stage)).toBe(false);
+    game.send({ type: "hint" });
+    expect(isGlowing(game.stage)).toBe(true);
+    expect(game.send({ type: "hint" })).toEqual([]);
+    expect(game.stage.money.coins).toBe(85);
+    game.wait(3.8);
+    expect(isGlowing(game.stage)).toBe(true);
+    game.wait(0.3);
+    expect(isGlowing(game.stage)).toBe(false);
+
+    game.send({ type: "hint" });
+    expect(game.shootRight()[0]).toMatchObject({ type: "right", firstTry: true, xp: 2 });
+    expect(isGlowing(game.stage)).toBe(false);
+  });
+
+  it("sell nothing the learner cannot pay for, or does not need", () => {
+    const poor = rich(1, { coins: 9, diamonds: 1 });
+    for (const help of ["slow", "hint", "revive"] as const) expect(poor.send({ type: help })).toEqual([]);
+    for (let i = 0; i < 3; i++) poor.shootWrong();
+    expect(poor.send({ type: "revive" })).toEqual([]);
+    expect(poor.stage).toMatchObject({ phase: "lost", money: { coins: 9, diamonds: 1 } });
+
+    const game = rich();
+    expect(game.send({ type: "revive" })).toEqual([]);
+    game.shootWrong();
+    // The right bubble glows already.
+    expect(game.send({ type: "hint" })).toEqual([]);
+    game.send({ type: "pause" });
+    expect(game.send({ type: "slow" })).toEqual([]);
+  });
+
+  it("bring the learner back with 1 life for 2 Diamonds, as often as they can pay", () => {
+    const game = rich(1, { coins: 0, diamonds: 4 });
+    for (let i = 0; i < 3; i++) game.shootWrong();
+    const { prompt, done } = game.stage;
+    for (const left of [2, 0]) {
+      expect(game.stage.phase).toBe("lost");
+      game.send({ type: "revive" });
+      expect(game.stage).toMatchObject({ phase: "play", lives: 1, prompt, done, money: { diamonds: left } });
+      game.shootWrong();
+    }
+    expect(game.send({ type: "revive" })).toEqual([]);
+    expect(game.stage.phase).toBe("lost");
   });
 });

@@ -1,24 +1,33 @@
 /** One-off effects over the sky: shots, pops and praise. */
 
-import type { Bubble } from "@/lib/balloon/engine";
+import type { Critter, Sky, Target } from "@/lib/balloon/engine";
 import type { Point } from "./aiming";
-import { Star } from "./art";
+import { Coin, Diamond, Heart, Star } from "./art";
+import { CritterHit } from "./CritterHit";
+import { ring } from "./ring";
+
+/** Something won, shown as a number and its picture. */
+interface Gain {
+  count: number;
+  of: "coin" | "diamond" | "heart";
+}
+const PICTURE = { coin: Coin, diamond: Diamond, heart: Heart };
 
 export type Effect = { id: number; at: Point } & (
   | { kind: "shot"; to: Point }
-  | { kind: "pop"; bubble: Bubble; right: boolean }
-  | { kind: "text"; text: string; bad?: boolean }
+  | { kind: "pop"; bubble: Target; right: boolean }
+  | { kind: "text"; text?: string; gain?: Gain; bad?: boolean }
   | { kind: "praise"; text: string }
   | { kind: "hurt" }
+  | { kind: "critter"; critter: Critter; sky: Sky; calm: boolean }
+  | { kind: "say"; text: string }
+  /** Coins of this value flying into the purse. */
+  | { kind: "coins"; value: number; to: Point }
 );
 export type NewEffect = Effect extends infer E ? (E extends Effect ? Omit<E, "id"> : never) : never;
 
 /** Each bubble keeps its own colour. */
-export const hue = (b: Bubble) => (b.id * 137) % 360;
-const ring = (i: number, of: number, radius: number) => {
-  const angle = (i / of) * Math.PI * 2;
-  return { "--dx": `${Math.cos(angle) * radius}px`, "--dy": `${Math.sin(angle) * radius}px`, "--r": `${(i * 47) % 80}deg` };
-};
+export const hue = (b: Target) => (b.id * 137) % 360;
 
 export function EffectView({ effect: e }: { effect: Effect }) {
   const at = { left: e.at.x, top: e.at.y };
@@ -35,13 +44,41 @@ export function EffectView({ effect: e }: { effect: Effect }) {
     case "text":
       return (
         <div
-          className={`bln-float text-2xl font-bold ${e.bad ? "text-rose-600" : "text-white"}`}
+          className={`bln-float flex items-center gap-1 text-2xl font-bold ${e.bad ? "text-rose-600" : "text-white"}`}
           // Kept clear of the edges, where half of it would be cut off.
-          style={{ left: `clamp(110px, ${e.at.x}px, 100% - 110px)`, top: e.at.y, textShadow: e.bad ? "0 0 6px #fff, 0 0 6px #fff" : "0 2px 6px #312e81" }}
+          style={{ left: `clamp(120px, ${e.at.x}px, 100% - 120px)`, top: e.at.y, textShadow: e.bad ? "0 0 6px #fff, 0 0 6px #fff" : "0 2px 6px #312e81" }}
         >
+          {e.text}
+          {e.gain && <GainView {...e.gain} />}
+        </div>
+      );
+    case "say":
+      return (
+        <div className="bln-say" style={{ left: `clamp(80px, ${e.at.x}px, 100% - 80px)`, top: Math.max(118, e.at.y) }}>
           {e.text}
         </div>
       );
+    case "coins":
+      return Array.from({ length: 6 }, (_, i) => (
+        <div
+          key={i}
+          className="bln-coin"
+          style={
+            {
+              ...at,
+              animationDelay: `${i * 0.06}s`,
+              "--sx": `${Math.cos(i * 1.05) * 46}px`,
+              "--sy": `${Math.sin(i * 1.05) * 46}px`,
+              "--dx": `${e.to.x - e.at.x}px`,
+              "--dy": `${e.to.y - e.at.y}px`,
+            } as React.CSSProperties
+          }
+        >
+          <Coin size={26} value={e.value} />
+        </div>
+      ));
+    case "critter":
+      return <CritterHit critter={e.critter} sky={e.sky} calm={e.calm} />;
     case "praise":
       return (
         <div className="absolute" style={at}>
@@ -69,4 +106,14 @@ export function EffectView({ effect: e }: { effect: Effect }) {
         </div>
       );
   }
+}
+
+function GainView({ count, of }: Gain) {
+  const Picture = PICTURE[of];
+  return (
+    <span className="ml-1 flex items-center gap-1">
+      +{count}
+      <Picture size={24} />
+    </span>
+  );
 }

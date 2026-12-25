@@ -3,6 +3,7 @@ import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
   mergeLinks,
+  mergeMoney,
   mergeStars,
   mergeStats,
   mergeUnit,
@@ -15,6 +16,7 @@ import {
 import type {
   GameSettings,
   LearnerStats,
+  Money,
   RecordingEntry,
   ResourceItem,
   UnitProgress,
@@ -214,6 +216,23 @@ export async function recordStars(stage: number, stars: number): Promise<void> {
   });
 }
 
+const MONEY = "money";
+const moneyIn = (row: { value: unknown } | undefined) =>
+  (row?.value as Money | undefined) ?? { coins: 0, diamonds: 0 };
+
+export async function getMoney(): Promise<Money> {
+  return moneyIn(await (await getDB()).get("meta", MONEY));
+}
+
+/** Add what was earned, or take what was paid (below zero). It never leaves less than nothing. */
+export async function changeMoney(change: Money): Promise<void> {
+  await updateRow("meta", MONEY, (row) => {
+    const { coins, diamonds } = moneyIn(row);
+    const value = { coins: Math.max(0, coins + change.coins), diamonds: Math.max(0, diamonds + change.diamonds) };
+    return { key: MONEY, value };
+  });
+}
+
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();
   const row = await db.get("customResources", unitId);
@@ -310,6 +329,7 @@ export async function exportProgressJson(): Promise<string> {
       untickedWords: listIn(await db.get("meta", UNTICKED)),
       settings: ((await db.get("meta", SETTINGS))?.value as GameSettings | undefined) ?? null,
       balloonStars: starsIn(await db.get("meta", BALLOON_STARS)),
+      money: moneyIn(await db.get("meta", MONEY)),
     },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
@@ -354,6 +374,8 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     }
     const starsHere = starsIn(await meta.get(BALLOON_STARS));
     await meta.put({ key: BALLOON_STARS, value: mergeStars(starsHere, file.games.balloonStars) });
+    const moneyHere = moneyIn(await meta.get(MONEY));
+    await meta.put({ key: MONEY, value: mergeMoney(moneyHere, file.games.money) });
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
       await meta.put({ key: "stats", value: mergeStats(here, file.stats) });

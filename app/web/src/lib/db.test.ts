@@ -113,6 +113,21 @@ describe("stars of the Balloon Game", () => {
   });
 });
 
+describe("Coins and Diamonds", () => {
+  it("are kept, apart from XP, and never fall below zero", async () => {
+    expect(await store.getMoney()).toEqual({ coins: 0, diamonds: 0 });
+    await Promise.all([
+      store.changeMoney({ coins: 20, diamonds: 0 }),
+      store.changeMoney({ coins: 1, diamonds: 1 }),
+      store.changeMoney({ coins: -15, diamonds: 0 }),
+    ]);
+    expect(await store.getMoney()).toEqual({ coins: 6, diamonds: 1 });
+    expect((await store.getStats()).xp).toBe(0);
+    await store.changeMoney({ coins: -10, diamonds: 0 });
+    expect(await store.getMoney()).toEqual({ coins: 0, diamonds: 1 });
+  });
+});
+
 describe("speaking a self-made sentence", () => {
   it("makes a word used only on the second different day", async () => {
     onDay("2026-12-01");
@@ -376,6 +391,18 @@ describe("importing a progress file", () => {
     expect(await store.getBalloonStars()).toEqual([3, 2, 2]);
   });
 
+  it("keeps the higher Coins and the higher Diamonds, and never adds them up", async () => {
+    await store.changeMoney({ coins: 50, diamonds: 1 });
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.changeMoney({ coins: 30, diamonds: 4 });
+    for (let i = 0; i < 2; i++) {
+      await store.importProgressJson(file);
+      expect(await store.getMoney()).toEqual({ coins: 50, diamonds: 4 });
+    }
+  });
+
   /** Everything a learner can build up, as it would be exported. */
   async function playEverything() {
     onDay("2026-12-04");
@@ -384,6 +411,7 @@ describe("importing a progress file", () => {
     await store.untickWords(["help|v"]);
     await store.saveGameSettings({ newWords: false });
     await store.recordStars(1, 2);
+    await store.changeMoney({ coins: 12, diamonds: 3 });
     await store.saveUnitStep(LESSON, 3, 2);
     await store.addCustomResource(LESSON, link("https://a.example"));
     await store.toggleDoneResource(LESSON, "https://a.example");
@@ -502,6 +530,8 @@ describe("importing a progress file", () => {
       ["has more stars than a Stage can give", file({ games: { untickedWords: [], balloonStars: [4] } })],
       ["has stars for a Stage never won", file({ games: { untickedWords: [], balloonStars: [3, 0, 2] } })],
       ["has too many Stages", file({ games: { untickedWords: [], balloonStars: Array(11).fill(1) } })],
+      ["has less than no Coins", file({ games: { untickedWords: [], money: { coins: -5, diamonds: 0 } } })],
+      ["has no Diamonds field", file({ games: { untickedWords: [], money: { coins: 5 } } })],
       ["has a broken games section", file({ games: 5 })],
       ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
     ])("%s", async (_, raw) => {

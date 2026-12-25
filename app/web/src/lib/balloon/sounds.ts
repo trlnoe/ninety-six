@@ -27,6 +27,27 @@ export const sounds = {
     tone(523, 540, 0.12, "triangle", 0.15, 0.05);
     tone(784, 800, 0.25, "triangle", 0.15, 0.17);
   },
+  coins: () => [0, 1, 2, 3].forEach((i) => tone(1300 + i * 180, 1700 + i * 180, 0.09, "sine", 0.1, 0.4 + i * 0.08)),
+  diamondDue: () => tone(800, 1500, 0.3, "triangle", 0.18, 0.1),
+  diamond: () => tone(900, 1800, 0.25),
+  heart: () => tone(500, 1000, 0.25),
+  bought: () => tone(600, 1200, 0.2, "triangle"),
+  /** Swelling up, then the air escaping. */
+  pig: () => {
+    tone(180, 900, 0.65, "triangle", 0.12);
+    tone(420, 60, 1.3, "sawtooth", 0.1, 0.7);
+  },
+  duck: () => {
+    tone(430, 330, 0.1, "square", 0.06);
+    tone(430, 300, 0.12, "square", 0.06, 0.13);
+    [660, 830, 990].forEach((f, i) => tone(f, f * 1.02, 0.2, "sine", 0.1, 0.3 + i * 0.1));
+  },
+  /** Clucks, then the chick cheeps. */
+  chicken: () => {
+    tone(700, 1000, 0.08, "square", 0.05);
+    tone(900, 600, 0.14, "square", 0.05, 0.09);
+    [2100, 2500, 2200].forEach((f, i) => tone(f, f * 1.25, 0.07, "sine", 0.1, 1.05 + i * 0.13));
+  },
   won: () => [520, 660, 780].forEach((f, i) => tone(f, f * 1.5, 0.25, "sine", 0.2, i * 0.15)),
   lost: () => [400, 330, 260].forEach((f, i) => tone(f, f * 0.9, 0.25, "triangle", 0.15, i * 0.18)),
 };
