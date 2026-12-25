@@ -40,5 +40,6 @@ make test
 cd app/web
 npm install
 npm run dev
+npm test   # test phần logic của web (Vitest)
 ```
 Mở trình duyệt tại `http://localhost:3000`.

@@ -63,6 +63,8 @@ export function getDB(): Promise<IDBPDatabase<NinetySixDB>> {
   return dbPromise;
 }
 
+export const XP_PER_WRITTEN_SENTENCE = 3;
+
 const STATE_ORDER: WordState[] = ["new", "seen", "recognised", "recalled", "used"];
 
 export async function getAllWordProgress(): Promise<Record<string, WordProgress>> {
@@ -98,6 +100,13 @@ export async function markWordState(id: string, targetState: WordState, spokenTo
     fsrsCard: existing?.fsrsCard,
   };
   await db.put("wordProgress", next);
+  return next;
+}
+
+/** The learner wrote a valid sentence with this word in review. Writing is not speaking: no spoken day. */
+export async function recordWrittenSentence(id: string): Promise<WordProgress> {
+  const next = await markWordState(id, "recalled");
+  await addXp(XP_PER_WRITTEN_SENTENCE);
   return next;
 }
 

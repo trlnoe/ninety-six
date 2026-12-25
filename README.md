@@ -125,6 +125,7 @@ Machine-generated content is always `reviewed: false`. Only a human teacher flip
 cd app/web
 npm install
 npm run dev            # http://localhost:3000
+npm test               # web logic tests (Vitest)
 
 # Pipeline & tests (Python 3.12)
 pip install -e ".[dev]"

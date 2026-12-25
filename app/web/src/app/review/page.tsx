@@ -14,7 +14,7 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
-import { addXp, getAllWordProgress, markWordState } from "@/lib/db";
+import { XP_PER_WRITTEN_SENTENCE, addXp, getAllWordProgress, markWordState, recordWrittenSentence } from "@/lib/db";
 import { shuffle } from "@/lib/games";
 import { speakEnglish } from "@/lib/speech";
 import {
@@ -208,11 +208,10 @@ export default function ReviewPage() {
       setWriteFeedback({ ok: false, msg: res.reason ?? "Hãy thử lại." });
       return;
     }
-    setWriteFeedback({ ok: true, msg: "Câu hợp lệ! Tuyệt vời +3 XP" });
+    setWriteFeedback({ ok: true, msg: `Câu hợp lệ! Tuyệt vời +${XP_PER_WRITTEN_SENTENCE} XP` });
     speakEnglish(writeInput.trim());
     setWrittenSentences((prev) => [{ word: currentWord.lemma, sentence: writeInput.trim() }, ...prev]);
-    await markWordState(currentWord.id, "recalled", true);
-    await addXp(3);
+    await recordWrittenSentence(currentWord.id);
   }
 
   function handleNextWrite() {
