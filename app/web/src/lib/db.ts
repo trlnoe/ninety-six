@@ -12,6 +12,7 @@ import {
   type UnitLinks,
 } from "./progressFile";
 import type {
+  GameSettings,
   LearnerStats,
   RecordingEntry,
   ResourceItem,
@@ -169,7 +170,30 @@ export async function recordWrittenSentence(id: string): Promise<WordProgress> {
 /** The learner found this word in a Game. Playing is not speaking: no spoken day. */
 export async function recordGameAnswer(id: string, xp: number): Promise<void> {
   await markWordState(id, "recognised");
+  await updateRow("meta", MISSED, (row) => ({ key: MISSED, value: listIn(row).filter((x) => x !== id) }));
   if (xp > 0) await addXp(xp);
+}
+
+const MISSED = "missedWords";
+
+/** Words missed in a Game and not right first time since, so that the next Stage can bring them back. */
+export async function getMissedWords(): Promise<string[]> {
+  return listIn(await (await getDB()).get("meta", MISSED));
+}
+
+export async function recordGameMiss(id: string): Promise<void> {
+  await updateRow("meta", MISSED, (row) => ({ key: MISSED, value: union(listIn(row), [id]) }));
+}
+
+const SETTINGS = "gameSettings";
+
+export async function getGameSettings(): Promise<GameSettings> {
+  const row = await (await getDB()).get("meta", SETTINGS);
+  return (row?.value as GameSettings | undefined) ?? { newWords: true };
+}
+
+export async function saveGameSettings(settings: GameSettings): Promise<void> {
+  await (await getDB()).put("meta", { key: SETTINGS, value: settings });
 }
 
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
@@ -264,7 +288,10 @@ export async function exportProgressJson(): Promise<string> {
       unitId: row.key.slice(DONE_RESOURCES.length),
       urls: listIn(row),
     })),
-    games: { untickedWords: listIn(await db.get("meta", UNTICKED)) },
+    games: {
+      untickedWords: listIn(await db.get("meta", UNTICKED)),
+      settings: ((await db.get("meta", SETTINGS))?.value as GameSettings | undefined) ?? null,
+    },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
   return JSON.stringify(file, null, 2);
@@ -303,6 +330,9 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     }
     const untickedHere = listIn(await meta.get(UNTICKED));
     await meta.put({ key: UNTICKED, value: union(untickedHere, file.games.untickedWords) });
+    if (file.games.settings && !(await meta.get(SETTINGS))) {
+      await meta.put({ key: SETTINGS, value: file.games.settings });
+    }
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
       await meta.put({ key: "stats", value: mergeStats(here, file.stats) });

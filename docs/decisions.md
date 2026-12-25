@@ -45,7 +45,7 @@
 - Level labels (L1 = top 1,000, etc.) and the unit order still reflect the list's ordering at a coarse level; this is the remaining dependency on the list.
 
 ## 2026-12-25 — Games: Balloon Game and Sentence Battle
-Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Built so far: the section with its ticking screen (`/games/words`). Stage 1 of the Balloon Game (`/games/balloon`) can be played; New Words, the other stages, Coins and the Shop are not built yet.
+Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Built so far: the section with its ticking screen (`/games/words`). Stage 1 of the Balloon Game (`/games/balloon`) can be played, with New Words, a second chance at missed words, and a trial below 10 Met Words; the other stages, Coins and the Shop are not built yet.
 
 - **Milestone exception:** the games are engagement work (milestone 5), but the maintainer chose to build them now, before the M2 gate (teacher rating of the 10 sample units) is recorded as passed. The gate itself still stands.
 - **Own section:** a "Trò chơi" menu entry opens `/games`, with both games and the screen for ticking Met Words. Separate from `/review`. Build order: ticking + Balloon Game, then Sentence Battle.
@@ -80,9 +80,9 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
 
 - **Sentences:** only the 1,056 L1 model sentences, the only ones with Vietnamese translations. L2/L3 open as lessons are authored.
 - **Marking sentences:** tiles accept any order on the sentence's accepted-answers list (default: the model sentence). Typing ignores case and punctuation and treats contractions as equal. A miss shows the model sentence and a "Câu của tui cũng đúng" button that spares the heart. No AI marking.
-- **New Words:** about 20% of a stage (4 of 20 words; 1 of 6 sentences), with an off switch. Taken from the unfinished lesson, then the next one, authored lessons only; no offensive, sensitive or slang words. An intro card comes first and moves the word to `seen`; the first miss costs no heart.
+- **New Words:** about 20% of a stage (4 of 20 words; 1 of 6 sentences), with an off switch. Taken from the unfinished lesson, then the next one, authored lessons only; no offensive, sensitive or slang words. An intro card comes first and moves the word to `seen`; the first miss costs no heart. The switch is in `progress.json`, but an import never changes a choice already made on this computer.
 - **XP:** Balloon Game 2 per Met Word, 5 per New Word; Sentence Battle 3 and 8. The New Word bonus is paid once per word.
-- **Misses:** asked once more at the end of the stage without costing a heart, listed with audio, and favoured in the next stage.
+- **Misses:** asked once more at the end of the stage without costing a heart, listed with audio, and favoured in the next stage. The list of words to favour stays on the device; it is not in `progress.json`.
 - **Word safety:** offensive words never appear in a game. Sensitive and slang words appear only once met. The export must therefore carry `flags` in `word_map.json`.
 - **Flag list** (2026-12-25): the maintainer approved 136 more entries in `pipeline/lib/flags.txt`. Mild insults (*dumb, jerk, loser*…) are `slang`; words for people (*gay, lesbian, homosexual, queer*) are not flagged. The export reads the list directly, so changing it needs only `make export`.
 - **Too few words:** a game needs 10 Met Words. Below that, offer ticking a lesson or a trial with lesson 1's words that saves nothing.

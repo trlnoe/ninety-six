@@ -121,6 +121,11 @@ export interface Mission {
   sample: string;
 }
 
+export interface GameSettings {
+  /** Mix a few New Words into each Stage. */
+  newWords: boolean;
+}
+
 export interface LearnerStats {
   xp: number;
   /** Consecutive days with any practice, ending today or yesterday. */

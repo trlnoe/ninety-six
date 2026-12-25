@@ -17,12 +17,12 @@ import {
 } from "@/lib/balloon/engine";
 import { sounds } from "@/lib/balloon/sounds";
 import { stopAudio } from "@/lib/audio";
-import { recordGameAnswer } from "@/lib/db";
+import { markWordState, recordGameAnswer, recordGameMiss } from "@/lib/db";
 import { speakEnglish } from "@/lib/speech";
 import { EffectView, type Effect, type NewEffect, hue } from "./Effects";
 import { GUN_X, type Point, aimAt, nearest, towards, under } from "./aiming";
 import { Gun, Heart, Pig } from "./art";
-import { EndPanel, IntroPanel, PausedPanel } from "./panels";
+import { EndPanel, IntroPanel, Overlay, PausedPanel } from "./panels";
 
 const font = Baloo_2({ subsets: ["latin", "vietnamese"], weight: ["600", "700"], variable: "--bln-font" });
 
@@ -36,18 +36,28 @@ const PRAISE: Record<number, string> = { 3: "Hay quá!", 5: "Tuyệt vời!", 10
 const EFFECT_MS = 1100;
 
 /** What the learner is aiming with, and at what. `target` is a bubble's ID. */
-type Aim = { by: "pointer" | "keys"; at: Point; held: boolean; target: number | null } | null;
+type Aim =
+  | { by: "pointer"; pointer: number; at: Point; held: boolean; target: number | null }
+  | { by: "keys"; at: Point; target: number | null }
+  | null;
 
 export interface BalloonGameProps {
   words: GameWord[];
+  /** Lessons to take New Words from (see the engine). */
+  newFrom: string[];
+  /** Nothing is saved, and no XP is shown. */
+  trial: boolean;
+  newWords: boolean;
+  setNewWords: (on: boolean) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
   replay: () => void;
 }
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
-export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps) {
-  const [first] = useState(() => createStage({ words, sky: { width: 375, height: 560 }, random: Math.random }));
+export function BalloonGame(props: BalloonGameProps) {
+  const { words, newFrom, trial, muted, setMuted, replay } = props;
+  const [first] = useState(() => createStage({ words, newFrom, sky: { width: 375, height: 560 }, random: Math.random }));
   // The engine runs every frame, far more often than React needs to draw, so the live Stage is a ref.
   const live = useRef<Stage>(first);
   const [stage, setStage] = useState<Stage>(first);
@@ -71,36 +81,47 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
     setTimeout(() => setEffects((all) => all.filter((e) => e.id !== id)), EFFECT_MS);
   }, []);
 
+  const save = useCallback(
+    (write: () => Promise<unknown>) => {
+      if (!trial) write().catch(() => setSaveFailed(true));
+    },
+    [trial]
+  );
+
   /** Turn what happened into sound, animation and saved progress. */
   const react = useCallback(
     (happened: Happening[]) => {
       const sound = !mute.current;
       for (const h of happened) {
-        if (h.type === "right") {
+        if (h.type === "introduced") {
+          save(() => Promise.all(h.words.map((w) => markWordState(w.id, "seen"))));
+        } else if (h.type === "right") {
           const { combo } = live.current;
           show({ kind: "pop", at: h.bubble, bubble: h.bubble, right: true });
-          show({ kind: "text", at: h.bubble, text: h.xp ? `+${h.xp} XP` : "Đúng rồi!" });
-          if (h.firstTry) {
-            recordGameAnswer(h.bubble.word.id, h.xp).catch(() => setSaveFailed(true));
+          show({ kind: "text", at: h.bubble, text: h.xp && !trial ? `+${h.xp} XP` : "Đúng rồi!" });
+          const counts = h.firstTry && !h.replay;
+          if (counts) {
+            save(() => recordGameAnswer(h.bubble.word.id, h.xp));
             if (PRAISE[combo]) show({ kind: "praise", at: { x: live.current.sky.width / 2, y: live.current.sky.height * 0.36 }, text: PRAISE[combo] });
           }
           if (sound) {
             sounds.right(combo);
-            if (h.firstTry && PRAISE[combo]) sounds.praise();
+            if (counts && PRAISE[combo]) sounds.praise();
             speakEnglish(h.bubble.word.lemma);
           }
         } else if (h.type === "missed") {
           const at = h.bubble ?? { x: live.current.sky.width / 2, y: 120 };
           if (h.bubble) show({ kind: "pop", at, bubble: h.bubble, right: false });
-          show({ kind: "text", at, text: h.bubble ? "−1 mạng" : "Bay mất rồi! −1 mạng", bad: true });
-          show({ kind: "hurt", at });
+          show({ kind: "text", at, text: `${h.bubble ? "" : "Bay mất rồi! "}${h.free ? "Thử lại nhé!" : "−1 mạng"}`, bad: !h.free });
+          if (!h.free) show({ kind: "hurt", at });
+          save(() => recordGameMiss(h.word.id));
           if (sound) sounds.missed();
         } else if (sound) {
           sounds[h.type]();
         }
       }
     },
-    [show]
+    [save, show, trial]
   );
 
   const send = useCallback(
@@ -159,6 +180,7 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
     let frame = 0;
     let last = performance.now();
     const place = () => {
+      if (!gun.current) return; // leaving the page
       const { bubbles, sky, phase } = live.current;
       for (const b of bubbles) {
         const el = bubbleEls.current.get(b.id);
@@ -171,11 +193,9 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
         a.target = under(bubbles, a.at);
         locked = bubbles.find((b) => b.id === a.target);
       } else if (a && a.by === "keys") {
+        // Once it is gone the learner chooses again: aiming at another by itself could cost a life.
         if (locked) a.at = { x: locked.x, y: locked.y };
-        else {
-          locked = nearest(bubbles, a.at);
-          a.target = locked?.id ?? null;
-        }
+        else a.target = null;
       } else if (a && !locked) a.target = null;
 
       const visible = a && phase === "play";
@@ -201,7 +221,9 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
 
   // Press to aim, slide to change target, let go to shoot. Letting go over empty sky does nothing.
   const point = (e: React.PointerEvent, down: boolean) => {
-    const held = down || (aim.current?.by === "pointer" && aim.current.held) || false;
+    const now = aim.current?.by === "pointer" && aim.current.held ? aim.current : null;
+    if (now && now.pointer !== e.pointerId) return; // another finger resting on the screen
+    const held = down || !!now;
     if (live.current.phase !== "play" || (!held && e.pointerType !== "mouse")) return;
     if (!held && (e.target as HTMLElement).closest("[data-ui]")) {
       aim.current = null;
@@ -209,12 +231,12 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
     }
     const box = root.current!.getBoundingClientRect();
     const at = { x: e.clientX - box.left, y: e.clientY - box.top };
-    aim.current = { by: "pointer", at, held, target: under(live.current.bubbles, at) };
+    aim.current = { by: "pointer", pointer: e.pointerId, at, held, target: under(live.current.bubbles, at) };
   };
   useEffect(() => {
     const release = (e: PointerEvent) => {
       const a = aim.current;
-      if (!a || a.by !== "pointer" || !a.held) return;
+      if (a?.by !== "pointer" || !a.held || a.pointer !== e.pointerId) return;
       aim.current = e.pointerType === "mouse" ? { ...a, held: false } : null;
       if (e.type === "pointerup" && a.target !== null) shoot(a.target);
     };
@@ -240,8 +262,8 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
       if (way) {
         e.preventDefault();
         const from = now?.by === "keys" ? now.at : { x: sky.width / 2, y: sky.height };
-        const next = now?.by === "keys" ? towards(bubbles, now.target, from, way) : nearest(bubbles, from);
-        if (next) aim.current = { by: "keys", at: { x: next.x, y: next.y }, held: false, target: next.id };
+        const next = now?.by === "keys" && now.target !== null ? towards(bubbles, now.target, from, way) : nearest(bubbles, from);
+        if (next) aim.current = { by: "keys", at: { x: next.x, y: next.y }, target: next.id };
       } else if ((e.key === " " || e.key === "Enter") && !(e.target as HTMLElement).closest("button, a")) {
         e.preventDefault();
         if (!e.repeat && now?.by === "keys" && now.target !== null) shoot(now.target);
@@ -319,7 +341,7 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
             ))}
           </div>
           <div className="flex items-center gap-1.5" data-ui>
-            <div className={pill}>{stage.xp} XP</div>
+            <div className={pill}>{trial ? "Chơi thử" : `${stage.xp} XP`}</div>
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
@@ -383,22 +405,27 @@ export function BalloonGame({ words, muted, setMuted, replay }: BalloonGameProps
             className="bln-prompt line-clamp-3 w-full rounded-2xl bg-white px-3 py-3 text-center font-bold leading-tight text-indigo-950 shadow-lg"
             style={{ fontSize: shownMeaning(prompt).length > 28 ? 17 : 24 }}
           >
+            {phase !== "intro" && stage.promptKind !== "met" && (
+              <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">
+                {stage.promptKind === "new" ? "Từ mới" : "Hỏi lại"}
+              </span>
+            )}
             {phase === "intro" ? "..." : shownMeaning(prompt)}
           </div>
         </div>
       </div>
 
       {phase !== "play" && (
-        <div data-ui className="absolute inset-0 flex overflow-auto bg-indigo-950/55 p-3" style={{ touchAction: "pan-y" }}>
+        <Overlay>
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
-            {phase === "intro" && <IntroPanel stage={stage} start={() => send({ type: "start" })} />}
+            {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWords={props.newWords} setNewWords={props.setNewWords} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
-            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} saveFailed={saveFailed} replay={replay} />}
+            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} replay={replay} />}
             <Link href="/games" className="mt-3 inline-block px-4 py-2 font-bold text-indigo-600">
               Về trang trò chơi
             </Link>
           </div>
-        </div>
+        </Overlay>
       )}
     </div>
   );

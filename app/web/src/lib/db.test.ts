@@ -80,6 +80,27 @@ describe("a right answer in a Game", () => {
   });
 });
 
+describe("words missed in a Game", () => {
+  it("are remembered until the learner gets them right first time", async () => {
+    expect(await store.getMissedWords()).toEqual([]);
+    await store.recordGameMiss("fix|v");
+    await store.recordGameMiss("help|v");
+    await store.recordGameMiss("fix|v");
+    expect(await store.getMissedWords()).toEqual(["fix|v", "help|v"]);
+
+    await store.recordGameAnswer("fix|v", 2);
+    expect(await store.getMissedWords()).toEqual(["help|v"]);
+  });
+});
+
+describe("the New Words switch", () => {
+  it("is on at first, and remembers the learner's choice", async () => {
+    expect(await store.getGameSettings()).toEqual({ newWords: true });
+    await store.saveGameSettings({ newWords: false });
+    expect(await store.getGameSettings()).toEqual({ newWords: false });
+  });
+});
+
 describe("speaking a self-made sentence", () => {
   it("makes a word used only on the second different day", async () => {
     onDay("2026-12-01");
@@ -320,12 +341,26 @@ describe("importing a progress file", () => {
     expect([...(await store.getGameWordIds())]).toEqual(["be|v"]);
   });
 
+  it("keeps this computer's game settings, unless it has none", async () => {
+    await store.saveGameSettings({ newWords: false });
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.importProgressJson(file);
+    expect(await store.getGameSettings()).toEqual({ newWords: false });
+
+    await store.saveGameSettings({ newWords: true });
+    await store.importProgressJson(file);
+    expect(await store.getGameSettings()).toEqual({ newWords: true });
+  });
+
   /** Everything a learner can build up, as it would be exported. */
   async function playEverything() {
     onDay("2026-12-04");
     await speak("fix|v");
     await store.markWordState("help|v", "seen");
     await store.untickWords(["help|v"]);
+    await store.saveGameSettings({ newWords: false });
     await store.saveUnitStep(LESSON, 3, 2);
     await store.addCustomResource(LESSON, link("https://a.example"));
     await store.toggleDoneResource(LESSON, "https://a.example");
@@ -440,6 +475,7 @@ describe("importing a progress file", () => {
       ["has a link without a URL", file({ customResources: [{ unitId: LESSON, items: [{ title: "x" }] }] })],
       ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],
       ["has broken unticked words", file({ games: { untickedWords: "fix|v" } })],
+      ["has broken game settings", file({ games: { untickedWords: [], settings: { newWords: "yes" } } })],
       ["has a broken games section", file({ games: 5 })],
       ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
     ])("%s", async (_, raw) => {

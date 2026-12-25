@@ -19,7 +19,7 @@ const CROSSING = 12; // Stage 1, seconds
 
 const word = (n: number, part: Partial<GameWord> = {}): GameWord => ({
   id: `w${n}|n`, lemma: `w${n}`, pos: "n", unit: "U1", level: "L1", ipa: "", gloss_vi: `nghĩa ${n}`,
-  inflections: [], example: null, flags: [], standing: "met", authored: true, ...part,
+  inflections: [], example: null, flags: [], standing: "met", authored: true, missedBefore: false, ...part,
 });
 const metWords = (count: number) => Array.from({ length: count }, (_, i) => word(i));
 
@@ -29,8 +29,8 @@ class Play {
   log: Happening[] = [];
   /** Every word that was ever on a bubble. */
   shown = new Map<string, GameWord>();
-  constructor(words: GameWord[], seed = 1, sky = PHONE) {
-    this.stage = createStage({ words, sky, random: seeded(seed) });
+  constructor(words: GameWord[], seed = 1, sky = PHONE, newFrom: string[] = []) {
+    this.stage = createStage({ words, newFrom, sky, random: seeded(seed) });
   }
   send(event: Parameters<typeof step>[1]): Happening[] {
     const { stage, happened } = step(this.stage, event);
@@ -146,9 +146,10 @@ describe("the stream of bubbles", () => {
     const random = seeded(99);
     for (let run = 0; run < 60; run++) {
       const share = [0.004, 0.05, 1][run % 3];
-      const words = published.map((w) => ({ ...w, standing: random() < share ? ("met" as const) : ("new" as const), authored: w.level === "L1" }));
+      const words = published.map((w) => ({ ...w, standing: random() < share ? ("met" as const) : ("new" as const), authored: w.level === "L1", missedBefore: false }));
+      const newFrom = run % 2 ? ["L1-U001-actions-1", "L1-U002-actions-2"] : [];
       const sky = [{ width: 320, height: 420 }, PHONE, { width: 768, height: 880 }, { width: 1440, height: 760 }][run % 4];
-      const game = new Play(words, run, sky).begin();
+      const game = new Play(words, run, sky, newFrom).begin();
       let without = 0;
       for (let t = 0; t < 60 && game.stage.phase === "play"; t += FRAME) {
         game.send({ type: "tick", seconds: FRAME });
@@ -212,7 +213,7 @@ describe("lives", () => {
   it("pops the wrong bubble that was shot and leaves the others alone", () => {
     const shot = play.wrong!;
     const others = play.stage.bubbles.filter((b) => b.id !== shot.id);
-    expect(play.send({ type: "shoot", id: shot.id })).toEqual([{ type: "missed", word: play.stage.prompt, bubble: shot }]);
+    expect(play.send({ type: "shoot", id: shot.id })).toEqual([{ type: "missed", word: play.stage.prompt, bubble: shot, free: false }]);
     expect(play.stage.bubbles).toEqual(others);
   });
 
@@ -238,7 +239,7 @@ describe("lives", () => {
   it("costs a life when the right bubble escapes after a fair time", () => {
     // The first right bubble starts at the bottom, so the learner had the whole crossing.
     play.until(() => play.log.length > 0);
-    expect(play.log).toEqual([{ type: "missed", word: play.stage.prompt, bubble: undefined }]);
+    expect(play.log).toEqual([{ type: "missed", word: play.stage.prompt, bubble: undefined, free: false }]);
     expect(play.stage.lives).toBe(2);
   });
 
@@ -358,5 +359,161 @@ describe("which words are used", () => {
   it("says which words it can ask, so that the page knows when there are too few", () => {
     const words = [word(1), word(2, { standing: "new" }), word(3, { flags: ["offensive"] }), word(4, { flags: ["slang"] })];
     expect(askableWords(words).map((w) => w.id)).toEqual(["w1|n", "w4|n"]);
+  });
+});
+
+describe("New Words", () => {
+  const fresh = (n: number, unit: string, part: Partial<GameWord> = {}) => word(n, { standing: "new", unit, ...part });
+  const lesson = (from: number, count: number, unit: string) => Array.from({ length: count }, (_, i) => fresh(from + i, unit));
+  /** Play to the end without a miss; returns the words asked, in order. */
+  const askedIn = (words: GameWord[], newFrom: string[], seed: number) => {
+    const game = new Play(words, seed, PHONE, newFrom).begin();
+    while (game.stage.phase === "play") game.shootRight();
+    return { game, asked: game.happenings("right").map((h) => h.bubble.word) };
+  };
+
+  it("are 4 of the 20 words, all in the first half", () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const { asked } = askedIn([...metWords(40), ...lesson(100, 9, "U2")], ["U2"], seed);
+      const isNew = asked.map((w) => w.standing === "new");
+
+      expect(asked).toHaveLength(20);
+      expect(new Set(asked.map((w) => w.id)).size).toBe(20);
+      expect(isNew.filter(Boolean)).toHaveLength(4);
+      expect(isNew.slice(10)).not.toContain(true);
+    }
+  });
+
+  it("are left out when no lesson is given for them", () => {
+    const { game, asked } = askedIn([...metWords(40), ...lesson(100, 9, "U2")], [], 1);
+    expect(game.stage.newWords).toEqual([]);
+    expect(asked.every((w) => w.standing === "met")).toBe(true);
+  });
+
+  it("come from the first lesson given, then the next, never flagged or unticked", () => {
+    const words = [
+      ...metWords(40),
+      ...lesson(300, 5, "U4"),
+      ...lesson(200, 5, "U3"),
+      fresh(100, "U2"),
+      fresh(101, "U2", { flags: ["slang"] }),
+      fresh(102, "U2", { standing: "unticked" }),
+      fresh(103, "U9"),
+    ];
+    for (let seed = 0; seed < 20; seed++) {
+      const units = new Play(words, seed, PHONE, ["U2", "U3", "U4"]).stage.newWords.map((w) => w.unit);
+      expect(units).toEqual(["U2", "U3", "U3", "U3"]);
+    }
+  });
+
+  it("give way to Met Words when too few are left", () => {
+    const { game, asked } = askedIn([...metWords(40), ...lesson(100, 1, "U2")], ["U2"], 1);
+    expect(game.stage.newWords).toHaveLength(1);
+    expect(new Set(asked.map((w) => w.id)).size).toBe(20);
+  });
+
+  it("are asked once each even when Met Words must come round again", () => {
+    for (let seed = 0; seed < 20; seed++) {
+      const { game, asked } = askedIn([...metWords(10), ...lesson(100, 9, "U2")], ["U2"], seed);
+      expect(asked).toHaveLength(20);
+      expect(asked.filter((w) => w.standing === "new")).toHaveLength(4);
+      asked.forEach((w, i) => expect(w).not.toBe(asked[i - 1]));
+      expect(game.stage.xp).toBe(10 * 2 + 4 * 5);
+    }
+  });
+
+  it("are introduced when play starts, so that they can be saved as seen", () => {
+    const game = new Play([...metWords(40), ...lesson(100, 9, "U2")], 1, PHONE, ["U2"]);
+    expect(game.stage.newWords).toHaveLength(4);
+    expect(game.send({ type: "start" })).toEqual([{ type: "introduced", words: game.stage.newWords }]);
+    expect(play.log).toEqual([]);
+  });
+
+  const untilNew = (seed: number) => {
+    const game = new Play([...metWords(40), ...lesson(100, 9, "U2")], seed, PHONE, ["U2"]).begin();
+    while (game.stage.promptKind !== "new") game.shootRight();
+    return game;
+  };
+
+  it("earn 5 XP right first time", () => {
+    const game = untilNew(1);
+    expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: true, xp: 5 }]);
+  });
+
+  it("forgive the first miss, but not the next ones", () => {
+    for (let seed = 0; seed < 10; seed++) {
+      const game = untilNew(seed);
+      expect(game.shootWrong()).toMatchObject([{ type: "missed", free: true }]);
+      expect(game.stage).toMatchObject({ lives: 3, missedPrompt: true });
+      expect(game.shootWrong()).toMatchObject([{ type: "missed", free: false }]);
+      expect(game.stage.lives).toBe(2);
+      expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: false, xp: 0 }]);
+    }
+  });
+});
+
+describe("a second chance", () => {
+  /** Play all 20 words, missing the ones at these places. */
+  const missing = (places: number[], seed = 1) => {
+    const game = new Play(metWords(40), seed).begin();
+    for (let i = 0; i < 20; i++) {
+      if (places.includes(i)) game.shootWrong();
+      game.shootRight();
+    }
+    return game;
+  };
+
+  it("asks each missed word once more before the Stage is won, for nothing", () => {
+    for (let seed = 0; seed < 20; seed++) {
+      const game = missing([3, 19], seed);
+      const { missed, xp, lives, bestCombo } = game.stage;
+      expect(game.stage).toMatchObject({ phase: "play", promptKind: "replay", done: 20, total: 22, lives: 1 });
+
+      const again = [game.stage.prompt];
+      expect(game.shootRight()).toMatchObject([{ type: "right", xp: 0, replay: true }]);
+      again.push(game.stage.prompt);
+      game.shootRight();
+      expect(new Set(again)).toEqual(new Set(missed));
+      expect(game.stage).toMatchObject({ phase: "won", done: 22, total: 22, xp, lives, bestCombo });
+    }
+  });
+
+  it("comes once for each word, and adds nothing to the words right in a row", () => {
+    const newOnes = Array.from({ length: 4 }, (_, i) => word(100 + i, { standing: "new", unit: "U2" }));
+    for (let seed = 0; seed < 20; seed++) {
+      // Missing the New Words once is free, so four can be missed.
+      const game = new Play([...metWords(40), ...newOnes], seed, PHONE, ["U2"]).begin();
+      while (game.stage.done < 20) {
+        if (game.stage.promptKind === "new" && !game.stage.missedPrompt) game.shootWrong();
+        game.shootRight();
+      }
+      const { combo } = game.stage;
+      const again: string[] = [];
+      while (game.stage.phase === "play") {
+        again.push(game.stage.prompt.id);
+        game.shootRight();
+      }
+      expect(again.sort()).toEqual(newOnes.map((w) => w.id));
+      expect(game.stage.combo).toBe(combo);
+    }
+  });
+
+  it("costs no life, however often the learner misses", () => {
+    const game = missing([0, 5]);
+    for (let i = 0; i < 5; i++) expect(game.shootWrong()).toMatchObject([{ type: "missed", free: true }]);
+    expect(game.stage).toMatchObject({ lives: 1, total: 22 });
+    game.shootRight();
+    game.shootRight();
+    expect(game.stage.phase).toBe("won");
+  });
+
+  it("brings back every word missed last time in the next Stage", () => {
+    const words = metWords(40).map((w, i) => ({ ...w, missedBefore: i % 8 === 0 }));
+    for (let seed = 0; seed < 20; seed++) {
+      const game = new Play(words, seed).begin();
+      for (let i = 0; i < 20; i++) game.shootRight();
+      const asked = game.happenings("right").map((h) => h.bubble.word);
+      expect(asked.filter((w) => w.missedBefore)).toHaveLength(5);
+    }
   });
 });

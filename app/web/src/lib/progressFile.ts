@@ -1,6 +1,6 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
-import type { LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
+import type { GameSettings, LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
 export const PROGRESS_FILE_VERSION = 3;
@@ -18,6 +18,8 @@ export interface UnitDoneResources {
 export interface GamesSection {
   /** Met Words the learner keeps out of the Games. */
   untickedWords: string[];
+  /** Null if the learner never changed them. */
+  settings: GameSettings | null;
 }
 
 export interface ProgressFile {
@@ -105,7 +107,10 @@ const isLinks = (v: unknown) =>
 
 const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.urls, isText);
 
-const isGames = (v: unknown) => isObject(v) && isListOf(v.untickedWords, isText);
+const isGames = (v: unknown) =>
+  isObject(v) &&
+  isListOf(v.untickedWords, isText) &&
+  (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
 
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
@@ -125,9 +130,9 @@ export function parseProgressFile(rawJson: string): ProgressFile {
     unitProgress: [],
     customResources: [],
     doneResources: [],
-    games: { untickedWords: [] },
     stats: null,
     ...data,
+    games: isObject(data.games) ? { settings: null, ...data.games } : (data.games ?? { untickedWords: [], settings: null }),
   };
   // Typed by section, so a new one cannot be added to the file without a check.
   const ok: Record<Exclude<keyof ProgressFile, "exportedAt">, boolean> = {

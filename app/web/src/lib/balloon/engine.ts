@@ -12,6 +12,8 @@ export interface GameWord extends MapWord {
   standing: "met" | "new" | "unticked";
   /** Its lesson is finished being written. */
   authored: boolean;
+  /** Missed in an earlier Stage and not yet right since: asked first. */
+  missedBefore: boolean;
 }
 
 export interface Sky {
@@ -42,10 +44,12 @@ export type StageEvent =
   | { type: "resize"; sky: Sky };
 
 export type Happening =
+  /** The learner has seen the cards of these New Words. */
+  | { type: "introduced"; words: GameWord[] }
   /** `firstTry`: shot without missing it before. XP is paid once per word. */
-  | { type: "right"; bubble: Bubble; firstTry: boolean; xp: number }
-  /** A life was lost: by shooting `bubble`, or, without one, by letting the right bubble escape. */
-  | { type: "missed"; word: GameWord; bubble: Bubble | undefined }
+  | { type: "right"; bubble: Bubble; firstTry: boolean; replay: boolean; xp: number }
+  /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
+  | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
   | { type: "lost" }
   | { type: "won" };
 
@@ -53,9 +57,11 @@ export interface Stage {
   phase: Phase;
   sky: Sky;
   prompt: GameWord;
+  /** `replay`: a missed word, asked once more at the end. */
+  promptKind: "met" | "new" | "replay";
   bubbles: Bubble[];
   lives: number;
-  /** Words done, out of how many the Stage asks. */
+  /** Prompts answered, out of how many the Stage asks. Each word missed adds one. */
   done: number;
   total: number;
   xp: number;
@@ -65,11 +71,16 @@ export interface Stage {
   missed: GameWord[];
   /** The current word was missed: show the learner which bubble is right. */
   missedPrompt: boolean;
-  /** The words asked in this Stage, and how often each has been so far. */
+  /** The New Words of this Stage, and which of its prompts ask for one. */
+  newWords: GameWord[];
+  newAt: ReadonlySet<number>;
+  /** The Met Words asked in this Stage, and how often each word has been asked so far. */
   toAsk: GameWord[];
   timesAsked: ReadonlyMap<string, number>;
   /** Every word a bubble may carry. No two share a spelling or a meaning, so one bubble at most is right. */
   pool: GameWord[];
+  /** Missed words still to be asked again. */
+  replays: GameWord[];
   promptAge: number;
   spawnIn: number;
   nextId: number;
@@ -78,7 +89,11 @@ export interface Stage {
 
 export const MAX_LIVES = 3;
 const STAGE_WORDS = 20;
+export const NEW_WORDS = 4;
+/** New Words come early, to leave time to meet them again. */
+const NEW_WORDS_WITHIN = 10;
 const XP_MET_WORD = 2;
+const XP_NEW_WORD = 5;
 const BUBBLES = 5;
 const CROSSING_SECONDS = 12;
 /** An escape is a miss only once the prompt was up for this share of the crossing. */
@@ -108,7 +123,15 @@ export const MIN_MET_WORDS = 10;
 /** Words a Stage may ask: met, and never offensive. */
 export const askableWords = (words: GameWord[]) => words.filter((w) => w.standing === "met" && !w.flags.includes("offensive"));
 
-export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sky; random: () => number }): Stage {
+export interface StageSetup {
+  words: GameWord[];
+  /** Lessons to take New Words from, best first. Empty for a Stage without them. */
+  newFrom: string[];
+  sky: Sky;
+  random: () => number;
+}
+
+export function createStage({ words, newFrom, sky, random }: StageSetup): Stage {
   const pool: GameWord[] = [];
   const spellings = new Set<string>();
   const shown = new Set<string>();
@@ -122,18 +145,30 @@ export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sk
     all.forEach((s) => known.add(s));
     pool.push(w);
   };
-  shuffle(askableWords(words), random).forEach(add);
-  const toAsk = pool.slice(0, STAGE_WORDS);
-  for (const w of shuffle(words.filter((x) => x.standing === "new" && x.authored && !x.flags.length), random)) {
+  const strangers = words.filter((w) => w.standing === "new" && w.authored && !w.flags.length);
+  for (const unit of newFrom) {
+    for (const w of shuffle(strangers.filter((x) => x.unit === unit), random)) {
+      if (pool.length < NEW_WORDS) add(w);
+    }
+    if (pool.length === NEW_WORDS) break;
+  }
+  const newWords = [...pool];
+  const met = shuffle(askableWords(words), random);
+  [...met.filter((w) => w.missedBefore), ...met.filter((w) => !w.missedBefore)].forEach(add);
+  const toAsk = pool.slice(newWords.length, STAGE_WORDS);
+  for (const w of shuffle(strangers, random)) {
     if (pool.length >= MIN_POOL) break;
     add(w);
   }
 
-  const prompt = pick(toAsk, random);
+  const early = Array.from({ length: NEW_WORDS_WITHIN }, (_, i) => i);
+  const newAt = new Set(shuffle(early, random).slice(0, newWords.length));
+  const prompt = pick(newAt.has(0) ? newWords : toAsk, random);
   return {
     phase: "intro",
     sky,
     prompt,
+    promptKind: newAt.has(0) ? "new" : "met",
     bubbles: [],
     lives: MAX_LIVES,
     done: 0,
@@ -143,9 +178,12 @@ export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sk
     bestCombo: 0,
     missed: [],
     missedPrompt: false,
+    newWords,
+    newAt,
     toAsk,
     timesAsked: new Map([[prompt.id, 1]]),
     pool,
+    replays: [],
     promptAge: 0,
     spawnIn: 0,
     nextId: 1,
@@ -159,7 +197,7 @@ export function step(stage: Stage, event: StageEvent): { stage: Stage; happened:
   const happened: Happening[] = [];
   switch (event.type) {
     case "start":
-      if (s.phase === "intro") start(s);
+      if (s.phase === "intro") start(s, happened);
       break;
     case "pause":
       if (s.phase === "play") s.phase = "paused";
@@ -182,8 +220,9 @@ export function step(stage: Stage, event: StageEvent): { stage: Stage; happened:
   return { stage: s, happened };
 }
 
-function start(s: Stage) {
+function start(s: Stage, happened: Happening[]) {
   s.phase = "play";
+  if (s.newWords.length) happened.push({ type: "introduced", words: s.newWords });
   const first = Math.ceil(BUBBLES / 2);
   for (let i = 0; i < first; i++) spawn(s, s.sky.height * (1 - (0.65 * i) / first));
   s.spawnIn = CROSSING_SECONDS / BUBBLES;
@@ -217,13 +256,19 @@ function wrongWord(s: Stage): GameWord | undefined {
   const up = new Set(s.bubbles.map((b) => b.word.id));
   const free = (w: GameWord) => !up.has(w.id);
   // Often a word still to come, so that the next prompt can be one already in the air.
-  const soon = upcoming(s).filter(free);
+  const soon = upcoming(s, s.done + 1).filter(free);
   const from = soon.length && s.random() < 0.4 ? soon : s.pool.filter(free);
   return from.length ? pick(from, s.random) : undefined;
 }
 
-/** Words that may be asked next: those asked least so far, never the current one again. */
-function upcoming(s: Stage): GameWord[] {
+/** Words that prompt number `n` may ask, never the current one again if there is a choice. */
+function upcoming(s: Stage, n: number): GameWord[] {
+  if (n >= STAGE_WORDS) {
+    const rest = s.replays.filter((w) => w.id !== s.prompt.id);
+    return rest.length ? rest : s.replays;
+  }
+  if (s.newAt.has(n)) return s.newWords.filter((w) => !s.timesAsked.has(w.id));
+  // Met Words come round again only when there are too few of them.
   const others = s.toAsk.filter((w) => w.id !== s.prompt.id);
   const times = (w: GameWord) => s.timesAsked.get(w.id) ?? 0;
   // Only when every other word clashed with this one.
@@ -251,14 +296,16 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
   if (bubble.word.id !== s.prompt.id) return miss(s, bubble, happened);
 
   const firstTry = !s.missedPrompt;
-  const xp = firstTry && s.timesAsked.get(s.prompt.id) === 1 ? XP_MET_WORD : 0;
+  const replay = s.promptKind === "replay";
+  const pays = firstTry && s.timesAsked.get(s.prompt.id) === 1;
+  const xp = !pays ? 0 : s.promptKind === "new" ? XP_NEW_WORD : XP_MET_WORD;
   s.xp += xp;
   s.done++;
-  if (firstTry) {
+  if (firstTry && !replay) {
     s.combo++;
     s.bestCombo = Math.max(s.bestCombo, s.combo);
   }
-  happened.push({ type: "right", bubble, firstTry, xp });
+  happened.push({ type: "right", bubble, firstTry, replay, xp });
   if (s.done === s.total) {
     s.phase = "won";
     happened.push({ type: "won" });
@@ -268,11 +315,16 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
 }
 
 function miss(s: Stage, bubble: Bubble | undefined, happened: Happening[]) {
-  s.lives--;
+  const free = s.promptKind === "replay" || (s.promptKind === "new" && !s.missedPrompt);
+  if (!free) s.lives--;
   s.combo = 0;
   s.missedPrompt = true;
-  if (!s.missed.includes(s.prompt)) s.missed = [...s.missed, s.prompt];
-  happened.push({ type: "missed", word: s.prompt, bubble });
+  if (!s.missed.includes(s.prompt)) {
+    s.missed = [...s.missed, s.prompt];
+    s.replays = [...s.replays, s.prompt];
+    s.total++;
+  }
+  happened.push({ type: "missed", word: s.prompt, bubble, free });
   if (s.lives === 0) {
     s.phase = "lost";
     happened.push({ type: "lost" });
@@ -281,12 +333,14 @@ function miss(s: Stage, bubble: Bubble | undefined, happened: Happening[]) {
 
 /** Move on to the next word: if possible, one already floating low enough to be caught. */
 function ask(s: Stage) {
-  const next = upcoming(s);
+  const next = upcoming(s, s.done);
   const up = new Map(s.bubbles.map((b) => [b.word.id, b.y]));
   const low = next.filter((w) => (up.get(w.id) ?? 0) > s.sky.height * 0.45);
   const away = next.filter((w) => !up.has(w.id));
   s.prompt = pick(low.length ? low : away.length ? away : next, s.random);
   s.timesAsked = new Map(s.timesAsked).set(s.prompt.id, (s.timesAsked.get(s.prompt.id) ?? 0) + 1);
+  s.promptKind = s.done >= STAGE_WORDS ? "replay" : s.newAt.has(s.done) ? "new" : "met";
+  if (s.promptKind === "replay") s.replays = s.replays.filter((w) => w !== s.prompt);
   s.promptAge = 0;
   s.missedPrompt = false;
 }

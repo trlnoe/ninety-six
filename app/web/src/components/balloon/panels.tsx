@@ -1,27 +1,115 @@
 /** What covers the sky while nothing is flying: before, during a pause, and after a Stage. */
 
+import Link from "next/link";
+import { useRef } from "react";
 import { Volume2 } from "lucide-react";
-import { type Stage, shownMeaning } from "@/lib/balloon/engine";
+import { NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
 import { speakEnglish } from "@/lib/speech";
 
-export function IntroPanel({ stage, start }: { stage: Stage; start: () => void }) {
+/**
+ * Covers the game. It can appear under a finger that was still shooting, so a click counts
+ * only if it was also pressed here. Clicks made with the keyboard have no `detail`.
+ */
+export function Overlay({ children }: { children: React.ReactNode }) {
+  const pressed = useRef(false);
+  return (
+    <div
+      data-ui
+      className="absolute inset-0 flex overflow-auto bg-indigo-950/55 p-3"
+      style={{ touchAction: "pan-y" }}
+      onPointerDownCapture={() => {
+        pressed.current = true;
+      }}
+      onClickCapture={(e) => {
+        if (pressed.current || e.detail === 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface IntroProps {
+  stage: Stage;
+  trial: boolean;
+  newWords: boolean;
+  setNewWords: (on: boolean) => void;
+  start: () => void;
+}
+
+export function IntroPanel({ stage, trial, newWords, setNewWords, start }: IntroProps) {
   return (
     <>
       <h1 className="text-3xl font-bold">Bắn bóng</h1>
-      <p className="font-bold text-indigo-600">Màn 1 · {stage.total} từ</p>
-      <ul className="my-4 space-y-2 rounded-2xl bg-indigo-50 p-4 text-left text-sm">
-        <li>Đọc nghĩa tiếng Việt, rồi bắn quả bóng mang từ tiếng Anh đúng.</li>
-        <li>
-          <b>Điện thoại:</b> giữ để ngắm, trượt để đổi bóng, thả tay để bắn.
-        </li>
-        <li>
-          <b>Máy tính:</b> bấm chuột vào bóng, hoặc dùng phím mũi tên rồi nhấn phím cách.
-        </li>
-        <li>Bắn nhầm hoặc để bóng đúng bay mất thì mất một mạng.</li>
-      </ul>
-      <MainButton focus onClick={start}>
-        Bắt đầu
-      </MainButton>
+      <p className="font-bold text-indigo-600">
+        {trial ? "Chơi thử" : "Màn 1"} · {stage.total} từ
+      </p>
+      <p className="mb-3 mt-1 text-sm">
+        {trial
+          ? "Đây là các từ của bài 1. Chơi thử không lưu điểm hay tiến độ."
+          : "Đọc nghĩa tiếng Việt, rồi bắn quả bóng mang từ tiếng Anh đúng."}
+      </p>
+      {!trial && (
+        <label className="mb-3 flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-indigo-50 px-4 py-3 text-left font-bold">
+          <span>
+            Học thêm từ mới
+            <span className="block text-sm font-normal">
+              {newWords && stage.newWords.length === 0
+                ? "Các bài tiếp theo không còn từ mới."
+                : `Tối đa ${NEW_WORDS} từ mỗi màn, được nhiều XP hơn.`}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={newWords}
+            onChange={(e) => setNewWords(e.target.checked)}
+            className="h-6 w-6 shrink-0 accent-pink-600"
+          />
+        </label>
+      )}
+      {stage.newWords.length > 0 && (
+        <ul className="mb-3 space-y-2" aria-label="Từ mới của màn này">
+          {stage.newWords.map((w) => (
+            <li key={w.id} className="flex items-center gap-2 rounded-2xl border-2 border-amber-200 bg-amber-50 py-1 pl-3 pr-1 text-left leading-tight">
+              <div className="min-w-0 flex-1">
+                <span className="text-lg font-bold">{w.lemma}</span>{" "}
+                <span className="font-mono text-sm text-indigo-600">{w.ipa}</span> <b>{shownMeaning(w)}</b>
+                {w.example && <span className="block text-sm">{w.example}</span>}
+              </div>
+              <button
+                type="button"
+                aria-label={`Nghe ${w.lemma}`}
+                onClick={() => speakEnglish(w.lemma)}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-pink-600 hover:bg-white"
+              >
+                <Volume2 className="h-6 w-6" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <details className="mb-3 rounded-2xl bg-indigo-50 px-4 py-3 text-left text-sm">
+        <summary className="cursor-pointer font-bold">Cách chơi</summary>
+        <ul className="mt-2 space-y-2">
+          <li>
+            <b>Điện thoại:</b> giữ để ngắm, trượt để đổi bóng, thả tay để bắn.
+          </li>
+          <li>
+            <b>Máy tính:</b> bấm chuột vào bóng, hoặc dùng phím mũi tên rồi nhấn phím cách.
+          </li>
+          <li>Bắn nhầm hoặc để bóng đúng bay mất thì mất một mạng. Lần nhầm đầu tiên ở mỗi từ mới được tha.</li>
+          <li>Từ nào nhầm sẽ được hỏi lại ở cuối màn, không mất mạng.</li>
+        </ul>
+      </details>
+      {/* Always in reach, however long the cards are. */}
+      <div className="sticky -bottom-3 bg-white pb-3">
+        <MainButton focus onClick={start}>
+          Bắt đầu
+        </MainButton>
+      </div>
     </>
   );
 }
@@ -35,16 +123,24 @@ export const PausedPanel = ({ resume }: { resume: () => void }) => (
   </>
 );
 
-export function EndPanel({ stage, saveFailed, replay }: { stage: Stage; saveFailed: boolean; replay: () => void }) {
+interface EndProps {
+  stage: Stage;
+  trial: boolean;
+  saveFailed: boolean;
+  replay: () => void;
+}
+
+export function EndPanel({ stage, trial, saveFailed, replay }: EndProps) {
   const won = stage.phase === "won";
   return (
     <>
       <h1 className="text-3xl font-bold">{won ? "Qua màn!" : "Hết mạng rồi"}</h1>
       <p className="mt-1 text-sm">
-        {won ? `Bạn đã xong ${stage.total} từ.` : `Bạn đã xong ${stage.done}/${stage.total} từ. XP vẫn được giữ.`}
+        {won ? "Bạn đã bắn đúng tất cả các từ." : `Bạn đã trả lời ${stage.done} từ.`}{" "}
+        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
       </p>
       <dl className="my-4 flex justify-center gap-10">
-        <Score name="XP" value={`+${stage.xp}`} />
+        {!trial && <Score name="XP" value={`+${stage.xp}`} />}
         <Score name="Combo dài nhất" value={stage.bestCombo} />
       </dl>
       {stage.missed.length > 0 && (
@@ -72,6 +168,11 @@ export function EndPanel({ stage, saveFailed, replay }: { stage: Stage; saveFail
       )}
       {/* Not focused: a last press of Space must not skip this screen. */}
       <MainButton onClick={replay}>Chơi lại</MainButton>
+      {trial && (
+        <Link href="/games/words" className="mt-3 block rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">
+          Đánh dấu từ đã gặp để chơi thật
+        </Link>
+      )}
     </>
   );
 }

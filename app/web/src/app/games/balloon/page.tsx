@@ -1,59 +1,110 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BalloonGame } from "@/components/balloon/BalloonGame";
 import { type GameWord, MIN_MET_WORDS, askableWords } from "@/lib/balloon/engine";
-import { getAllWordProgress, getGameWordIds } from "@/lib/db";
-import type { MapWord, UnitSummary, WordProgress } from "@/lib/types";
-import { isMet } from "@/lib/wordState";
+import { gameWords, lessonsForNewWords, trialWords } from "@/lib/balloon/words";
+import {
+  getAllUnitProgress,
+  getAllWordProgress,
+  getGameSettings,
+  getGameWordIds,
+  getMissedWords,
+  saveGameSettings,
+} from "@/lib/db";
+import type { MapWord, UnitSummary } from "@/lib/types";
+
+interface Round {
+  /** A new one makes a new Stage. */
+  key: number;
+  words: GameWord[];
+  newFrom: string[];
+  newWords: boolean;
+  trial: boolean;
+}
 
 export default function BalloonPage() {
-  const [words, setWords] = useState<GameWord[] | null>(null);
+  const published = useRef<{ map: MapWord[]; units: UnitSummary[] } | null>(null);
+  const [round, setRound] = useState<Round | null>(null);
   const [failed, setFailed] = useState(false);
-  const [run, setRun] = useState(0);
   const [muted, setMuted] = useState(false);
 
-  useEffect(() => {
-    Promise.all([
-      fetch("/data/word_map.json").then((r) => r.json()),
-      fetch("/data/index.json").then((r) => r.json()),
-      getGameWordIds(),
-      getAllWordProgress(),
-    ])
-      .then(([map, index, playable, progress]: [MapWord[], { units: UnitSummary[] }, Set<string>, Record<string, WordProgress>]) => {
-        const authored = new Set(index.units.filter((u) => u.authored).map((u) => u.id));
-        setWords(
-          map.map((w) => ({
-            ...w,
-            standing: playable.has(w.id) ? "met" : isMet(progress[w.id]) ? "unticked" : "new",
-            authored: authored.has(w.unit),
-          }))
-        );
-      })
-      .catch(() => setFailed(true));
+  /** Get a Stage ready. Progress is read again each time: the last Stage changed it. */
+  const prepare = useCallback(async (trial: boolean) => {
+    try {
+      published.current ??= await loadPublished();
+      const { map, units } = published.current;
+      const [playable, progress, missed, lessons, { newWords }] = await Promise.all([
+        getGameWordIds(),
+        getAllWordProgress(),
+        getMissedWords(),
+        getAllUnitProgress(),
+        getGameSettings(),
+      ]);
+      setRound((last) => ({
+        key: (last?.key ?? 0) + 1,
+        words: trial ? trialWords(map, units) : gameWords(map, units, { playable, progress, missed }),
+        newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
+        newWords,
+        trial,
+      }));
+    } catch {
+      setFailed(true);
+    }
   }, []);
 
-  if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
-  if (!words) return <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
+  useEffect(() => void prepare(false), [prepare]);
 
-  const count = askableWords(words).length;
-  if (count < MIN_MET_WORDS) {
+  if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
+  if (!round) return <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
+
+  const count = askableWords(round.words).length;
+  if (!round.trial && count < MIN_MET_WORDS) {
     return (
       <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">Bắn bóng</h1>
         <p className="text-slate-600">
           Trò chơi cần ít nhất {MIN_MET_WORDS} từ bạn đã gặp, hiện mới có {count} từ. Bạn hãy đánh dấu một bài đã học,
-          hoặc học một bài mới.
+          hoặc chơi thử với các từ của bài 1.
         </p>
         <Link href="/games/words" className="block rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white">
           Đánh dấu từ đã gặp
         </Link>
-        <Link href="/" className="block py-2 font-semibold text-indigo-700">
-          Chọn một bài để học
-        </Link>
+        <button
+          type="button"
+          onClick={() => prepare(true)}
+          className="block w-full rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-indigo-700"
+        >
+          Chơi thử
+        </button>
+        <p className="text-sm text-slate-500">Chơi thử không lưu điểm hay tiến độ.</p>
       </div>
     );
   }
-  return <BalloonGame key={run} words={words} muted={muted} setMuted={setMuted} replay={() => setRun((r) => r + 1)} />;
+  return (
+    <BalloonGame
+      key={round.key}
+      words={round.words}
+      newFrom={round.newFrom}
+      trial={round.trial}
+      newWords={round.newWords}
+      setNewWords={(newWords) =>
+        saveGameSettings({ newWords })
+          .then(() => prepare(false))
+          .catch(() => setFailed(true))
+      }
+      muted={muted}
+      setMuted={setMuted}
+      replay={() => prepare(round.trial)}
+    />
+  );
+}
+
+async function loadPublished() {
+  const [map, index]: [MapWord[], { units: UnitSummary[] }] = await Promise.all([
+    fetch("/data/word_map.json").then((r) => r.json()),
+    fetch("/data/index.json").then((r) => r.json()),
+  ]);
+  return { map, units: index.units };
 }
