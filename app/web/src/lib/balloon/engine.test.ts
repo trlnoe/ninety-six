@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { MapWord } from "../types";
-import { type Bubble, type GameWord, type Happening, type Stage, askableWords, createStage, shownMeaning, step } from "./engine";
+import { type Bubble, type GameWord, type Happening, type Stage, askableWords, bubbleText, createStage, isListening, shownMeaning, step } from "./engine";
 
 /** The same "random" numbers every run (mulberry32). */
 function seeded(seed: number): () => number {
@@ -29,8 +29,8 @@ class Play {
   log: Happening[] = [];
   /** Every word that was ever on a bubble. */
   shown = new Map<string, GameWord>();
-  constructor(words: GameWord[], seed = 1, sky = PHONE, newFrom: string[] = []) {
-    this.stage = createStage({ words, newFrom, sky, random: seeded(seed) });
+  constructor(words: GameWord[], seed = 1, sky = PHONE, newFrom: string[] = [], number = 1) {
+    this.stage = createStage({ number, words, newFrom, sky, random: seeded(seed) });
   }
   send(event: Parameters<typeof step>[1]): Happening[] {
     const { stage, happened } = step(this.stage, event);
@@ -82,6 +82,8 @@ const expectFairSky = (stage: Stage) => {
   const meanings = stage.bubbles.map((b) => shownMeaning(b.word).toLowerCase());
   if (new Set(spellings).size !== spellings.length) throw new Error(`same spelling: ${spellings}`);
   if (new Set(meanings).size !== meanings.length) throw new Error(`same meaning: ${meanings}`);
+  const sounds = stage.bubbles.map((b) => b.word.ipa.replace(/[ˈˌ]/g, "")).filter(Boolean);
+  if (isListening(stage) && new Set(sounds).size !== sounds.length) throw new Error(`same sound: ${sounds}`);
   for (const a of stage.bubbles) {
     if (a.x - a.size / 2 < 0 || a.x + a.size / 2 > stage.sky.width) throw new Error("bubble outside the sky");
     for (const b of stage.bubbles) {
@@ -141,15 +143,16 @@ describe("the stream of bubbles", () => {
     expect(play.stage.bubbles).not.toEqual(bubbles);
   });
 
-  it("is always fair, with the published words, on any screen", () => {
+  it("is always fair, in every Stage, with the published words, on any screen", () => {
     const published: MapWord[] = JSON.parse(readFileSync("public/data/word_map.json", "utf-8"));
     const random = seeded(99);
+    let listened = 0;
     for (let run = 0; run < 60; run++) {
       const share = [0.004, 0.05, 1][run % 3];
       const words = published.map((w) => ({ ...w, standing: random() < share ? ("met" as const) : ("new" as const), authored: w.level === "L1", missedBefore: false }));
       const newFrom = run % 2 ? ["L1-U001-actions-1", "L1-U002-actions-2"] : [];
       const sky = [{ width: 320, height: 420 }, PHONE, { width: 768, height: 880 }, { width: 1440, height: 760 }][run % 4];
-      const game = new Play(words, run, sky, newFrom).begin();
+      const game = new Play(words, run, sky, newFrom, 1 + Math.floor(run / 6)).begin();
       let without = 0;
       for (let t = 0; t < 60 && game.stage.phase === "play"; t += FRAME) {
         game.send({ type: "tick", seconds: FRAME });
@@ -159,7 +162,9 @@ describe("the stream of bubbles", () => {
         if (game.right && random() < 0.03) game.send({ type: "shoot", id: game.right.id });
       }
       if (game.happenings("right").length < 5) throw new Error("hardly played");
+      if (isListening(game.stage)) listened++;
     }
+    expect(listened).toBeGreaterThan(20);
   });
 
   it("counts a word as clashing when any of its meanings is the one shown", () => {
@@ -179,7 +184,7 @@ describe("the stream of bubbles", () => {
 
   it("stays fair when the phone is turned", () => {
     for (let seed = 0; seed < 40; seed++) {
-      const game = new Play(metWords(40), seed, { width: 700, height: 300 }).begin();
+      const game = new Play(metWords(40), seed, { width: 700, height: 300 }, [], seed % 2 ? 10 : 1).begin();
       game.wait(seed % 5);
       game.send({ type: "resize", sky: { width: 320, height: 300 } });
       for (let i = 0; i < 200; i++) {
@@ -274,7 +279,7 @@ describe("winning and earning", () => {
     for (let i = 0; i < 20; i++) play.shootRight();
 
     expect(play.stage).toMatchObject({ phase: "won", done: 20, total: 20, xp: 40, lives: 3, bestCombo: 20 });
-    expect(play.log.at(-1)).toEqual({ type: "won" });
+    expect(play.log.at(-1)).toEqual({ type: "won", stars: 3 });
     expect(new Set(play.happenings("right").map((h) => h.bubble.word.id)).size).toBe(20);
   });
 
@@ -514,6 +519,111 @@ describe("a second chance", () => {
       for (let i = 0; i < 20; i++) game.shootRight();
       const asked = game.happenings("right").map((h) => h.bubble.word);
       expect(asked.filter((w) => w.missedBefore)).toHaveLength(5);
+    }
+  });
+});
+
+describe("the ten Stages", () => {
+  const at = (number: number, words = metWords(40), seed = 1) => new Play(words, seed, PHONE, [], number).begin();
+  const TABLE: [stage: number, bubbles: number, crossing: number][] = [
+    [1, 5, 12], [2, 6, 11.5], [3, 6, 10.5], [4, 7, 10], [5, 7, 9.5],
+    [6, 8, 9], [7, 8, 8.5], [8, 9, 8], [9, 9, 7.5], [10, 10, 7],
+  ];
+
+  it.each(TABLE)("Stage %i has about %i bubbles, which cross in %d seconds", (number, bubbles, crossing) => {
+    const counts: number[] = [];
+    for (let seed = 0; seed < 5; seed++) {
+      const game = at(number, metWords(40), seed);
+      const { id, y } = game.stage.bubbles[0];
+      game.wait(1);
+      const risen = y - game.stage.bubbles.find((b) => b.id === id)!.y;
+      expect((PHONE.height + 100) / risen).toBeCloseTo(crossing, 0);
+      game.wait(crossing);
+      for (let i = 0; i < 10; i++) {
+        counts.push(game.stage.bubbles.length);
+        game.wait(crossing / 20);
+      }
+      expect(game.stage.phase).toBe("play");
+    }
+    const mean = counts.reduce((a, b) => a + b) / counts.length;
+    expect(Math.abs(mean - bubbles)).toBeLessThan(0.7);
+  });
+
+  it("send up more wrong bubbles of the same part of speech from Stage 4", () => {
+    const words = Array.from({ length: 80 }, (_, i) => word(i, { pos: ["n", "v", "j", "r"][i % 4] }));
+    const share = (number: number) => {
+      let same = 0;
+      let all = 0;
+      for (let seed = 0; seed < 10; seed++) {
+        const game = at(number, words, seed);
+        for (let i = 0; i < 9; i++) {
+          const before = game.stage.nextId;
+          game.wait(4);
+          const { prompt, bubbles } = game.stage;
+          const fresh = bubbles.filter((b) => b.id >= before && b.word.id !== prompt.id);
+          same += fresh.filter((b) => b.word.pos === prompt.pos).length;
+          all += fresh.length;
+          game.shootRight();
+        }
+      }
+      return same / all;
+    };
+    expect(share(3)).toBeLessThan(0.4);
+    expect(share(4)).toBeGreaterThan(0.6);
+  });
+
+  it("switch to listening once, half-way, from Stage 7, and no bubble moves", () => {
+    for (const number of [1, 6, 7, 10]) {
+      const game = at(number);
+      game.shootWrong();
+      const heard: boolean[] = [];
+      while (game.stage.phase === "play") {
+        heard.push(isListening(game.stage));
+        game.until(() => !!game.right);
+        const { id } = game.right!;
+        const others = game.stage.bubbles.filter((b) => b.id !== id);
+        game.shootRight();
+        expect(game.stage.bubbles).toEqual(others);
+      }
+      // 20 words and one second chance, which stays in listening.
+      expect(heard).toEqual(Array.from({ length: 21 }, (_, i) => number >= 7 && i >= 10));
+    }
+  });
+
+  it("carry the meaning on every bubble while listening, and the word before that", () => {
+    const game = at(7);
+    expect(game.stage.bubbles.map((b) => bubbleText(game.stage, b))).toEqual(game.stage.bubbles.map((b) => b.word.lemma));
+    for (let i = 0; i < 10; i++) game.shootRight();
+    expect(game.stage.bubbles.map((b) => bubbleText(game.stage, b))).toEqual(
+      game.stage.bubbles.map((b) => b.word.gloss_vi)
+    );
+  });
+
+  it("never mix words that sound the same when the learner has to listen", () => {
+    const words = [
+      ...metWords(30),
+      word(50, { lemma: "see", ipa: "/sˈi/" }),
+      word(51, { lemma: "sea", ipa: "/sˈi/" }),
+      word(52, { lemma: "ascii", ipa: "/ˈsi/" }),
+    ];
+    const seen = (number: number) => {
+      const together = new Set<number>();
+      for (let seed = 0; seed < 20; seed++) {
+        const { pool } = createStage({ number, words, newFrom: [], sky: PHONE, random: seeded(seed) });
+        together.add(pool.filter((w) => w.ipa).length);
+      }
+      return [...together];
+    };
+    expect(seen(6)).toEqual([3]);
+    expect(seen(7)).toEqual([1]);
+  });
+
+  it("give a star for every life left", () => {
+    for (const misses of [0, 1, 2]) {
+      const game = at(3);
+      for (let i = 0; i < misses; i++) game.shootWrong();
+      while (game.stage.phase === "play") game.shootRight();
+      expect(game.happenings("won")).toEqual([{ type: "won", stars: 3 - misses }]);
     }
   });
 });

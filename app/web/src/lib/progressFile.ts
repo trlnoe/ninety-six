@@ -1,5 +1,6 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
+import { MAX_LIVES, STAGES } from "./balloon/engine";
 import type { GameSettings, LearnerStats, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
@@ -20,6 +21,8 @@ export interface GamesSection {
   untickedWords: string[];
   /** Null if the learner never changed them. */
   settings: GameSettings | null;
+  /** The best stars of each Balloon Game Stage won, from Stage 1 up. */
+  balloonStars: number[];
 }
 
 export interface ProgressFile {
@@ -57,6 +60,12 @@ export function mergeWord(here: WordProgress | undefined, file: WordProgress): W
     lastPracticedAt: later(mine.lastPracticedAt, file.lastPracticedAt),
     fsrsCard: mine.fsrsCard ?? file.fsrsCard,
   };
+}
+
+/** The better result of each Stage. */
+export function mergeStars(here: number[], file: number[]): number[] {
+  const [long, short] = here.length >= file.length ? [here, file] : [file, here];
+  return long.map((stars, i) => Math.max(stars, short[i] ?? 0));
 }
 
 export function mergeUnit(here: UnitProgress | undefined, file: UnitProgress): UnitProgress {
@@ -110,10 +119,14 @@ const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.url
 const isGames = (v: unknown) =>
   isObject(v) &&
   isListOf(v.untickedWords, isText) &&
+  isListOf(v.balloonStars, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= MAX_LIVES) &&
+  (v.balloonStars as number[]).length <= STAGES &&
   (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
 
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
+
+const noGames: GamesSection = { untickedWords: [], settings: null, balloonStars: [] };
 
 /** Check a whole progress file before any of it is used. Throws ProgressFileError. */
 export function parseProgressFile(rawJson: string): ProgressFile {
@@ -132,7 +145,7 @@ export function parseProgressFile(rawJson: string): ProgressFile {
     doneResources: [],
     stats: null,
     ...data,
-    games: isObject(data.games) ? { settings: null, ...data.games } : (data.games ?? { untickedWords: [], settings: null }),
+    games: isObject(data.games ?? {}) ? { ...noGames, ...(data.games as object | undefined) } : data.games,
   };
   // Typed by section, so a new one cannot be added to the file without a check.
   const ok: Record<Exclude<keyof ProgressFile, "exportedAt">, boolean> = {

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Volume2 } from "lucide-react";
-import { NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
+import { LISTENING_FROM, MAX_LIVES, NEW_WORDS, type Stage, shownMeaning } from "@/lib/balloon/engine";
 import { speakEnglish } from "@/lib/speech";
+import { Star } from "./art";
 
 /**
  * Covers the game. It can appear under a finger that was still shooting, so a click counts
@@ -44,12 +45,13 @@ export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, start }: I
     <>
       <h1 className="text-3xl font-bold">Bắn bóng</h1>
       <p className="font-bold text-indigo-600">
-        {trial ? "Chơi thử" : "Màn 1"} · {stage.total} từ
+        {trial ? "Chơi thử" : `Màn ${stage.number}`} · {stage.total} từ
       </p>
       <p className="mb-3 mt-1 text-sm">
         {trial
           ? "Đây là các từ của bài 1. Chơi thử không lưu điểm hay tiến độ."
           : "Đọc nghĩa tiếng Việt, rồi bắn quả bóng mang từ tiếng Anh đúng."}
+        {stage.number >= LISTENING_FROM && " Nửa sau thì ngược lại: nghe từ tiếng Anh, rồi bắn nghĩa tiếng Việt."}
       </p>
       {!trial && (
         <label className="mb-3 flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-indigo-50 px-4 py-3 text-left font-bold">
@@ -101,6 +103,7 @@ export function IntroPanel({ stage, trial, newWordsOn, setNewWordsOn, start }: I
             <b>Máy tính:</b> bấm chuột vào bóng, hoặc dùng phím mũi tên rồi nhấn phím cách.
           </li>
           <li>Bắn nhầm hoặc để bóng đúng bay mất thì mất một mạng. Lần nhầm đầu tiên ở mỗi từ mới được tha.</li>
+          {stage.number >= LISTENING_FROM && <li>Nếu bạn tắt âm thanh, từ cần nghe sẽ hiện thành chữ.</li>}
           <li>Từ nào nhầm sẽ được hỏi lại ở cuối màn, không mất mạng.</li>
         </ul>
       </details>
@@ -128,15 +131,24 @@ interface EndProps {
   trial: boolean;
   saveFailed: boolean;
   replay: () => void;
+  /** Null after the last Stage. */
+  next: (() => void) | null;
 }
 
-export function EndPanel({ stage, trial, saveFailed, replay }: EndProps) {
+export function EndPanel({ stage, trial, saveFailed, replay, next }: EndProps) {
   const won = stage.phase === "won";
   return (
     <>
       <h1 className="text-3xl font-bold">{won ? "Qua màn!" : "Hết mạng rồi"}</h1>
+      {won && !trial && (
+        <div className="my-2 flex justify-center gap-1" role="img" aria-label={`Được ${stage.lives} trên ${MAX_LIVES} sao`}>
+          {Array.from({ length: MAX_LIVES }, (_, i) => (
+            <Star key={i} size={48} fill={i < stage.lives ? "#fbbf24" : "#e2e8f0"} />
+          ))}
+        </div>
+      )}
       <p className="mt-1 text-sm">
-        {won ? "Bạn đã bắn đúng tất cả các từ." : `Bạn đã trả lời ${stage.done} từ.`}{" "}
+        {won ? (trial || next ? "Bạn đã bắn đúng tất cả các từ." : "Bạn đã qua màn cuối cùng!") : `Bạn đã trả lời ${stage.done} từ.`}{" "}
         {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
       </p>
       <dl className="my-4 flex justify-center gap-10">
@@ -167,7 +179,16 @@ export function EndPanel({ stage, trial, saveFailed, replay }: EndProps) {
         </p>
       )}
       {/* Not focused: a last press of Space must not skip this screen. */}
-      <MainButton onClick={replay}>Chơi lại</MainButton>
+      {won && !trial && next ? (
+        <>
+          <MainButton onClick={next}>Màn tiếp theo</MainButton>
+          <button type="button" onClick={replay} className="mt-3 w-full rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">
+            Chơi lại
+          </button>
+        </>
+      ) : (
+        <MainButton onClick={replay}>Chơi lại</MainButton>
+      )}
       {trial && (
         <Link href="/games/words" className="mt-3 block rounded-2xl bg-indigo-50 px-4 py-3 font-bold text-indigo-700">
           Đánh dấu từ đã gặp để chơi thật

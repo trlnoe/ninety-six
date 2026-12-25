@@ -11,14 +11,16 @@ import {
   MAX_LIVES,
   type Stage,
   type StageEvent,
+  bubbleText,
   createStage,
+  isListening,
   shownMeaning,
   step,
 } from "@/lib/balloon/engine";
 import { sounds } from "@/lib/balloon/sounds";
 import { stopAudio } from "@/lib/audio";
-import { markWordState, recordGameAnswer, recordGameMiss } from "@/lib/db";
-import { speakEnglish } from "@/lib/speech";
+import { markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
+import { speakAndWait, speakEnglish } from "@/lib/speech";
 import { EffectView, type Effect, type NewEffect, hue } from "./Effects";
 import { GUN_X, type Point, aimAt, nearest, towards, under } from "./aiming";
 import { Gun, Heart, Pig } from "./art";
@@ -42,6 +44,8 @@ type Aim =
   | null;
 
 export interface BalloonGameProps {
+  /** Which Stage, 1 to 10. */
+  number: number;
   words: GameWord[];
   /** Lessons to take New Words from (see the engine). */
   newFrom: string[];
@@ -52,12 +56,14 @@ export interface BalloonGameProps {
   muted: boolean;
   setMuted: (muted: boolean) => void;
   replay: () => void;
+  /** Play the Stage this one opens. Null after the last. */
+  next: (() => void) | null;
 }
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BalloonGame(props: BalloonGameProps) {
-  const { words, newFrom, trial, muted, setMuted, replay } = props;
-  const [first] = useState(() => createStage({ words, newFrom, sky: { width: 375, height: 560 }, random: Math.random }));
+  const { number, words, newFrom, trial, muted, setMuted, replay, next } = props;
+  const [first] = useState(() => createStage({ number, words, newFrom, sky: { width: 375, height: 560 }, random: Math.random }));
   // The engine runs every frame, far more often than React needs to draw, so the live Stage is a ref.
   const live = useRef<Stage>(first);
   const [stage, setStage] = useState<Stage>(first);
@@ -74,6 +80,8 @@ export function BalloonGame(props: BalloonGameProps) {
   const target = useRef<SVGCircleElement>(null);
   const bubbleEls = useRef(new Map<number, HTMLElement>());
   const effectId = useRef(0);
+  /** Settles once the last answer has been read aloud. */
+  const said = useRef<Promise<void>>(Promise.resolve());
 
   const show = useCallback((effect: NewEffect) => {
     const id = ++effectId.current;
@@ -90,23 +98,28 @@ export function BalloonGame(props: BalloonGameProps) {
 
   /** Turn what happened into sound, animation and saved progress. */
   const react = useCallback(
-    (happened: Happening[]) => {
+    (happened: Happening[], before: Stage) => {
       const sound = !mute.current;
+      const listened = isListening(before);
+      const turned = !listened && isListening(live.current);
       for (const h of happened) {
         if (h.type === "introduced") {
           save(() => Promise.all(h.words.map((w) => markWordState(w.id, "seen"))));
         } else if (h.type === "right") {
           const { combo } = live.current;
           show({ kind: "pop", at: h.bubble, bubble: h.bubble, right: true });
-          show({ kind: "text", at: h.bubble, text: h.xp && !trial ? `+${h.xp} XP` : "Đúng rồi!" });
+          show({ kind: "text", at: h.bubble, text: `${listened ? `${h.bubble.word.lemma} ` : ""}${h.xp && !trial ? `+${h.xp} XP` : "Đúng rồi!"}` });
+          const middle = { x: live.current.sky.width / 2, y: live.current.sky.height * 0.36 };
+          if (turned) show({ kind: "praise", at: middle, text: sound ? "Giờ hãy nghe!" : "Giờ đổi chiều!" });
           if (h.firstTry) {
             save(() => recordGameAnswer(h.bubble.word.id, h.xp));
-            if (PRAISE[combo]) show({ kind: "praise", at: { x: live.current.sky.width / 2, y: live.current.sky.height * 0.36 }, text: PRAISE[combo] });
+            if (PRAISE[combo] && !turned) show({ kind: "praise", at: middle, text: PRAISE[combo] });
           }
           if (sound) {
             sounds.right(combo);
             if (h.firstTry && PRAISE[combo]) sounds.praise();
-            speakEnglish(h.bubble.word.lemma);
+            // While listening, the learner has just heard it, and the next word is about to be said.
+            if (!listened) said.current = speakAndWait(h.bubble.word.lemma);
           }
         } else if (h.type === "missed") {
           const at = h.bubble ?? { x: live.current.sky.width / 2, y: 120 };
@@ -115,8 +128,9 @@ export function BalloonGame(props: BalloonGameProps) {
           if (!h.free) show({ kind: "hurt", at });
           save(() => recordGameMiss(h.word.id));
           if (sound) sounds.missed();
-        } else if (sound) {
-          sounds[h.type]();
+        } else {
+          if (h.type === "won") save(() => recordStars(live.current.number, h.stars));
+          if (sound) sounds[h.type]();
         }
       }
     },
@@ -128,7 +142,7 @@ export function BalloonGame(props: BalloonGameProps) {
       const before = live.current;
       const { stage: next, happened } = step(before, event);
       live.current = next;
-      react(happened);
+      react(happened, before);
       // While bubbles only drift, moving their elements is enough.
       if (event.type !== "tick" || happened.length || next.nextId !== before.nextId || next.bubbles.length !== before.bubbles.length) {
         setStage(next);
@@ -218,6 +232,23 @@ export function BalloonGame(props: BalloonGameProps) {
     return () => cancelAnimationFrame(frame);
   }, [send]);
 
+  const { phase, prompt } = stage;
+  const listening = isListening(stage);
+  // Without sound, the English word is shown instead.
+  const hears = listening && !muted && "speechSynthesis" in window;
+
+  // Say each word to listen for: when it comes up, after a miss, and when play goes on after a pause.
+  useEffect(() => {
+    if (!hears || phase !== "play") return;
+    let current = true;
+    said.current.then(() => {
+      if (current) speakEnglish(prompt.lemma);
+    });
+    return () => {
+      current = false;
+    };
+  }, [hears, phase, prompt, stage.done, stage.missedPrompt]);
+
   // Press to aim, slide to change target, let go to shoot. Letting go over empty sky does nothing.
   const point = (e: React.PointerEvent, down: boolean) => {
     const now = aim.current?.by === "pointer" && aim.current.held ? aim.current : null;
@@ -272,7 +303,7 @@ export function BalloonGame(props: BalloonGameProps) {
     return () => window.removeEventListener("keydown", press);
   }, [send, shoot]);
 
-  const { phase, prompt } = stage;
+  const promptText = listening ? prompt.lemma : shownMeaning(prompt);
   const pill = "flex items-center gap-1 rounded-full bg-indigo-950/45 px-2.5 py-1 text-base font-bold text-white";
 
   return (
@@ -309,9 +340,9 @@ export function BalloonGame(props: BalloonGameProps) {
         >
           <div
             className={`bln-skin ${stage.missedPrompt && b.word.id === prompt.id ? "bln-glow" : ""}`}
-            style={{ "--h": hue(b), animationDelay: `-${b.id % 3}s`, fontSize: fontSize(b.word.lemma) } as React.CSSProperties}
+            style={{ "--h": hue(b), animationDelay: `-${b.id % 3}s`, fontSize: fontSize(bubbleText(stage, b)) } as React.CSSProperties}
           >
-            {b.word.lemma}
+            <span className="line-clamp-4">{bubbleText(stage, b)}</span>
           </div>
         </div>
       ))}
@@ -402,14 +433,28 @@ export function BalloonGame(props: BalloonGameProps) {
             key={`${prompt.id}-${stage.done}`}
             aria-live="polite"
             className="bln-prompt line-clamp-3 w-full rounded-2xl bg-white px-3 py-3 text-center font-bold leading-tight text-indigo-950 shadow-lg"
-            style={{ fontSize: shownMeaning(prompt).length > 28 ? 17 : 24 }}
+            style={{ fontSize: promptText.length > 28 ? 17 : 24 }}
           >
             {phase !== "intro" && stage.promptKind !== "met" && (
               <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">
                 {stage.promptKind === "new" ? "Từ mới" : "Hỏi lại"}
               </span>
             )}
-            {phase === "intro" ? "..." : shownMeaning(prompt)}
+            {phase === "intro" ? (
+              "..."
+            ) : hears ? (
+              <button
+                type="button"
+                // On press, like the pause button. A click without a press comes from the keyboard.
+                onPointerDown={() => speakEnglish(prompt.lemma)}
+                onClick={(e) => (e.detail === 0 ? speakEnglish(prompt.lemma) : e.currentTarget.blur())}
+                className="inline-flex min-h-11 items-center gap-2 align-middle text-pink-600"
+              >
+                <Volume2 className="h-7 w-7" /> Nghe lại
+              </button>
+            ) : (
+              promptText
+            )}
           </div>
         </div>
       </div>
@@ -419,7 +464,7 @@ export function BalloonGame(props: BalloonGameProps) {
           <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-indigo-950 shadow-2xl">
             {phase === "intro" && <IntroPanel stage={stage} trial={trial} newWordsOn={props.newWordsOn} setNewWordsOn={props.setNewWordsOn} start={() => send({ type: "start" })} />}
             {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
-            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} replay={replay} />}
+            {(phase === "won" || phase === "lost") && <EndPanel stage={stage} trial={trial} saveFailed={saveFailed} replay={replay} next={next} />}
             <Link href="/games" className="mt-3 inline-block px-4 py-2 font-bold text-indigo-600">
               Về trang trò chơi
             </Link>
@@ -441,8 +486,10 @@ function set(el: SVGElement, attributes: Record<string, number>) {
   for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, String(value));
 }
 
-/** Small enough for the longest part of a word that cannot wrap. */
+/** Small enough for the longest part that cannot wrap, and for all the lines of a long meaning. */
 function fontSize(text: string): number {
   const longest = Math.max(...text.split(/[\s-]/).map((part) => part.length));
-  return longest > 12 ? 11 : longest > 10 ? 13 : longest > 7 ? 15 : 20;
+  const forWidth = longest > 12 ? 11 : longest > 10 ? 13 : longest > 7 ? 15 : 20;
+  const forHeight = text.length > 32 ? 11 : text.length > 22 ? 13 : text.length > 14 ? 15 : 20;
+  return Math.min(forWidth, forHeight);
 }

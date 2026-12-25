@@ -51,9 +51,12 @@ export type Happening =
   /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
   | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
   | { type: "lost" }
-  | { type: "won" };
+  /** Stars are the lives left. */
+  | { type: "won"; stars: number };
 
 export interface Stage {
+  /** 1 to 10. */
+  number: number;
   phase: Phase;
   sky: Sky;
   prompt: GameWord;
@@ -94,12 +97,33 @@ export const NEW_WORDS = 4;
 const NEW_WORDS_WITHIN = 10;
 const XP_MET_WORD = 2;
 const XP_NEW_WORD = 5;
-const BUBBLES = 5;
-const CROSSING_SECONDS = 12;
+/** How busy and how fast each Stage is: bubbles on screen, and seconds to cross it. */
+const TUNING = [
+  { bubbles: 5, crossing: 12 },
+  { bubbles: 6, crossing: 11.5 },
+  { bubbles: 6, crossing: 10.5 },
+  { bubbles: 7, crossing: 10 },
+  { bubbles: 7, crossing: 9.5 },
+  { bubbles: 8, crossing: 9 },
+  { bubbles: 8, crossing: 8.5 },
+  { bubbles: 9, crossing: 8 },
+  { bubbles: 9, crossing: 7.5 },
+  { bubbles: 10, crossing: 7 },
+];
+export const STAGES = TUNING.length;
+/** How many Stages the learner may start, given the best stars of each one won. Winning opens the next. */
+export const openStages = (stars: number[]): number => Math.min(STAGES, stars.length + 1);
+const tuning = (s: Stage) => TUNING[s.number - 1];
+/** From here on, wrong bubbles are mostly the same part of speech as the right one. */
+const CLOSE_FROM = 4;
+const CLOSE_SHARE = 0.75;
+/** From here on, the learner hears the words of the second half instead of reading their meaning. */
+export const LISTENING_FROM = 7;
+const LISTENING_AFTER = 10;
 /** An escape is a miss only once the prompt was up for this share of the crossing. */
 const FAIR_SHARE = 0.55;
-/** Enough different words to fill the busiest sky without repeating what was just seen. */
-const MIN_POOL = 12;
+/** This many more words than bubbles, so that the sky does not keep repeating what was just seen. */
+const SPARE_WORDS = 7;
 const LANE_WIDTH = 104;
 const SWAY = 5;
 /** Vertical room each bubble keeps in its lane. */
@@ -115,6 +139,14 @@ const senses = (w: MapWord): string[] =>
 /** The meaning shown to the learner: the first one, without notes in brackets. */
 export const shownMeaning = (w: MapWord): string => senses(w)[0] ?? "";
 
+/** The prompt is a sound, and bubbles carry meanings. Second chances stay as the Stage ended: labels change only once. */
+export const isListening = (s: Stage): boolean => s.number >= LISTENING_FROM && s.done >= LISTENING_AFTER;
+
+/** What is written on a bubble. */
+export const bubbleText = (s: Stage, b: Bubble): string => (isListening(s) ? shownMeaning(b.word) : b.word.lemma);
+
+const sound = (w: MapWord): string => w.ipa.replace(/[ˈˌ/]/g, "");
+
 const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
 
 /** A Stage needs this many words to ask (see `askableWords`). */
@@ -124,6 +156,8 @@ export const MIN_MET_WORDS = 10;
 export const askableWords = (words: GameWord[]) => words.filter((w) => w.standing === "met" && !w.flags.includes("offensive"));
 
 export interface StageSetup {
+  /** 1 to 10. */
+  number: number;
   words: GameWord[];
   /** Lessons to take New Words from, best first. Empty for a Stage without them. */
   newFrom: string[];
@@ -131,15 +165,19 @@ export interface StageSetup {
   random: () => number;
 }
 
-export function createStage({ words, newFrom, sky, random }: StageSetup): Stage {
+export function createStage({ number, words, newFrom, sky, random }: StageSetup): Stage {
   const pool: GameWord[] = [];
   const spellings = new Set<string>();
   const shown = new Set<string>();
   const known = new Set<string>();
+  const heard = new Set<string>();
   const add = (w: GameWord) => {
     const spelling = w.lemma.toLowerCase();
     const all = senses(w).map((s) => s.toLowerCase());
     if (!all.length || spellings.has(spelling) || known.has(all[0]) || all.some((s) => shown.has(s))) return;
+    // "See" and "sea" would both be right for the ear.
+    if (number >= LISTENING_FROM && sound(w) && heard.has(sound(w))) return;
+    heard.add(sound(w));
     spellings.add(spelling);
     shown.add(all[0]);
     all.forEach((s) => known.add(s));
@@ -157,7 +195,7 @@ export function createStage({ words, newFrom, sky, random }: StageSetup): Stage 
   [...met.filter((w) => w.missedBefore), ...met.filter((w) => !w.missedBefore)].forEach(add);
   const toAsk = pool.slice(newWords.length, STAGE_WORDS);
   for (const w of shuffle(strangers, random)) {
-    if (pool.length >= MIN_POOL) break;
+    if (pool.length >= TUNING[number - 1].bubbles + SPARE_WORDS) break;
     add(w);
   }
 
@@ -165,6 +203,7 @@ export function createStage({ words, newFrom, sky, random }: StageSetup): Stage 
   const newAt = new Set(shuffle(early, random).slice(0, newWords.length));
   const prompt = pick(newAt.has(0) ? newWords : toAsk, random);
   return {
+    number,
     phase: "intro",
     sky,
     prompt,
@@ -227,9 +266,10 @@ const kindOf = (n: number, newAt: ReadonlySet<number>): Stage["promptKind"] =>
 function start(s: Stage, happened: Happening[]) {
   s.phase = "play";
   if (s.newWords.length) happened.push({ type: "introduced", words: s.newWords });
-  const first = Math.ceil(BUBBLES / 2);
+  const { bubbles, crossing } = tuning(s);
+  const first = Math.ceil(bubbles / 2);
   for (let i = 0; i < first; i++) spawn(s, s.sky.height * (1 - (0.65 * i) / first));
-  s.spawnIn = CROSSING_SECONDS / BUBBLES;
+  s.spawnIn = crossing / bubbles;
 }
 
 const lanes = (sky: Sky) => Math.max(2, Math.min(7, Math.floor(sky.width / LANE_WIDTH)));
@@ -261,7 +301,11 @@ function wrongWord(s: Stage): GameWord | undefined {
   const free = (w: GameWord) => !up.has(w.id);
   // Often a word still to come, so that the next prompt can be one already in the air.
   const soon = upcoming(s, s.done + 1).filter(free);
-  const from = soon.length && s.random() < 0.4 ? soon : s.pool.filter(free);
+  let from = soon.length && s.random() < 0.4 ? soon : s.pool.filter(free);
+  if (s.number >= CLOSE_FROM && s.random() < CLOSE_SHARE) {
+    const close = from.filter((w) => w.pos === s.prompt.pos);
+    if (close.length) from = close;
+  }
   return from.length ? pick(from, s.random) : undefined;
 }
 
@@ -282,17 +326,18 @@ function upcoming(s: Stage, n: number): GameWord[] {
 }
 
 function tick(s: Stage, seconds: number, happened: Happening[]) {
+  const { bubbles, crossing } = tuning(s);
   const wasUp = !!rightBubble(s);
-  const rise = ((s.sky.height + 100) / CROSSING_SECONDS) * seconds;
+  const rise = ((s.sky.height + 100) / crossing) * seconds;
   s.promptAge += seconds;
   s.spawnIn -= seconds;
   s.bubbles = s.bubbles
     .map((b) => ({ ...b, y: b.y - rise, sway: b.sway + seconds, x: swayed(b.lane, b.sway + seconds) }))
     .filter((b) => b.y > -b.size / 2);
-  if (wasUp && !rightBubble(s) && s.promptAge > CROSSING_SECONDS * FAIR_SHARE) miss(s, undefined, happened);
+  if (wasUp && !rightBubble(s) && s.promptAge > crossing * FAIR_SHARE) miss(s, undefined, happened);
   if (s.phase !== "play") return;
   if (!rightBubble(s)) s.spawnIn = Math.min(s.spawnIn, 0.35);
-  if (s.spawnIn <= 0 && spawn(s)) s.spawnIn = CROSSING_SECONDS / BUBBLES;
+  if (s.spawnIn <= 0 && spawn(s)) s.spawnIn = crossing / bubbles;
 }
 
 function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
@@ -311,7 +356,7 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
   happened.push({ type: "right", bubble, firstTry, xp });
   if (s.done === s.total) {
     s.phase = "won";
-    happened.push({ type: "won" });
+    happened.push({ type: "won", stars: s.lives });
   } else {
     ask(s);
   }

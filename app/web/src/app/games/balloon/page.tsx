@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { BalloonGame } from "@/components/balloon/BalloonGame";
-import { type GameWord, MIN_MET_WORDS, askableWords } from "@/lib/balloon/engine";
+import { type GameWord, MIN_MET_WORDS, STAGES, askableWords, openStages } from "@/lib/balloon/engine";
 import { gameWords, lessonsForNewWords, trialWords } from "@/lib/balloon/words";
 import {
   getAllUnitProgress,
   getAllWordProgress,
+  getBalloonStars,
   getGameSettings,
   getGameWordIds,
   getMissedWords,
@@ -19,32 +21,48 @@ import type { MapWord, UnitSummary } from "@/lib/types";
 interface Setup {
   /** A new one makes a new Stage. */
   key: number;
+  number: number;
   words: GameWord[];
   newFrom: string[];
   newWordsOn: boolean;
   trial: boolean;
 }
 
+const Loading = () => <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
+
+/** `?stage=3` plays Stage 3. Without it, or if that Stage is still locked: the highest one open. */
 export default function BalloonPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Balloon />
+    </Suspense>
+  );
+}
+
+function Balloon() {
+  const asked = Number(useSearchParams().get("stage"));
   const published = useRef<{ map: MapWord[]; units: UnitSummary[] } | null>(null);
   const [setup, setSetup] = useState<Setup | null>(null);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
 
   /** Get a Stage ready. Progress is read again each time: the last Stage changed it. */
-  const prepare = useCallback(async (trial: boolean) => {
+  const prepare = useCallback(async (trial: boolean, wanted: number) => {
     try {
       published.current ??= await loadPublished();
       const { map, units } = published.current;
-      const [playable, progress, missed, lessons, { newWords }] = await Promise.all([
+      const [playable, progress, missed, lessons, { newWords }, stars] = await Promise.all([
         getGameWordIds(),
         getAllWordProgress(),
         getMissedWords(),
         getAllUnitProgress(),
         getGameSettings(),
+        getBalloonStars(),
       ]);
+      const open = openStages(stars);
       setSetup((last) => ({
         key: (last?.key ?? 0) + 1,
+        number: trial ? 1 : Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
         words: trial ? trialWords(map, units) : gameWords(map, units, { playable, progress, missed }),
         newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
         newWordsOn: newWords,
@@ -55,10 +73,10 @@ export default function BalloonPage() {
     }
   }, []);
 
-  useEffect(() => void prepare(false), [prepare]);
+  useEffect(() => void prepare(false, asked), [prepare, asked]);
 
   if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
-  if (!setup) return <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
+  if (!setup) return <Loading />;
 
   const count = askableWords(setup.words).length;
   if (!setup.trial && count < MIN_MET_WORDS) {
@@ -74,7 +92,7 @@ export default function BalloonPage() {
         </Link>
         <button
           type="button"
-          onClick={() => prepare(true)}
+          onClick={() => prepare(true, 1)}
           className="block w-full rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-indigo-700"
         >
           Chơi thử
@@ -86,18 +104,21 @@ export default function BalloonPage() {
   return (
     <BalloonGame
       key={setup.key}
+      number={setup.number}
       words={setup.words}
       newFrom={setup.newFrom}
       trial={setup.trial}
       newWordsOn={setup.newWordsOn}
       setNewWordsOn={(newWords) =>
         saveGameSettings({ newWords })
-          .then(() => prepare(false))
+          .then(() => prepare(false, setup.number))
           .catch(() => setFailed(true))
       }
       muted={muted}
       setMuted={setMuted}
-      replay={() => prepare(setup.trial)}
+      replay={() => prepare(setup.trial, setup.number)}
+      // Changing the address prepares it, and reloading the page then stays on it.
+      next={setup.number < STAGES ? () => window.history.replaceState(null, "", `?stage=${setup.number + 1}`) : null}
     />
   );
 }

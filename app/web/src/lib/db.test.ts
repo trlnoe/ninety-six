@@ -101,6 +101,18 @@ describe("the New Words switch", () => {
   });
 });
 
+describe("stars of the Balloon Game", () => {
+  it("keep the best result of each Stage", async () => {
+    expect(await store.getBalloonStars()).toEqual([]);
+    await store.recordStars(1, 2);
+    await store.recordStars(2, 1);
+    await store.recordStars(1, 1);
+    expect(await store.getBalloonStars()).toEqual([2, 1]);
+    await store.recordStars(1, 3);
+    expect(await store.getBalloonStars()).toEqual([3, 1]);
+  });
+});
+
 describe("speaking a self-made sentence", () => {
   it("makes a word used only on the second different day", async () => {
     onDay("2026-12-01");
@@ -354,6 +366,16 @@ describe("importing a progress file", () => {
     expect(await store.getGameSettings()).toEqual({ newWords: true });
   });
 
+  it("keeps the better stars of each Stage", async () => {
+    for (const [i, stars] of [3, 1, 2].entries()) await store.recordStars(i + 1, stars);
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    for (const [i, stars] of [1, 2].entries()) await store.recordStars(i + 1, stars);
+    await store.importProgressJson(file);
+    expect(await store.getBalloonStars()).toEqual([3, 2, 2]);
+  });
+
   /** Everything a learner can build up, as it would be exported. */
   async function playEverything() {
     onDay("2026-12-04");
@@ -361,6 +383,7 @@ describe("importing a progress file", () => {
     await store.markWordState("help|v", "seen");
     await store.untickWords(["help|v"]);
     await store.saveGameSettings({ newWords: false });
+    await store.recordStars(1, 2);
     await store.saveUnitStep(LESSON, 3, 2);
     await store.addCustomResource(LESSON, link("https://a.example"));
     await store.toggleDoneResource(LESSON, "https://a.example");
@@ -476,6 +499,9 @@ describe("importing a progress file", () => {
       ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],
       ["has broken unticked words", file({ games: { untickedWords: "fix|v" } })],
       ["has broken game settings", file({ games: { untickedWords: [], settings: { newWords: "yes" } } })],
+      ["has more stars than a Stage can give", file({ games: { untickedWords: [], balloonStars: [4] } })],
+      ["has stars for a Stage never won", file({ games: { untickedWords: [], balloonStars: [3, 0, 2] } })],
+      ["has too many Stages", file({ games: { untickedWords: [], balloonStars: Array(11).fill(1) } })],
       ["has a broken games section", file({ games: 5 })],
       ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
     ])("%s", async (_, raw) => {

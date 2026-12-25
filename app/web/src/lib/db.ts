@@ -3,6 +3,7 @@ import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
   mergeLinks,
+  mergeStars,
   mergeStats,
   mergeUnit,
   mergeWord,
@@ -196,6 +197,23 @@ export async function saveGameSettings(settings: GameSettings): Promise<void> {
   await (await getDB()).put("meta", { key: SETTINGS, value: settings });
 }
 
+const BALLOON_STARS = "balloonStars";
+const starsIn = (row: { value: unknown } | undefined) => (row?.value as number[] | undefined) ?? [];
+
+/** The best stars of each Balloon Game Stage won, from Stage 1 up. */
+export async function getBalloonStars(): Promise<number[]> {
+  return starsIn(await (await getDB()).get("meta", BALLOON_STARS));
+}
+
+/** The learner won a Stage. A worse result than before changes nothing. */
+export async function recordStars(stage: number, stars: number): Promise<void> {
+  await updateRow("meta", BALLOON_STARS, (row) => {
+    const best = [...starsIn(row)];
+    best[stage - 1] = Math.max(best[stage - 1] ?? 0, stars);
+    return { key: BALLOON_STARS, value: best };
+  });
+}
+
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();
   const row = await db.get("customResources", unitId);
@@ -291,6 +309,7 @@ export async function exportProgressJson(): Promise<string> {
     games: {
       untickedWords: listIn(await db.get("meta", UNTICKED)),
       settings: ((await db.get("meta", SETTINGS))?.value as GameSettings | undefined) ?? null,
+      balloonStars: starsIn(await db.get("meta", BALLOON_STARS)),
     },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
@@ -333,6 +352,8 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     if (file.games.settings && !(await meta.get(SETTINGS))) {
       await meta.put({ key: SETTINGS, value: file.games.settings });
     }
+    const starsHere = starsIn(await meta.get(BALLOON_STARS));
+    await meta.put({ key: BALLOON_STARS, value: mergeStars(starsHere, file.games.balloonStars) });
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
       await meta.put({ key: "stats", value: mergeStats(here, file.stats) });

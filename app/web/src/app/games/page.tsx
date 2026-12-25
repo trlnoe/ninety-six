@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ListChecks } from "lucide-react";
-import { getGameWordIds } from "@/lib/db";
+import { ArrowRight, ListChecks, Lock } from "lucide-react";
+import { Star } from "@/components/balloon/art";
+import { MAX_LIVES, STAGES, openStages } from "@/lib/balloon/engine";
+import { getBalloonStars, getGameWordIds } from "@/lib/db";
 
 const Bubbles = () => (
   <svg viewBox="0 0 200 100" className="h-full" aria-hidden>
@@ -31,6 +33,42 @@ const Worm = () => (
   </svg>
 );
 
+/** Every Balloon Game Stage: open ones can be played, with the best stars so far. */
+function StageList({ stars }: { stars: number[] }) {
+  const open = openStages(stars);
+  return (
+    <ol className="mt-4 grid grid-cols-5 gap-2">
+      {Array.from({ length: STAGES }, (_, i) => (
+        <li key={i}>
+          {i < open ? (
+            <Link
+              href={`/games/balloon?stage=${i + 1}`}
+              aria-label={`Màn ${i + 1}, ${stars[i] ? `${stars[i]} trên ${MAX_LIVES} sao` : "chưa qua"}`}
+              className="flex h-14 flex-col items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-700 hover:bg-indigo-100"
+            >
+              {i + 1}
+              <span className="flex">
+                {Array.from({ length: MAX_LIVES }, (_, s) => (
+                  <Star key={s} size={14} fill={s < (stars[i] ?? 0) ? "#fbbf24" : "#cbd5e1"} />
+                ))}
+              </span>
+            </Link>
+          ) : (
+            <span
+              role="img"
+              aria-label={`Màn ${i + 1}, chưa mở`}
+              className="flex h-14 flex-col items-center justify-center rounded-xl bg-slate-100 font-bold text-slate-400"
+            >
+              {i + 1}
+              <Lock className="h-3.5 w-3.5" />
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 const GAMES = [
   {
     href: "/games/balloon",
@@ -50,9 +88,11 @@ const GAMES = [
 
 export default function GamesPage() {
   const [count, setCount] = useState<number | null>(null);
+  const [stars, setStars] = useState<number[] | null>(null);
 
   useEffect(() => {
     getGameWordIds().then((t) => setCount(t.size)).catch(() => {});
+    getBalloonStars().then(setStars).catch(() => {});
   }, []);
 
   return (
@@ -82,6 +122,7 @@ export default function GamesPage() {
                 )}
               </div>
               <p className="mt-1 text-sm text-slate-600">{g.text}</p>
+              {g.href && stars && <StageList stars={stars} />}
             </div>
           </div>
         ))}
