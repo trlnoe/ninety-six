@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BalloonGame } from "@/components/balloon/BalloonGame";
 import { type GameWord, MIN_MET_WORDS, askableWords } from "@/lib/balloon/engine";
-import { getGameWordIds } from "@/lib/db";
-import type { MapWord, UnitSummary } from "@/lib/types";
+import { getAllWordProgress, getGameWordIds } from "@/lib/db";
+import type { MapWord, UnitSummary, WordProgress } from "@/lib/types";
+import { isMet } from "@/lib/wordState";
 
 export default function BalloonPage() {
   const [words, setWords] = useState<GameWord[] | null>(null);
@@ -18,10 +19,17 @@ export default function BalloonPage() {
       fetch("/data/word_map.json").then((r) => r.json()),
       fetch("/data/index.json").then((r) => r.json()),
       getGameWordIds(),
+      getAllWordProgress(),
     ])
-      .then(([map, index, met]: [MapWord[], { units: UnitSummary[] }, Set<string>]) => {
+      .then(([map, index, playable, progress]: [MapWord[], { units: UnitSummary[] }, Set<string>, Record<string, WordProgress>]) => {
         const authored = new Set(index.units.filter((u) => u.authored).map((u) => u.id));
-        setWords(map.map((w) => ({ ...w, met: met.has(w.id), authored: authored.has(w.unit) })));
+        setWords(
+          map.map((w) => ({
+            ...w,
+            standing: playable.has(w.id) ? "met" : isMet(progress[w.id]) ? "unticked" : "new",
+            authored: authored.has(w.unit),
+          }))
+        );
       })
       .catch(() => setFailed(true));
   }, []);

@@ -3,12 +3,13 @@
  * Drive it with events; each returns the new Stage and what happened, for the screen to show and save.
  */
 
+import { shuffle } from "../games";
 import type { MapWord } from "../types";
 
 /** A word as the game sees it. */
 export interface GameWord extends MapWord {
-  /** The learner has met it and lets the Games use it. */
-  met: boolean;
+  /** Met Words are asked. New Words may fill the sky. A Met Word the learner unticked is kept out. */
+  standing: "met" | "new" | "unticked";
   /** Its lesson is finished being written. */
   authored: boolean;
 }
@@ -32,7 +33,7 @@ export interface Bubble {
 
 export type Phase = "intro" | "play" | "paused" | "lost" | "won";
 
-export type Event =
+export type StageEvent =
   | { type: "start" }
   | { type: "pause" }
   | { type: "resume" }
@@ -65,7 +66,7 @@ export interface Stage {
   /** The current word was missed: show the learner which bubble is right. */
   missedPrompt: boolean;
   /** The words asked in this Stage, and how often each has been so far. */
-  answers: GameWord[];
+  toAsk: GameWord[];
   timesAsked: ReadonlyMap<string, number>;
   /** Every word a bubble may carry. No two share a spelling or a meaning, so one bubble at most is right. */
   pool: GameWord[];
@@ -99,22 +100,13 @@ const senses = (w: MapWord): string[] =>
 /** The meaning shown to the learner: the first one, without notes in brackets. */
 export const shownMeaning = (w: MapWord): string => senses(w)[0] ?? "";
 
-function shuffled<T>(items: T[], random: () => number): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
 const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
 
 /** A Stage needs this many words to ask (see `askableWords`). */
 export const MIN_MET_WORDS = 10;
 
 /** Words a Stage may ask: met, and never offensive. */
-export const askableWords = (words: GameWord[]) => words.filter((w) => w.met && !w.flags.includes("offensive"));
+export const askableWords = (words: GameWord[]) => words.filter((w) => w.standing === "met" && !w.flags.includes("offensive"));
 
 export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sky; random: () => number }): Stage {
   const pool: GameWord[] = [];
@@ -130,14 +122,14 @@ export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sk
     all.forEach((s) => known.add(s));
     pool.push(w);
   };
-  shuffled(askableWords(words), random).forEach(add);
-  const answers = pool.slice(0, STAGE_WORDS);
-  for (const w of shuffled(words.filter((x) => !x.met && x.authored && !x.flags.length), random)) {
+  shuffle(askableWords(words), random).forEach(add);
+  const toAsk = pool.slice(0, STAGE_WORDS);
+  for (const w of shuffle(words.filter((x) => x.standing === "new" && x.authored && !x.flags.length), random)) {
     if (pool.length >= MIN_POOL) break;
     add(w);
   }
 
-  const prompt = pick(answers, random);
+  const prompt = pick(toAsk, random);
   return {
     phase: "intro",
     sky,
@@ -151,7 +143,7 @@ export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sk
     bestCombo: 0,
     missed: [],
     missedPrompt: false,
-    answers,
+    toAsk,
     timesAsked: new Map([[prompt.id, 1]]),
     pool,
     promptAge: 0,
@@ -161,7 +153,7 @@ export function createStage({ words, sky, random }: { words: GameWord[]; sky: Sk
   };
 }
 
-export function step(stage: Stage, event: Event): { stage: Stage; happened: Happening[] } {
+export function step(stage: Stage, event: StageEvent): { stage: Stage; happened: Happening[] } {
   // Work on a copy, so the caller's Stage never changes under it.
   const s: Stage = { ...stage };
   const happened: Happening[] = [];
@@ -232,8 +224,10 @@ function wrongWord(s: Stage): GameWord | undefined {
 
 /** Words that may be asked next: those asked least so far, never the current one again. */
 function upcoming(s: Stage): GameWord[] {
-  const others = s.answers.filter((w) => w.id !== s.prompt.id);
+  const others = s.toAsk.filter((w) => w.id !== s.prompt.id);
   const times = (w: GameWord) => s.timesAsked.get(w.id) ?? 0;
+  // Only when every other word clashed with this one.
+  if (!others.length) return s.toAsk;
   const least = Math.min(...others.map(times));
   return others.filter((w) => times(w) === least);
 }

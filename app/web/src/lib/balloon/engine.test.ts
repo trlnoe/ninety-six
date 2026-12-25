@@ -19,7 +19,7 @@ const CROSSING = 12; // Stage 1, seconds
 
 const word = (n: number, part: Partial<GameWord> = {}): GameWord => ({
   id: `w${n}|n`, lemma: `w${n}`, pos: "n", unit: "U1", level: "L1", ipa: "", gloss_vi: `nghĩa ${n}`,
-  inflections: [], example: null, flags: [], met: true, authored: true, ...part,
+  inflections: [], example: null, flags: [], standing: "met", authored: true, ...part,
 });
 const metWords = (count: number) => Array.from({ length: count }, (_, i) => word(i));
 
@@ -146,7 +146,7 @@ describe("the stream of bubbles", () => {
     const random = seeded(99);
     for (let run = 0; run < 60; run++) {
       const share = [0.004, 0.05, 1][run % 3];
-      const words = published.map((w) => ({ ...w, met: random() < share, authored: w.level === "L1" }));
+      const words = published.map((w) => ({ ...w, standing: random() < share ? ("met" as const) : ("new" as const), authored: w.level === "L1" }));
       const sky = [{ width: 320, height: 420 }, PHONE, { width: 768, height: 880 }, { width: 1440, height: 760 }][run % 4];
       const game = new Play(words, run, sky).begin();
       let without = 0;
@@ -322,36 +322,41 @@ describe("which words are used", () => {
   it("never shows an offensive word, even a met one", () => {
     const rude = Array.from({ length: 10 }, (_, i) => word(100 + i, { flags: ["offensive"] }));
     for (let seed = 0; seed < 20; seed++) {
-      const { shown } = playThrough([...metWords(10), ...rude, ...rude.map((w) => ({ ...w, id: `x${w.id}`, met: false }))], seed);
+      const { shown } = playThrough([...metWords(10), ...rude, ...rude.map((w) => ({ ...w, id: `x${w.id}`, standing: "new" as const }))], seed);
       expect(shown.filter((w) => w.flags.includes("offensive"))).toEqual([]);
     }
   });
 
   it("uses sensitive and slang words only once met", () => {
     const met = [...metWords(8), word(50, { flags: ["sensitive"] }), word(51, { flags: ["slang"] })];
-    const unmet = Array.from({ length: 20 }, (_, i) => word(200 + i, { met: false, flags: [i % 2 ? "slang" : "sensitive"] }));
+    const unmet = Array.from({ length: 20 }, (_, i) => word(200 + i, { standing: "new", flags: [i % 2 ? "slang" : "sensitive"] }));
     const { shown, asked } = playThrough([...met, ...unmet], 3);
 
     expect(asked).toContain("w50|n");
     expect(asked).toContain("w51|n");
-    expect(shown.filter((w) => !w.met)).toEqual([]);
+    expect(shown.filter((w) => w.standing !== "met")).toEqual([]);
   });
 
   it("fills a thin sky with plain words from finished lessons, but never asks them", () => {
-    const extra = Array.from({ length: 30 }, (_, i) => word(300 + i, { met: false, authored: i % 2 === 0 }));
+    const extra = Array.from({ length: 30 }, (_, i) => word(300 + i, { standing: i % 3 ? "new" : "unticked", authored: i % 2 === 0 }));
     let filled = 0;
     for (let seed = 0; seed < 10; seed++) {
       const { shown, asked } = playThrough([...metWords(10), ...extra], seed);
-      const strangers = shown.filter((w) => !w.met);
+      const strangers = shown.filter((w) => w.standing !== "met");
       filled += strangers.length;
-      expect(strangers.every((w) => w.authored)).toBe(true);
+      expect(strangers.every((w) => w.authored && w.standing === "new")).toBe(true);
       expect(asked.every((id) => metWords(10).some((w) => w.id === id))).toBe(true);
     }
     expect(filled).toBeGreaterThan(0);
   });
 
+  it("can still be played when most of the learner's words clash", () => {
+    const same = metWords(10).map((w) => ({ ...w, gloss_vi: "giống nhau" }));
+    expect(playThrough(same, 1).game.stage.phase).toBe("won");
+  });
+
   it("says which words it can ask, so that the page knows when there are too few", () => {
-    const words = [word(1), word(2, { met: false }), word(3, { flags: ["offensive"] }), word(4, { flags: ["slang"] })];
+    const words = [word(1), word(2, { standing: "new" }), word(3, { flags: ["offensive"] }), word(4, { flags: ["slang"] })];
     expect(askableWords(words).map((w) => w.id)).toEqual(["w1|n", "w4|n"]);
   });
 });
