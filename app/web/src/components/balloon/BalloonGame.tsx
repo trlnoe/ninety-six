@@ -115,6 +115,7 @@ export function BalloonGame(props: BalloonGameProps) {
             save(() => recordGameAnswer(h.bubble.word.id, h.xp));
             if (PRAISE[combo] && !turned) show({ kind: "praise", at: middle, text: PRAISE[combo] });
           }
+          if (!h.firstTry && !h.helped) save(() => markWordState(h.bubble.word.id, "recognised"));
           if (sound) {
             sounds.right(combo);
             if (h.firstTry && PRAISE[combo]) sounds.praise();

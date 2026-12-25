@@ -46,8 +46,11 @@ export type StageEvent =
 export type Happening =
   /** The learner has seen the cards of these New Words. */
   | { type: "introduced"; words: GameWord[] }
-  /** `firstTry`: without a miss, and not in the second chance at the end. XP is paid once per word. */
-  | { type: "right"; bubble: Bubble; firstTry: boolean; xp: number }
+  /**
+   * `firstTry`: a word not missed in this Stage. `helped`: the right bubble was glowing after a miss.
+   * XP is paid once per word.
+   */
+  | { type: "right"; bubble: Bubble; firstTry: boolean; helped: boolean; xp: number }
   /** By shooting `bubble`, or, without one, by letting the right bubble escape. Costs a life unless `free`. */
   | { type: "missed"; word: GameWord; bubble: Bubble | undefined; free: boolean }
   | { type: "lost" }
@@ -171,29 +174,32 @@ export function createStage({ number, words, newFrom, sky, random }: StageSetup)
   const shown = new Set<string>();
   const known = new Set<string>();
   const heard = new Set<string>();
-  const add = (w: GameWord) => {
+  const add = (w: GameWord): boolean => {
     const spelling = w.lemma.toLowerCase();
     const all = senses(w).map((s) => s.toLowerCase());
-    if (!all.length || spellings.has(spelling) || known.has(all[0]) || all.some((s) => shown.has(s))) return;
+    if (!all.length || spellings.has(spelling) || known.has(all[0]) || all.some((s) => shown.has(s))) return false;
     // "See" and "sea" would both be right for the ear.
-    if (number >= LISTENING_FROM && sound(w) && heard.has(sound(w))) return;
+    if (number >= LISTENING_FROM && sound(w) && heard.has(sound(w))) return false;
     heard.add(sound(w));
     spellings.add(spelling);
     shown.add(all[0]);
     all.forEach((s) => known.add(s));
     pool.push(w);
+    return true;
   };
+  const met = shuffle(askableWords(words), random);
+  // Words missed last time come first, so that no New Word with a like meaning keeps them out.
+  const missed = met.filter((w) => w.missedBefore).slice(0, STAGE_WORDS - NEW_WORDS);
+  missed.forEach(add);
+  const newWords: GameWord[] = [];
   const strangers = words.filter((w) => w.standing === "new" && w.authored && !w.flags.length);
   for (const unit of newFrom) {
     for (const w of shuffle(strangers.filter((x) => x.unit === unit), random)) {
-      if (pool.length < NEW_WORDS) add(w);
+      if (newWords.length < NEW_WORDS && add(w)) newWords.push(w);
     }
-    if (pool.length === NEW_WORDS) break;
   }
-  const newWords = [...pool];
-  const met = shuffle(askableWords(words), random);
-  [...met.filter((w) => w.missedBefore), ...met.filter((w) => !w.missedBefore)].forEach(add);
-  const toAsk = pool.slice(newWords.length, STAGE_WORDS);
+  met.filter((w) => !missed.includes(w)).forEach(add);
+  const toAsk = pool.filter((w) => w.standing === "met").slice(0, STAGE_WORDS - newWords.length);
   for (const w of shuffle(strangers, random)) {
     if (pool.length >= TUNING[number - 1].bubbles + SPARE_WORDS) break;
     add(w);
@@ -344,7 +350,7 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
   s.bubbles = s.bubbles.filter((b) => b.id !== bubble.id);
   if (bubble.word.id !== s.prompt.id) return miss(s, bubble, happened);
 
-  const firstTry = !s.missedPrompt && s.promptKind !== "replay";
+  const firstTry = !s.missed.includes(s.prompt);
   const pays = firstTry && s.timesAsked.get(s.prompt.id) === 1;
   const xp = !pays ? 0 : s.promptKind === "new" ? XP_NEW_WORD : XP_MET_WORD;
   s.xp += xp;
@@ -353,7 +359,7 @@ function shoot(s: Stage, bubble: Bubble, happened: Happening[]) {
     s.combo++;
     s.bestCombo = Math.max(s.bestCombo, s.combo);
   }
-  happened.push({ type: "right", bubble, firstTry, xp });
+  happened.push({ type: "right", bubble, firstTry, helped: s.missedPrompt, xp });
   if (s.done === s.total) {
     s.phase = "won";
     happened.push({ type: "won", stars: s.lives });

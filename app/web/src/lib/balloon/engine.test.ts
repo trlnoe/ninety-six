@@ -475,7 +475,7 @@ describe("a second chance", () => {
       expect(game.stage).toMatchObject({ phase: "play", promptKind: "replay", done: 20, total: 22, lives: 1 });
 
       const again = [game.stage.prompt];
-      expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: false, xp: 0 }]);
+      expect(game.shootRight()).toMatchObject([{ type: "right", firstTry: false, helped: false, xp: 0 }]);
       again.push(game.stage.prompt);
       game.shootRight();
       expect(new Set(again)).toEqual(new Set(missed));
@@ -520,6 +520,30 @@ describe("a second chance", () => {
       const asked = game.happenings("right").map((h) => h.bubble.word);
       expect(asked.filter((w) => w.missedBefore)).toHaveLength(5);
     }
+  });
+});
+
+describe("words missed before", () => {
+  it("are not kept out by a New Word with a like meaning", () => {
+    const words = [
+      ...metWords(40),
+      word(50, { gloss_vi: "để, cho phép", missedBefore: true }),
+      word(51, { gloss_vi: "cho phép", standing: "new", unit: "U2" }),
+    ];
+    for (let seed = 0; seed < 20; seed++) {
+      const { toAsk, newWords } = createStage({ number: 1, words, newFrom: ["U2"], sky: PHONE, random: seeded(seed) });
+      expect(toAsk.map((w) => w.id)).toContain("w50|n");
+      expect(newWords).toEqual([]);
+    }
+  });
+
+  it("stay missed when they come round again in the same Stage", () => {
+    const game = new Play(metWords(10)).begin();
+    const { id } = game.stage.prompt;
+    game.shootWrong();
+    while (game.stage.phase === "play") game.shootRight();
+    const answers = game.happenings("right").filter((h) => h.bubble.word.id === id);
+    expect(answers.map((h) => [h.firstTry, h.helped])).toEqual([[false, true], [false, false], [false, false]]);
   });
 });
 

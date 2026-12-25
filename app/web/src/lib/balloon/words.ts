@@ -37,11 +37,15 @@ export function lessonsForNewWords(
   units: Pick<UnitSummary, "id" | "authored">[],
   progress: Record<string, UnitProgress>
 ): string[] {
-  const opened = Object.values(progress).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  // Lessons still to be written are passed over, even if the learner looked into one.
+  const written = units.filter((u) => u.authored).map((u) => u.id);
+  const opened = Object.values(progress)
+    .filter((u) => written.includes(u.unitId))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const finished = (u: UnitProgress) => new Set(u.completedSteps.filter((s) => s >= 1 && s <= LESSON_STEPS)).size >= LESSON_STEPS;
-  const place = (u: UnitProgress | undefined) => units.findIndex((x) => x.id === u?.unitId);
+  const place = (u: UnitProgress | undefined) => (u ? written.indexOf(u.unitId) : -1);
   const unfinished = opened.find((u) => !finished(u));
   // With none open, go on after the last one; with nothing opened at all, start at the first.
   const from = unfinished ? place(unfinished) : place(opened[0]) + 1;
-  return units.slice(Math.max(0, from)).filter((u) => u.authored).map((u) => u.id);
+  return written.slice(from);
 }
