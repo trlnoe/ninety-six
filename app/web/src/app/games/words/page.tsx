@@ -18,6 +18,8 @@ export default function TickWordsPage() {
   const [level, setLevel] = useState<Level>("L1");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  /** The last whole lesson tapped, so that a mistaken tap can be taken back. */
+  const [lastLesson, setLastLesson] = useState<{ title: string; ids: string[]; on: boolean } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,12 +42,25 @@ export default function TickWordsPage() {
 
   async function setTicks(ids: string[], on: boolean) {
     setError(null);
+    setLastLesson(null);
+    // Show it at once: a quick second tap must see the first one's result.
+    setTicked((now) => {
+      const next = new Set(now);
+      ids.forEach((id) => (on ? next.add(id) : next.delete(id)));
+      return next;
+    });
     try {
       await (on ? tickWords(ids) : untickWords(ids));
-      setTicked(await getGameWordIds());
     } catch {
       setError("Không lưu được. Bạn hãy thử lại.");
+      getGameWordIds().then(setTicked).catch(() => {});
     }
+  }
+
+  function tapLesson(u: UnitSummary, on: boolean) {
+    const ids = u.word_ids.filter((id) => ticked?.has(id) !== on);
+    void setTicks(ids, on);
+    setLastLesson({ title: u.title_vi, ids, on });
   }
 
   const wordBox = (w: MapWord, where?: string) => (
@@ -153,7 +168,7 @@ export default function TickWordsPage() {
                           label={`Đã gặp cả bài ${u.title_vi}`}
                           checked={all}
                           some={inGames.length > 0 && !all}
-                          onChange={() => setTicks(all ? u.word_ids : u.word_ids.filter((id) => !ticked.has(id)), !all)}
+                          onChange={() => tapLesson(u, !all)}
                         />
                       </label>
                       <button
@@ -184,6 +199,21 @@ export default function TickWordsPage() {
               })}
           </ul>
         </section>
+      )}
+
+      {lastLesson && (
+        <div className="sticky bottom-4 z-20 flex items-center justify-between gap-3 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">
+          <span role="status">
+            {lastLesson.on ? "Đã đánh dấu" : "Đã bỏ đánh dấu"} {lastLesson.ids.length} từ của bài {lastLesson.title}.
+          </span>
+          <button
+            type="button"
+            onClick={() => setTicks(lastLesson.ids, !lastLesson.on)}
+            className="shrink-0 rounded-lg px-3 py-1.5 font-semibold text-amber-300 hover:bg-white/10"
+          >
+            Hoàn tác
+          </button>
+        </div>
       )}
     </div>
   );

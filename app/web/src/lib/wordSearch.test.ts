@@ -31,6 +31,17 @@ describe("searching for a word", () => {
     expect(found("di")).toEqual(["aunt", "go"]);
   });
 
+  it("does not care where the tone mark is typed", () => {
+    const peace = [{ lemma: "peace", gloss_vi: "hoà bình, sự yên ổn" }, { lemma: "health", gloss_vi: "sức khỏe" }];
+    const find = (q: string) => searchWords(peace, q).map((w) => w.lemma);
+    for (const q of ["hòa bình", "hoà bình", "hòa", "hoà"]) expect(find(q)).toEqual(["peace"]);
+    for (const q of ["khỏe", "khoẻ"]) expect(find(q)).toEqual(["health"]);
+  });
+
+  it("still finds words typed with only some of the accents", () => {
+    expect(found("động vat")).toEqual(["vein", "animal"]);
+  });
+
   it("finds nothing for an empty search", () => {
     expect(found("  ")).toEqual([]);
   });
