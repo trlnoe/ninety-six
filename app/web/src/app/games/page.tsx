@@ -33,12 +33,14 @@ const Worm = () => (
 
 const GAMES = [
   {
+    href: "/games/balloon",
     title: "Bắn bóng",
     text: "Nhìn nghĩa tiếng Việt, bắn trúng quả bóng mang từ tiếng Anh đúng.",
     look: "from-sky-300 via-indigo-300 to-pink-300",
     Art: Bubbles,
   },
   {
+    href: null,
     title: "Đấu câu",
     text: "Dịch câu tiếng Việt sang tiếng Anh để đánh bại quái vật.",
     look: "from-lime-300 via-emerald-300 to-teal-400",
@@ -69,9 +71,15 @@ export default function GamesPage() {
             <div className="p-5">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-bold text-slate-900">{g.title}</h2>
-                <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                  Sắp ra mắt
-                </span>
+                {g.href ? (
+                  <Link href={g.href} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+                    Chơi ngay
+                  </Link>
+                ) : (
+                  <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+                    Sắp ra mắt
+                  </span>
+                )}
               </div>
               <p className="mt-1 text-sm text-slate-600">{g.text}</p>
             </div>

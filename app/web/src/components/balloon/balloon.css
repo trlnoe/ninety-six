@@ -1,0 +1,45 @@
+/* The Balloon Game's sky, bubbles and effects. */
+.bg-sky-scene { background: linear-gradient(180deg, #5b5bd6 0%, #7c8cf0 28%, #8fd3f4 62%, #c9f2e7 100%); font-family: var(--bg-font), ui-rounded, system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bg-bubble { position: absolute; left: 0; top: 0; will-change: transform; }
+.bg-skin { position: relative; width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.05; color: #1e1b4b; padding: 6px;
+  background: radial-gradient(circle at 32% 26%, #fff 0 7%, #ffffffd9 13%, #ffffff8c 42%, hsl(var(--h) 90% 82% / .72) 74%, hsl(calc(var(--h) + 70) 95% 76% / .9) 92%, #ffffffe6 100%);
+  box-shadow: inset -7px -9px 16px hsl(calc(var(--h) + 140) 90% 75% / .55), inset 6px 8px 12px #ffffffb3, 0 8px 18px #312e8133; animation: bg-wobble 3.2s ease-in-out infinite; }
+.bg-skin::after { content: ""; position: absolute; right: 17%; bottom: 14%; width: 16%; height: 9%; border-radius: 50%; background: #ffffffcc; transform: rotate(-38deg); }
+.bg-glow { box-shadow: 0 0 0 5px #fde047, 0 0 26px 8px #fde047; }
+@keyframes bg-wobble { 0%, 100% { border-radius: 50% 50% 49% 51% / 51% 49% 51% 49%; } 50% { border-radius: 48% 52% 52% 48% / 49% 51% 48% 52%; } }
+.bg-cloud { position: absolute; height: 34px; border-radius: 40px; background: #ffffff59; box-shadow: 34px -16px 0 6px #ffffff40, 74px 2px 0 0 #ffffff4d; animation: bg-cloud linear infinite; }
+@keyframes bg-cloud { from { transform: translateX(-180px); } to { transform: translateX(105vw); } }
+.bg-aim { stroke-dasharray: 3 11; animation: bg-aim .35s linear infinite; }
+@keyframes bg-aim { to { stroke-dashoffset: -14; } }
+.bg-prompt { animation: bg-prompt .28s cubic-bezier(.3, 1.7, .6, 1); }
+@keyframes bg-prompt { from { transform: scale(.82); opacity: .3; } }
+.bg-button { border-radius: 16px; font-weight: 700; box-shadow: 0 4px 0 #0000002e; }
+.bg-button:active { transform: translateY(3px); box-shadow: none; }
+
+/* One-off effects: each removes itself after about a second (see BalloonGame). */
+.bg-ring { position: absolute; border: 4px solid #fff; border-radius: 50%; animation: bg-ring .35s ease-out forwards; }
+@keyframes bg-ring { from { transform: translate(-50%, -50%) scale(.7); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.45); opacity: 0; } }
+.bg-drop { position: absolute; width: 10px; height: 10px; border-radius: 50%; animation: bg-drop .55s ease-out forwards; }
+@keyframes bg-drop { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+.bg-fling { position: absolute; animation: bg-fling 1.05s cubic-bezier(.15, .7, .5, 1) forwards; }
+@keyframes bg-fling { 0% { transform: translate(-50%, -50%) scale(.2); } 45% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; } 100% { transform: translate(calc(var(--dx) * 1.25), calc(var(--dy) + 130px)) rotate(var(--r)); opacity: 0; } }
+.bg-float { position: absolute; animation: bg-float 1.05s ease-out forwards; white-space: nowrap; }
+@keyframes bg-float { 0% { transform: translate(-50%, -50%) scale(.6); } 20% { transform: translate(-50%, -70%) scale(1.15); } 100% { transform: translate(-50%, -190%); opacity: 0; } }
+.bg-beam { animation: bg-beam .3s ease-out forwards; }
+@keyframes bg-beam { to { opacity: 0; stroke-width: 1; } }
+.bg-ammo { position: absolute; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: #fbcfe8; border: 3px solid #fff; animation: bg-ammo .16s linear forwards; }
+@keyframes bg-ammo { to { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; } }
+.bg-flash { position: absolute; width: 54px; height: 54px; margin: -27px; border-radius: 50%; background: radial-gradient(circle, #fff 0 22%, #fde047 42%, transparent 70%); animation: bg-flash .16s ease-out forwards; }
+@keyframes bg-flash { from { transform: scale(.3); } to { transform: scale(1.3); opacity: 0; } }
+.bg-hurt { position: absolute; inset: 0; box-shadow: inset 0 0 90px 24px #f43f5e; animation: bg-hurt .5s ease-out forwards; }
+@keyframes bg-hurt { to { opacity: 0; } }
+
+/* Fewer moving things for learners who ask for it. The bubbles still rise: that is the game. */
+@media (prefers-reduced-motion: reduce) {
+  .bg-skin, .bg-cloud, .bg-aim, .bg-prompt { animation: none; }
+  .bg-hurt, .bg-flash, .bg-ammo, .bg-drop, .bg-fling { display: none; }
+  .bg-float { animation-name: bg-fade; transform: translate(-50%, -110%); }
+  .bg-ring { animation-name: bg-fade; transform: translate(-50%, -50%); }
+  .bg-button:active { transform: none; }
+}
+@keyframes bg-fade { from { opacity: 1; } to { opacity: 0; } }

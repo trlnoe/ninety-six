@@ -166,6 +166,12 @@ export async function recordWrittenSentence(id: string): Promise<WordProgress> {
   return next;
 }
 
+/** The learner found this word in a Game. Playing is not speaking: no spoken day. */
+export async function recordGameAnswer(id: string, xp: number): Promise<void> {
+  await markWordState(id, "recognised");
+  if (xp > 0) await addXp(xp);
+}
+
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();
   const row = await db.get("customResources", unitId);

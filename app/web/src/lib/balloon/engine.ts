@@ -110,6 +110,9 @@ function shuffled<T>(items: T[], random: () => number): T[] {
 
 const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
 
+/** A Stage needs this many words to ask (see `askableWords`). */
+export const MIN_MET_WORDS = 10;
+
 /** Words a Stage may ask: met, and never offensive. */
 export const askableWords = (words: GameWord[]) => words.filter((w) => w.met && !w.flags.includes("offensive"));
 

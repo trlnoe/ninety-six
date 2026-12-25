@@ -45,7 +45,7 @@
 - Level labels (L1 = top 1,000, etc.) and the unit order still reflect the list's ordering at a coarse level; this is the remaining dependency on the list.
 
 ## 2026-12-25 — Games: Balloon Game and Sentence Battle
-Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Built so far: the section with its ticking screen (`/games/words`). The games themselves are not built yet.
+Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY.md`. Built so far: the section with its ticking screen (`/games/words`). Stage 1 of the Balloon Game (`/games/balloon`) can be played; New Words, the other stages, Coins and the Shop are not built yet.
 
 - **Milestone exception:** the games are engagement work (milestone 5), but the maintainer chose to build them now, before the M2 gate (teacher rating of the 10 sample units) is recorded as passed. The gate itself still stands.
 - **Own section:** a "Trò chơi" menu entry opens `/games`, with both games and the screen for ticking Met Words. Separate from `/review`. Build order: ticking + Balloon Game, then Sentence Battle.
@@ -54,7 +54,7 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
 - **Progress rule:** a correct answer gives `recognised` (Balloon Game) or `recalled` (Sentence Battle). Games never add a spoken day (Product goal 1). `/review` sentence *writing* used to add a spoken day, which broke the same rule; fixed on 2026-12-25. Spoken days already given that way cannot be told apart from real ones and were left alone.
 - **A day** runs from midnight to midnight in Vietnam (GMT+7) for every learner, whatever their device says: spoken days, the streak and the daily gift. Until 2026-12-25 days were counted in UTC, so a new one began at 07:00 in Vietnam and one morning could count as two. Days already recorded are left as they are.
 - **Stages:** 10 per game, 3 lives (hearts), 1–3 stars by hearts left; finishing one opens the next, and old ones can be replayed. Stages change difficulty only, never the L1/L2/L3 word band.
-- **Balloon Game** (updated after playing the prototype): 20 words per stage. Soap bubbles drift up in one **continuous stream**; a new word changes only the prompt, and bubbles in the air carry on. The next word is preferably one already on screen. Two bubbles must never both be correct (148 L1 words share a first gloss with another).
+- **Balloon Game** (updated after playing the prototype): 20 words per stage. Soap bubbles drift up in one **continuous stream**; a new word changes only the prompt, and bubbles in the air carry on. The next word is preferably one already on screen. Two bubbles must never both be correct (148 L1 words share a first gloss with another), so two words that share a spelling, or where one's shown meaning is any meaning of the other, never appear in the same stage.
 
   | Stage | Bubbles on screen | Seconds to cross | New element |
   |---|---|---|---|

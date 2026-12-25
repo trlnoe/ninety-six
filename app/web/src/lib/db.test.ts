@@ -57,6 +57,29 @@ describe("writing a sentence in review", () => {
   });
 });
 
+describe("a right answer in a Game", () => {
+  const fix = async () => (await store.getAllWordProgress())["fix|v"];
+
+  it("makes the word recognised and gives the XP, but never a spoken day", async () => {
+    onDay("2026-12-01");
+    await store.recordGameAnswer("fix|v", 2);
+    onDay("2026-12-02");
+    await store.recordGameAnswer("fix|v", 2);
+
+    expect(await fix()).toMatchObject({ state: "recognised", spokenDays: [] });
+    expect((await store.getStats()).xp).toBe(4);
+  });
+
+  it("never lowers a better-known word", async () => {
+    onDay("2026-12-01");
+    await speak("fix|v");
+    await store.recordGameAnswer("fix|v", 0);
+
+    expect(await fix()).toMatchObject({ state: "recalled", spokenDays: ["2026-12-01"] });
+    expect((await store.getStats()).lastDay).toBeNull();
+  });
+});
+
 describe("speaking a self-made sentence", () => {
   it("makes a word used only on the second different day", async () => {
     onDay("2026-12-01");
