@@ -84,6 +84,7 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
 - **XP:** Balloon Game 2 per Met Word, 5 per New Word; Sentence Battle 3 and 8. The New Word bonus is paid once per word.
 - **Misses:** asked once more at the end of the stage without costing a heart, listed with audio, and favoured in the next stage.
 - **Word safety:** offensive words never appear in a game. Sensitive and slang words appear only once met. The export must therefore carry `flags` in `word_map.json`.
+- **Flag list** (2026-12-25): the maintainer approved 136 more entries in `pipeline/lib/flags.txt`. Mild insults (*dumb, jerk, loser*…) are `slang`; words for people (*gay, lesbian, homosexual, queer*) are not flagged. The export reads the list directly, so changing it needs only `make export`.
 - **Too few words:** a game needs 10 Met Words. Below that, offer ticking a lesson or a trial with lesson 1's words that saves nothing.
 - **Art and sound:** own SVG drawings and Web Audio effects with a mute button; correct answers are read aloud. No game library.
 - **Prototype:** `prototype/balloon-game` branch (local, throwaway), `/prototype/ban-bong?variant=D`. Rising balloons per question, a sideways gallery and inflating balloons (A–C) were tried and dropped, because restarting the balloons for each word felt jerky. Rewrite it for the real game.

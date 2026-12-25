@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from pipeline.lib.flags import load_flags
 from pipeline.lib.inflect import inflections
 from pipeline.lib.ipa import ARPABET_TO_IPA
 
@@ -113,6 +114,10 @@ def export_web_bundles(
         for line in lexicon_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    # Read the flags fresh, so editing flags.txt needs only this step again.
+    flags = load_flags()
+    for w in words:
+        w["flags"] = flags.get(w["lemma"].lower(), [])
     lexicon = {w["id"]: w for w in words}
 
     phonemes_data, pairs = export_phonemes_and_pairs(words)
