@@ -2,6 +2,7 @@ import "fake-indexeddb/auto";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { learnedWords } from "./reviewQuiz";
+import { FIRST_OUTFIT, openGiftBox, takeDailyGift } from "./shop";
 
 type Store = typeof import("./db");
 let store: Store;
@@ -125,6 +126,85 @@ describe("Coins and Diamonds", () => {
     expect((await store.getStats()).xp).toBe(0);
     await store.changeMoney({ coins: -10, diamonds: 0 });
     expect(await store.getMoney()).toEqual({ coins: 0, diamonds: 1 });
+  });
+});
+
+describe("the Shop", () => {
+  const PRICES: [id: "party" | "conical" | "sunglasses" | "crown" | "star" | "carrot" | "rainbow", coins: number, diamonds: number][] = [
+    ["party", 20, 0], ["conical", 50, 0], ["sunglasses", 80, 0], ["crown", 0, 5],
+    ["star", 50, 0], ["carrot", 100, 0], ["rainbow", 200, 0],
+  ];
+  const PIG = { hero: "pig", hat: null, sunglasses: false, gun: "bubble" };
+
+  it("starts everyone with a pig and a bubble gun", async () => {
+    expect(await store.getBelongings()).toEqual({ money: { coins: 0, diamonds: 0 }, items: [], outfit: PIG, lastGiftDay: null });
+  });
+
+  it.each(PRICES)("sells %s for %i Coins and %i Diamonds, once, to be worn at once", async (id, coins, diamonds) => {
+    await store.changeMoney({ coins, diamonds });
+    // A fast double tap.
+    const [first, second] = await Promise.all([store.buyItem(id), store.buyItem(id)]);
+    expect(first).toMatchObject({ money: { coins: 0, diamonds: 0 }, items: [id] });
+    expect(second).toBeNull();
+    const { outfit } = await store.getBelongings();
+    expect(Object.values(outfit)).toContain(id === "sunglasses" ? true : id);
+
+    await store.changeMoney({ coins, diamonds });
+    expect(await store.buyItem(id)).toBeNull();
+    expect((await store.getBelongings()).money).toEqual({ coins, diamonds });
+  });
+
+  it.each(PRICES)("does not sell %s for one less", async (id, coins, diamonds) => {
+    const less = { coins: Math.max(0, coins - 1), diamonds: Math.max(0, diamonds - 1) };
+    await store.changeMoney(less);
+    const before = await store.getBelongings();
+    expect(await store.buyItem(id)).toBeNull();
+    expect(await store.getBelongings()).toEqual(before);
+  });
+
+  it("swaps hats and guns, and keeps the Hero", async () => {
+    await store.saveOutfit({ hero: "duck", hat: null, sunglasses: false, gun: "bubble" });
+    await store.changeMoney({ coins: 300, diamonds: 0 });
+    for (const id of ["party", "sunglasses", "star", "conical", "carrot"] as const) await store.buyItem(id);
+    expect((await store.getBelongings()).outfit).toEqual({ hero: "duck", hat: "conical", sunglasses: true, gun: "carrot" });
+  });
+
+  it("puts a new item in every gift box, until everything is owned", async () => {
+    await store.changeMoney({ coins: 80 * 8, diamonds: 0 });
+    for (let n = 1; n <= 7; n++) expect(new Set((await store.openGiftBox())!.items).size).toBe(n);
+    expect(await store.openGiftBox()).toBeNull();
+    expect((await store.getBelongings()).money.coins).toBe(80);
+  });
+
+  it("does not sell a gift box for 79 Coins, and gives every item the same chance", async () => {
+    await store.changeMoney({ coins: 79, diamonds: 9 });
+    expect(await store.openGiftBox()).toBeNull();
+
+    await store.changeMoney({ coins: 1, diamonds: 0 });
+    const has = await store.getBelongings();
+    const found = Array.from({ length: 70 }, (_, i) => openGiftBox(has, () => i / 70)!.items[0]);
+    for (const [id] of PRICES) expect(found.filter((f) => f === id)).toHaveLength(10);
+  });
+
+  it("gives 10, 15, 20 or 30 Coins once a day, from midnight in Vietnam", async () => {
+    vi.setSystemTime(new Date("2026-12-04T16:59:00Z"));
+    const [gift, again] = await Promise.all([store.takeDailyGift(() => 0), store.takeDailyGift(() => 0)]);
+    expect(gift).toMatchObject({ money: { coins: 10 }, lastGiftDay: "2026-12-04" });
+    expect(again).toBeNull();
+
+    vi.setSystemTime(new Date("2026-12-04T17:00:00Z"));
+    expect(await store.takeDailyGift(() => 0.99)).toMatchObject({ money: { coins: 40 }, lastGiftDay: "2026-12-05" });
+    const gifts = [0, 0.25, 0.5, 0.75].map(
+      (r) => takeDailyGift({ money: { coins: 0, diamonds: 0 }, items: [], outfit: FIRST_OUTFIT, lastGiftDay: null }, "2026-12-06", () => r)!.money.coins
+    );
+    expect(gifts).toEqual([10, 15, 20, 30]);
+  });
+
+  it("changes 50 Coins into 1 Diamond", async () => {
+    await store.changeMoney({ coins: 99, diamonds: 0 });
+    expect(await store.buyDiamond()).toMatchObject({ money: { coins: 49, diamonds: 1 } });
+    expect(await store.buyDiamond()).toBeNull();
+    expect((await store.getBelongings()).money).toEqual({ coins: 49, diamonds: 1 });
   });
 });
 
@@ -403,6 +483,31 @@ describe("importing a progress file", () => {
     }
   });
 
+  it("keeps items from both sides, the later gift day, and this computer's outfit if it has one", async () => {
+    onDay("2026-12-04");
+    await store.takeDailyGift(() => 0);
+    await store.changeMoney({ coins: 100, diamonds: 0 });
+    await store.buyItem("party");
+    const file = await store.exportProgressJson();
+
+    await openNewComputer();
+    await store.importProgressJson(file);
+    const party = { hero: "pig", hat: "party", sunglasses: false, gun: "bubble" };
+    expect(await store.getBelongings()).toEqual({ money: { coins: 90, diamonds: 0 }, items: ["party"], outfit: party, lastGiftDay: "2026-12-04" });
+    expect(await store.takeDailyGift()).toBeNull();
+
+    await openNewComputer();
+    onDay("2026-12-05");
+    await store.takeDailyGift(() => 0);
+    await store.changeMoney({ coins: 50, diamonds: 0 });
+    await store.buyItem("star");
+    await store.importProgressJson(file);
+    const { items, outfit, lastGiftDay } = await store.getBelongings();
+    expect([...items].sort()).toEqual(["party", "star"]);
+    expect(outfit).toEqual({ hero: "pig", hat: null, sunglasses: false, gun: "star" });
+    expect(lastGiftDay).toBe("2026-12-05");
+  });
+
   /** Everything a learner can build up, as it would be exported. */
   async function playEverything() {
     onDay("2026-12-04");
@@ -411,7 +516,9 @@ describe("importing a progress file", () => {
     await store.untickWords(["help|v"]);
     await store.saveGameSettings({ newWords: false });
     await store.recordStars(1, 2);
-    await store.changeMoney({ coins: 12, diamonds: 3 });
+    await store.changeMoney({ coins: 112, diamonds: 3 });
+    await store.buyItem("carrot");
+    await store.takeDailyGift(() => 0);
     await store.saveUnitStep(LESSON, 3, 2);
     await store.addCustomResource(LESSON, link("https://a.example"));
     await store.toggleDoneResource(LESSON, "https://a.example");
@@ -532,6 +639,10 @@ describe("importing a progress file", () => {
       ["has too many Stages", file({ games: { untickedWords: [], balloonStars: Array(11).fill(1) } })],
       ["has less than no Coins", file({ games: { untickedWords: [], money: { coins: -5, diamonds: 0 } } })],
       ["has no Diamonds field", file({ games: { untickedWords: [], money: { coins: 5 } } })],
+      ["has an item the Shop does not sell", file({ games: { untickedWords: [], items: ["laser"] } })],
+      ["has a Hero nobody knows", file({ games: { untickedWords: [], outfit: { hero: "cat", hat: null, sunglasses: false, gun: "bubble" } } })],
+      ["wears a hat it does not own", file({ games: { untickedWords: [], outfit: { hero: "pig", hat: "crown", sunglasses: false, gun: "bubble" } } })],
+      ["has a broken gift day", file({ games: { untickedWords: [], lastGiftDay: "today" } })],
       ["has a broken games section", file({ games: 5 })],
       ["has broken XP", file({ stats: { xp: "lots", streak: 1, lastDay: null } })],
     ])("%s", async (_, raw) => {

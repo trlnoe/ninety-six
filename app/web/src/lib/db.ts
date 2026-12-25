@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase, type StoreNames } from "idb";
 import { today, yesterday } from "./day";
 import {
   PROGRESS_FILE_VERSION,
+  later,
   mergeLinks,
   mergeMoney,
   mergeStars,
@@ -13,6 +14,8 @@ import {
   type ProgressFile,
   type UnitLinks,
 } from "./progressFile";
+import * as shop from "./shop";
+import type { Belongings, ItemId, Outfit } from "./shop";
 import type {
   GameSettings,
   LearnerStats,
@@ -233,6 +236,53 @@ export async function changeMoney(change: Money): Promise<void> {
   });
 }
 
+const ITEMS = "ownedItems";
+const OUTFIT = "outfit";
+const LAST_GIFT_DAY = "lastGiftDay";
+
+type MetaRow = { value: unknown } | undefined;
+const itemsIn = (row: MetaRow) => (row?.value as ItemId[] | undefined) ?? [];
+const outfitIn = (row: MetaRow) => (row?.value as Outfit | undefined) ?? null;
+const giftDayIn = (row: MetaRow) => (row?.value as string | undefined) ?? null;
+
+async function belongingsIn(get: (key: string) => Promise<MetaRow>): Promise<Belongings> {
+  return {
+    money: moneyIn(await get(MONEY)),
+    items: itemsIn(await get(ITEMS)),
+    outfit: outfitIn(await get(OUTFIT)) ?? shop.FIRST_OUTFIT,
+    lastGiftDay: giftDayIn(await get(LAST_GIFT_DAY)),
+  };
+}
+
+export async function getBelongings(): Promise<Belongings> {
+  const { store } = (await getDB()).transaction("meta");
+  return belongingsIn((key) => store.get(key));
+}
+
+/** One deal, all of it or none: nothing can come between looking at the money and taking it. */
+async function deal(make: (has: Belongings) => Belongings | null): Promise<Belongings | null> {
+  const tx = (await getDB()).transaction("meta", "readwrite");
+  const after = make(await belongingsIn((key) => tx.store.get(key)));
+  if (after) {
+    await tx.store.put({ key: MONEY, value: after.money });
+    await tx.store.put({ key: ITEMS, value: after.items });
+    await tx.store.put({ key: OUTFIT, value: after.outfit });
+    if (after.lastGiftDay) await tx.store.put({ key: LAST_GIFT_DAY, value: after.lastGiftDay });
+  }
+  await tx.done;
+  return after;
+}
+
+// Each returns what the learner has afterwards, or null, with nothing changed, if the deal cannot be made.
+export const buyItem = (id: ItemId) => deal((has) => shop.buyItem(has, id));
+export const openGiftBox = (random = Math.random) => deal((has) => shop.openGiftBox(has, random));
+export const takeDailyGift = (random = Math.random) => deal((has) => shop.takeDailyGift(has, today(), random));
+export const buyDiamond = () => deal(shop.buyDiamond);
+
+export async function saveOutfit(outfit: Outfit): Promise<void> {
+  await (await getDB()).put("meta", { key: OUTFIT, value: outfit });
+}
+
 export async function getCustomResources(unitId: string): Promise<ResourceItem[]> {
   const db = await getDB();
   const row = await db.get("customResources", unitId);
@@ -330,6 +380,9 @@ export async function exportProgressJson(): Promise<string> {
       settings: ((await db.get("meta", SETTINGS))?.value as GameSettings | undefined) ?? null,
       balloonStars: starsIn(await db.get("meta", BALLOON_STARS)),
       money: moneyIn(await db.get("meta", MONEY)),
+      items: itemsIn(await db.get("meta", ITEMS)),
+      outfit: outfitIn(await db.get("meta", OUTFIT)),
+      lastGiftDay: giftDayIn(await db.get("meta", LAST_GIFT_DAY)),
     },
     stats: ((await db.get("meta", "stats"))?.value as LearnerStats | undefined) ?? null,
   };
@@ -376,6 +429,12 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     await meta.put({ key: BALLOON_STARS, value: mergeStars(starsHere, file.games.balloonStars) });
     const moneyHere = moneyIn(await meta.get(MONEY));
     await meta.put({ key: MONEY, value: mergeMoney(moneyHere, file.games.money) });
+    await meta.put({ key: ITEMS, value: union(itemsIn(await meta.get(ITEMS)), file.games.items) });
+    if (file.games.outfit && !(await meta.get(OUTFIT))) await meta.put({ key: OUTFIT, value: file.games.outfit });
+    if (file.games.lastGiftDay) {
+      const day = later(giftDayIn(await meta.get(LAST_GIFT_DAY)) ?? "", file.games.lastGiftDay);
+      await meta.put({ key: LAST_GIFT_DAY, value: day });
+    }
     if (file.stats) {
       const here = (await meta.get("stats"))?.value as LearnerStats | undefined;
       await meta.put({ key: "stats", value: mergeStats(here, file.stats) });

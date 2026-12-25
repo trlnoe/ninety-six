@@ -1,6 +1,7 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import { MAX_STARS, STAGES } from "./balloon/engine";
+import { ITEMS, type ItemId, type Outfit } from "./shop";
 import type { GameSettings, LearnerStats, Money, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
@@ -24,6 +25,11 @@ export interface GamesSection {
   /** The best stars of each Balloon Game Stage won, from Stage 1 up. */
   balloonStars: number[];
   money: Money;
+  /** Bought in the Shop, or found in a gift box. */
+  items: ItemId[];
+  /** Null if the learner never changed it. */
+  outfit: Outfit | null;
+  lastGiftDay: string | null;
 }
 
 export interface ProgressFile {
@@ -44,7 +50,7 @@ export interface ProgressFile {
 // Each merge keeps the better or fuller of the two sides, so importing never takes
 // progress away and importing the same file twice changes nothing.
 
-const later = (a: string, b: string) => (a > b ? a : b);
+export const later = (a: string, b: string) => (a > b ? a : b);
 
 export function union<T>(here: T[], file: T[]): T[] {
   return Array.from(new Set([...here, ...file]));
@@ -123,6 +129,16 @@ const isLinks = (v: unknown) =>
 
 const isDone = (v: unknown) => isObject(v) && isText(v.unitId) && isListOf(v.urls, isText);
 
+const isItem = (v: unknown) => ITEMS.some((i) => i.id === v);
+
+/** Every part known, and owned according to the same file. */
+const isOutfit = (v: unknown, owned: unknown[]) =>
+  isObject(v) &&
+  ["pig", "duck", "chicken"].includes(v.hero as string) &&
+  (v.hat === null || ITEMS.some((i) => i.kind === "hat" && i.id === v.hat && owned.includes(i.id))) &&
+  (v.sunglasses === false || (v.sunglasses === true && owned.includes("sunglasses"))) &&
+  (v.gun === "bubble" || ITEMS.some((i) => i.kind === "gun" && i.id === v.gun && owned.includes(i.id)));
+
 const isGames = (v: unknown) =>
   isObject(v) &&
   isListOf(v.untickedWords, isText) &&
@@ -131,12 +147,23 @@ const isGames = (v: unknown) =>
   isObject(v.money) &&
   isCount(v.money.coins) &&
   isCount(v.money.diamonds) &&
+  isListOf(v.items, isItem) &&
+  (v.outfit === null || isOutfit(v.outfit, v.items as unknown[])) &&
+  (v.lastGiftDay === null || isDay(v.lastGiftDay)) &&
   (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
 
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));
 
-const noGames: GamesSection = { untickedWords: [], settings: null, balloonStars: [], money: { coins: 0, diamonds: 0 } };
+const noGames: GamesSection = {
+  untickedWords: [],
+  settings: null,
+  balloonStars: [],
+  money: { coins: 0, diamonds: 0 },
+  items: [],
+  outfit: null,
+  lastGiftDay: null,
+};
 
 /** Check a whole progress file before any of it is used. Throws ProgressFileError. */
 export function parseProgressFile(rawJson: string): ProgressFile {
