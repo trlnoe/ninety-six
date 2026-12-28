@@ -118,34 +118,36 @@ const BANDS: Band[] = [
 ];
 /**
  * What each Stage asks: its length band (null: all of them, mixed), how many distractor Tiles (least, most),
- * whether the Monster walks, and whether the sentence is typed instead of built from Tiles.
+ * how slowly the Monster walks (1: the usual time), and whether the sentence is typed instead of built from Tiles.
  */
 interface StageRule {
   band: number | null;
   extras: [number, number];
-  walks: boolean;
+  slower: number;
   typed: boolean;
 }
-const SHORT: StageRule = { band: 0, extras: [0, 0], walks: false, typed: false };
-const MIDDLE: StageRule = { band: 1, extras: [2, 2], walks: false, typed: false };
-const LONG: StageRule = { band: 2, extras: [3, 4], walks: true, typed: false };
-const TYPED: StageRule = { band: null, extras: [0, 0], walks: true, typed: true };
+/** The first Stages give time to learn the game; typing takes longer than tapping Tiles. */
+const SHORT: StageRule = { band: 0, extras: [0, 0], slower: 1.5, typed: false };
+const MIDDLE: StageRule = { band: 1, extras: [2, 2], slower: 1, typed: false };
+const LONG: StageRule = { band: 2, extras: [3, 4], slower: 1, typed: false };
+const TYPED: StageRule = { band: null, extras: [0, 0], slower: 1.5, typed: true };
 const RULES: StageRule[] = [SHORT, SHORT, SHORT, MIDDLE, MIDDLE, MIDDLE, LONG, LONG, LONG, TYPED];
 export const STAGES = RULES.length;
 const rule = (number: number) => RULES[number - 1];
-/** The Monster walks towards the Hero in this Stage. */
-export const walks = (s: Pick<Battle, "number">): boolean => rule(s.number).walks;
 /** The learner types the sentence in this Stage (the last), instead of building it from Tiles. */
 export const isTyped = (s: Pick<Battle, "number">): boolean => rule(s.number).typed;
 /** The worm, and from Stage 6 the zombie. */
 export const monsterOf = (number: number): "worm" | "zombie" => (number >= 6 ? "zombie" : "worm");
 const WALK_SECONDS = 4;
 const WALK_SECONDS_PER_WORD = 1.5;
-/** Typing takes longer than tapping Tiles. */
-const TYPING_SLOWER = 1.5;
-/** Seconds the Monster takes to reach the Hero with the current sentence. */
+/**
+ * Seconds the Monster takes to reach the Hero with the current sentence: the clock of every sentence,
+ * in every Stage. Reaching the Hero, it eats it (a miss).
+ */
 export const walkSeconds = (s: Pick<Battle, "sentence" | "number">): number =>
-  (WALK_SECONDS + WALK_SECONDS_PER_WORD * s.sentence.tiles.length) * (isTyped(s) ? TYPING_SLOWER : 1);
+  (WALK_SECONDS + WALK_SECONDS_PER_WORD * s.sentence.tiles.length) * rule(s.number).slower;
+/** Seconds left before the Monster arrives. */
+export const timeLeft = (s: Battle): number => walkSeconds(s) - s.walked;
 /** How many Stages the learner may start, given the best stars of each one won. Winning opens the next. */
 export const openStages = (stars: number[]): number => Math.min(STAGES, stars.length + 1);
 
@@ -312,7 +314,7 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
       if (s.phase === "paused") s.phase = "play";
       break;
     case "tick":
-      if (playing && !s.miss && walks(s)) walk(s, event.seconds, happened);
+      if (playing && !s.miss) walk(s, event.seconds, happened);
       break;
     case "place":
       if (playing && !s.miss && s.tiles.some((t) => t.id === event.tile) && !s.placed.includes(event.tile)) {

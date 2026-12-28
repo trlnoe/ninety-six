@@ -1,7 +1,14 @@
 /** The Sentence Battle's Monsters. Our own cartoon drawings: nothing hurts more than a squint. */
 
-/** The worm of Stages 1–5. `hit`: it has just been attacked. */
-export const Worm = ({ hit = false, className = "h-full" }: { hit?: boolean; className?: string }) => (
+/** How a Monster looks: `hit` when attacked, `eating` when it has reached the Hero. */
+interface MonsterProps {
+  hit?: boolean;
+  eating?: boolean;
+  className?: string;
+}
+
+/** The worm of Stages 1–5. */
+export const Worm = ({ hit = false, eating = false, className = "h-full" }: MonsterProps) => (
   <svg viewBox="0 0 200 100" className={className} aria-hidden>
     {[
       [48, 74],
@@ -32,7 +39,13 @@ export const Worm = ({ hit = false, className = "h-full" }: { hit?: boolean; cla
         <circle cx="149" cy="44" r="3" fill="#1e293b" />
       </>
     )}
-    {hit ? (
+    {eating ? (
+      <g>
+        <ellipse cx="139" cy="61" rx="13" ry="11" fill="#7f1d1d" stroke="#1e293b" strokeWidth="2.5" />
+        <path d="M130 54l3 5 3-5 3 5 3-5 3 5 3-5" fill="#fff" stroke="#fff" strokeWidth="1" strokeLinejoin="round" />
+        <ellipse cx="140" cy="66" rx="6" ry="3.5" fill="#f472b6" />
+      </g>
+    ) : hit ? (
       <ellipse cx="138" cy="61" rx="6" ry="5" fill="#1e293b" />
     ) : (
       <path d="M127 58q11 9 22 0" fill="none" stroke="#1e293b" strokeWidth="2.5" strokeLinecap="round" />
@@ -40,8 +53,8 @@ export const Worm = ({ hit = false, className = "h-full" }: { hit?: boolean; cla
   </svg>
 );
 
-/** The zombie of Stages 6–10: a sleepy green fellow in a torn shirt, arms out. `hit`: it has just been attacked. */
-export const Zombie = ({ hit = false, className = "h-full" }: { hit?: boolean; className?: string }) => (
+/** The zombie of Stages 6–10: a sleepy green fellow in a torn shirt, arms out. */
+export const Zombie = ({ hit = false, eating = false, className = "h-full" }: MonsterProps) => (
   <svg viewBox="0 0 200 100" className={className} aria-hidden>
     {/* Legs and shoes */}
     <path d="M114 80v14M132 80v14" stroke="#475569" strokeWidth="9" strokeLinecap="round" />
@@ -69,7 +82,12 @@ export const Zombie = ({ hit = false, className = "h-full" }: { hit?: boolean; c
         <path d="M122 21q6-3 11 0" stroke="#3f6212" strokeWidth="2" fill="none" strokeLinecap="round" />
       </>
     )}
-    {hit ? (
+    {eating ? (
+      <g>
+        <ellipse cx="137" cy="42" rx="9" ry="7.5" fill="#7f1d1d" stroke="#1e293b" strokeWidth="2" />
+        <path d="M130 37l2.5 4 2.5-4 2.5 4 2.5-4 2.5 4" fill="#fff" stroke="#fff" strokeWidth="1" strokeLinejoin="round" />
+      </g>
+    ) : hit ? (
       <ellipse cx="136" cy="42" rx="5" ry="4" fill="#1e293b" />
     ) : (
       <path d="M129 41q7 4 14-1" fill="none" stroke="#1e293b" strokeWidth="2.5" strokeLinecap="round" />

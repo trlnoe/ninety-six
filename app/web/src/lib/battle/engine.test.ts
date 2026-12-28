@@ -20,8 +20,8 @@ import {
   monsterOf,
   openStages,
   step,
+  timeLeft,
   walkSeconds,
-  walks,
 } from "./engine";
 import { markedWords, tilesOf } from "./marking";
 
@@ -499,11 +499,18 @@ describe("Stage 10, typed", () => {
   });
 });
 
-describe("the walking Monster (Stages 7–9)", () => {
+describe("the walking Monster: the clock of every sentence", () => {
   const long = () => sentencesOf(8, 10);
 
-  it("walks only in Stages 7–9, and reaches the Hero in 4 s + 1.5 s a word", () => {
-    expect([1, 4, 6, 7, 9].map((number) => walks({ number }))).toEqual([false, false, false, true, true]);
+  it("reaches the Hero in 4 s + 1.5 s a word, 1.5 times that in Stages 1–3 and 10", () => {
+    const sentence = sentencesOf(4, 1)[0];
+    expect([1, 3, 4, 6, 7, 9, 10].map((number) => walkSeconds({ number, sentence }))).toEqual([15, 15, 10, 10, 10, 10, 15]);
+    const first = new Play(sentencesOf(4, 10), 1, 1).begin();
+    first.wait(14.9);
+    expect(first.log).toEqual([]);
+    expect(timeLeft(first.battle)).toBeCloseTo(0.1);
+    first.wait(0.15);
+    expect(first.log[0]).toMatchObject({ type: "missed", reached: true });
     const play = new Play(long(), 1, 7).begin();
     expect(walkSeconds(play.battle)).toBe(16);
     play.wait(15.9);
@@ -513,10 +520,7 @@ describe("the walking Monster (Stages 7–9)", () => {
     expect(play.battle.hearts).toBe(MAX_HEARTS - 1);
   });
 
-  it("stands still in Stage 1, before the start, while paused and while the Model Sentence is shown", () => {
-    const still = new Play(long(), 1, 1).begin();
-    still.wait(30);
-    expect(still.battle.walked).toBe(0);
+  it("stands still before the start, while paused and while the Model Sentence is shown", () => {
     const play = new Play(long(), 1, 7);
     play.wait(5);
     play.begin().send({ type: "pause" });

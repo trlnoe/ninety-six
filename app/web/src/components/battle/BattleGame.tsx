@@ -19,8 +19,8 @@ import {
   allPlaced,
   isTyped,
   monsterOf,
+  timeLeft,
   walkSeconds,
-  walks,
   createBattle,
   step,
 } from "@/lib/battle/engine";
@@ -47,6 +47,10 @@ const PRAISE: Record<number, string> = { 3: "Hay quá!", 5: "Tuyệt vời!" };
 
 /** A slow frame must not make the Monster leap. */
 const LONGEST_FRAME = 0.05;
+/** How long the Monster eats the Hero before it pops out again. */
+const EAT_MS = 1500;
+/** In the last seconds before the Monster arrives, it trembles and the clock ticks. */
+const HURRY_SECONDS = 3;
 /** Room the Hero takes at the left of the fight, in pixels. */
 const HERO_ROOM = 96;
 
@@ -84,6 +88,8 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
   const [said, setSaid] = useState<Said | null>(null);
   const [hurt, setHurt] = useState(0);
   const [hit, setHit] = useState(0);
+  /** The Monster has reached the Hero and is eating it, for a moment. */
+  const [eating, setEating] = useState(0);
   const [saveFailed, setSaveFailed] = useState(false);
   const mute = useRef(muted);
   mute.current = muted;
@@ -121,6 +127,27 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
     );
   }, []);
 
+  /** The Monster bites, the Hero vanishes into its mouth, and pops out again unhurt. */
+  const eat = useCallback(() => {
+    setEating((n) => n + 1);
+    setTimeout(() => setEating((n) => n - 1), EAT_MS);
+    if (calm()) return;
+    monster.current?.animate(
+      [{ transform: "none" }, { transform: "scale(1.2)", offset: 0.15 }, { transform: "scale(.92)", offset: 0.3 }, { transform: "none" }],
+      { duration: 700 },
+    );
+    hero.current?.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: "translateX(40px) scale(.25) rotate(-25deg)", opacity: 0, offset: 0.25 },
+        { transform: "translateX(40px) scale(.25)", opacity: 0, offset: 0.7 },
+        { transform: "translateY(-24px) scale(1.15)", opacity: 1, offset: 0.85 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: EAT_MS, easing: "ease-out" },
+    );
+  }, []);
+
   /** Turn what happened into sound, animation and saved progress. */
   const react = useCallback(
     (happened: Happening[]) => {
@@ -150,6 +177,10 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
             play(sounds.heart);
             break;
           case "missed":
+            if (h.reached) {
+              eat();
+              play(sounds.chomp);
+            }
             if (!h.free) {
               setHurt((n) => n + 1);
               setTimeout(() => setHurt((n) => n - 1), 500);
@@ -161,7 +192,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
                 })),
                 { duration: 300 },
               );
-            play(sounds.missed);
+            if (!h.reached) play(sounds.missed);
             break;
           case "won":
             save(() => recordBattleStars(live.current.number, h.stars));
@@ -173,7 +204,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
         }
       }
     },
-    [attack, save],
+    [attack, eat, save],
   );
 
   const send = useCallback(
@@ -192,14 +223,24 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
     let frame = 0;
     let last = performance.now();
     let shown = 0;
+    /** The whole seconds left when the clock last ticked aloud. */
+    let ticked = 0;
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const seconds = Math.min(LONGEST_FRAME, (now - last) / 1000);
       last = now;
       const b = live.current;
-      if (!walks(b)) return;
-      if (b.phase === "play" && !b.miss) send({ type: "tick", seconds });
+      const walking = b.phase === "play" && !b.miss;
+      if (walking) send({ type: "tick", seconds });
       if (!arena.current || !walker.current) return;
+      // The last seconds: the Monster trembles and the clock ticks.
+      const left = timeLeft(live.current);
+      const hurry = walking && !live.current.miss && left <= HURRY_SECONDS;
+      walker.current.classList.toggle("btl-hurry", hurry);
+      if (hurry && Math.ceil(left) !== ticked) {
+        ticked = Math.ceil(left);
+        if (!mute.current) sounds.tick();
+      } else if (!hurry) ticked = 0;
       const room = arena.current.clientWidth - HERO_ROOM - walker.current.offsetWidth;
       const target = (live.current.walked / walkSeconds(live.current)) * Math.max(0, room);
       // Forwards in step with the clock; back again in a quick hop.
@@ -330,6 +371,11 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
           <div ref={hero} className="relative z-10">
             <HeroArt outfit={outfit} />
           </div>
+          {eating > 0 && (
+            <span className="bln-prompt pointer-events-none absolute left-20 top-12 z-20 text-3xl font-bold text-rose-600" style={{ textShadow: "0 2px 0 #fff" }}>
+              Ăm!
+            </span>
+          )}
           {said?.praise && (
             <div
               key={said.id}
@@ -355,11 +401,14 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
               ))}
             </div>
             <div ref={monster}>
-              <div className={`h-24 w-40 ${hit ? "" : "btl-idle"}`} style={{ transform: "scaleX(-1)" }}>
+              <div
+                className={`h-24 w-40 ${hit || eating ? "" : phase === "play" && !miss ? "btl-walk" : "btl-idle"}`}
+                style={{ transform: "scaleX(-1)" }}
+              >
                 {monsterOf(number) === "zombie" ? (
-                  <Zombie hit={hit > 0} className="h-full w-full" />
+                  <Zombie hit={hit > 0} eating={eating > 0} className="h-full w-full" />
                 ) : (
-                  <Worm hit={hit > 0} className="h-full w-full" />
+                  <Worm hit={hit > 0} eating={eating > 0} className="h-full w-full" />
                 )}
               </div>
             </div>
@@ -461,7 +510,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
         {miss ? (
           <div role="alert" className="mt-3 rounded-2xl bg-white p-3 text-center shadow-lg">
             <p className="text-sm font-bold text-rose-600">
-              {miss.reached ? "Quái vật tới nơi rồi!" : "Chưa đúng."} {miss.costHeart && "−1 mạng."} Câu mẫu:
+              {miss.reached ? "Bị quái vật ăn mất rồi!" : "Chưa đúng."} {miss.costHeart && "−1 mạng."} Câu mẫu:
             </p>
             <button
               type="button"

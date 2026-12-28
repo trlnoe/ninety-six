@@ -5,6 +5,11 @@
 .btl-tile:focus-visible { outline: 4px solid #ec4899; outline-offset: 2px; }
 .btl-gap { border-radius: 14px; background: #0f172a1f; min-height: 46px; }
 .btl-idle { animation: btl-idle 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+/* The Monster on its way: a worm inches, a zombie sways; in the last seconds, both tremble. */
+.btl-walk { animation: btl-walk .5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes btl-walk { from { transform: scaleX(-1) scaleY(1) rotate(0deg); } to { transform: scaleX(-1.1) scaleY(.9) rotate(-3deg); } }
+.btl-hurry .btl-walk { animation-duration: .16s; }
+.btl-hurry { filter: drop-shadow(0 0 6px #f43f5e); }
 @keyframes btl-idle { from { transform: scaleX(-1) scaleY(1); } to { transform: scaleX(-1.04) scaleY(.94); } }
 .btl-float { position: absolute; animation: btl-float 1s ease-out forwards; white-space: nowrap; pointer-events: none; }
 @keyframes btl-float { 0% { transform: translate(-50%, 0) scale(.6); } 25% { transform: translate(-50%, -20px) scale(1.2); } 100% { transform: translate(-50%, -70px); opacity: 0; } }
@@ -12,7 +17,7 @@
 @keyframes btl-fade { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .btl-idle { animation: none; transform: scaleX(-1); }
+  .btl-idle, .btl-walk { animation: none; transform: scaleX(-1); }
   .btl-float { animation-name: btl-fade; transform: translate(-50%, -30px); }
   .btl-hurt { display: none; }
   .btl-tile:active { transform: none; }

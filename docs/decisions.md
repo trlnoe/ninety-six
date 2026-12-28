@@ -121,3 +121,12 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - The answer box is a two-line text box with phone help switched off (no auto-capitals, autocorrect, spellcheck or suggestions); Enter checks, Shift+Enter is ignored. A pause keeps what was typed; a new sentence clears it.
   - While typing, the game shrinks to the part of the screen the phone keyboard leaves (`visualViewport`), so the Vietnamese sentence and the Monster stay in sight.
   - Spelling must be right: as agreed, no typo tolerance. "Câu của tui cũng đúng" is offered after a wrong typed sentence as after wrong Tiles.
+
+## 2026-12-28 — Sentence Battle: the Monster walks in every Stage
+The maintainer asked for more suspense: a countdown on every sentence, shown by the Monster coming to eat the Hero. This replaces "the Monster walks in Stages 7–10".
+
+- The Monster walks in every Stage, from the start of each sentence: 4 seconds + 1.5 seconds per word, times 1.5 in Stages 1–3 (to learn the game) and in Stage 10 (typing). Numbers to be tuned after play.
+- Reaching the Hero, it eats it, cartoon style: the Hero vanishes into its open mouth with "Ăm!" and pops out again unhurt. As before, that costs a heart, the Model Sentence is shown, the Monster steps back and the sentence returns at the end.
+- In its last 3 seconds it trembles and a clock ticks each second.
+- The freeze (ticket 07) follows the walk: it is sold in every Stage, not only 7–10.
+

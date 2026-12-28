@@ -54,6 +54,9 @@ export const sounds = {
     tone(900, 600, 0.14, "square", 0.05, 0.09);
     [2100, 2500, 2200].forEach((f, i) => tone(f, f * 1.25, 0.07, "sine", 0.1, 1.05 + i * 0.13));
   },
+  /** Sentence Battle: the Monster bites, and the clock's last seconds. */
+  chomp: () => [0, 0.16].forEach((d) => tone(320, 110, 0.1, "square", 0.14, d)),
+  tick: () => tone(1250, 1250, 0.035, "square", 0.05),
   won: () => [520, 660, 780].forEach((f, i) => tone(f, f * 1.5, 0.25, "sine", 0.2, i * 0.15)),
   lost: () => [400, 330, 260].forEach((f, i) => tone(f, f * 0.9, 0.25, "triangle", 0.15, i * 0.18)),
 };
