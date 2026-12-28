@@ -254,6 +254,11 @@ missions:
 extra_vocab:
   cowboy: cao bồi
   stage: sân khấu
+names:
+- Boy
+- Jake
+- Chloe
+- Wild Cows
 word_notes:
   hell|n:
     gloss_vi: địa ngục; (lóng) cực kỳ, quá trời

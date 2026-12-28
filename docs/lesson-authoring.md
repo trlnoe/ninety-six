@@ -29,7 +29,7 @@ cast: [Boy, Jake]                # tên nhân vật
 names: [Chicago]                 # danh từ riêng khác (địa danh, quốc tịch…)
 extra_vocab: {towel: "khăn tắm"} # từ khó ngoài bài, có nghĩa tiếng Việt
 words:                           # MỖI từ của unit một mục
-  be|v: {gloss_vi, note_vi?, chunks, example, example_vi, dialogue_exempt?}
+  be|v: {gloss_vi, note_vi?, chunks, example, example_vi, dialogue_exempt?, accepted?}
 dialogues:                       # 1–4 đoạn, mỗi đoạn 6–16 câu
   - {title_vi, title_en, situation_vi, lines: [{speaker, en, vi}]}
 missions:                        # ≥ 3 nhiệm vụ nói về bản thân người học
@@ -51,6 +51,7 @@ make test
 - Mỗi từ của unit có nghĩa, câu ví dụ (chứa đúng từ đó, 4–20 từ) và bản dịch.
 - Mỗi từ xuất hiện ít nhất một lần trong hội thoại. Riêng từ thô tục (`flags: offensive`) có thể đặt `dialogue_exempt: true`, khi đó bắt buộc có `note_vi`.
 - Mọi câu hội thoại đều có bản dịch, không quá 28 từ.
+- `accepted` (tuỳ chọn): những cách nói khác cũng đúng của câu ví dụ, để game Đấu câu chấm đúng khi người học viết khác câu mẫu. Ví dụ câu mẫu "Look at that dog! It's so big." thì có thể thêm `accepted: ["Look at that dog! It is so big."]`. Mỗi câu được kiểm tra như câu ví dụ: chứa đúng từ đó, 4–20 từ, nằm trong giới hạn từ vựng, và không trùng câu mẫu.
 - **Giới hạn từ vựng:** ngoài từ của bài, tên riêng và số, chỉ dùng từ trong nhóm 2.000 từ thông dụng nhất (L1), 3.500 (L2) hoặc 5.062 (L3). Cần từ khó hơn thì khai báo trong `extra_vocab` kèm nghĩa; người học sẽ thấy danh sách này.
 - Tài liệu có URL hợp lệ, `kind` thuộc `pronunciation | search | article | video | podcast`, và có `task_vi`.
 

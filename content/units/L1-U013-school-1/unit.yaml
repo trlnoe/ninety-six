@@ -217,6 +217,11 @@ missions:
     advice.
 extra_vocab:
   nineteen: mười chín
+names:
+- Boy
+- Jake
+- Tom
+- Professor Brown
 word_notes:
   know|v:
     gloss_vi: biết

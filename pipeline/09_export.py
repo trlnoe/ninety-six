@@ -130,6 +130,8 @@ def export_web_bundles(
     unit_summaries: list[dict] = []
     authored_gloss: dict[str, str] = {}
     authored_example: dict[str, str] = {}
+    authored_example_vi: dict[str, str] = {}
+    authored_accepted: dict[str, list[str]] = {}
     for u_dir in sorted(units_dir.iterdir()):
         unit_file = u_dir / "unit.yaml"
         if not unit_file.exists():
@@ -153,6 +155,11 @@ def export_web_bundles(
                 authored_gloss[wid] = note.get("gloss_vi", w["gloss_vi"])
                 if note.get("example"):
                     authored_example[wid] = note["example"]
+                if note.get("example_vi"):
+                    authored_example_vi[wid] = note["example_vi"]
+                if note.get("accepted"):
+                    authored_accepted[wid] = list(note["accepted"])
+                w["accepted"] = list(note.get("accepted") or [])
                 w["gloss_vi"] = note.get("gloss_vi", w["gloss_vi"])
                 w["natural_example"] = note.get("example", w.get("natural_example"))
                 w["example_vi"] = note.get("example_vi")
@@ -180,6 +187,7 @@ def export_web_bundles(
                 "title_vi": unit["title_vi"],
                 "theme_title_vi": unit.get("theme_title_vi"),
                 "authored": bool(unit.get("authored")),
+                "names": unit.get("names") or [],
                 "word_count": len(unit_words),
                 "drill_count": len(drills),
                 "resource_count": len(resources),
@@ -205,6 +213,9 @@ def export_web_bundles(
             or lexicon[wid].get("example"),
             # Our own labels (pipeline/lib/flags.txt); games use them to filter words.
             "flags": lexicon[wid]["flags"],
+            # The Model Sentence's translation and other right wordings (Sentence Battle).
+            **({"example_vi": authored_example_vi[wid]} if wid in authored_example_vi else {}),
+            **({"accepted": authored_accepted[wid]} if wid in authored_accepted else {}),
         }
         for summary in unit_summaries
         for wid in sorted(

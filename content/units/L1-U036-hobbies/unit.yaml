@@ -276,6 +276,12 @@ extra_vocab:
   subtitles: phụ đề
   soccer: bóng đá
   ninety: chín mươi
+names:
+- Boy
+- Jake
+- Emma
+- Alex
+- Cubs
 word_notes:
   play|v:
     gloss_vi: chơi; (nhạc cụ) chơi đàn; (phim) chiếu

@@ -226,6 +226,12 @@ missions:
 extra_vocab:
   heights: độ cao (scared of heights = sợ độ cao)
   merry: vui vẻ (Merry Christmas = Giáng sinh vui vẻ)
+names:
+- Boy
+- Jake
+- Santa
+- Willis Tower
+- Chicago
 word_notes:
   oh|u:
     gloss_vi: Ồ, À, Ôi (ngạc nhiên, chợt hiểu)

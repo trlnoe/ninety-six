@@ -231,6 +231,13 @@ missions:
 extra_vocab:
   noodles: mì, bún
   wallet: ví tiền
+names:
+- Boy
+- Jake
+- Grandma
+- Vietnam
+- Da Lat
+- Beijing
 word_notes:
   man|n:
     gloss_vi: người đàn ông; (Man!) Trời ơi! (cảm thán)

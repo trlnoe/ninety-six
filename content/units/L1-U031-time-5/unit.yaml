@@ -209,6 +209,13 @@ missions:
   sample: In high school I joined a singing contest. The class president said, 'Attention,
     please!' My buddy won. The prize was a toy and a funny hat.
 extra_vocab: {}
+names:
+- Jake
+- Emma
+- Ms. Taylor
+- Walter
+- Boy
+- Mrs. Green
 word_notes:
   part|n:
     gloss_vi: phần, bộ phận

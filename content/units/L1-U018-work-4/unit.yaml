@@ -246,6 +246,11 @@ missions:
     choice.'
 extra_vocab:
   propose: cầu hôn
+names:
+- Jake
+- Boy
+- Dan
+- Chloe
 word_notes:
   when|r:
     gloss_vi: khi nào; khi

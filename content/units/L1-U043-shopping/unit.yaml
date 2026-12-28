@@ -293,6 +293,10 @@ missions:
 extra_vocab:
   skirt: chân váy
   jeans: quần bò
+names:
+- Boy
+- Emma
+- Clerk
 word_notes:
   buy|v:
     gloss_vi: mua

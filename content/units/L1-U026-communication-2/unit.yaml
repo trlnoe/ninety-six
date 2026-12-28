@@ -229,6 +229,11 @@ missions:
   sample: I'm so sorry, I screwed up. I forgot to visit you on your birthday. I promise
     it won't happen again. Trust me, I'll keep my word.
 extra_vocab: {}
+names:
+- Boy
+- Mom
+- Jake
+- Illinois
 word_notes:
   tell|v:
     gloss_vi: kể, nói cho (ai) biết

@@ -218,6 +218,11 @@ missions:
 extra_vocab:
   statue: bức tượng
   statues: những bức tượng
+names:
+- Boy
+- Jake
+- Emma
+- Greeks
 word_notes:
   line|n:
     gloss_vi: hàng (người xếp hàng); dòng; đường kẻ

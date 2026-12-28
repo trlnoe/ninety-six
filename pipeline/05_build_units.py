@@ -71,7 +71,9 @@ SAMPLE_RESOURCES: dict[str, list[dict]] = {
 
 
 TEMPLATE_CHUNK_PATTERNS = ("try to ", " together")
-WORD_NOTE_KEYS = ("gloss_vi", "note_vi", "chunks", "example", "example_vi", "dialogue_exempt")
+WORD_NOTE_KEYS = (
+    "gloss_vi", "note_vi", "chunks", "example", "example_vi", "dialogue_exempt", "accepted"
+)
 
 
 def _clean_chunks(chunks: list[str], lemma: str) -> list[str]:
@@ -129,6 +131,10 @@ def _authored_fields(unit: dict, lesson: dict) -> dict:
         ],
         "missions": lesson["missions"],
         "extra_vocab": lesson.get("extra_vocab") or {},
+        # Characters and proper nouns the lesson declares; the Sentence Battle keeps their
+        # capitals on Tiles.
+        "names": list(dict.fromkeys(str(n) for n in [*(lesson.get("cast") or []),
+                                                     *(lesson.get("names") or [])])),
         # Per-word teaching data that overrides the lexicon in the web bundle (09_export).
         "word_notes": {
             wid: {

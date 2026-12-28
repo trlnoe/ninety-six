@@ -212,6 +212,12 @@ missions:
 extra_vocab:
   medicine: thuốc
   aisle: dãy kệ (trong cửa hàng)
+names:
+- Boy
+- Mom
+- Jake
+- Lady
+- Nguyen
 word_notes:
   honey|n:
     gloss_vi: mật ong; cưng, con yêu (cách gọi thân mật)

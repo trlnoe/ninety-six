@@ -250,6 +250,13 @@ extra_vocab:
   museum: bảo tàng
   intern: thực tập sinh
   pho: phở
+names:
+- Boy
+- Ms. Rivera
+- Jake
+- Rivera
+- Ana
+- Nguyen
 word_notes:
   I|fw:
     gloss_vi: tôi, mình, tớ

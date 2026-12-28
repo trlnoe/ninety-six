@@ -251,6 +251,11 @@ missions:
   sample: I want to raise an issue with the manager. The issue is that we have too
     much homework. Ten hours a week is insane! Could you consider giving us less?
 extra_vocab: {}
+names:
+- Jake
+- Boy
+- Mr. Davis
+- Karen
 word_notes:
   up|r:
     gloss_vi: lên; (What's up?) có chuyện gì thế?

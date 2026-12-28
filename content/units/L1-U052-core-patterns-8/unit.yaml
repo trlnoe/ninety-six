@@ -248,6 +248,18 @@ extra_vocab:
   internship: kỳ thực tập
   intern: thực tập sinh
   play: vở kịch
+names:
+- Boy
+- Jake
+- Emma
+- Alex
+- Lee
+- Romeo
+- Juliet
+- Shakespeare
+- Cubs
+- Sox
+- Walter
 word_notes:
   versus|fw:
     gloss_vi: 'đấu với, so với (viết tắt: vs.)'

@@ -248,6 +248,11 @@ missions:
 extra_vocab:
   throat: họng
   fever: sốt
+names:
+- Boy
+- Jake
+- Doctor
+- Nurse
 word_notes:
   doctor|n:
     gloss_vi: bác sĩ

@@ -298,6 +298,10 @@ missions:
 extra_vocab:
   rent: tiền thuê nhà
   ninety: chín mươi
+names:
+- Boy
+- Jake
+- Caller
 word_notes:
   money|n:
     gloss_vi: tiền

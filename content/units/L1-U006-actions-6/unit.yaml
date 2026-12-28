@@ -275,6 +275,12 @@ extra_vocab:
   goal: bàn thắng
   barista: nhân viên pha cà phê
   cafe: quán cà phê
+names:
+- Boy
+- Jake
+- Chloe
+- Rosa
+- Nguyen
 word_notes:
   last|v:
     gloss_vi: kéo dài (thời gian); dùng được bao lâu

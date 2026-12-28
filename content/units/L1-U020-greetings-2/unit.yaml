@@ -217,6 +217,13 @@ missions:
   sample: Thank you for tonight! We should hang out again next week. Sure, pop over
     any time. Alright, good night!
 extra_vocab: {}
+names:
+- Boy
+- Jake
+- Walter
+- Ben
+- Sarah
+- Elvis
 word_notes:
   hey|u:
     gloss_vi: này, chào (rất thân mật)

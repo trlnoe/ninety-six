@@ -278,6 +278,11 @@ missions:
   sample: My friend Minh is smart and totally funny. Lan is single and very fair;
     she always splits the bill. Hoa is the only one who never forgets my birthday.
 extra_vocab: {}
+names:
+- Boy
+- Tom
+- Alex
+- Jake
 word_notes:
   time|n:
     gloss_vi: thời gian; lần

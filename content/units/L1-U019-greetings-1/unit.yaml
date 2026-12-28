@@ -222,6 +222,11 @@ missions:
 extra_vocab:
   boxes: những cái thùng
   singer: ca sĩ
+names:
+- Boy
+- Jake
+- Walter
+- Elvis
 word_notes:
   yeah|r:
     gloss_vi: ừ, vâng (văn nói của 'yes')

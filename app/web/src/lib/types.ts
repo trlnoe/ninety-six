@@ -36,6 +36,10 @@ export interface MapWord {
   inflections: string[];
   example: string | null;
   flags: string[];
+  /** Vietnamese of the Model Sentence (authored lessons only). */
+  example_vi?: string;
+  /** Other right wordings of the Model Sentence, besides the sentence itself. */
+  accepted?: string[];
 }
 
 export interface DrillItem {
@@ -147,6 +151,8 @@ export interface UnitSummary {
   title_vi: string;
   theme_title_vi?: string | null;
   authored?: boolean;
+  /** Characters and proper nouns the lesson declares (authored lessons only). */
+  names?: string[];
   word_count: number;
   drill_count: number;
   resource_count: number;

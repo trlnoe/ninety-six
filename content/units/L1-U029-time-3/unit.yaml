@@ -244,6 +244,14 @@ missions:
 extra_vocab:
   pho: phở
   fork: cái nĩa
+names:
+- Boy
+- Mom
+- Jake
+- Chloe
+- Waiter
+- Captain
+- Nguyen
 word_notes:
   happen|v:
     gloss_vi: xảy ra

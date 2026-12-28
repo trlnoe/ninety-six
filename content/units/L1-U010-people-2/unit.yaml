@@ -220,6 +220,10 @@ extra_vocab:
   ninety: chín mươi
   score: điểm số
   chat: trò chuyện, nhắn tin (group chat = nhóm chat)
+names:
+- Boy
+- Chloe
+- Jake
 word_notes:
   one|m:
     gloss_vi: một; (one) cái, người (thay cho danh từ)

@@ -402,6 +402,18 @@ missions:
   sample: 'As a child, I was terrible at math. At twelve, I lost my last tooth in
     a horrible way: on an apple! My big brother always yelled, ''Be careful!'''
 extra_vocab: {}
+names:
+- Boy
+- Jake
+- Chloe
+- Dan
+- Mom
+- Dad
+- Aunt Linda
+- Uncle Mike
+- Lan
+- Minh
+- Linda
 word_notes:
   dad|n:
     gloss_vi: bố, ba (thân mật)

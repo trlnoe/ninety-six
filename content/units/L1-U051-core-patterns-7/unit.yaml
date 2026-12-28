@@ -262,6 +262,15 @@ extra_vocab:
   slide: trang chiếu
   slides: các trang chiếu
   rainy: có mưa
+names:
+- Boy
+- Jake
+- Ms. Rivera
+- Mr. Lee
+- Kevin
+- Rivera
+- Lee
+- Priya
 word_notes:
   themselves|fw:
     gloss_vi: chính họ

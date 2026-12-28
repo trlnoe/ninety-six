@@ -220,6 +220,11 @@ extra_vocab:
   spoon: cái thìa
   sharp: sắc
   habit: thói quen
+names:
+- Boy
+- Jake
+- Chloe
+- Pho
 word_notes:
   see|v:
     gloss_vi: thấy, nhìn thấy; gặp; hiểu

@@ -209,6 +209,23 @@ def check_lesson(
         bad = budget_violations(example, budget, rank_index, allowed)
         if bad:
             problems.append(f"{wid}: example uses out-of-budget words {sorted(set(bad))}")
+        # Accepted Answers: other right wordings of the Model Sentence (Sentence Battle).
+        accepted = entry.get("accepted") or []
+        if not isinstance(accepted, list) or not all(isinstance(a, str) for a in accepted):
+            problems.append(f"{wid}: accepted must be a list of sentences")
+            accepted = []
+        for answer in accepted:
+            if not text_mentions(answer, word_forms(lex), CHARACTER_NAMES):
+                problems.append(f"{wid}: accepted answer does not contain the word: {answer!r}")
+            if not (4 <= len(_tokens(answer)) <= 20):
+                problems.append(f"{wid}: accepted answer should be 4–20 words: {answer!r}")
+            if answer.strip() == example.strip():
+                problems.append(f"{wid}: accepted answer repeats the Model Sentence: {answer!r}")
+            bad = budget_violations(answer, budget, rank_index, allowed)
+            if bad:
+                problems.append(
+                    f"{wid}: accepted answer uses out-of-budget words {sorted(set(bad))}"
+                )
         chunks = entry.get("chunks") or []
         if not chunks:
             problems.append(f"{wid}: needs >= 1 chunk/collocation")

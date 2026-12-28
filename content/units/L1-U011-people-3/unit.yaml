@@ -242,6 +242,14 @@ missions:
 extra_vocab:
   turkey: gà tây
   candles: nến
+names:
+- Boy
+- Jake
+- Uncle Mike
+- Grandma
+- Chloe
+- Rachel
+- Hanukkah
 word_notes:
   guy|n:
     gloss_vi: anh chàng, gã; (you guys) các bạn

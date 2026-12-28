@@ -256,6 +256,10 @@ extra_vocab:
   river: sông
   spicy: cay
   farm: nông trại
+names:
+- Boy
+- Jake
+- Thai
 word_notes:
   can|v:
     gloss_vi: có thể, được (xin phép, khả năng)

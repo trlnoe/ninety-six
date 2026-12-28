@@ -68,3 +68,15 @@ def test_published_inflections_are_our_own() -> None:
         expected = inflections(w["lemma"], w["pos"], syllables[w["id"]])
         assert w["inflections"] == expected, w["id"]
         assert unit_forms[w["id"]] == expected, w["id"]
+
+
+def test_every_authored_word_publishes_its_translation_and_lessons_their_names() -> None:
+    units = json.loads((WEB_DATA / "index.json").read_text(encoding="utf-8"))["units"]
+    authored = [u for u in units if u["authored"]]
+    assert authored
+    assert all(u["names"] for u in authored), "an authored lesson lost its declared names"
+    word_map = json.loads((WEB_DATA / "word_map.json").read_text(encoding="utf-8"))
+    words = {w["id"]: w for w in word_map}
+    for u in authored:
+        for wid in u["word_ids"]:
+            assert words[wid].get("example_vi"), f"{wid} has no published translation"

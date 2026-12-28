@@ -249,6 +249,11 @@ extra_vocab:
   museum: bảo tàng
   screen: màn hình
   sunny: có nắng
+names:
+- Boy
+- Priya
+- Kevin
+- Rivera
 word_notes:
   yet|fw:
     gloss_vi: chưa; tuy nhiên

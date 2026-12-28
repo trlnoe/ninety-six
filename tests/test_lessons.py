@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import copy
+import importlib
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -82,6 +84,55 @@ def test_gate_catches_template_translation() -> None:
     lesson["words"]["be|v"]["example_vi"] = "Từ trọng tâm: be (Đang)"
     problems = check_lesson(lesson, unit, LEXICON, RANK_INDEX)
     assert any("be|v: example_vi contains template marker" in p for p in problems)
+
+
+def test_gate_accepts_a_good_accepted_answer() -> None:
+    lesson, unit = _sample()
+    lesson["words"]["look|v"]["accepted"] = ["Look at that dog! It is so big."]
+    assert check_lesson(lesson, unit, LEXICON, RANK_INDEX) == []
+
+
+@pytest.mark.parametrize(
+    ("answer", "problem"),
+    [
+        ("See that dog! It is so big.", "does not contain the word"),
+        ("Look!", "4–20 words"),
+        ("Look at that dog! It's so big.", "repeats the Model Sentence"),
+        ("Look at that magnificent dog over there.", "out-of-budget"),
+    ],
+)
+def test_gate_checks_accepted_answers(answer: str, problem: str) -> None:
+    lesson, unit = _sample()
+    lesson["words"]["look|v"]["accepted"] = [answer]
+    problems = check_lesson(lesson, unit, LEXICON, RANK_INDEX)
+    assert any(p.startswith("look|v: accepted") and problem in p for p in problems), problems
+
+
+def test_accepted_answer_reaches_the_word_map(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An Accepted Answer in a lesson travels through the units into the published data."""
+    build = importlib.import_module("pipeline.05_build_units")
+    export = importlib.import_module("pipeline.09_export")
+    lesson, unit = _sample()
+    lesson["words"]["look|v"]["accepted"] = ["Look at that dog! It is so big."]
+    fields = build._authored_fields({**unit, "word_ids": unit["words"]}, lesson)
+    assert fields["word_notes"]["look|v"]["accepted"] == ["Look at that dog! It is so big."]
+
+    units_dir = tmp_path / "units"
+    shutil.copytree(UNITS_DIR, units_dir)
+    unit_file = units_dir / "L1-U001-actions-1" / "unit.yaml"
+    data = yaml.safe_load(unit_file.read_text(encoding="utf-8"))
+    data["word_notes"]["look|v"]["accepted"] = fields["word_notes"]["look|v"]["accepted"]
+    unit_file.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr(export, "PHONEMES_OUT", tmp_path / "phonemes.json")
+    monkeypatch.setattr(export, "MINIMAL_PAIRS_OUT", tmp_path / "pairs.json")
+
+    export.export_web_bundles(units_dir=units_dir, web_data_dir=tmp_path / "web")
+    words = json.loads((tmp_path / "web" / "word_map.json").read_text(encoding="utf-8"))
+    look = next(w for w in words if w["id"] == "look|v")
+    assert look["accepted"] == ["Look at that dog! It is so big."]
+    assert look["example_vi"] == "Nhìn con chó kia kìa! To quá."
 
 
 def test_gate_catches_out_of_budget_vocabulary() -> None:

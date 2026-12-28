@@ -202,6 +202,10 @@ missions:
   sample: My friend is crazy about K-pop. She likes it more than anything. It's true
     love! Other people think it's funny, but she says the singers are so pretty.
 extra_vocab: {}
+names:
+- Boy
+- Jake
+- Emma
 word_notes:
   feel|v:
     gloss_vi: cảm thấy

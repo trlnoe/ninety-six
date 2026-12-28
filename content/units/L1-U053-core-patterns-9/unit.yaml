@@ -166,6 +166,14 @@ extra_vocab:
   intern: thực tập sinh
   british: thuộc về nước Anh
   dash: dấu gạch ngang
+names:
+- Boy
+- Jake
+- Kevin
+- Walter
+- Priya
+- Seoul
+- Shakespeare
 word_notes:
   thou|fw:
     gloss_vi: (cổ) ngươi, người, em (chủ ngữ = you)

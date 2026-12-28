@@ -224,6 +224,12 @@ missions:
   sample: My hero is a bus driver. One day I left my jacket on the bus, and he brought
     it to my house. I shook his hand and said, 'Thanks a million!' He was embarrassed.
 extra_vocab: {}
+names:
+- Boy
+- Jake
+- Ryan
+- Walter
+- Elvis
 word_notes:
   live|v:
     gloss_vi: sống, ở

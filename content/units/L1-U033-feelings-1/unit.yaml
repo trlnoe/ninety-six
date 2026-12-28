@@ -214,6 +214,12 @@ missions:
     okay?'
 extra_vocab:
   circus: rạp xiếc
+names:
+- Boy
+- Miss Perez
+- Jake
+- Clown
+- Perez
 word_notes:
   love|v:
     gloss_vi: yêu, rất thích

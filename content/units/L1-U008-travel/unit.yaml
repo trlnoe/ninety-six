@@ -296,6 +296,14 @@ extra_vocab:
   block: dãy nhà (khoảng cách giữa 2 ngã tư)
   blocks: dãy nhà
   cafe: quán cà phê
+names:
+- Boy
+- Jake
+- Chloe
+- New York
+- Broadway
+- Times Square
+- Boston
 word_notes:
   go|v:
     gloss_vi: đi

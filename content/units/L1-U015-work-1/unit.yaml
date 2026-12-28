@@ -241,6 +241,10 @@ missions:
   sample: First I go to class, and then I eat lunch. I'm almost always tired by four.
     I still go to the gym once a week. I just love it.
 extra_vocab: {}
+names:
+- Boy
+- Jake
+- Linda
 word_notes:
   just|r:
     gloss_vi: vừa mới; chỉ; cứ

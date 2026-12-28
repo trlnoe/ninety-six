@@ -258,6 +258,12 @@ extra_vocab:
   museum: bảo tàng
   painting: bức tranh
   paintings: những bức tranh
+names:
+- Boy
+- Kevin
+- Teacher
+- Sam
+- Lily
 word_notes:
   us|fw:
     gloss_vi: chúng tôi, chúng ta (tân ngữ)

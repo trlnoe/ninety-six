@@ -228,6 +228,11 @@ missions:
     don''t leave your bag on the table. Also, the street is clean, but people smoke
     everywhere.'
 extra_vocab: {}
+names:
+- Boy
+- Alex
+- Walter
+- Jake
 word_notes:
   home|n:
     gloss_vi: nhà, tổ ấm

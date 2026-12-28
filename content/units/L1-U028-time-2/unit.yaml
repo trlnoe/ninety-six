@@ -265,6 +265,14 @@ missions:
     watches me cook.
 extra_vocab:
   alarm: chuông báo động
+names:
+- Boy
+- Mom
+- Jake
+- Officer
+- O'Hare
+- Seoul
+- Nguyen
 word_notes:
   never|r:
     gloss_vi: không bao giờ

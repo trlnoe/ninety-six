@@ -272,6 +272,9 @@ extra_vocab:
   window: cửa sổ
   neighbors: hàng xóm
   slowly: chậm rãi, từ từ
+names:
+- Boy
+- Jake
 word_notes:
   be|v:
     gloss_vi: là, thì, ở; (đang/bị/được — trợ động từ)

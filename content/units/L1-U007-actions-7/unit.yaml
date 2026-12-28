@@ -271,6 +271,11 @@ missions:
 extra_vocab:
   views: lượt xem
   mirror: gương
+names:
+- Boy
+- Jake
+- Chloe
+- Captain
 word_notes:
   need|v:
     gloss_vi: cần

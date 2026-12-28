@@ -320,6 +320,14 @@ extra_vocab:
   rolls: cuộn; (spring rolls) nem, chả giò
   fried: chiên, rán
   spicy: cay
+names:
+- Boy
+- Jake
+- Walter
+- Emma
+- Waiter
+- Elvis
+- Tet
 word_notes:
   eat|v:
     gloss_vi: ăn

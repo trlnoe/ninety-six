@@ -257,6 +257,10 @@ extra_vocab:
   zoo: sở thú
   phew: phù! (thở phào)
   grandparents: ông bà
+names:
+- Boy
+- Chloe
+- Lincoln Park
 word_notes:
   have|v:
     gloss_vi: có; ăn/uống (have lunch); phải (have to)

@@ -249,6 +249,11 @@ extra_vocab:
   cups: cốc, ly
   latte: cà phê sữa kiểu Ý (latte)
   muffin: bánh muffin (bánh nướng nhỏ)
+names:
+- Boy
+- Sam
+- Linda
+- Customer
 word_notes:
   so|r:
     gloss_vi: rất, quá; (So,…) vậy thì
