@@ -1,12 +1,14 @@
 /** The learner's progress file: what is in it, and how it merges with this computer's. Pure functions. */
 
 import { MAX_STARS, STAGES } from "./balloon/engine";
+import { MAX_STARS as BATTLE_MAX_STARS, STAGES as BATTLE_STAGES } from "./battle/engine";
 import { NO_MONEY } from "./money";
 import { HEROES, ITEMS, type ItemId, type Outfit } from "./shop";
 import type { GameSettings, LearnerStats, Money, ResourceItem, UnitProgress, WordProgress, WordState } from "./types";
 import { SPOKEN_DAYS_TO_LEARN, STATE_ORDER, higherState } from "./wordState";
 
-export const PROGRESS_FILE_VERSION = 3;
+/** 4: the Sentence Battle's stars. 3: finished tasks and the Games. */
+export const PROGRESS_FILE_VERSION = 4;
 
 export interface UnitLinks {
   unitId: string;
@@ -25,6 +27,8 @@ export interface GamesSection {
   settings: GameSettings | null;
   /** The best stars of each Balloon Game Stage won, from Stage 1 up. */
   balloonStars: number[];
+  /** The same for the Sentence Battle. Missing from files older than version 4. */
+  battleStars: number[];
   money: Money;
   /** Bought in the Shop, or found in a gift box. */
   items: ItemId[];
@@ -140,11 +144,15 @@ const isOutfit = (v: unknown, owned: unknown[]) =>
   (v.sunglasses === false || (v.sunglasses === true && owned.includes("sunglasses"))) &&
   (v.gun === "bubble" || ITEMS.some((i) => i.kind === "gun" && i.id === v.gun && owned.includes(i.id)));
 
+/** The best stars of each Stage won, from Stage 1 up: every Stage up to the last won has some. */
+const isStars = (v: unknown, most: number, stages: number) =>
+  isListOf(v, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= most) && (v as number[]).length <= stages;
+
 const isGames = (v: unknown) =>
   isObject(v) &&
   isListOf(v.untickedWords, isText) &&
-  isListOf(v.balloonStars, (n) => isCount(n) && (n as number) >= 1 && (n as number) <= MAX_STARS) &&
-  (v.balloonStars as number[]).length <= STAGES &&
+  isStars(v.balloonStars, MAX_STARS, STAGES) &&
+  isStars(v.battleStars, BATTLE_MAX_STARS, BATTLE_STAGES) &&
   isObject(v.money) &&
   isCount(v.money.coins) &&
   isCount(v.money.diamonds) &&
@@ -160,6 +168,7 @@ const noGames: GamesSection = {
   untickedWords: [],
   settings: null,
   balloonStars: [],
+  battleStars: [],
   money: NO_MONEY,
   items: [],
   outfit: null,

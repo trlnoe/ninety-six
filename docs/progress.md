@@ -1,5 +1,21 @@
 # Progress Log
 
+## 2026-12-28 — Sentence Battle (Đấu câu), the second Game
+Milestone 5 work, done early at the maintainer's choice. Spec and tickets 01–08 in `.scratch/sentence-battle/` (not in git); rules in `docs/decisions.md`, "2026-12-28 — Sentence Battle".
+
+### Done
+- Published data: `example_vi`, `accepted` and lesson names in the web data; `word_map.json` inflections now come from `pipeline/lib/inflect.py`, not the licensed list.
+- Marking (`app/web/src/lib/battle/marking.ts`) and a pure Battle engine (`app/web/src/lib/battle/engine.ts`).
+- 10 Stages: Tiles in Stages 1–9 (longer sentences, then distractor Tiles that never make a second right answer), typing in Stage 10; a worm, then a zombie, that walks to eat the Hero on every sentence.
+- New Words, missed sentences favoured next time (on this device only), a trial for learners with fewer than 10 Met Words.
+- Coins, Diamonds, hint, freeze and one more life, shared with the Balloon Game.
+- The progress file (version 4) carries the Sentence Battle's stars; import keeps the better result per Stage; older files still import.
+
+### Open / Next
+- Play on a real phone: Tile tapping at 375 px, typing on a phone keyboard, the Monster's walk, reduced motion.
+- Tune the Monster's timing (4 s + 1.5 s a word, ×1.5 in Stages 1–3 and 10) after learners play.
+- Accepted Answers for existing lessons are still empty: teachers add them in the lesson files.
+
 ## 2026-12-09 — Main character renamed; non-profit footer; list data removed from the web
 - Mai → Boy across all lessons (still female). Gate ignores the name "Boy" for boy|n.
 - Footer: non-profit statement + attribution (Frequency List CC BY-NC-ND 4.0, CMUdict).

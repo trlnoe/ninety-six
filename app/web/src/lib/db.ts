@@ -416,6 +416,7 @@ export async function exportProgressJson(): Promise<string> {
       untickedWords: listIn(await db.get("meta", UNTICKED)),
       settings: ((await db.get("meta", SETTINGS))?.value as GameSettings | undefined) ?? null,
       balloonStars: starsIn(await db.get("meta", BALLOON_STARS)),
+      battleStars: starsIn(await db.get("meta", BATTLE_STARS)),
       money: moneyIn(await db.get("meta", MONEY)),
       items: itemsIn(await db.get("meta", ITEMS)),
       outfit: outfitIn(await db.get("meta", OUTFIT)),
@@ -464,6 +465,8 @@ export async function importProgressJson(rawJson: string): Promise<number> {
     }
     const starsHere = starsIn(await meta.get(BALLOON_STARS));
     await meta.put({ key: BALLOON_STARS, value: mergeStars(starsHere, file.games.balloonStars) });
+    const battleHere = starsIn(await meta.get(BATTLE_STARS));
+    await meta.put({ key: BATTLE_STARS, value: mergeStars(battleHere, file.games.battleStars) });
     const moneyHere = moneyIn(await meta.get(MONEY));
     await meta.put({ key: MONEY, value: mergeMoney(moneyHere, file.games.money) });
     await meta.put({ key: ITEMS, value: union(itemsIn(await meta.get(ITEMS)), file.games.items) });

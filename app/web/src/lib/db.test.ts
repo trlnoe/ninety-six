@@ -564,6 +564,8 @@ describe("importing a progress file", () => {
     await store.untickWords(["help|v"]);
     await store.saveGameSettings({ newWords: false });
     await store.recordStars(1, 2);
+    await store.recordBattleStars(1, 3);
+    await store.recordBattleStars(2, 1);
     await store.changeMoney({ coins: 112, diamonds: 3 });
     await store.buyItem("carrot");
     await store.takeDailyGift(() => 0);
@@ -620,6 +622,37 @@ describe("importing a progress file", () => {
     expect((await store.getCustomResources(LESSON)).map((r) => r.url).sort()).toEqual(all);
     expect((await store.getDoneResources(LESSON)).sort()).toEqual(all);
     expect((await store.getUnitProgress(LESSON))?.completedSteps).toEqual([1, 2]);
+  });
+
+  it("keeps the higher stars of each Stage, for both Games", async () => {
+    await playEverything();
+    const file = await store.exportProgressJson();
+    expect(JSON.parse(file).games).toMatchObject({ balloonStars: [2], battleStars: [3, 1] });
+
+    await openNewComputer();
+    await store.recordStars(1, 3);
+    await store.recordStars(2, 1);
+    await store.recordBattleStars(1, 2);
+    await store.recordBattleStars(2, 3);
+    await store.recordBattleStars(3, 2);
+    await store.importProgressJson(file);
+
+    expect(await store.getBalloonStars()).toEqual([3, 1]);
+    expect(await store.getBattleStars()).toEqual([3, 3, 2]);
+  });
+
+  it("reads a file exported before the Sentence Battle's stars were included", async () => {
+    // As written by the site up to 2026-12-28.
+    await playEverything();
+    const old = JSON.parse(await store.exportProgressJson());
+    old.schemaVersion = 3;
+    delete old.games.battleStars;
+
+    await openNewComputer();
+    await store.recordBattleStars(1, 2);
+    await store.importProgressJson(JSON.stringify(old));
+    expect(await store.getBattleStars()).toEqual([2]);
+    expect(await store.getBalloonStars()).toEqual([2]);
   });
 
   it("applies the two-day rule to a word this computer has never seen", async () => {
@@ -685,6 +718,10 @@ describe("importing a progress file", () => {
       ["has more stars than a Stage can give", file({ games: { untickedWords: [], balloonStars: [4] } })],
       ["has stars for a Stage never won", file({ games: { untickedWords: [], balloonStars: [3, 0, 2] } })],
       ["has too many Stages", file({ games: { untickedWords: [], balloonStars: Array(11).fill(1) } })],
+      ["has more Sentence Battle stars than a Stage can give", file({ games: { untickedWords: [], battleStars: [4] } })],
+      ["has Sentence Battle stars for a Stage never won", file({ games: { untickedWords: [], battleStars: [3, 0, 2] } })],
+      ["has too many Sentence Battle Stages", file({ games: { untickedWords: [], battleStars: Array(11).fill(1) } })],
+      ["has broken Sentence Battle stars", file({ games: { untickedWords: [], battleStars: "3" } })],
       ["has less than no Coins", file({ games: { untickedWords: [], money: { coins: -5, diamonds: 0 } } })],
       ["has no Diamonds field", file({ games: { untickedWords: [], money: { coins: 5 } } })],
       ["has an item the Shop does not sell", file({ games: { untickedWords: [], items: ["laser"] } })],
