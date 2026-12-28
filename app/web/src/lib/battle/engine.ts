@@ -5,7 +5,7 @@
 
 import type { GameWord } from "../balloon/engine";
 import { shuffle } from "../games";
-import { acceptedAnswers, endMark, markedWords, tilesAreRight, tilesOf, wordsOf } from "./marking";
+import { acceptedAnswers, endMark, isRight, markedWords, tilesAreRight, tilesOf, wordsOf } from "./marking";
 
 /** A Model Sentence, ready to be asked. */
 export interface Sentence {
@@ -38,6 +38,8 @@ export type BattleEvent =
   | { type: "place"; tile: number }
   | { type: "remove"; tile: number }
   | { type: "check" }
+  /** Stage 10: the learner typed the whole sentence. */
+  | { type: "type"; text: string }
   /** "Câu của tui cũng đúng": the learner says the sentence they built was right too. */
   | { type: "mineWasRight" }
   /** Go on after seeing the Model Sentence of a miss. */
@@ -59,7 +61,7 @@ export type Happening =
 
 /** After a wrong check or the Monster's arrival, until the learner goes on. */
 export interface Miss {
-  /** What the learner built. */
+  /** What the learner built, or in Stage 10 typed (as one piece). */
   built: string[];
   /** The Monster got there first: nothing was checked, so "Câu của tui cũng đúng" is not offered. */
   reached: boolean;
@@ -114,26 +116,36 @@ const BANDS: Band[] = [
   { least: 6, most: 7 },
   { least: 8, most: Infinity },
 ];
-/** What each Stage asks: its length band, how many distractor Tiles (least, most), and whether the Monster walks. */
+/**
+ * What each Stage asks: its length band (null: all of them, mixed), how many distractor Tiles (least, most),
+ * whether the Monster walks, and whether the sentence is typed instead of built from Tiles.
+ */
 interface StageRule {
-  band: number;
+  band: number | null;
   extras: [number, number];
   walks: boolean;
+  typed: boolean;
 }
-const SHORT: StageRule = { band: 0, extras: [0, 0], walks: false };
-const MIDDLE: StageRule = { band: 1, extras: [2, 2], walks: false };
-const LONG: StageRule = { band: 2, extras: [3, 4], walks: true };
-const RULES: StageRule[] = [SHORT, SHORT, SHORT, MIDDLE, MIDDLE, MIDDLE, LONG, LONG, LONG];
+const SHORT: StageRule = { band: 0, extras: [0, 0], walks: false, typed: false };
+const MIDDLE: StageRule = { band: 1, extras: [2, 2], walks: false, typed: false };
+const LONG: StageRule = { band: 2, extras: [3, 4], walks: true, typed: false };
+const TYPED: StageRule = { band: null, extras: [0, 0], walks: true, typed: true };
+const RULES: StageRule[] = [SHORT, SHORT, SHORT, MIDDLE, MIDDLE, MIDDLE, LONG, LONG, LONG, TYPED];
 export const STAGES = RULES.length;
 const rule = (number: number) => RULES[number - 1];
 /** The Monster walks towards the Hero in this Stage. */
 export const walks = (s: Pick<Battle, "number">): boolean => rule(s.number).walks;
+/** The learner types the sentence in this Stage (the last), instead of building it from Tiles. */
+export const isTyped = (s: Pick<Battle, "number">): boolean => rule(s.number).typed;
 /** The worm, and from Stage 6 the zombie. */
 export const monsterOf = (number: number): "worm" | "zombie" => (number >= 6 ? "zombie" : "worm");
 const WALK_SECONDS = 4;
 const WALK_SECONDS_PER_WORD = 1.5;
+/** Typing takes longer than tapping Tiles. */
+const TYPING_SLOWER = 1.5;
 /** Seconds the Monster takes to reach the Hero with the current sentence. */
-export const walkSeconds = (s: Pick<Battle, "sentence">): number => WALK_SECONDS + WALK_SECONDS_PER_WORD * s.sentence.tiles.length;
+export const walkSeconds = (s: Pick<Battle, "sentence" | "number">): number =>
+  (WALK_SECONDS + WALK_SECONDS_PER_WORD * s.sentence.tiles.length) * (isTyped(s) ? TYPING_SLOWER : 1);
 /** How many Stages the learner may start, given the best stars of each one won. Winning opens the next. */
 export const openStages = (stars: number[]): number => Math.min(STAGES, stars.length + 1);
 
@@ -237,9 +249,17 @@ export interface BattleSetup {
  */
 export function chooseSentences(number: number, sentences: Sentence[], random: () => number): Sentence[] {
   const home = rule(number).band;
-  const order = BANDS.map((_, i) => i).sort((a, b) => Math.abs(a - home) - Math.abs(b - home) || a - b);
   const inBand = (b: Band) => (s: Sentence) => s.tiles.length >= b.least && s.tiles.length <= b.most;
-  const chosen = order.flatMap((b) => shuffle(sentences.filter(inBand(BANDS[b])), random)).slice(0, MONSTER_HEALTH);
+  const bands = BANDS.map((b) => shuffle(sentences.filter(inBand(b)), random));
+  let chosen: Sentence[];
+  if (home === null) {
+    // Mixed: one of each length in turn, so that every length comes up.
+    const turns = Array.from({ length: Math.max(...bands.map((b) => b.length)) }, (_, i) => bands.flatMap((b) => b[i] ?? []));
+    chosen = shuffle(turns.flat().slice(0, MONSTER_HEALTH), random);
+  } else {
+    const order = BANDS.map((_, i) => i).sort((a, b) => Math.abs(a - home) - Math.abs(b - home) || a - b);
+    chosen = order.flatMap((b) => bands[b]).slice(0, MONSTER_HEALTH);
+  }
   const out = [...chosen];
   while (out.length && out.length < MONSTER_HEALTH) {
     const others = chosen.filter((s) => s !== out[out.length - 1]);
@@ -305,6 +325,9 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
     case "check":
       if (playing && !s.miss && s.placed.length) check(s, happened);
       break;
+    case "type":
+      if (playing && !s.miss && isTyped(s) && event.text.trim()) typed(s, event.text.trim(), happened);
+      break;
     case "mineWasRight":
       if (playing && s.miss && !s.miss.reached) mineWasRight(s, happened);
       break;
@@ -333,17 +356,23 @@ function check(s: Battle, happened: Happening[]) {
   else miss(s, false, happened);
 }
 
+/** Marked as Tiles are: case, punctuation and contractions never count. */
+function typed(s: Battle, text: string, happened: Happening[]) {
+  if (isRight(text, s.sentence.accepted)) right(s, happened);
+  else miss(s, false, happened, [text]);
+}
+
 /** The Monster comes closer. Reaching the Hero counts as a miss; then it steps back. */
 function walk(s: Battle, seconds: number, happened: Happening[]) {
   s.walked = Math.min(walkSeconds(s), s.walked + seconds);
   if (s.walked >= walkSeconds(s)) miss(s, true, happened);
 }
 
-function miss(s: Battle, reached: boolean, happened: Happening[]) {
+function miss(s: Battle, reached: boolean, happened: Happening[], built = builtWords(s)) {
   const free = s.kind === "replay";
   if (!free) s.hearts--;
   s.combo = 0;
-  s.miss = { built: builtWords(s), reached, costHeart: !free };
+  s.miss = { built, reached, costHeart: !free };
   if (!s.missed.includes(s.sentence)) s.missed = [...s.missed, s.sentence];
   s.replays = [...s.replays, s.sentence];
   happened.push({ type: "missed", sentence: s.sentence, free, reached });
@@ -411,6 +440,7 @@ function ask(s: Battle) {
  * other order exists.
  */
 function layTiles(s: Battle): Tile[] {
+  if (isTyped(s)) return [];
   const { tiles, accepted } = s.sentence;
   const [least, most] = rule(s.number).extras;
   const count = least + Math.floor(s.random() * (most - least + 1));

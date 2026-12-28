@@ -17,6 +17,7 @@ import {
   MONSTER_HEALTH,
   type Sentence,
   allPlaced,
+  isTyped,
   monsterOf,
   walkSeconds,
   walks,
@@ -89,6 +90,10 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
   const hero = useRef<HTMLDivElement>(null);
   const monster = useRef<HTMLDivElement>(null);
   const arena = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const typing = useRef<HTMLTextAreaElement>(null);
+  /** Stage 10: what the learner is typing. */
+  const [text, setText] = useState("");
   const walker = useRef<HTMLDivElement>(null);
   const answer = useRef<HTMLDivElement>(null);
 
@@ -240,6 +245,33 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
   }, [send]);
 
   const { phase, sentence, tiles, placed, miss } = battle;
+  const typed = isTyped(battle);
+
+  // Each new sentence starts with an empty box; a pause keeps what was typed.
+  useEffect(() => setText(""), [battle.asked.length]);
+  useEffect(() => {
+    if (phase === "play" && !miss) typing.current?.focus();
+  }, [battle.asked.length, phase, miss]);
+
+  // A phone keyboard covers the bottom of the screen: the game shrinks to what is left, so the sentence and the
+  // Monster stay in sight.
+  useEffect(() => {
+    const view = window.visualViewport;
+    const el = root.current;
+    if (!typed || !view || !el) return;
+    const fit = () => {
+      el.style.top = `${view.offsetTop}px`;
+      el.style.height = `${view.height}px`;
+      el.style.bottom = "auto";
+    };
+    fit();
+    view.addEventListener("resize", fit);
+    view.addEventListener("scroll", fit);
+    return () => {
+      view.removeEventListener("resize", fit);
+      view.removeEventListener("scroll", fit);
+    };
+  }, [typed]);
   const textOf = (id: number) => tiles.find((t) => t.id === id)!.text;
   const shown = placed.map(textOf);
   const line = answerLine(shown);
@@ -252,6 +284,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
 
   return (
     <div
+      ref={root}
       className={`btl-scene ${font.variable} fixed inset-0 z-40 overflow-y-auto`}
       data-testid="battle-game"
       data-phase={phase}
@@ -357,33 +390,73 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
           )}
         </p>
 
-        {/* The sentence being built: tap a Tile to take it back. */}
-        <div
-          ref={answer}
-          role="group"
-          aria-label={`Câu của bạn: ${line || "chưa có ô nào"}`}
-          className={`mt-1 flex min-h-[7.5rem] flex-wrap content-start items-start gap-2 rounded-2xl border-b-4 p-2 ${
-            miss ? "border-rose-400 bg-rose-50/90" : "border-emerald-700/30 bg-white/45"
-          }`}
-        >
-          {placed.map((id, i) => {
-            const text = i === 0 ? line.split(" ")[0] : textOf(id);
-            const end = allPlaced(battle) && i === placed.length - 1 ? sentence.mark : "";
-            return (
-              <button
-                key={id}
-                type="button"
-                disabled={!!miss}
-                aria-label={`Bỏ ${textOf(id)}`}
-                onClick={() => send({ type: "remove", tile: id })}
-                className="btl-tile"
-              >
-                {text}
-                {end}
+        {typed ? (
+          <form
+            className="mt-1 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              send({ type: "type", text });
+            }}
+          >
+            <textarea
+              ref={typing}
+              value={miss ? miss.built.join(" ") : text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  e.currentTarget.form?.requestSubmit();
+                }
+              }}
+              disabled={!!miss || phase !== "play"}
+              rows={2}
+              lang="en"
+              aria-label="Gõ câu tiếng Anh"
+              placeholder="Gõ câu tiếng Anh..."
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="done"
+              className={`min-w-0 flex-1 resize-none rounded-2xl border-b-4 bg-white px-3 py-2 text-lg font-bold text-emerald-950 outline-none focus-visible:ring-4 focus-visible:ring-pink-400 ${
+                miss ? "border-rose-400 bg-rose-50" : "border-emerald-700/30"
+              }`}
+            />
+            {!miss && (
+              <button type="submit" disabled={!text.trim()} className="bln-button shrink-0 bg-pink-600 px-4 text-lg text-white">
+                Kiểm tra
               </button>
-            );
-          })}
-        </div>
+            )}
+          </form>
+        ) : (
+          // The sentence being built: tap a Tile to take it back.
+          <div
+            ref={answer}
+            role="group"
+            aria-label={`Câu của bạn: ${line || "chưa có ô nào"}`}
+            className={`mt-1 flex min-h-[7.5rem] flex-wrap content-start items-start gap-2 rounded-2xl border-b-4 p-2 ${
+              miss ? "border-rose-400 bg-rose-50/90" : "border-emerald-700/30 bg-white/45"
+            }`}
+          >
+            {placed.map((id, i) => {
+              const text = i === 0 ? line.split(" ")[0] : textOf(id);
+              const end = allPlaced(battle) && i === placed.length - 1 ? sentence.mark : "";
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  disabled={!!miss}
+                  aria-label={`Bỏ ${textOf(id)}`}
+                  onClick={() => send({ type: "remove", tile: id })}
+                  className="btl-tile"
+                >
+                  {text}
+                  {end}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {miss ? (
           <div role="alert" className="mt-3 rounded-2xl bg-white p-3 text-center shadow-lg">
@@ -418,7 +491,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
               </button>
             </div>
           </div>
-        ) : (
+        ) : typed ? null : (
           <>
             {/* The Tiles to choose from. A placed one leaves its gap, so nothing jumps around. */}
             <div role="group" aria-label="Các ô chữ" className="mt-3 flex flex-wrap justify-center gap-2">

@@ -15,6 +15,7 @@ import {
   chooseSentences,
   createBattle,
   distractors,
+  isTyped,
   lexiconOf,
   monsterOf,
   openStages,
@@ -311,7 +312,7 @@ describe("Stages", () => {
   it("opens the next one once a Stage is won", () => {
     expect(openStages([])).toBe(1);
     expect(openStages([2])).toBe(2);
-    expect(openStages([3, 3, 3, 3, 3, 3, 3, 3, 3])).toBe(STAGES);
+    expect(openStages([3, 3, 3, 3, 3, 3, 3, 3, 3])).toBe(10);
   });
 
   it("ask longer sentences as they go: up to 5 words, then 6–7, then 8 or more", () => {
@@ -436,6 +437,65 @@ describe("distractor Tiles", () => {
       const extras = distractors(sentence, 20, lexiconOf([...words, rude, beer]), seeded(seed));
       expect(extras.filter((d) => /darn|beer/.test(d))).toEqual([]);
     }
+  });
+});
+
+describe("Stage 10, typed", () => {
+  const typing = (sentences: Sentence[], seed = 1) => new Play(sentences, seed, 10).begin();
+  const type = (play: Play, text: string) => play.send({ type: "type", text });
+
+  it("is the last Stage, the only one typed, and has no Tiles", () => {
+    expect(STAGES).toBe(10);
+    expect([1, 7, 9, 10].map((number) => isTyped({ number }))).toEqual([false, false, false, true]);
+    const play = typing(sentencesOf(4, 10));
+    expect(play.battle.tiles).toEqual([]);
+    play.send({ type: "check" });
+    expect(play.log).toEqual([]);
+  });
+
+  it("mixes sentences of every length", () => {
+    const sentences = [...sentencesOf(3, 10), ...sentencesOf(6, 10), ...sentencesOf(9, 10)];
+    for (let seed = 1; seed <= 20; seed++) {
+      const plan = chooseSentences(10, sentences, seeded(seed)).map((s) => s.tiles.length);
+      expect(plan).toHaveLength(MONSTER_HEALTH);
+      expect(new Set(plan)).toEqual(new Set([3, 6, 9]));
+    }
+  });
+
+  it("marks typing as Tiles are: case, punctuation, spaces and contractions never count", () => {
+    const know = word("I do not know.");
+    const sentences = askableSentences([know, word("A b c."), word("D e f.")]);
+    const play = typing(sentences);
+    while (play.battle.sentence.word !== know) {
+      expect(type(play, play.battle.sentence.accepted[0].toUpperCase())[0].type).toBe("right");
+    }
+    expect(type(play, "  i   DON’T know  ")).toEqual([expect.objectContaining({ type: "right", firstTry: true, xp: 3 })]);
+  });
+
+  it("costs a heart for a wrong sentence, shows what was typed, and lets the learner call it right", () => {
+    const play = typing(sentencesOf(4, 10));
+    expect(type(play, "   ")).toEqual([]);
+    expect(type(play, "nothing like it")[0]).toMatchObject({ type: "missed", free: false, reached: false });
+    expect(play.battle.miss).toMatchObject({ built: ["nothing like it"], costHeart: true });
+    expect(play.battle.hearts).toBe(MAX_HEARTS - 1);
+    play.send({ type: "mineWasRight" });
+    expect(play.battle.hearts).toBe(MAX_HEARTS);
+  });
+
+  it("is ignored in the Stages built from Tiles", () => {
+    const play = new Play(sentencesOf(4, 10), 1, 9).begin();
+    expect(type(play, play.battle.sentence.accepted[0])).toEqual([]);
+  });
+
+  it("gives the Monster 1.5 times as long as in Stages 7–9 for the same sentence", () => {
+    const sentence = sentencesOf(8, 1)[0];
+    expect(walkSeconds({ number: 7, sentence })).toBe(16);
+    expect(walkSeconds({ number: 10, sentence })).toBe(24);
+    const play = typing(sentencesOf(8, 10));
+    play.wait(23.9);
+    expect(play.log).toEqual([]);
+    play.wait(0.15);
+    expect(play.log[0]).toMatchObject({ type: "missed", reached: true });
   });
 });
 

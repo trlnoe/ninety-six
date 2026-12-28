@@ -116,4 +116,8 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - **No guessed spellings.** `pipeline/lib/inflect.py` over-generates on purpose, which is safe for the vocabulary checks but not on screen: it gives every adjective and adverb -er and -est ("tooer", "femaler"), and both spellings where stress decides doubling ("visited" and "visitted"). Distractors take an adjective's or adverb's -er/-est only if it is a word in the list of its own (better, further), and neither spelling of a doubled pair.
   - Singular and plural swaps (dog/dogs) stay as distractors; when one is also right, "Câu của tui cũng đúng" covers it.
   - When the Monster arrives, the Model Sentence is shown as after a wrong check, but without "Câu của tui cũng đúng": nothing was checked.
-  - Stage 10 (typing) comes with ticket 05; until then there are 9 Stages.
+- **Settled while building Stage 10** (ticket 05):
+  - "Mixed" lengths means one sentence of each length band in turn (up to 5 words, 6–7, 8 or more), so a Stage of 6 asks two of each when it can, in random order.
+  - The answer box is a two-line text box with phone help switched off (no auto-capitals, autocorrect, spellcheck or suggestions); Enter checks, Shift+Enter is ignored. A pause keeps what was typed; a new sentence clears it.
+  - While typing, the game shrinks to the part of the screen the phone keyboard leaves (`visualViewport`), so the Vietnamese sentence and the Monster stay in sight.
+  - Spelling must be right: as agreed, no typo tolerance. "Câu của tui cũng đúng" is offered after a wrong typed sentence as after wrong Tiles.
