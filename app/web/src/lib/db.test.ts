@@ -133,6 +133,21 @@ describe("the Sentence Battle", () => {
     expect(word.spokenDays).toEqual([]);
     expect((await store.getStats()).xp).toBe(8);
   });
+
+  it("remembers missed sentences until built right first time, apart from the Balloon Game's, and never exports them", async () => {
+    await store.recordBattleMiss("fix|v");
+    await store.recordBattleMiss("help|v");
+    await store.recordBattleMiss("fix|v");
+    await store.recordGameMiss("go|v");
+    expect(await store.getBattleMisses()).toEqual(["fix|v", "help|v"]);
+    expect(await store.getMissedWords()).toEqual(["go|v"]);
+    expect(await store.exportProgressJson()).not.toContain("help|v");
+
+    await store.recordBattleAnswer("fix|v", 3);
+    expect(await store.getBattleMisses()).toEqual(["help|v"]);
+    expect((await store.getAllWordProgress())["fix|v"].state).toBe("recalled");
+    expect((await store.getStats()).xp).toBe(3);
+  });
 });
 
 describe("Coins and Diamonds", () => {

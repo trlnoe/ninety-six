@@ -18,6 +18,8 @@ export interface Sentence {
   /** The right Tiles, in the order of the Model Sentence. */
   tiles: string[];
   mark: "." | "?" | "!";
+  /** Missed in an earlier Stage and not right first time since: chosen before others of its length. */
+  missedBefore: boolean;
 }
 
 export interface Tile {
@@ -31,6 +33,7 @@ export interface Tile {
 export type Phase = "intro" | "play" | "paused" | "lost" | "won";
 
 export type BattleEvent =
+  /** The intro card, with the New Word if there is one, has been read. */
   | { type: "start" }
   | { type: "pause" }
   | { type: "resume" }
@@ -46,6 +49,8 @@ export type BattleEvent =
   | { type: "next" };
 
 export type Happening =
+  /** The Stage started, and the learner has seen the New Word's card. */
+  | { type: "introduced"; word: GameWord }
   /**
    * The sentence was right and the Hero attacked. `firstTry`: not a replay of a miss.
    * XP is paid once per sentence: never for a repeat or a replay.
@@ -75,8 +80,11 @@ export interface Battle {
   phase: Phase;
   /** The sentence being asked, its Tiles in the order shown, and the Tiles placed so far, in order. */
   sentence: Sentence;
-  /** `replay`: a missed sentence, asked once more at the end. `repeat`: asked earlier in this Stage. */
-  kind: "fresh" | "repeat" | "replay";
+  /**
+   * `new`: the New Word's sentence. `replay`: a missed sentence, asked once more at the end.
+   * `repeat`: asked earlier in this Stage.
+   */
+  kind: "fresh" | "new" | "repeat" | "replay";
   tiles: Tile[];
   placed: number[];
   miss: Miss | null;
@@ -85,6 +93,8 @@ export interface Battle {
   hearts: number;
   /** The Monster's. Each right sentence takes one. */
   health: number;
+  /** The sentence of the Stage's New Word, introduced by a card before the start. */
+  newWord: Sentence | null;
   /** Sentences still to come before the replays, in order, and those already asked. */
   upcoming: Sentence[];
   asked: Sentence[];
@@ -105,6 +115,9 @@ export const MAX_HEARTS = 3;
 export const MAX_STARS = MAX_HEARTS;
 export const MONSTER_HEALTH = 6;
 const XP_MET_SENTENCE = 3;
+const XP_NEW_SENTENCE = 8;
+/** The New Word's sentence comes among the first of the Stage, while its card is fresh in mind. */
+const NEW_WORD_WITHIN = 3;
 
 /** Words in a sentence, counting Tiles: a contraction is one word. */
 interface Band {
@@ -222,17 +235,44 @@ export function lexiconOf(words: GameWord[]): Lexicon {
  * The Model Sentences a Stage may ask: those of Met Words, never with an offensive word anywhere in them,
  * and with a sensitive or slang word only if the learner has met that word.
  */
-export function askableSentences(words: GameWord[], names: Record<string, string[]> = {}): Sentence[] {
-  const { bySpelling } = lexiconOf(words);
-  const out: Sentence[] = [];
-  for (const word of words) {
-    if (word.standing !== "met" || !word.example || !word.example_vi) continue;
-    const used = wordsOf(word.example).flatMap((x) => bySpelling.get(lower(x)) ?? []);
-    if (!allowed(word) || !used.every(allowed)) continue;
-    const accepted = acceptedAnswers(word);
-    out.push({ word, vi: word.example_vi, accepted, tiles: tilesOf(accepted[0], names[word.unit]), mark: endMark(accepted[0]) });
+export function askableSentences(words: GameWord[], names: Record<string, string[]> = {}, missed: string[] = []): Sentence[] {
+  const lexicon = lexiconOf(words);
+  const before = new Set(missed);
+  return words.flatMap((w) => (w.standing === "met" ? (sentenceOf(w, lexicon, names, before.has(w.id)) ?? []) : []));
+}
+
+/** A word's Model Sentence, if it has one with a translation and every word in it may be shown. */
+function sentenceOf(word: GameWord, { bySpelling }: Lexicon, names: Record<string, string[]>, missedBefore = false): Sentence | null {
+  if (!word.example || !word.example_vi) return null;
+  const used = wordsOf(word.example).flatMap((x) => bySpelling.get(lower(x)) ?? []);
+  if (!allowed(word) || !used.every(allowed)) return null;
+  const accepted = acceptedAnswers(word);
+  const tiles = tilesOf(accepted[0], names[word.unit]);
+  return { word, vi: word.example_vi, accepted, tiles, mark: endMark(accepted[0]), missedBefore };
+}
+
+/**
+ * The Stage's New Word, as the Balloon Game picks them: a plain word, not yet met, of the first lesson in
+ * `newFrom` that has one with a Model Sentence; of those, one whose sentence is the Stage's length if it can.
+ */
+export function chooseNewWord(
+  number: number,
+  words: GameWord[],
+  newFrom: string[],
+  names: Record<string, string[]>,
+  random: () => number,
+  lexicon = lexiconOf(words),
+): Sentence | null {
+  const strangers = words.filter((w) => w.standing === "new" && w.authored && !w.flags.length);
+  const home = rule(number).band;
+  const away = (s: Sentence) => (home === null ? 0 : Math.abs(BANDS.findIndex((b) => s.tiles.length <= b.most) - home));
+  for (const unit of newFrom) {
+    const found = strangers.filter((w) => w.unit === unit).flatMap((w) => sentenceOf(w, lexicon, names) ?? []);
+    if (!found.length) continue;
+    const nearest = Math.min(...found.map(away));
+    return shuffle(found.filter((s) => away(s) === nearest), random)[0];
   }
-  return out;
+  return null;
 }
 
 export interface BattleSetup {
@@ -240,30 +280,36 @@ export interface BattleSetup {
   number: number;
   /** As `askableSentences` gives them. */
   sentences: Sentence[];
-  /** All the learner's words, with their standing, for distractors. */
+  /** All the learner's words, with their standing, for distractors and the New Word. */
   words?: GameWord[];
+  /** Lessons to take the New Word from, best first. Empty for a Stage without one. */
+  newFrom?: string[];
+  /** Each lesson's declared names, which keep their capitals on the Tiles. */
+  names?: Record<string, string[]>;
   random: () => number;
 }
 
 /**
- * The sentences of a Stage, in the order asked: of its length band, borrowing from the nearest band
- * (shorter first) when short, then repeating, never the same one twice in a row.
+ * The sentences of a Stage, in the order asked: `count` of its length band, borrowing from the nearest band
+ * (shorter first) when short, then repeating, never the same one twice in a row. Within a band, sentences
+ * missed in an earlier Stage come first.
  */
-export function chooseSentences(number: number, sentences: Sentence[], random: () => number): Sentence[] {
+export function chooseSentences(number: number, sentences: Sentence[], random: () => number, count = MONSTER_HEALTH): Sentence[] {
   const home = rule(number).band;
   const inBand = (b: Band) => (s: Sentence) => s.tiles.length >= b.least && s.tiles.length <= b.most;
-  const bands = BANDS.map((b) => shuffle(sentences.filter(inBand(b)), random));
+  const missedFirst = (list: Sentence[]) => [...list.filter((s) => s.missedBefore), ...list.filter((s) => !s.missedBefore)];
+  const bands = BANDS.map((b) => missedFirst(shuffle(sentences.filter(inBand(b)), random)));
   let chosen: Sentence[];
   if (home === null) {
     // Mixed: one of each length in turn, so that every length comes up.
     const turns = Array.from({ length: Math.max(...bands.map((b) => b.length)) }, (_, i) => bands.flatMap((b) => b[i] ?? []));
-    chosen = shuffle(turns.flat().slice(0, MONSTER_HEALTH), random);
+    chosen = shuffle(turns.flat().slice(0, count), random);
   } else {
     const order = BANDS.map((_, i) => i).sort((a, b) => Math.abs(a - home) - Math.abs(b - home) || a - b);
-    chosen = order.flatMap((b) => bands[b]).slice(0, MONSTER_HEALTH);
+    chosen = order.flatMap((b) => bands[b]).slice(0, count);
   }
   const out = [...chosen];
-  while (out.length && out.length < MONSTER_HEALTH) {
+  while (out.length && out.length < count) {
     const others = chosen.filter((s) => s !== out[out.length - 1]);
     if (!others.length) break;
     out.push(others[Math.floor(random() * others.length)]);
@@ -271,19 +317,24 @@ export function chooseSentences(number: number, sentences: Sentence[], random: (
   return out;
 }
 
-export function createBattle({ number, sentences, words = [], random }: BattleSetup): Battle {
-  const [first, ...upcoming] = chooseSentences(number, sentences, random);
+export function createBattle({ number, sentences, words = [], newFrom = [], names = {}, random }: BattleSetup): Battle {
+  const lexicon = lexiconOf(words);
+  const newWord = chooseNewWord(number, words, newFrom, names, random, lexicon);
+  const plan = chooseSentences(number, sentences, random, MONSTER_HEALTH - (newWord ? 1 : 0));
+  if (newWord) plan.splice(Math.floor(random() * Math.min(NEW_WORD_WITHIN, plan.length + 1)), 0, newWord);
+  const [first, ...upcoming] = plan;
   const s: Battle = {
     number,
     phase: "intro",
     sentence: first,
-    kind: "fresh",
+    kind: first === newWord ? "new" : "fresh",
     tiles: [],
     placed: [],
     miss: null,
     walked: 0,
     hearts: MAX_HEARTS,
     health: MONSTER_HEALTH,
+    newWord,
     upcoming,
     asked: [],
     replays: [],
@@ -291,7 +342,7 @@ export function createBattle({ number, sentences, words = [], random }: BattleSe
     xp: 0,
     combo: 0,
     bestCombo: 0,
-    lexicon: lexiconOf(words),
+    lexicon,
     random,
   };
   s.tiles = layTiles(s);
@@ -305,7 +356,10 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
   const playing = s.phase === "play";
   switch (event.type) {
     case "start":
-      if (s.phase === "intro") s.phase = "play";
+      if (s.phase === "intro") {
+        s.phase = "play";
+        if (s.newWord) happened.push({ type: "introduced", word: s.newWord.word });
+      }
       break;
     case "pause":
       if (playing) s.phase = "paused";
@@ -370,8 +424,9 @@ function walk(s: Battle, seconds: number, happened: Happening[]) {
   if (s.walked >= walkSeconds(s)) miss(s, true, happened);
 }
 
+/** A replay never costs a heart, nor does the first miss on the New Word's sentence. */
 function miss(s: Battle, reached: boolean, happened: Happening[], built = builtWords(s)) {
-  const free = s.kind === "replay";
+  const free = s.kind === "replay" || s.kind === "new";
   if (!free) s.hearts--;
   s.combo = 0;
   s.miss = { built, reached, costHeart: !free };
@@ -382,7 +437,7 @@ function miss(s: Battle, reached: boolean, happened: Happening[], built = builtW
 
 function right(s: Battle, happened: Happening[]) {
   const firstTry = s.kind !== "replay";
-  const xp = s.kind === "fresh" ? XP_MET_SENTENCE : 0;
+  const xp = s.kind === "new" ? XP_NEW_SENTENCE : s.kind === "fresh" ? XP_MET_SENTENCE : 0;
   s.xp += xp;
   s.health--;
   if (firstTry) {
@@ -422,7 +477,7 @@ function ask(s: Battle) {
     const [next, ...rest] = s.upcoming;
     s.upcoming = rest;
     s.sentence = next;
-    s.kind = s.asked.includes(next) ? "repeat" : "fresh";
+    s.kind = next === s.newWord ? "new" : s.asked.includes(next) ? "repeat" : "fresh";
   } else {
     const i = Math.max(
       0,

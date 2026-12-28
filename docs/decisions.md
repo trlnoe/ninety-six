@@ -121,6 +121,11 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - The answer box is a two-line text box with phone help switched off (no auto-capitals, autocorrect, spellcheck or suggestions); Enter checks, Shift+Enter is ignored. A pause keeps what was typed; a new sentence clears it.
   - While typing, the game shrinks to the part of the screen the phone keyboard leaves (`visualViewport`), so the Vietnamese sentence and the Monster stay in sight.
   - Spelling must be right: as agreed, no typo tolerance. "Câu của tui cũng đúng" is offered after a wrong typed sentence as after wrong Tiles.
+- **Settled while building New Words, misses and the trial** (ticket 06):
+  - **The New Word** is taken as the Balloon Game takes them (a plain word of an authored lesson, not yet met, from the lesson the learner is on, then the ones after it), but it must have a Model Sentence with a translation. Of the first lesson that has such words, one whose sentence fits the Stage's length is preferred. It comes among the first 3 sentences, so its card is fresh in mind.
+  - **Its card shows the word, IPA and meaning, but not its sentence**, unlike the Balloon Game's card: the sentence is what the learner is about to build. While its sentence is asked, a "Từ mới: <word>" label reminds the learner which word is new.
+  - **Missed sentences are favoured within their length band**, never in place of a sentence of the Stage's length. They are kept apart from the Balloon Game's missed words: missing a meaning says nothing about building a sentence, and the other way round. A sentence leaves the list once built right first time; "Câu của tui cũng đúng" does not take it off, since it moves nothing.
+  - **The trial** is offered both below 10 Met Words and when the Met Words have too few sentences. It is Stage 1 with lesson 1's plain words; it saves nothing, not even the Hero chosen, and shows no XP or stars.
 
 ## 2026-12-28 — Sentence Battle: the Monster walks in every Stage
 The maintainer asked for more suspense: a countdown on every sentence, shown by the Monster coming to eat the Hero. This replaces "the Monster walks in Stages 7–10".

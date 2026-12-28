@@ -5,9 +5,18 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { BattleGame } from "@/components/battle/BattleGame";
 import { type GameWord, askableWords } from "@/lib/balloon/engine";
-import { gameWords } from "@/lib/balloon/words";
+import { gameWords, lessonsForNewWords, trialWords } from "@/lib/balloon/words";
 import { MIN_MET_WORDS, MIN_SENTENCES, STAGES, type Sentence, askableSentences, openStages } from "@/lib/battle/engine";
-import { getAllWordProgress, getBattleStars, getBelongings, getGameWordIds, getMissedWords } from "@/lib/db";
+import {
+  getAllUnitProgress,
+  getAllWordProgress,
+  getBattleMisses,
+  getBattleStars,
+  getBelongings,
+  getGameSettings,
+  getGameWordIds,
+  saveGameSettings,
+} from "@/lib/db";
 import { FIRST_OUTFIT } from "@/lib/shop";
 import type { MapWord, UnitSummary } from "@/lib/types";
 
@@ -18,8 +27,16 @@ interface Setup {
   number: number;
   sentences: Sentence[];
   words: GameWord[];
+  /** Lessons to take the New Word from; empty with New Words off and in a trial. */
+  newFrom: string[];
+  names: Record<string, string[]>;
+  newWordsOn: boolean;
+  /** Lesson 1's sentences, saving nothing. */
+  trial: boolean;
   /** Met Words the Games may use. */
   metWords: number;
+  /** Sentences lesson 1 gives a trial. */
+  trialSentences: number;
 }
 
 const Loading = () => <p className="text-sm text-slate-500">Đang tải trò chơi...</p>;
@@ -43,45 +60,56 @@ function SentenceBattle() {
   const [muted, setMuted] = useState(false);
 
   /** Get a Stage ready. Progress is read again each time: the last Stage changed it. */
-  const prepare = useCallback(async (wanted: number) => {
+  const prepare = useCallback(async (trial: boolean, wanted: number) => {
     try {
       published.current ??= await loadPublished();
       const { map, units } = published.current;
-      const [playable, progress, missed, stars, has] = await Promise.all([
+      const [playable, progress, missed, lessons, { newWords }, stars, has] = await Promise.all([
         getGameWordIds(),
         getAllWordProgress(),
-        getMissedWords(),
+        getBattleMisses(),
+        getAllUnitProgress(),
+        getGameSettings(),
         getBattleStars(),
         getBelongings(),
       ]);
-      setOutfit(has.outfit);
+      // A trial saves nothing, so there the Hero just chosen is known only here.
+      if (!trial) setOutfit(has.outfit);
       const open = openStages(stars);
-      const words = gameWords(map, units, { playable, progress, missed });
       const names = Object.fromEntries(units.map((u) => [u.id, u.names ?? []]));
+      // The Balloon Game's missed words are its own: this Game favours the sentences missed in it.
+      const mine = gameWords(map, units, { playable, progress, missed: [] });
+      const lesson1 = trialWords(map, units);
+      const words = trial ? lesson1 : mine;
       setSetup((last) => ({
         key: (last?.key ?? 0) + 1,
-        number: Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
-        sentences: askableSentences(words, names),
+        number: trial ? 1 : Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
+        sentences: askableSentences(words, names, trial ? [] : missed),
         words,
-        metWords: askableWords(words).length,
+        newFrom: newWords && !trial ? lessonsForNewWords(units, lessons) : [],
+        names,
+        newWordsOn: newWords,
+        trial,
+        metWords: askableWords(mine).length,
+        trialSentences: askableSentences(lesson1, names).length,
       }));
     } catch {
       setFailed(true);
     }
   }, []);
 
-  useEffect(() => void prepare(asked), [prepare, asked]);
+  useEffect(() => void prepare(false, asked), [prepare, asked]);
 
   const playNext = (number: number) => {
     // So that reloading the page stays on it.
     window.history.replaceState(null, "", `?stage=${number}`);
-    void prepare(number);
+    void prepare(false, number);
   };
 
   if (failed) return <p role="alert">Không tải được trò chơi. Bạn hãy tải lại trang.</p>;
   if (!setup) return <Loading />;
 
-  if (setup.metWords < MIN_MET_WORDS || setup.sentences.length < MIN_SENTENCES) {
+  if (!setup.trial && (setup.metWords < MIN_MET_WORDS || setup.sentences.length < MIN_SENTENCES)) {
     return (
       <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
         <h1 className="text-2xl font-bold text-slate-900">Đấu câu</h1>
@@ -89,11 +117,23 @@ function SentenceBattle() {
           {setup.metWords < MIN_MET_WORDS
             ? `Trò chơi cần ít nhất ${MIN_MET_WORDS} từ bạn đã gặp, hiện mới có ${setup.metWords} từ.`
             : "Các từ bạn đã gặp chưa có đủ câu mẫu để chơi."}{" "}
-          Bạn hãy đánh dấu một bài đã học.
+          Bạn hãy đánh dấu một bài đã học{setup.trialSentences >= MIN_SENTENCES && ", hoặc chơi thử với các câu của bài 1"}.
         </p>
         <Link href="/games/words" className="block rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white">
           Đánh dấu từ đã gặp
         </Link>
+        {setup.trialSentences >= MIN_SENTENCES && (
+          <>
+            <button
+              type="button"
+              onClick={() => prepare(true, 1)}
+              className="block w-full rounded-xl border border-indigo-200 px-4 py-3 font-semibold text-indigo-700"
+            >
+              Chơi thử
+            </button>
+            <p className="text-sm text-slate-500">Chơi thử không lưu điểm hay tiến độ.</p>
+          </>
+        )}
       </div>
     );
   }
@@ -103,11 +143,20 @@ function SentenceBattle() {
       number={setup.number}
       sentences={setup.sentences}
       words={setup.words}
+      newFrom={setup.newFrom}
+      names={setup.names}
+      trial={setup.trial}
+      newWordsOn={setup.newWordsOn}
+      setNewWordsOn={(newWords) =>
+        saveGameSettings({ newWords })
+          .then(() => prepare(false, setup.number))
+          .catch(() => setFailed(true))
+      }
       outfit={outfit}
       setOutfit={setOutfit}
       muted={muted}
       setMuted={setMuted}
-      playAgain={() => prepare(setup.number)}
+      playAgain={() => prepare(setup.trial, setup.number)}
       playNext={setup.number < STAGES ? () => playNext(setup.number + 1) : null}
     />
   );

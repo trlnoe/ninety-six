@@ -64,8 +64,8 @@ const sentencesOf = (length: number, count: number): Sentence[] =>
 class Play {
   battle: Battle;
   log: Happening[] = [];
-  constructor(sentences: Sentence[], seed = 1, number = 1, words: GameWord[] = []) {
-    this.battle = createBattle({ number, sentences, words, random: seeded(seed) });
+  constructor(sentences: Sentence[], seed = 1, number = 1, words: GameWord[] = [], newFrom: string[] = []) {
+    this.battle = createBattle({ number, sentences, words, newFrom, random: seeded(seed) });
   }
   /** Let time pass, a frame at a time. */
   wait(seconds: number) {
@@ -305,6 +305,87 @@ describe("a Stage", () => {
       expect(play.battle.xp).toBe(6);
       play.asked.forEach((s, i) => expect(s).not.toBe(play.asked[i - 1]));
     }
+  });
+});
+
+describe("the New Word", () => {
+  /** Met sentences of four words, and New Words of lesson U2 (and U3) with sentences of `length` words. */
+  const setup = (newOnes: GameWord[], seed = 1, number = 1, newFrom = ["U2", "U3"]) => {
+    const met = Array.from({ length: 10 }, (_, i) => word(`m${i} a b c.`));
+    const words = [...met, ...newOnes];
+    return new Play(askableSentences(words), seed, number, words, newFrom);
+  };
+  const stranger = (example: string, part: Partial<GameWord> = {}) => word(example, { standing: "new", unit: "U2", ...part });
+
+  it("brings one New Word's sentence among the first three of the six, introduced at the start", () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const fresh = stranger("n a b c.");
+      const play = setup([fresh], seed);
+      const plan = [play.battle.sentence, ...play.battle.upcoming];
+      expect(plan).toHaveLength(MONSTER_HEALTH);
+      expect(plan.filter((s) => s.word === fresh)).toHaveLength(1);
+      expect(plan.findIndex((s) => s.word === fresh)).toBeLessThan(3);
+      expect(play.send({ type: "start" })).toEqual([{ type: "introduced", word: fresh }]);
+    }
+  });
+
+  it("is left out when New Words are off or none are left, and never a flagged, unwritten or untranslated one", () => {
+    expect(setup([stranger("n a b c.")], 1, 1, []).battle.newWord).toBeNull();
+    const none = [
+      stranger("n a b c.", { flags: ["slang"] }),
+      stranger("n a b c.", { authored: false }),
+      stranger("n a b c.", { example_vi: undefined }),
+      stranger("n a b c.", { standing: "unticked" }),
+    ];
+    const play = setup(none);
+    expect(play.battle.newWord).toBeNull();
+    expect(play.send({ type: "start" })).toEqual([]);
+  });
+
+  it("comes from the first lesson that has one, with a sentence of the Stage's length if it can", () => {
+    const later = stranger("l a b c.", { unit: "U3" });
+    const long = stranger("n a b c d e f g h.");
+    const short = stranger("n a b c.");
+    expect(setup([later, long]).battle.newWord?.word).toBe(long);
+    for (let seed = 1; seed <= 10; seed++) expect(setup([later, long, short], seed).battle.newWord?.word).toBe(short);
+    expect(setup([later, long, short], 1, 7).battle.newWord?.word).toBe(long);
+  });
+
+  it("earns 8 XP; its first miss costs no heart", () => {
+    const fresh = stranger("n a b c.");
+    const play = setup([fresh], 3).begin();
+    while (play.battle.sentence.word !== fresh) play.answerRight();
+    expect(play.battle.kind).toBe("new");
+    expect(play.answerWrong()[0]).toMatchObject({ type: "missed", free: true });
+    expect(play.battle.hearts).toBe(MAX_HEARTS);
+    play.send({ type: "next" });
+    while (play.battle.phase === "play") play.answerRight();
+    // Five Met Words' sentences, and the New Word's only in the free replay: no XP for it.
+    expect(play.battle.xp).toBe(15);
+    expect(play.log.at(-1)).toEqual({ type: "won", stars: MAX_HEARTS });
+
+    const again = setup([fresh], 3).begin();
+    while (again.battle.phase === "play") again.answerRight();
+    expect(again.log.find((h) => h.type === "right" && h.sentence.word === fresh)).toMatchObject({ xp: 8 });
+    expect(again.battle.xp).toBe(5 * 3 + 8);
+  });
+});
+
+describe("sentences missed in an earlier Stage", () => {
+  it("are chosen before the others of their length", () => {
+    const words = Array.from({ length: 12 }, (_, i) => word(`p${i} a b c.`));
+    const missed = [words[4].id, words[9].id];
+    for (let seed = 1; seed <= 20; seed++) {
+      const plan = chooseSentences(1, askableSentences(words, {}, missed), seeded(seed));
+      expect(plan.filter((s) => s.missedBefore).map((s) => s.word.id).sort()).toEqual([...missed].sort());
+    }
+  });
+
+  it("never push a sentence of the Stage's length out for one of another length", () => {
+    const short = Array.from({ length: 8 }, (_, i) => word(`q${i} a b.`));
+    const long = word("r a b c d e f g h.");
+    const plan = chooseSentences(1, askableSentences([...short, long], {}, [long.id]), seeded(1));
+    expect(plan.some((s) => s.word === long)).toBe(false);
   });
 });
 

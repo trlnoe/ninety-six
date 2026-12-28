@@ -195,6 +195,27 @@ export async function recordGameMiss(id: string): Promise<void> {
   await updateRow("meta", MISSED, (row) => ({ key: MISSED, value: union(listIn(row), [id]) }));
 }
 
+const BATTLE_MISSED = "battleMissed";
+
+/**
+ * Words whose Model Sentence was missed in the Sentence Battle and not right first time since, apart from the
+ * Balloon Game's: missing a word's meaning says nothing about building its sentence. Kept on this device only.
+ */
+export async function getBattleMisses(): Promise<string[]> {
+  return listIn(await (await getDB()).get("meta", BATTLE_MISSED));
+}
+
+export async function recordBattleMiss(id: string): Promise<void> {
+  await updateRow("meta", BATTLE_MISSED, (row) => ({ key: BATTLE_MISSED, value: union(listIn(row), [id]) }));
+}
+
+/** A sentence built right first time: its word is recalled, and the sentence is no longer favoured. */
+export async function recordBattleAnswer(id: string, xp: number): Promise<WordProgress> {
+  const next = await recordWrittenSentence(id, xp);
+  await updateRow("meta", BATTLE_MISSED, (row) => ({ key: BATTLE_MISSED, value: listIn(row).filter((x) => x !== id) }));
+  return next;
+}
+
 const SETTINGS = "gameSettings";
 
 export async function getGameSettings(): Promise<GameSettings> {

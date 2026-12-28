@@ -25,7 +25,7 @@ import {
   step,
 } from "@/lib/battle/engine";
 import { answerLine } from "@/lib/battle/marking";
-import { chooseHero, recordBattleStars, recordWrittenSentence } from "@/lib/db";
+import { chooseHero, markWordState, recordBattleAnswer, recordBattleMiss, recordBattleStars } from "@/lib/db";
 import { speakEnglish } from "@/lib/speech";
 import type { Hero, Outfit } from "@/lib/shop";
 import { Heart } from "../balloon/art";
@@ -62,8 +62,16 @@ export interface BattleGameProps {
   number: number;
   /** The sentences it may ask (see the engine). */
   sentences: Sentence[];
-  /** All the learner's words, for distractor Tiles. */
+  /** All the learner's words, for distractor Tiles and the New Word. */
   words: GameWord[];
+  /** Lessons to take the New Word from, best first; empty for none. */
+  newFrom: string[];
+  /** Each lesson's declared names. */
+  names: Record<string, string[]>;
+  /** Lesson 1's sentences: nothing is saved. */
+  trial: boolean;
+  newWordsOn: boolean;
+  setNewWordsOn: (on: boolean) => void;
   /** The Hero, dressed as the learner left it. */
   outfit: Outfit;
   setOutfit: (outfit: Outfit) => void;
@@ -82,8 +90,9 @@ interface Said {
 }
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
-export function BattleGame({ number, sentences, words, outfit, setOutfit, muted, setMuted, playAgain, playNext }: BattleGameProps) {
-  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, random: Math.random }));
+export function BattleGame(props: BattleGameProps) {
+  const { number, sentences, words, newFrom, names, trial, outfit, setOutfit, muted, setMuted, playAgain, playNext } = props;
+  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, newFrom, names, random: Math.random }));
   const live = useRef(battle);
   const [said, setSaid] = useState<Said | null>(null);
   const [hurt, setHurt] = useState(0);
@@ -103,9 +112,12 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
   const walker = useRef<HTMLDivElement>(null);
   const answer = useRef<HTMLDivElement>(null);
 
-  const save = useCallback((write: () => Promise<unknown>) => {
-    write().catch(() => setSaveFailed(true));
-  }, []);
+  const save = useCallback(
+    (write: () => Promise<unknown>) => {
+      if (!trial) write().catch(() => setSaveFailed(true));
+    },
+    [trial],
+  );
 
   /** The Hero leaps at the Monster, which flinches. */
   const attack = useCallback(() => {
@@ -157,6 +169,9 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
       const { combo } = live.current;
       for (const h of happened) {
         switch (h.type) {
+          case "introduced":
+            save(() => markWordState(h.word.id, "seen"));
+            break;
           case "right": {
             const english = `${answerLine(h.sentence.tiles)}${h.sentence.mark}`;
             const id = Date.now();
@@ -169,7 +184,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
             attack();
             play(() => sounds.right(combo));
             play(() => speakEnglish(h.sentence.accepted[0]));
-            if (h.firstTry) save(() => recordWrittenSentence(h.sentence.word.id, h.xp));
+            if (h.firstTry) save(() => recordBattleAnswer(h.sentence.word.id, h.xp));
             break;
           }
           case "mineWasRight":
@@ -177,6 +192,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
             play(sounds.heart);
             break;
           case "missed":
+            save(() => recordBattleMiss(h.sentence.word.id));
             if (h.reached) {
               eat();
               play(sounds.chomp);
@@ -340,7 +356,7 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
             ))}
           </div>
           <div className="flex items-center gap-1.5">
-            <span className={pill}>{battle.xp} XP</span>
+            <span className={pill}>{trial ? "Chơi thử" : `${battle.xp} XP`}</span>
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
@@ -428,6 +444,9 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
         >
           {phase !== "intro" && battle.kind === "replay" && (
             <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">Hỏi lại</span>
+          )}
+          {phase !== "intro" && battle.kind === "new" && (
+            <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">Từ mới: {sentence.word.lemma}</span>
           )}
           <span className="text-xl">{phase === "intro" ? "..." : sentence.vi}</span>
         </div>
@@ -576,11 +595,19 @@ export function BattleGame({ number, sentences, words, outfit, setOutfit, muted,
           <Overlay>
             <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-emerald-950 shadow-2xl">
               {phase === "intro" && (
-                <IntroPanel battle={battle} hero={outfit.hero} setHero={setHero} start={() => send({ type: "start" })} />
+                <IntroPanel
+                  battle={battle}
+                  trial={trial}
+                  newWordsOn={props.newWordsOn}
+                  setNewWordsOn={props.setNewWordsOn}
+                  hero={outfit.hero}
+                  setHero={setHero}
+                  start={() => send({ type: "start" })}
+                />
               )}
               {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
               {(phase === "won" || phase === "lost") && (
-                <EndPanel battle={battle} saveFailed={saveFailed} playAgain={playAgain} playNext={playNext} />
+                <EndPanel battle={battle} trial={trial} saveFailed={saveFailed} playAgain={playAgain} playNext={playNext} />
               )}
               <div className="mt-3 flex justify-center gap-2 font-bold text-emerald-700">
                 <Link href="/games" className="px-3 py-2">

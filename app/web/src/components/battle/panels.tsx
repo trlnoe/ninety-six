@@ -1,6 +1,8 @@
 /** What covers the battle before it starts and after it ends. */
 
+import Link from "next/link";
 import { Volume2 } from "lucide-react";
+import { shownMeaning } from "@/lib/balloon/engine";
 import { type Battle, MAX_STARS, MONSTER_HEALTH, isTyped, monsterOf } from "@/lib/battle/engine";
 import { HEROES } from "@/lib/shop";
 import { speakEnglish } from "@/lib/speech";
@@ -11,22 +13,27 @@ import { MainButton, Score } from "../balloon/panels";
 
 interface IntroProps {
   battle: Battle;
+  trial: boolean;
+  newWordsOn: boolean;
+  setNewWordsOn: (on: boolean) => void;
   hero: Hero;
   setHero: (hero: Hero) => void;
   start: () => void;
 }
 
-export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
+export function IntroPanel({ battle, trial, newWordsOn, setNewWordsOn, hero, setHero, start }: IntroProps) {
   const extras = battle.tiles.some((t) => t.extra);
   const typed = isTyped(battle);
   const name = HEROES.find((h) => h.id === hero)!.name;
+  const fresh = battle.newWord?.word;
   return (
     <>
       <h1 className="text-3xl font-bold">Đấu câu</h1>
       <p className="font-bold text-emerald-700">
-        Màn {battle.number} · {MONSTER_HEALTH} câu
+        {trial ? "Chơi thử" : `Màn ${battle.number}`} · {MONSTER_HEALTH} câu
       </p>
       <p className="mb-3 mt-1 text-sm">
+        {trial && "Đây là các câu của bài 1. Chơi thử không lưu điểm hay tiến độ. "}
         {typed
           ? "Màn cuối: đọc câu tiếng Việt, rồi tự gõ cả câu tiếng Anh. Câu dài ngắn lẫn lộn."
           : "Đọc câu tiếng Việt, rồi ghép các ô chữ thành câu tiếng Anh để tấn công quái vật."}
@@ -34,6 +41,44 @@ export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
         {` Nhanh lên: ${monsterOf(battle.number) === "zombie" ? "zombie" : "con sâu"} đang bò tới ăn ${name.toLowerCase()} đấy!`}
       </p>
       <HeroPicker hero={hero} choose={setHero} />
+      {!trial && (
+        <label className="mb-3 flex cursor-pointer items-center justify-between gap-3 rounded-2xl bg-emerald-50 px-4 py-3 text-left font-bold">
+          <span>
+            Học thêm từ mới
+            <span className="block text-sm font-normal">
+              {newWordsOn && !fresh ? "Các bài tiếp theo không còn từ mới." : "Một câu có từ mới mỗi màn, được 8 XP."}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={newWordsOn}
+            onChange={(e) => setNewWordsOn(e.target.checked)}
+            className="h-6 w-6 shrink-0 accent-pink-600"
+          />
+        </label>
+      )}
+      {fresh && (
+        // The word only: its sentence is what the learner will build.
+        <div
+          aria-label="Từ mới của màn này"
+          className="mb-3 flex items-center gap-2 rounded-2xl border-2 border-amber-200 bg-amber-50 py-1 pl-3 pr-1 text-left leading-tight"
+        >
+          <div className="min-w-0 flex-1">
+            <span className="block text-xs font-bold uppercase text-amber-700">Từ mới</span>
+            <span className="text-lg font-bold">{fresh.lemma}</span> <span className="font-mono text-sm text-indigo-600">{fresh.ipa}</span>{" "}
+            <b>{shownMeaning(fresh)}</b>
+          </div>
+          <button
+            type="button"
+            aria-label={`Nghe ${fresh.lemma}`}
+            onClick={() => speakEnglish(fresh.lemma)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-pink-600 hover:bg-white"
+          >
+            <Volume2 className="h-6 w-6" />
+          </button>
+        </div>
+      )}
       <details className="mb-3 rounded-2xl bg-emerald-50 px-4 py-3 text-left text-sm">
         <summary className="cursor-pointer font-bold">Cách chơi</summary>
         <ul className="mt-2 space-y-2">
@@ -55,6 +100,7 @@ export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
             </>
           )}
           <li>Mỗi câu đúng đánh quái vật mất một máu. Sai thì mất một mạng, và câu đó được hỏi lại ở cuối màn, không mất mạng.</li>
+          <li>Lần sai đầu tiên ở câu có từ mới được tha. Câu bạn sai sẽ được hỏi nhiều hơn ở màn sau.</li>
           <li>Nếu câu bạn ghép cũng đúng, bấm &quot;Câu của tui cũng đúng&quot; để lấy lại mạng. Khi đó không được XP.</li>
           <li>
             Quái vật đi tới từ đầu mỗi câu: câu càng dài, nó đi càng lâu. Nếu nó tới nơi, nó ăn {name.toLowerCase()} (rồi nhả ra), bạn mất
@@ -74,19 +120,20 @@ export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
 
 interface EndProps {
   battle: Battle;
+  trial: boolean;
   saveFailed: boolean;
   playAgain: () => void;
   /** Null after the last Stage. */
   playNext: (() => void) | null;
 }
 
-export function EndPanel({ battle, saveFailed, playAgain, playNext }: EndProps) {
+export function EndPanel({ battle, trial, saveFailed, playAgain, playNext }: EndProps) {
   const won = battle.phase === "won";
   const done = MONSTER_HEALTH - battle.health;
   return (
     <>
       <h1 className="text-3xl font-bold">{won ? "Thắng rồi!" : "Hết mạng rồi"}</h1>
-      {won && (
+      {won && !trial && (
         <div className="my-2 flex justify-center gap-1" role="img" aria-label={`Được ${battle.hearts} trên ${MAX_STARS} sao`}>
           {Array.from({ length: MAX_STARS }, (_, i) => (
             <Star key={i} size={48} fill={i < battle.hearts ? "#fbbf24" : "#e2e8f0"} />
@@ -95,13 +142,14 @@ export function EndPanel({ battle, saveFailed, playAgain, playNext }: EndProps) 
       )}
       <p className="mt-1 text-sm">
         {won
-          ? playNext
+          ? trial || playNext
             ? "Bạn đã đánh bại quái vật."
             : "Bạn đã qua màn cuối cùng!"
-          : `Bạn đã ghép đúng ${done} trên ${MONSTER_HEALTH} câu. XP vẫn được giữ.`}
+          : `Bạn đã ghép đúng ${done} trên ${MONSTER_HEALTH} câu.`}{" "}
+        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
       </p>
       <dl className="my-4 flex flex-wrap justify-center gap-x-7 gap-y-2">
-        <Score name="XP" value={`+${battle.xp}`} />
+        {!trial && <Score name="XP" value={`+${battle.xp}`} />}
         <Score name="Combo" value={battle.bestCombo} />
       </dl>
       {battle.missed.length > 0 && (
@@ -129,7 +177,7 @@ export function EndPanel({ battle, saveFailed, playAgain, playNext }: EndProps) 
         </p>
       )}
       {/* Not focused: a last press of Enter must not skip this screen. */}
-      {won && playNext ? (
+      {won && !trial && playNext ? (
         <>
           <MainButton onClick={playNext}>Màn tiếp theo</MainButton>
           <button type="button" onClick={playAgain} className="mt-3 w-full rounded-2xl bg-emerald-50 px-4 py-3 font-bold text-emerald-800">
@@ -138,6 +186,11 @@ export function EndPanel({ battle, saveFailed, playAgain, playNext }: EndProps) 
         </>
       ) : (
         <MainButton onClick={playAgain}>Chơi lại</MainButton>
+      )}
+      {trial && (
+        <Link href="/games/words" className="mt-3 block rounded-2xl bg-emerald-50 px-4 py-3 font-bold text-emerald-800">
+          Đánh dấu từ đã gặp để chơi thật
+        </Link>
       )}
     </>
   );
