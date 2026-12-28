@@ -198,7 +198,8 @@ def export_web_bundles(
             "unit": summary["id"],
             "ipa": lexicon[wid]["ipa"],
             "gloss_vi": authored_gloss.get(wid, lexicon[wid]["gloss_vi"]),
-            "inflections": lexicon[wid].get("inflections", [lexicon[wid]["lemma"]]),
+            # Our rule-based forms; the lexicon's come from the licensed list.
+            "inflections": public_word(lexicon[wid])["inflections"],
             "example": authored_example.get(wid)
             or lexicon[wid].get("natural_example")
             or lexicon[wid].get("example"),

@@ -305,6 +305,7 @@ OTHER_FORMS = {
     "goodbye": ["good-bye", "bye"],
     "good-bye": ["goodbye"],
     "okay": ["ok", "o.k."],
+    "a.k.a.": ["aka", "AKA"],
 }
 
 

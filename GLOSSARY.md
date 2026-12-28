@@ -37,8 +37,20 @@ A **Game** where the learner sees or hears a word and shoots the drifting bubble
 _Avoid_: Bubble shooter, word shooter
 
 **Sentence Battle** (đấu câu):
-A **Game** where the learner turns a Vietnamese sentence into English to defeat a **Monster**.
+A **Game** where the learner turns the Vietnamese of a **Model Sentence** into English to defeat a **Monster**.
 _Avoid_: Sentence game, translation game
+
+**Model Sentence** (câu mẫu):
+The one example sentence a lesson gives for a word, with its Vietnamese translation. Each belongs to exactly one word; a dialogue line is not a Model Sentence.
+_Avoid_: Example, sample sentence
+
+**Tile** (ô chữ):
+One word of an English sentence, shown as a block the learner puts in order in a **Sentence Battle**. A distractor Tile belongs to no right answer.
+_Avoid_: Chip, card, block
+
+**Accepted Answer** (đáp án được chấp nhận):
+An English wording that counts as right for a **Model Sentence**: the Model Sentence itself, plus any a teacher adds.
+_Avoid_: Correct answer, alternative
 
 **Hero** (nhân vật):
 The animal the learner plays as in a **Game**: a pig, a duck or a chicken. Heroes differ only in looks and sound.
@@ -57,7 +69,7 @@ The rarer play money, earned by several correct answers in a row.
 _Avoid_: Gem
 
 **Help** (trợ giúp):
-What the learner can buy during a Stage: slow motion, a hint, or one more life.
+What the learner can buy during a Stage: a hint, one more life, and slow motion (**Balloon Game**) or a freeze that stops the **Monster** (**Sentence Battle**).
 _Avoid_: Power-up, booster
 
 **Shop** (cửa hàng):

@@ -79,7 +79,7 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
   | 7–9 | 8+ words | 3–4 distractor tiles; the Monster advances and costs a heart on arrival |
   | 10 | mixed | type the whole sentence; the Monster advances |
 
-- **Sentences:** only the 1,056 L1 model sentences, the only ones with Vietnamese translations. L2/L3 open as lessons are authored.
+- **Sentences:** only the 1,056 L1 Model Sentences, because each belongs to one word (corrected 2026-12-28: dialogue lines have translations too, but are not used). L2/L3 open as lessons are authored.
 - **Marking sentences:** tiles accept any order on the sentence's accepted-answers list (default: the model sentence). Typing ignores case and punctuation and treats contractions as equal. A miss shows the model sentence and a "Câu của tui cũng đúng" button that spares the heart. No AI marking.
 - **New Words:** about 20% of a stage (4 of 20 words; 1 of 6 sentences), with an off switch. Taken from the unfinished lesson, then the next one, authored lessons only (lessons still to be written are passed over; with every opened lesson finished: the one after the lesson opened last); no offensive, sensitive or slang words. They fall within the first 10 prompts of a Balloon Game stage. An intro card comes first and, once the stage is started, moves the word to `seen` (only opening the page would otherwise use up New Words); the first miss costs no heart. The switch is in `progress.json`, but an import never changes a choice already made on this computer.
 - **XP:** Balloon Game 2 per Met Word, 5 per New Word; Sentence Battle 3 and 8. The New Word bonus is paid once per word.
@@ -90,3 +90,18 @@ Agreed with the maintainer in a design interview. Terms are defined in `GLOSSARY
 - **Art and sound:** own SVG drawings and Web Audio effects with a mute button; correct answers are read aloud. No game library.
 - **Prototype:** a throwaway build, variant D; its local branch was deleted on 2026-12-25, once the real game was in `main`. Rising balloons per question, a sideways gallery and inflating balloons (A–C) were tried and dropped, because restarting the balloons for each word felt jerky. The real game was written from scratch.
 - **Tests:** Vitest for the web logic (word choice, marking, hearts and XP, progress merge), run in CI.
+
+## 2026-12-28 — Sentence Battle: the rules left open
+Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/sentence-battle/`. Terms (**Model Sentence**, **Tile**, **Accepted Answer**) are in `GLOSSARY.md`.
+
+- **Sentences:** Model Sentences only, not dialogue lines. A sentence is used when its word is a Met Word or the Stage's New Word; other words in it may be unmet. A sentence with an offensive word anywhere never appears; one with a sensitive or slang word only once that word is met.
+- **Too few of the right length** (298 sentences have up to 5 words, 549 have 6–7, 209 have 8 or more): borrow the nearest length band, shorter first; then repeat, never twice in a row, earning only once.
+- **Accepted Answers:** lesson YAML gets an optional per-word `accepted:` list, empty for now and checked by the lesson gate like the Model Sentence.
+- **Tiles:** a contraction is one Tile; punctuation is not a Tile (the end mark is added, commas are ignored); Tiles keep the capitals of names and "I", and the first word is shown in lower case; identical Tiles are interchangeable.
+- **Distractors:** other forms of the sentence's words first (go/went, is/are, a/an), then Met Words of the same part of speech; never one that completes an Accepted Answer.
+- **The Monster's walk** (Stages 7–10): 4 seconds + 1.5 seconds per word, 1.5 times that in Stage 10, restarting each sentence. Arrival costs a heart, the Monster steps back, and the sentence returns at the end. Numbers to be tuned after play.
+- **"Câu của tui cũng đúng":** gives the heart back and counts as an attack, but earns no XP or Coins, does not move the word, and the sentence is not replayed.
+- **Money and help:** 1 Coin per sentence right first time, a Diamond for 4 in a row; hint 15 Coins (next right Tile, or the next word's first letter when typing); freeze 10 Coins, Stages 7–10, stops the Monster for 6 seconds; one more life 2 Diamonds. No Critters.
+- **Sound:** a right sentence is read aloud in English; the Vietnamese prompt is not read; no listening Stages.
+- **As in the Balloon Game:** stars, opening and replaying Stages, keeping what was earned after a loss, merging stars on import, the trial below 10 Met Words, missed sentences favoured on this device only.
+- **Found while planning:** `word_map.json` publishes the lexicon's inflections, which come from the licensed list, against the 2026-12-09 decision. Ticket 01 switches it to `pipeline/lib/inflect.py`'s forms and adds a test.

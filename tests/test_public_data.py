@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pipeline.lib.inflect import inflections
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DATA = ROOT / "app" / "web" / "public" / "data"
 LIST_ONLY_FIELDS = {"rank", "freq"}
@@ -51,3 +53,18 @@ def test_word_map_carries_the_curated_flags() -> None:
     assert published["beer|n"] == ["sensitive"]
     assert published["dude|n"] == ["slang"]
     assert published["water|n"] == []
+
+
+def test_published_inflections_are_our_own() -> None:
+    """Word forms come from pipeline/lib/inflect.py, never from the licensed list."""
+    syllables: dict[str, int] = {}
+    unit_forms: dict[str, list[str]] = {}
+    for path in sorted((WEB_DATA / "units").glob("*.json")):
+        for w in json.loads(path.read_text(encoding="utf-8"))["word_details"]:
+            syllables[w["id"]] = int(w.get("syllables") or 1)
+            unit_forms[w["id"]] = w["inflections"]
+    words = json.loads((WEB_DATA / "word_map.json").read_text(encoding="utf-8"))
+    for w in words:
+        expected = inflections(w["lemma"], w["pos"], syllables[w["id"]])
+        assert w["inflections"] == expected, w["id"]
+        assert unit_forms[w["id"]] == expected, w["id"]
