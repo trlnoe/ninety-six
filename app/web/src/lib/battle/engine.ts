@@ -272,13 +272,19 @@ export function askableSentences(words: GameWord[], names: Record<string, string
   return words.flatMap((w) => (w.standing === "met" ? (sentenceOf(w, lexicon, names, before.has(w.id)) ?? []) : []));
 }
 
+/** Always written with a capital: every word spelled so is one, such as Monday or English (but not May: "may"). */
+function isProper(spelling: string, bySpelling: Lexicon["bySpelling"]): boolean {
+  const all = bySpelling.get(lower(spelling)) ?? [];
+  return all.length > 0 && all.every((w) => /^[A-Z]/.test(w.lemma));
+}
+
 /** A word's Model Sentence, if it has one with a translation and every word in it may be shown. */
 function sentenceOf(word: GameWord, { bySpelling }: Lexicon, names: Record<string, string[]>, missedBefore = false): Sentence | null {
   if (!word.example || !word.example_vi) return null;
   const used = wordsOf(word.example).flatMap((x) => bySpelling.get(lower(x)) ?? []);
   if (!allowed(word) || !used.every(allowed)) return null;
   const accepted = acceptedAnswers(word);
-  const tiles = tilesOf(accepted[0], names[word.unit]);
+  const tiles = tilesOf(accepted[0], names[word.unit], (w) => isProper(w, bySpelling));
   return { word, vi: word.example_vi, accepted, tiles, mark: endMark(accepted[0]), missedBefore };
 }
 

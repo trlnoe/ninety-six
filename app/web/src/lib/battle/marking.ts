@@ -22,18 +22,37 @@ export function wordsOf(sentence: string): string[] {
   return straighten(sentence).split(/\s+/).map(bareWord).filter(Boolean);
 }
 
+/** Words ending with a full stop that does not end the sentence ("Mr. Smith"). */
+const ABBREVIATIONS = new Set(["mr", "mrs", "ms", "dr", "st", "jr", "sr", "vs", "etc"]);
+
 /**
- * The Tiles of an Accepted Answer, in order. A contraction is one Tile; punctuation is
- * never a Tile. Capitals inside the sentence stay (names, "I"); the first word is shown in
- * lower case unless it is "I" (or starts with "I'") or one of the lesson's `names`.
+ * The Tiles of an Accepted Answer, in order. A contraction is one Tile; punctuation is never a Tile.
+ * A word that begins a sentence, anywhere in the answer ("Oh! You scared me!", "He said, 'Ho ho!'"), is shown
+ * in lower case, so that capitals never tell the order. It keeps its capital if it is "I" (or "I'm"), one of
+ * the lesson's `names`, a word written so (TV, OK, T-shirt), or one `proper` says is always written with one
+ * (Monday, English). Capitals inside a sentence stay as written.
  */
-export function tilesOf(answer: string, names: string[] = []): string[] {
-  const tiles = wordsOf(answer);
-  if (tiles.length === 0) return tiles;
+export function tilesOf(answer: string, names: string[] = [], proper: (word: string) => boolean = () => false): string[] {
   const nameWords = new Set(names.flatMap(wordsOf));
-  const first = tiles[0];
-  const keepCapital = first === "I" || first.startsWith("I'") || nameWords.has(first);
-  if (!keepCapital) tiles[0] = first.charAt(0).toLowerCase() + first.slice(1);
+  const tiles: string[] = [];
+  let starts = true;
+  for (const raw of straighten(answer).split(/\s+/).filter(Boolean)) {
+    const word = bareWord(raw);
+    if (word) {
+      const opensQuote = /^["']/.test(raw);
+      const keep =
+        word === "I" ||
+        word.startsWith("I'") ||
+        nameWords.has(word) ||
+        /[A-Z]/.test(word.slice(1)) ||
+        /^[A-Z]-/.test(word) ||
+        proper(word);
+      tiles.push((starts || opensQuote) && !keep ? word.charAt(0).toLowerCase() + word.slice(1) : word);
+    }
+    // A dash or quote on its own changes nothing; "Mr." ends no sentence.
+    if (word) starts = /[.?!]["')\]]*$/.test(raw) && !ABBREVIATIONS.has(word.toLowerCase());
+    else if (/[.?!]/.test(raw)) starts = true;
+  }
   return tiles;
 }
 

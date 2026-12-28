@@ -133,6 +133,7 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - **The freeze keeps running into the next sentence** if a sentence is answered while it lasts; it holds while paused and while a Model Sentence is shown. A frozen Monster turns blue and stands still, and does not tremble or tick.
   - One more life goes on with the next sentence, the missed one waiting at the end as usual.
   - There is no help in a trial, which has no money.
+- **Capitals on the Tiles** (found while playing, 2026-12-28): keeping the capitals of the Model Sentence gave the order away when it holds two sentences ("Oh! You scared me!": "You" must follow "oh"). Now every word that begins a sentence, anywhere in the answer or after an opening quote, is shown in lower case. It keeps its capital only if it is "I", a declared name, a word written with other capitals (TV, OK, T-shirt), or a word always written with one (every word of that spelling in the list has a capital, as Monday and English do; May does not, because of "may"). "Mr." and like titles end no sentence. This changes the spec's "Tiles keep the capitals they have inside the Model Sentence". After a right answer, the Model Sentence is now shown as written, with its capitals and punctuation, not rebuilt from the Tiles.
 
 ## 2026-12-28 — Sentence Battle: the Monster walks in every Stage
 The maintainer asked for more suspense: a countdown on every sentence, shown by the Monster coming to eat the Hero. This replaces "the Monster walks in Stages 7–10".

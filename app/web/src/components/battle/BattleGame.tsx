@@ -185,7 +185,8 @@ export function BattleGame(props: BattleGameProps) {
             save(() => markWordState(h.word.id, "seen"));
             break;
           case "right": {
-            const english = `${answerLine(h.sentence.tiles)}${h.sentence.mark}`;
+            // The Model Sentence as written: the Tiles have lost its capitals and inner punctuation.
+            const english = h.sentence.accepted[0];
             const id = Date.now();
             setSaid({
               id,

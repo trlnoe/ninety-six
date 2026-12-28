@@ -12,9 +12,9 @@ const modelWords = published.filter((w) => w.example && w.example_vi);
 describe("Tiles", () => {
   it("keep a contraction whole and never make punctuation a Tile", () => {
     expect(tilesOf("Don't forget your book.")).toEqual(["don't", "forget", "your", "book"]);
-    expect(tilesOf("Can I sit here? — Sure!")).toEqual(["can", "I", "sit", "here", "Sure"]);
+    expect(tilesOf("Can I sit here? — Sure!")).toEqual(["can", "I", "sit", "here", "sure"]);
     expect(tilesOf("Open your mouth and say 'ah'.")).toEqual(["open", "your", "mouth", "and", "say", "ah"]);
-    expect(tilesOf("Santa said, 'Ho ho ho!' and left.", ["Santa"])).toEqual(["Santa", "said", "Ho", "ho", "ho", "and", "left"]);
+    expect(tilesOf("Santa said, 'Ho ho ho!' and left.", ["Santa"])).toEqual(["Santa", "said", "ho", "ho", "ho", "and", "left"]);
   });
 
   it("show the first word in lower case unless it is I or a declared name", () => {
@@ -23,6 +23,24 @@ describe("Tiles", () => {
     expect(tilesOf("I'm tired.")[0]).toBe("I'm");
     expect(tilesOf("Jake is late again.", ["Boy", "Jake"])[0]).toBe("Jake");
     expect(tilesOf("Ms. Rivera is here.", ["Ms. Rivera"]).slice(0, 2)).toEqual(["Ms", "Rivera"]);
+  });
+
+  it("show every word that begins a sentence in lower case, so capitals never tell the order", () => {
+    expect(tilesOf("Oh! You scared me!")).toEqual(["oh", "you", "scared", "me"]);
+    expect(tilesOf("Thanks. It's fine.")).toEqual(["thanks", "it's", "fine"]);
+    expect(tilesOf("Wait... Are you sure?")).toEqual(["wait", "are", "you", "sure"]);
+    expect(tilesOf("She said, \"Go home.\"")).toEqual(["she", "said", "go", "home"]);
+  });
+
+  it("keep the capitals of words always written so, at the start of a sentence too", () => {
+    expect(tilesOf("Sorry. TV is off.")).toEqual(["sorry", "TV", "is", "off"]);
+    expect(tilesOf("OK, let's go.")).toEqual(["OK", "let's", "go"]);
+    expect(tilesOf("T-shirts are cheap.")[0]).toBe("T-shirts");
+    const proper = (w: string) => ["Monday", "Mondays"].includes(w);
+    expect(tilesOf("Yes. Monday is fine.", [], proper)).toEqual(["yes", "Monday", "is", "fine"]);
+    expect(tilesOf("Mondays are long.", [], proper)[0]).toBe("Mondays");
+    // A title's full stop ends no sentence.
+    expect(tilesOf("I met Mr. Smith.")).toEqual(["I", "met", "Mr", "Smith"]);
   });
 
   it("keep the capitals of names inside the sentence", () => {

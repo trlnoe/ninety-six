@@ -169,6 +169,21 @@ describe("which sentences may be asked", () => {
     ]);
   });
 
+  it("keeps the capital of a word always written with one, even starting a sentence, but not of May for 'may'", () => {
+    const monday = word("", { lemma: "Monday", inflections: ["Monday", "mondays"], pos: "K", example: null });
+    const may = word("", { lemma: "may", pos: "v", example: null });
+    const month = word("", { lemma: "May", pos: "K", example: null });
+    const s1 = word("Yes. Monday is fine.");
+    const s2 = word("Mondays are long.");
+    const s3 = word("Hi. May I come in?");
+    const tiles = askableSentences([monday, may, month, s1, s2, s3]).map((s) => s.tiles);
+    expect(tiles).toEqual([
+      ["yes", "Monday", "is", "fine"],
+      ["Mondays", "are", "long"],
+      ["hi", "may", "I", "come", "in"],
+    ]);
+  });
+
   it("keeps capitals for the lesson's names", () => {
     const named = word("Boy likes the dog.", { unit: "U7" });
     const [s] = askableSentences([named], { U7: ["Boy"] });
