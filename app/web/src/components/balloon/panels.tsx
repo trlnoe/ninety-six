@@ -218,13 +218,13 @@ export function EndPanel({ stage, trial, saveFailed, revive, playAgain, playNext
   );
 }
 
-const MainButton = ({ onClick, focus, children }: { onClick: () => void; focus?: boolean; children: React.ReactNode }) => (
+export const MainButton = ({ onClick, focus, children }: { onClick: () => void; focus?: boolean; children: React.ReactNode }) => (
   <button type="button" autoFocus={focus} onClick={onClick} className="bln-button w-full bg-pink-600 py-3 text-xl text-white">
     {children}
   </button>
 );
 
-const Score = ({ name, label, value }: { name: React.ReactNode; label?: string; value: React.ReactNode }) => (
+export const Score = ({ name, label, value }: { name: React.ReactNode; label?: string; value: React.ReactNode }) => (
   <div className="flex flex-col-reverse">
     <dt className="flex h-7 items-center justify-center text-sm" aria-label={label}>
       {name}

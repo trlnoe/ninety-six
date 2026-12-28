@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ListChecks, Lock } from "lucide-react";
 import { Coin, Diamond, Star } from "@/components/balloon/art";
 import { HeroArt } from "@/components/balloon/HeroArt";
-import { MAX_STARS, STAGES, openStages } from "@/lib/balloon/engine";
-import { getBalloonStars, getBelongings, getGameWordIds } from "@/lib/db";
+import { Worm } from "@/components/battle/art";
+import { MAX_STARS, STAGES as BALLOON_STAGES } from "@/lib/balloon/engine";
+import { STAGES as BATTLE_STAGES } from "@/lib/battle/engine";
+import { getBalloonStars, getBattleStars, getBelongings, getGameWordIds } from "@/lib/db";
 import type { Belongings } from "@/lib/shop";
 
 const Bubbles = () => (
@@ -20,31 +22,16 @@ const Bubbles = () => (
   </svg>
 );
 
-const Worm = () => (
-  <svg viewBox="0 0 200 100" className="h-full" aria-hidden>
-    {[[48, 74], [68, 66], [89, 72], [110, 64]].map(([x, y]) => (
-      <circle key={x} cx={x} cy={y} r="16" fill="#a3e635" stroke="#4d7c0f" strokeWidth="2.5" />
-    ))}
-    <path d="M128 26l-6-14M146 25l7-13" stroke="#4d7c0f" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="137" cy="48" r="25" fill="#bef264" stroke="#4d7c0f" strokeWidth="2.5" />
-    <circle cx="129" cy="43" r="7" fill="#fff" />
-    <circle cx="147" cy="43" r="7" fill="#fff" />
-    <circle cx="131" cy="44" r="3" fill="#1e293b" />
-    <circle cx="149" cy="44" r="3" fill="#1e293b" />
-    <path d="M127 58q11 9 22 0" fill="none" stroke="#1e293b" strokeWidth="2.5" strokeLinecap="round" />
-  </svg>
-);
-
-/** Every Balloon Game Stage: open ones can be played, with the best stars so far. */
-function StageList({ stars }: { stars: number[] }) {
-  const open = openStages(stars);
+/** Every Stage of a Game: open ones can be played, with the best stars so far. Winning one opens the next. */
+function StageList({ href, stages, stars }: { href: string; stages: number; stars: number[] }) {
+  const open = Math.min(stages, stars.length + 1);
   return (
     <ol className="mt-4 grid grid-cols-5 gap-2">
-      {Array.from({ length: STAGES }, (_, i) => (
+      {Array.from({ length: stages }, (_, i) => (
         <li key={i}>
           {i < open ? (
             <Link
-              href={`/games/balloon?stage=${i + 1}`}
+              href={`${href}?stage=${i + 1}`}
               aria-label={`Màn ${i + 1}, ${stars[i] ? `${stars[i]} trên ${MAX_STARS} sao` : "chưa qua"}`}
               className="flex h-14 flex-col items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-700 hover:bg-indigo-100"
             >
@@ -78,25 +65,29 @@ const GAMES = [
     text: "Nhìn nghĩa tiếng Việt, bắn trúng quả bóng mang từ tiếng Anh đúng.",
     look: "from-sky-300 via-indigo-300 to-pink-300",
     Art: Bubbles,
+    stages: BALLOON_STAGES,
   },
   {
-    href: null,
+    href: "/games/battle",
     title: "Đấu câu",
     text: "Dịch câu tiếng Việt sang tiếng Anh để đánh bại quái vật.",
     look: "from-lime-300 via-emerald-300 to-teal-400",
-    Art: Worm,
+    Art: () => <Worm />,
+    stages: BATTLE_STAGES,
   },
 ];
 
 export default function GamesPage() {
   const [count, setCount] = useState<number | null>(null);
   const [has, setHas] = useState<Belongings | null>(null);
-  const [stars, setStars] = useState<number[] | null>(null);
+  const [stars, setStars] = useState<Record<string, number[]> | null>(null);
 
   useEffect(() => {
     getGameWordIds().then((t) => setCount(t.size)).catch(() => {});
     getBelongings().then(setHas).catch(() => {});
-    getBalloonStars().then(setStars).catch(() => {});
+    Promise.all([getBalloonStars(), getBattleStars()])
+      .then(([balloon, battle]) => setStars({ "/games/balloon": balloon, "/games/battle": battle }))
+      .catch(() => {});
   }, []);
 
   return (
@@ -115,18 +106,12 @@ export default function GamesPage() {
             <div className="p-5">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-bold text-slate-900">{g.title}</h2>
-                {g.href ? (
-                  <Link href={g.href} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
-                    Chơi ngay
-                  </Link>
-                ) : (
-                  <span className="shrink-0 rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                    Sắp ra mắt
-                  </span>
-                )}
+                <Link href={g.href} className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+                  Chơi ngay
+                </Link>
               </div>
               <p className="mt-1 text-sm text-slate-600">{g.text}</p>
-              {g.href && stars && <StageList stars={stars} />}
+              {stars && <StageList href={g.href} stages={g.stages} stars={stars[g.href]} />}
             </div>
           </div>
         ))}

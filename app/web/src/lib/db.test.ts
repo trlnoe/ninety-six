@@ -114,6 +114,27 @@ describe("stars of the Balloon Game", () => {
   });
 });
 
+describe("the Sentence Battle", () => {
+  it("keeps its own best stars of each Stage, apart from the Balloon Game's", async () => {
+    await store.recordStars(1, 3);
+    await store.recordBattleStars(1, 1);
+    await store.recordBattleStars(1, 2);
+    await store.recordBattleStars(1, 1);
+    expect(await store.getBattleStars()).toEqual([2]);
+    expect(await store.getBalloonStars()).toEqual([3]);
+  });
+
+  it("a right sentence makes its word recalled with the XP given, and no spoken day", async () => {
+    onDay("2026-12-01");
+    await store.recordWrittenSentence("fix|v", 0);
+    await store.recordWrittenSentence("fix|v", 8);
+    const word = (await store.getAllWordProgress())["fix|v"];
+    expect(word.state).toBe("recalled");
+    expect(word.spokenDays).toEqual([]);
+    expect((await store.getStats()).xp).toBe(8);
+  });
+});
+
 describe("Coins and Diamonds", () => {
   it("are kept, apart from XP, and never fall below zero", async () => {
     expect(await store.getMoney()).toEqual({ coins: 0, diamonds: 0 });

@@ -167,10 +167,13 @@ export async function untickWords(ids: string[]): Promise<void> {
   }));
 }
 
-/** The learner wrote a valid sentence with this word in review. Writing is not speaking: no spoken day. */
-export async function recordWrittenSentence(id: string): Promise<WordProgress> {
+/**
+ * The learner wrote a valid sentence with this word in review, or built its Model Sentence in the Sentence Battle.
+ * Writing is not speaking: no spoken day.
+ */
+export async function recordWrittenSentence(id: string, xp = XP_PER_WRITTEN_SENTENCE): Promise<WordProgress> {
   const next = await markWordState(id, "recalled");
-  await addXp(XP_PER_WRITTEN_SENTENCE);
+  if (xp > 0) await addXp(xp);
   return next;
 }
 
@@ -211,12 +214,24 @@ export async function getBalloonStars(): Promise<number[]> {
   return starsIn(await (await getDB()).get("meta", BALLOON_STARS));
 }
 
-/** The learner won a Stage. A worse result than before changes nothing. */
-export async function recordStars(stage: number, stars: number): Promise<void> {
-  await updateRow("meta", BALLOON_STARS, (row) => {
+/** The learner won a Balloon Game Stage. A worse result than before changes nothing. */
+export const recordStars = (stage: number, stars: number) => keepBest(BALLOON_STARS, stage, stars);
+
+const BATTLE_STARS = "battleStars";
+
+/** The best stars of each Sentence Battle Stage won, from Stage 1 up. */
+export async function getBattleStars(): Promise<number[]> {
+  return starsIn(await (await getDB()).get("meta", BATTLE_STARS));
+}
+
+/** The learner won a Sentence Battle Stage. A worse result than before changes nothing. */
+export const recordBattleStars = (stage: number, stars: number) => keepBest(BATTLE_STARS, stage, stars);
+
+async function keepBest(key: string, stage: number, stars: number): Promise<void> {
+  await updateRow("meta", key, (row) => {
     const best = [...starsIn(row)];
     best[stage - 1] = Math.max(best[stage - 1] ?? 0, stars);
-    return { key: BALLOON_STARS, value: best };
+    return { key, value: best };
   });
 }
 

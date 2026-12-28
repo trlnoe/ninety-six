@@ -1,0 +1,19 @@
+/* The Sentence Battle's meadow, Tiles and effects. Buttons and pop-ins come from balloon.css. */
+.btl-scene { background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 30%, #bbf7d0 31%, #86efac 52%, #ecfccb 100%); font-family: var(--bln-font), ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+.btl-tile { border-radius: 14px; background: #fff; color: #1e1b4b; font-weight: 700; font-size: 20px; line-height: 1; padding: 10px 14px; min-height: 46px; box-shadow: 0 4px 0 #a7b4c8; border: 2px solid #dbe3ee; }
+.btl-tile:active { transform: translateY(3px); box-shadow: none; }
+.btl-tile:focus-visible { outline: 4px solid #ec4899; outline-offset: 2px; }
+.btl-gap { border-radius: 14px; background: #0f172a1f; min-height: 46px; }
+.btl-idle { animation: btl-idle 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes btl-idle { from { transform: scaleX(-1) scaleY(1); } to { transform: scaleX(-1.04) scaleY(.94); } }
+.btl-float { position: absolute; animation: btl-float 1s ease-out forwards; white-space: nowrap; pointer-events: none; }
+@keyframes btl-float { 0% { transform: translate(-50%, 0) scale(.6); } 25% { transform: translate(-50%, -20px) scale(1.2); } 100% { transform: translate(-50%, -70px); opacity: 0; } }
+.btl-hurt { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 24px #f43f5e; animation: btl-fade .5s ease-out forwards; }
+@keyframes btl-fade { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btl-idle { animation: none; transform: scaleX(-1); }
+  .btl-float { animation-name: btl-fade; transform: translate(-50%, -30px); }
+  .btl-hurt { display: none; }
+  .btl-tile:active { transform: none; }
+}

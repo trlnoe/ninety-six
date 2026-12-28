@@ -1,0 +1,432 @@
+"use client";
+
+import "../balloon/balloon.css";
+import "./battle.css";
+import Link from "next/link";
+import { Baloo_2 } from "next/font/google";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Pause, Volume2, VolumeX } from "lucide-react";
+import { stopAudio } from "@/lib/audio";
+import { hush, sounds } from "@/lib/balloon/sounds";
+import {
+  type Battle,
+  type BattleEvent,
+  type Happening,
+  MAX_HEARTS,
+  MONSTER_HEALTH,
+  type Sentence,
+  allPlaced,
+  createBattle,
+  step,
+} from "@/lib/battle/engine";
+import { answerLine } from "@/lib/battle/marking";
+import { chooseHero, recordBattleStars, recordWrittenSentence } from "@/lib/db";
+import { speakEnglish } from "@/lib/speech";
+import type { Hero, Outfit } from "@/lib/shop";
+import { Heart } from "../balloon/art";
+import { HeroArt } from "../balloon/HeroArt";
+import { Overlay, PausedPanel } from "../balloon/panels";
+import { Worm } from "./art";
+import { EndPanel, IntroPanel } from "./panels";
+
+const font = Baloo_2({
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700"],
+  variable: "--bln-font",
+});
+
+/** How long the English of a right sentence stays up. */
+const RIGHT_MS = 2200;
+
+const PRAISE: Record<number, string> = { 3: "Hay quá!", 5: "Tuyệt vời!" };
+
+/** The learner asked their device for less motion. */
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export interface BattleGameProps {
+  /** Which Stage, 1 to 10. */
+  number: number;
+  /** The sentences it may ask (see the engine). */
+  sentences: Sentence[];
+  /** The Hero, dressed as the learner left it. */
+  outfit: Outfit;
+  setOutfit: (outfit: Outfit) => void;
+  muted: boolean;
+  setMuted: (muted: boolean) => void;
+  playAgain: () => void;
+  /** Play the Stage this one opens. Null after the last. */
+  playNext: (() => void) | null;
+}
+
+/** What was just answered, shown for a moment. */
+interface Said {
+  id: number;
+  text: string;
+  praise?: string;
+}
+
+/** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
+export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMuted, playAgain, playNext }: BattleGameProps) {
+  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, random: Math.random }));
+  const live = useRef(battle);
+  const [said, setSaid] = useState<Said | null>(null);
+  const [hurt, setHurt] = useState(0);
+  const [hit, setHit] = useState(0);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const mute = useRef(muted);
+  mute.current = muted;
+  const hero = useRef<HTMLDivElement>(null);
+  const monster = useRef<HTMLDivElement>(null);
+  const answer = useRef<HTMLDivElement>(null);
+
+  const save = useCallback((write: () => Promise<unknown>) => {
+    write().catch(() => setSaveFailed(true));
+  }, []);
+
+  /** The Hero leaps at the Monster, which flinches. */
+  const attack = useCallback(() => {
+    setHit((n) => n + 1);
+    setTimeout(() => setHit((n) => n - 1), 600);
+    if (calm()) return;
+    hero.current?.animate([{ transform: "none" }, { transform: "translateX(70px) rotate(8deg)", offset: 0.4 }, { transform: "none" }], {
+      duration: 450,
+      easing: "ease-out",
+    });
+    monster.current?.animate(
+      [
+        { transform: "none" },
+        { transform: "translateX(14px)", offset: 0.45 },
+        { transform: "translateX(-6px)", offset: 0.7 },
+        { transform: "none" },
+      ],
+      { duration: 450, delay: 150 },
+    );
+  }, []);
+
+  /** Turn what happened into sound, animation and saved progress. */
+  const react = useCallback(
+    (happened: Happening[]) => {
+      const play = (sound: () => void) => {
+        if (!mute.current) sound();
+      };
+      const { combo } = live.current;
+      for (const h of happened) {
+        switch (h.type) {
+          case "right": {
+            const english = `${answerLine(h.sentence.tiles)}${h.sentence.mark}`;
+            const id = Date.now();
+            setSaid({
+              id,
+              text: english,
+              praise: h.firstTry ? PRAISE[combo] : undefined,
+            });
+            setTimeout(() => setSaid((s) => (s?.id === id ? null : s)), RIGHT_MS);
+            attack();
+            play(() => sounds.right(combo));
+            play(() => speakEnglish(h.sentence.accepted[0]));
+            if (h.firstTry) save(() => recordWrittenSentence(h.sentence.word.id, h.xp));
+            break;
+          }
+          case "mineWasRight":
+            attack();
+            play(sounds.heart);
+            break;
+          case "missed":
+            if (!h.free) {
+              setHurt((n) => n + 1);
+              setTimeout(() => setHurt((n) => n - 1), 500);
+            }
+            if (!calm())
+              answer.current?.animate(
+                [0, 8, -8, 5, 0].map((x) => ({
+                  transform: `translateX(${x}px)`,
+                })),
+                { duration: 300 },
+              );
+            play(sounds.missed);
+            break;
+          case "won":
+            save(() => recordBattleStars(live.current.number, h.stars));
+            play(sounds.won);
+            break;
+          case "lost":
+            play(sounds.lost);
+            break;
+        }
+      }
+    },
+    [attack, save],
+  );
+
+  const send = useCallback(
+    (event: BattleEvent) => {
+      const { battle: next, happened } = step(live.current, event);
+      live.current = next;
+      setBattle(next);
+      react(happened);
+    },
+    [react],
+  );
+
+  // Leaving the tab pauses, so that nothing happens while the learner is away.
+  useEffect(() => {
+    const left = () => {
+      if (document.hidden) send({ type: "pause" });
+    };
+    document.addEventListener("visibilitychange", left);
+    return () => {
+      document.removeEventListener("visibilitychange", left);
+      stopAudio();
+      hush();
+    };
+  }, [send]);
+
+  // Escape pauses, Backspace takes the last Tile back, Enter checks or goes on.
+  useEffect(() => {
+    const press = (e: KeyboardEvent) => {
+      const { phase, miss, placed } = live.current;
+      if (e.key === "Escape" && (phase === "play" || phase === "paused")) {
+        send({ type: phase === "play" ? "pause" : "resume" });
+        return;
+      }
+      if (phase !== "play" || (e.target as HTMLElement).closest("input, textarea")) return;
+      if (e.key === "Backspace" && !miss && placed.length) {
+        e.preventDefault();
+        send({ type: "remove", tile: placed[placed.length - 1] });
+      } else if (e.key === "Enter" && !e.repeat && !(e.target as HTMLElement).closest("button, a")) {
+        e.preventDefault();
+        send({ type: miss ? "next" : "check" });
+      }
+    };
+    window.addEventListener("keydown", press);
+    return () => window.removeEventListener("keydown", press);
+  }, [send]);
+
+  const { phase, sentence, tiles, placed, miss } = battle;
+  const textOf = (id: number) => tiles.find((t) => t.id === id)!.text;
+  const shown = placed.map(textOf);
+  const line = answerLine(shown);
+  const setHero = (h: Hero) => {
+    setOutfit({ ...outfit, hero: h });
+    save(() => chooseHero(h));
+    if (!muted) sounds[h]();
+  };
+  const pill = "flex items-center gap-1 rounded-full bg-emerald-950/45 px-2.5 py-1 text-base font-bold text-white";
+
+  return (
+    <div
+      className={`btl-scene ${font.variable} fixed inset-0 z-40 overflow-y-auto`}
+      data-testid="battle-game"
+      data-phase={phase}
+      data-sentence={sentence.word.id}
+    >
+      {hurt > 0 && <div className="btl-hurt" />}
+      <div className="mx-auto flex min-h-full max-w-xl flex-col p-2.5">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className={pill} role="img" aria-label={`Còn ${battle.hearts} mạng`}>
+            {Array.from({ length: MAX_HEARTS }, (_, i) => (
+              <Heart key={i} off={i >= battle.hearts} />
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className={pill}>{battle.xp} XP</span>
+            <button
+              type="button"
+              aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
+              onClick={() => {
+                if (!muted) {
+                  stopAudio();
+                  hush();
+                }
+                setMuted(!muted);
+              }}
+              className={`${pill} h-11 w-11 justify-center`}
+            >
+              {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+            </button>
+            <button
+              type="button"
+              aria-label="Tạm dừng"
+              onClick={() => send({ type: "pause" })}
+              className={`${pill} h-11 w-11 justify-center`}
+            >
+              <Pause className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* The fight: the Hero on the left, the Monster and its health on the right. */}
+        <div className="relative mt-1 flex h-36 items-end justify-between px-1 max-[380px]:h-32">
+          <div ref={hero} className="relative z-10">
+            <HeroArt outfit={outfit} />
+          </div>
+          {said?.praise && (
+            <div
+              key={said.id}
+              className="bln-prompt absolute left-1/2 top-2 -translate-x-1/2 text-2xl font-bold text-amber-300"
+              style={{ textShadow: "0 2px 4px #14532d" }}
+            >
+              {said.praise}
+            </div>
+          )}
+          <div className="relative flex flex-col items-center">
+            <div
+              className="mb-1 flex gap-0.5 rounded-full bg-emerald-950/45 p-1"
+              role="progressbar"
+              aria-label="Máu của quái vật"
+              aria-valuenow={battle.health}
+              aria-valuemax={MONSTER_HEALTH}
+            >
+              {Array.from({ length: MONSTER_HEALTH }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-2.5 w-4 rounded-full transition-colors duration-300 ${i < battle.health ? "bg-rose-500" : "bg-white/40"}`}
+                />
+              ))}
+            </div>
+            <div ref={monster}>
+              <div className={`h-24 w-40 ${hit ? "" : "btl-idle"}`} style={{ transform: "scaleX(-1)" }}>
+                <Worm hit={hit > 0} className="h-full w-full" />
+              </div>
+            </div>
+            {hit > 0 && (
+              <span className="btl-float left-1/2 top-6 text-3xl font-bold text-rose-600" style={{ textShadow: "0 2px 0 #fff" }}>
+                −1
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* What to translate, or the English just built. */}
+        <div
+          key={`${sentence.word.id}-${battle.asked.length}`}
+          aria-live="polite"
+          className="bln-prompt mt-2 rounded-2xl bg-white px-4 py-3 text-center font-bold leading-snug text-emerald-950 shadow-lg"
+        >
+          {phase !== "intro" && battle.kind === "replay" && (
+            <span className="mr-2 inline-block rounded-full bg-amber-300 px-2 py-0.5 align-middle text-xs">Hỏi lại</span>
+          )}
+          <span className="text-xl">{phase === "intro" ? "..." : sentence.vi}</span>
+        </div>
+        <p className="mt-1 min-h-6 text-center text-sm font-bold text-emerald-900" aria-live="polite">
+          {said && (
+            <button type="button" onClick={() => speakEnglish(said.text)} className="inline-flex items-center gap-1">
+              <Volume2 className="h-4 w-4 shrink-0 text-pink-600" aria-hidden /> Đúng rồi! {said.text}
+            </button>
+          )}
+        </p>
+
+        {/* The sentence being built: tap a Tile to take it back. */}
+        <div
+          ref={answer}
+          role="group"
+          aria-label={`Câu của bạn: ${line || "chưa có ô nào"}`}
+          className={`mt-1 flex min-h-[7.5rem] flex-wrap content-start items-start gap-2 rounded-2xl border-b-4 p-2 ${
+            miss ? "border-rose-400 bg-rose-50/90" : "border-emerald-700/30 bg-white/45"
+          }`}
+        >
+          {placed.map((id, i) => {
+            const text = i === 0 ? line.split(" ")[0] : textOf(id);
+            const end = allPlaced(battle) && i === placed.length - 1 ? sentence.mark : "";
+            return (
+              <button
+                key={id}
+                type="button"
+                disabled={!!miss}
+                aria-label={`Bỏ ${textOf(id)}`}
+                onClick={() => send({ type: "remove", tile: id })}
+                className="btl-tile"
+              >
+                {text}
+                {end}
+              </button>
+            );
+          })}
+        </div>
+
+        {miss ? (
+          <div role="alert" className="mt-3 rounded-2xl bg-white p-3 text-center shadow-lg">
+            <p className="text-sm font-bold text-rose-600">{miss.costHeart ? "Chưa đúng, −1 mạng" : "Chưa đúng"}. Câu mẫu:</p>
+            <button
+              type="button"
+              onClick={() => speakEnglish(sentence.accepted[0])}
+              className="mx-auto mt-1 flex items-center gap-1.5 text-lg font-bold text-emerald-950"
+            >
+              <Volume2 className="h-5 w-5 shrink-0 text-pink-600" aria-label="Nghe" />
+              {sentence.accepted[0]}
+            </button>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => send({ type: "mineWasRight" })}
+                className="bln-button flex-1 bg-amber-200 px-2 py-3 text-amber-950"
+              >
+                Câu của tui cũng đúng
+              </button>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => send({ type: "next" })}
+                className="bln-button flex-1 bg-pink-600 px-2 py-3 text-white"
+              >
+                Tiếp tục
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* The Tiles to choose from. A placed one leaves its gap, so nothing jumps around. */}
+            <div role="group" aria-label="Các ô chữ" className="mt-3 flex flex-wrap justify-center gap-2">
+              {tiles.map((t) =>
+                placed.includes(t.id) ? (
+                  <span key={t.id} className="btl-gap" aria-hidden>
+                    <span className="btl-tile invisible block">{t.text}</span>
+                  </span>
+                ) : (
+                  <button key={t.id} type="button" onClick={() => send({ type: "place", tile: t.id })} className="btl-tile">
+                    {t.text}
+                  </button>
+                ),
+              )}
+            </div>
+            <div className="mt-auto pt-4">
+              <button
+                type="button"
+                disabled={!placed.length}
+                onClick={() => send({ type: "check" })}
+                className="bln-button w-full bg-pink-600 py-3 text-xl text-white"
+              >
+                Kiểm tra
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {phase !== "play" && (
+        // Above the Hero, which stands in front of the Monster.
+        <div className="absolute inset-0 z-20">
+          <Overlay>
+            <div className="bln-prompt m-auto w-full max-w-md rounded-3xl bg-white p-5 text-center text-emerald-950 shadow-2xl">
+              {phase === "intro" && (
+                <IntroPanel battle={battle} hero={outfit.hero} setHero={setHero} start={() => send({ type: "start" })} />
+              )}
+              {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
+              {(phase === "won" || phase === "lost") && (
+                <EndPanel battle={battle} saveFailed={saveFailed} playAgain={playAgain} playNext={playNext} />
+              )}
+              <div className="mt-3 flex justify-center gap-2 font-bold text-emerald-700">
+                <Link href="/games" className="px-3 py-2">
+                  Về trang trò chơi
+                </Link>
+                <Link href="/games/shop" className="px-3 py-2">
+                  Cửa hàng
+                </Link>
+              </div>
+            </div>
+          </Overlay>
+        </div>
+      )}
+    </div>
+  );
+}

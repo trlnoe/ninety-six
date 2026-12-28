@@ -105,3 +105,9 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
 - **Sound:** a right sentence is read aloud in English; the Vietnamese prompt is not read; no listening Stages.
 - **As in the Balloon Game:** stars, opening and replaying Stages, keeping what was earned after a loss, merging stars on import, the trial below 10 Met Words, missed sentences favoured on this device only.
 - **Found while planning:** `word_map.json` publishes the lexicon's inflections, which come from the licensed list, against the 2026-12-09 decision. Ticket 01 switches it to `pipeline/lib/inflect.py`'s forms and adds a test.
+- **Settled while building Stage 1** (ticket 03), small enough not to ask:
+  - A right answer to a missed sentence in the replay moves nothing: the learner has just been shown it. A repeat that is right counts for the combo but earns nothing again.
+  - A wrong check keeps the learner's Tiles on screen next to the Model Sentence until they go on. "Câu của tui cũng đúng" still works after the last heart is lost; the Stage ends only when they go on.
+  - A Stage also needs 2 sentences, not only 10 Met Words: Met Words of lessons still to be written have no Model Sentence to ask.
+  - On a computer, Backspace takes back the last Tile and Enter checks or goes on, besides Tab and Enter on the Tiles themselves.
+  - Until ticket 04, only Stages 1–3 (up to 5 words, no distractors) exist.
