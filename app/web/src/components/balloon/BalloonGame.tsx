@@ -22,6 +22,7 @@ import {
   step,
 } from "@/lib/balloon/engine";
 import { hush, sounds } from "@/lib/balloon/sounds";
+import { pauseMusic, playMusic, stopMusic } from "@/lib/music";
 import { stopAudio } from "@/lib/audio";
 import { changeMoney, chooseHero, getBelongings, markWordState, recordGameAnswer, recordGameMiss, recordStars } from "@/lib/db";
 import { speakAndWait, speakEnglish } from "@/lib/speech";
@@ -314,6 +315,14 @@ export function BalloonGame(props: BalloonGameProps) {
   }, [send]);
 
   const { phase, prompt } = stage;
+
+  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too.
+  useEffect(() => {
+    if (phase === "play" && !muted) playMusic("balloon");
+    else if (phase === "paused" || phase === "intro" || muted) pauseMusic();
+    else stopMusic();
+  }, [phase, muted]);
+  useEffect(() => stopMusic, []);
   const listening = isListening(stage);
   // Without sound, the English word is shown instead.
   const hears = listening && !muted && "speechSynthesis" in window;

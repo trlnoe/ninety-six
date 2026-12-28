@@ -60,6 +60,9 @@ function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undef
   return us.find((v) => v.localService) ?? us[0] ?? voices.find((v) => v.lang.toLowerCase().startsWith("en"));
 }
 
+/** Something is being read aloud, or is about to be. */
+export const isSpeaking = (): boolean => current !== null;
+
 /** Stop whatever is being spoken and settle its promise. */
 export function stopAudio(): void {
   const c = current;

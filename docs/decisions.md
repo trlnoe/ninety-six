@@ -143,3 +143,12 @@ The maintainer asked for more suspense: a countdown on every sentence, shown by 
 - In its last 3 seconds it trembles and a clock ticks each second.
 - The freeze (ticket 07) follows the walk: it is sold in every Stage, not only 7–10.
 
+## 2026-12-28 — Background music in both Games
+The maintainer asked for background music to make the Games more fun.
+
+- **Our own tunes, made in the browser** with Web Audio, like the sound effects: no music files to download and no one else's music to license. Three short loops: a bouncy one for the Balloon Game, an adventure for the worm (Sentence Battle Stages 1–5) and a creeping one for the zombie (Stages 6–10).
+- **English always comes first:** the music drops to a fifth of its volume while a word or sentence is read aloud, and plays well under the sound effects.
+- **The sound button silences the music too**; there is no separate music switch, to keep the top bar uncrowded on a phone. A learner who wants effects without music cannot have that yet; add a switch if they ask.
+- It plays only during play: it holds on pause or when the tab is left, and stops at the end of a Stage. In the Sentence Battle it speeds up in the Monster's last 3 seconds, with the ticking clock.
+- iPhones let sound start only from a tap: if the music cannot start, the learner's next tap starts it.
+

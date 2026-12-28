@@ -9,6 +9,7 @@ import { Pause, Volume2, VolumeX } from "lucide-react";
 import { stopAudio } from "@/lib/audio";
 import type { GameWord } from "@/lib/balloon/engine";
 import { hush, sounds } from "@/lib/balloon/sounds";
+import { hurryMusic, pauseMusic, playMusic, stopMusic } from "@/lib/music";
 import {
   type Battle,
   type BattleEvent,
@@ -267,6 +268,7 @@ export function BattleGame(props: BattleGameProps) {
     /** The whole seconds left when the clock last ticked aloud. */
     let ticked = 0;
     let wasFrozen = false;
+    let wasHurried = false;
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const seconds = Math.min(LONGEST_FRAME, (now - last) / 1000);
@@ -280,6 +282,8 @@ export function BattleGame(props: BattleGameProps) {
       const frozen = walking && live.current.frozenFor > 0;
       const hurry = walking && !frozen && !live.current.miss && left <= HURRY_SECONDS;
       walker.current.classList.toggle("btl-hurry", hurry);
+      if (hurry !== wasHurried) hurryMusic(hurry);
+      wasHurried = hurry;
       walker.current.classList.toggle("btl-frozen", frozen);
       // The freeze is sold again once it is over.
       if (wasFrozen && !frozen) setBattle(live.current);
@@ -295,7 +299,10 @@ export function BattleGame(props: BattleGameProps) {
       walker.current.style.transform = `translateX(${-shown}px)`;
     };
     frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      hurryMusic(false);
+    };
   }, [send]);
 
   // Leaving the tab pauses, so that nothing happens while the learner is away. The Shop may have been visited meanwhile.
@@ -339,6 +346,14 @@ export function BattleGame(props: BattleGameProps) {
   }, [send]);
 
   const { phase, sentence, tiles, placed, miss } = battle;
+
+  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too.
+  useEffect(() => {
+    if (phase === "play" && !muted) playMusic(monsterOf(number));
+    else if (phase === "paused" || phase === "intro" || muted) pauseMusic();
+    else stopMusic();
+  }, [phase, muted, number]);
+  useEffect(() => stopMusic, []);
   const typed = isTyped(battle);
 
   // Each new sentence starts with an empty box; a pause keeps what was typed.
