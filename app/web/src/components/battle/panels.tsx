@@ -1,7 +1,7 @@
 /** What covers the battle before it starts and after it ends. */
 
 import { Volume2 } from "lucide-react";
-import { type Battle, MAX_STARS, MONSTER_HEALTH } from "@/lib/battle/engine";
+import { type Battle, MAX_STARS, MONSTER_HEALTH, walks } from "@/lib/battle/engine";
 import { speakEnglish } from "@/lib/speech";
 import type { Hero } from "@/lib/shop";
 import { Star } from "../balloon/art";
@@ -16,13 +16,18 @@ interface IntroProps {
 }
 
 export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
+  const extras = battle.tiles.some((t) => t.extra);
   return (
     <>
       <h1 className="text-3xl font-bold">Đấu câu</h1>
       <p className="font-bold text-emerald-700">
         Màn {battle.number} · {MONSTER_HEALTH} câu
       </p>
-      <p className="mb-3 mt-1 text-sm">Đọc câu tiếng Việt, rồi ghép các ô chữ thành câu tiếng Anh để tấn công quái vật.</p>
+      <p className="mb-3 mt-1 text-sm">
+        Đọc câu tiếng Việt, rồi ghép các ô chữ thành câu tiếng Anh để tấn công quái vật.
+        {extras && " Có vài ô chữ thừa: đừng dùng chúng."}
+        {walks(battle) && " Quái vật sẽ tiến lại gần: hãy ghép xong trước khi nó tới!"}
+      </p>
       <HeroPicker hero={hero} choose={setHero} />
       <details className="mb-3 rounded-2xl bg-emerald-50 px-4 py-3 text-left text-sm">
         <summary className="cursor-pointer font-bold">Cách chơi</summary>
@@ -34,6 +39,9 @@ export function IntroPanel({ battle, hero, setHero, start }: IntroProps) {
           <li>Không cần lo chữ hoa và dấu câu: trò chơi tự thêm.</li>
           <li>Mỗi câu đúng đánh quái vật mất một máu. Sai thì mất một mạng, và câu đó được hỏi lại ở cuối màn, không mất mạng.</li>
           <li>Nếu câu bạn ghép cũng đúng, bấm &quot;Câu của tui cũng đúng&quot; để lấy lại mạng. Khi đó không được XP.</li>
+          {walks(battle) && (
+            <li>Câu càng dài, quái vật đi càng lâu. Nếu nó tới nơi, bạn mất một mạng và câu đó được hỏi lại ở cuối màn.</li>
+          )}
         </ul>
       </details>
       {/* Always in reach, however long the panel is. */}

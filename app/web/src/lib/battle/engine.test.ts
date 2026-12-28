@@ -8,14 +8,21 @@ import {
   type Happening,
   MAX_HEARTS,
   MONSTER_HEALTH,
+  STAGES,
   type Sentence,
   askableSentences,
   builtWords,
   chooseSentences,
   createBattle,
+  distractors,
+  lexiconOf,
+  monsterOf,
   openStages,
   step,
+  walkSeconds,
+  walks,
 } from "./engine";
+import { markedWords, tilesOf } from "./marking";
 
 /** The same "random" numbers every run (mulberry32). */
 function seeded(seed: number): () => number {
@@ -31,8 +38,20 @@ let next = 0;
 const word = (example: string, part: Partial<GameWord> = {}): GameWord => {
   const n = next++;
   return {
-    id: `w${n}|n`, lemma: `w${n}`, pos: "n", unit: "U1", level: "L1", ipa: "", gloss_vi: `nghĩa ${n}`,
-    inflections: [], example, example_vi: `câu ${n}`, flags: [], standing: "met", authored: true, missedBefore: false,
+    id: `w${n}|n`,
+    lemma: `w${n}`,
+    pos: "n",
+    unit: "U1",
+    level: "L1",
+    ipa: "",
+    gloss_vi: `nghĩa ${n}`,
+    inflections: [],
+    example,
+    example_vi: `câu ${n}`,
+    flags: [],
+    standing: "met",
+    authored: true,
+    missedBefore: false,
     ...part,
   };
 };
@@ -44,8 +63,12 @@ const sentencesOf = (length: number, count: number): Sentence[] =>
 class Play {
   battle: Battle;
   log: Happening[] = [];
-  constructor(sentences: Sentence[], seed = 1, number = 1) {
-    this.battle = createBattle({ number, sentences, random: seeded(seed) });
+  constructor(sentences: Sentence[], seed = 1, number = 1, words: GameWord[] = []) {
+    this.battle = createBattle({ number, sentences, words, random: seeded(seed) });
+  }
+  /** Let time pass, a frame at a time. */
+  wait(seconds: number) {
+    for (let t = 0; t < seconds - 1e-9; t += 0.05) this.send({ type: "tick", seconds: 0.05 });
   }
   /** Every sentence asked so far, in order. */
   get asked(): Sentence[] {
@@ -64,7 +87,9 @@ class Play {
   /** Place the Tiles in this order of words; identical words may be any of their Tiles. */
   build(words: string[]) {
     for (const w of words) {
-      const tile = this.battle.tiles.find((t) => t.text === w && !this.battle.placed.includes(t.id))!;
+      // A right Tile first: a distractor may look the same only in tests that ask for it.
+      const free = this.battle.tiles.filter((t) => t.text === w && !this.battle.placed.includes(t.id));
+      const tile = free.find((t) => !t.extra) ?? free[0];
       this.send({ type: "place", tile: tile.id });
     }
   }
@@ -213,7 +238,7 @@ describe("a Stage", () => {
   it("costs a heart for a wrong check, shows the Model Sentence, and asks it again at the end, free", () => {
     const play = new Play(sentencesOf(4, 10)).begin();
     const missed = play.battle.sentence;
-    expect(play.answerWrong()).toEqual([{ type: "missed", sentence: missed, free: false }]);
+    expect(play.answerWrong()).toEqual([{ type: "missed", sentence: missed, free: false, reached: false }]);
     expect(play.battle.hearts).toBe(MAX_HEARTS - 1);
     expect(play.battle.miss).toMatchObject({ built: [...missed.tiles].reverse(), costHeart: true });
     // Nothing can be changed until the learner goes on.
@@ -286,6 +311,182 @@ describe("Stages", () => {
   it("opens the next one once a Stage is won", () => {
     expect(openStages([])).toBe(1);
     expect(openStages([2])).toBe(2);
+    expect(openStages([3, 3, 3, 3, 3, 3, 3, 3, 3])).toBe(STAGES);
+  });
+
+  it("ask longer sentences as they go: up to 5 words, then 6–7, then 8 or more", () => {
+    const sentences = [...sentencesOf(4, 8), ...sentencesOf(6, 4), ...sentencesOf(7, 4), ...sentencesOf(9, 8)];
+    const lengths = (n: number) => {
+      const { battle } = new Play(sentences, n, n);
+      return [battle.sentence, ...battle.upcoming].map((s) => s.tiles.length);
+    };
+    for (const n of [1, 2, 3]) expect(lengths(n).every((l) => l <= 5)).toBe(true);
+    for (const n of [4, 5, 6]) expect(lengths(n).every((l) => l === 6 || l === 7)).toBe(true);
+    for (const n of [7, 8, 9]) expect(lengths(n).every((l) => l >= 8)).toBe(true);
+  });
+
+  it("borrow the nearest band, shorter first", () => {
+    const plan = chooseSentences(7, [...sentencesOf(3, 5), ...sentencesOf(6, 3), ...sentencesOf(9, 2)], seeded(3));
+    expect(plan.map((s) => s.tiles.length).sort()).toEqual([3, 6, 6, 6, 9, 9]);
+    const middle = chooseSentences(5, [...sentencesOf(3, 4), ...sentencesOf(9, 4), ...sentencesOf(6, 1)], seeded(3));
+    expect(middle.map((s) => s.tiles.length).sort()).toEqual([3, 3, 3, 3, 6, 9]);
+  });
+
+  it("have the worm up to Stage 5 and the zombie from Stage 6", () => {
+    expect([1, 5, 6, 9].map(monsterOf)).toEqual(["worm", "worm", "zombie", "zombie"]);
+  });
+});
+
+describe("distractor Tiles", () => {
+  const sees = word("No.", { lemma: "see", pos: "v", inflections: ["see", "sees", "saw", "seen", "seeing"] });
+  const dog = word("The dog saw a cat.", { lemma: "dog", inflections: ["dog", "dogs"] });
+  const cat = word("No.", { lemma: "cat", inflections: ["cat", "cats"] });
+  const others = ["bird", "fish", "tree", "house"].map((lemma) => word("No.", { lemma, inflections: [lemma, `${lemma}s`] }));
+  const words = [sees, dog, cat, ...others];
+  const [sentence] = askableSentences([dog]);
+
+  it("are none in Stages 1–3, two in 4–6 and three or four in 7–9", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const extras = (n: number) => new Play([sentence, ...sentencesOf(3, 1)], seed, n, words).battle;
+      const count = (b: Battle) => (b.sentence === sentence ? b.tiles.filter((t) => t.extra).length : null);
+      expect([1, 2, 3].map((n) => count(extras(n)))).not.toContain(1);
+      for (const n of [4, 5, 6]) expect([null, 2]).toContain(count(extras(n)));
+      for (const n of [7, 8, 9]) expect([null, 3, 4]).toContain(count(extras(n)));
+    }
+  });
+
+  it("are other forms of the sentence's words first, then words of the same kind", () => {
+    // "see" and "sees" would make another tense, and are never given (see below).
+    const forms = new Set(["dogs", "seen", "seeing", "an", "cats"]);
+    for (let seed = 1; seed <= 30; seed++) {
+      const two = distractors(sentence, 2, lexiconOf(words), seeded(seed));
+      expect(two.every((d) => forms.has(d))).toBe(true);
+      const many = distractors(sentence, 10, lexiconOf(words), seeded(seed));
+      expect(many.slice(0, forms.size).every((d) => forms.has(d))).toBe(true);
+      expect(many.slice(forms.size).every((d) => ["bird", "fish", "tree", "house"].includes(d))).toBe(true);
+    }
+  });
+
+  it("never let the learner build another Accepted Answer", () => {
+    const be = word("No.", { lemma: "be", pos: "v", inflections: ["be", "am", "is", "are", "was", "were", "been", "being"] });
+    const dogs = word("The dogs are big.", { lemma: "dog", inflections: ["dog", "dogs"], accepted: ["The dog is big."] });
+    const [s] = askableSentences([dogs]);
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 50; seed++) {
+      const extras = distractors(s, 4, lexiconOf([be, dogs, ...others]), seeded(seed));
+      expect(extras.includes("dog") && extras.includes("is")).toBe(false);
+      extras.forEach((x) => seen.add(x));
+    }
+    // Each is fine alone: only the two together build "The dog is big."
+    expect(seen.has("dog") && seen.has("is")).toBe(true);
+  });
+
+  it("never offer the made-up -er and -est of adjectives and adverbs, only real words such as 'better'", () => {
+    const too = word("It is too good.", { lemma: "too", pos: "r", inflections: ["too", "tooer", "tooest"] });
+    const good = word("No.", { lemma: "good", pos: "j", inflections: ["good", "better", "best"] });
+    const better = word("No.", { lemma: "better", pos: "j", inflections: ["better"] });
+    const [s] = askableSentences([too]);
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 30; seed++) distractors(s, 10, lexiconOf([too, good, better]), seeded(seed)).forEach((x) => seen.add(x));
+    expect(seen.has("tooer") || seen.has("tooest") || seen.has("best")).toBe(false);
+    expect(seen.has("better")).toBe(true);
+  });
+
+  it("never offer another tense of a verb in the sentence: Vietnamese seldom says which is meant", () => {
+    const be = word("No.", { lemma: "be", pos: "v", inflections: ["be", "am", "is", "are", "was", "were", "been", "being"] });
+    const close = word("The road was closed because of the snow.", {
+      lemma: "close",
+      pos: "v",
+      inflections: ["close", "closes", "closed", "closing"],
+    });
+    const go = word("I go to school by bus.", { lemma: "go", pos: "v", inflections: ["go", "goes", "went", "gone", "going"] });
+    const can = word("Can I have some ice?", { lemma: "can", pos: "v", inflections: ["can", "cannot", "can't", "could"] });
+    const lexicon = lexiconOf([be, close, go, can]);
+    const offered = (w: GameWord) => {
+      const seen = new Set<string>();
+      const [s] = askableSentences([w]);
+      for (let seed = 1; seed <= 40; seed++) distractors(s, 10, lexicon, seeded(seed)).forEach((x) => seen.add(x));
+      return seen;
+    };
+    const road = offered(close);
+    for (const x of ["is", "are", "am", "close", "closes"]) expect(road.has(x), x).toBe(false);
+    for (const x of ["were", "be", "been", "closing"]) expect(road.has(x), x).toBe(true);
+    const school = offered(go);
+    for (const x of ["went", "gone"]) expect(school.has(x), x).toBe(false);
+    expect(school.has("goes")).toBe(true);
+    expect(offered(can).has("could")).toBe(false);
+  });
+
+  it("never offer a form whose spelling our rules had to guess", () => {
+    const visit = word("I am visiting my mom.", {
+      lemma: "visit",
+      pos: "v",
+      inflections: ["visit", "visits", "visited", "visitted", "visiting", "visitting"],
+    });
+    const [s] = askableSentences([visit]);
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 30; seed++) distractors(s, 10, lexiconOf([visit]), seeded(seed)).forEach((x) => seen.add(x));
+    expect([...seen].filter((x) => x.startsWith("visit")).sort()).toEqual(["visit", "visits"]);
+  });
+
+  it("never show an offensive word, nor an unmet sensitive or slang one", () => {
+    const rude = word("No.", { lemma: "darn", pos: "n", flags: ["offensive"], inflections: ["darn", "darns"] });
+    const beer = word("No.", { lemma: "beer", pos: "n", flags: ["sensitive"], standing: "new", inflections: ["beer", "beers"] });
+    for (let seed = 1; seed <= 30; seed++) {
+      const extras = distractors(sentence, 20, lexiconOf([...words, rude, beer]), seeded(seed));
+      expect(extras.filter((d) => /darn|beer/.test(d))).toEqual([]);
+    }
+  });
+});
+
+describe("the walking Monster (Stages 7–9)", () => {
+  const long = () => sentencesOf(8, 10);
+
+  it("walks only in Stages 7–9, and reaches the Hero in 4 s + 1.5 s a word", () => {
+    expect([1, 4, 6, 7, 9].map((number) => walks({ number }))).toEqual([false, false, false, true, true]);
+    const play = new Play(long(), 1, 7).begin();
+    expect(walkSeconds(play.battle)).toBe(16);
+    play.wait(15.9);
+    expect(play.log).toEqual([]);
+    play.wait(0.15);
+    expect(play.log).toEqual([{ type: "missed", sentence: play.battle.sentence, free: false, reached: true }]);
+    expect(play.battle.hearts).toBe(MAX_HEARTS - 1);
+  });
+
+  it("stands still in Stage 1, before the start, while paused and while the Model Sentence is shown", () => {
+    const still = new Play(long(), 1, 1).begin();
+    still.wait(30);
+    expect(still.battle.walked).toBe(0);
+    const play = new Play(long(), 1, 7);
+    play.wait(5);
+    play.begin().send({ type: "pause" });
+    play.wait(20);
+    expect(play.battle.walked).toBe(0);
+    play.send({ type: "resume" });
+    play.answerWrong();
+    play.wait(20);
+    expect(play.log.filter((h) => h.type === "missed")).toHaveLength(1);
+  });
+
+  it("steps back after arriving, starts again with each sentence, and its sentence returns at the end", () => {
+    const play = new Play(long(), 1, 7).begin();
+    const first = play.battle.sentence;
+    play.wait(10);
+    play.answerRight();
+    expect(play.battle.walked).toBe(0);
+    const late = play.battle.sentence;
+    play.wait(16.1);
+    expect(play.battle.miss).toMatchObject({ reached: true });
+    // Nothing was checked, so there is nothing to call right.
+    expect(play.send({ type: "mineWasRight" })).toEqual([]);
+    play.send({ type: "next" });
+    expect(play.battle.walked).toBe(0);
+    while (play.battle.kind !== "replay") play.answerRight();
+    expect(play.battle.sentence).toBe(late);
+    expect(play.battle.missed).toEqual([late]);
+    expect(late).not.toBe(first);
+    play.answerRight();
+    expect(play.log.at(-1)).toEqual({ type: "won", stars: 2 });
   });
 });
 
@@ -301,6 +502,24 @@ describe("with the published sentences", () => {
     expect(sentences.length).toBeGreaterThan(900);
     expect(sentences.some((s) => offensive.has(s.word.id))).toBe(false);
   });
+
+  it("over many random Stages, no distractor completes an Accepted Answer", () => {
+    const sentences = askableSentences(all, names);
+    let shown = 0;
+    for (let seed = 1; seed <= 300; seed++) {
+      const { battle } = new Play(sentences, seed, 4 + (seed % 6), all);
+      const extras = battle.tiles.filter((t) => t.extra).map((t) => t.text.toLowerCase());
+      shown += extras.length;
+      const own = battle.sentence.tiles.map((t) => t.toLowerCase());
+      for (const answer of battle.sentence.accepted) {
+        // Built only from the sentence's Tiles, or not at all: no distractor is ever part of it.
+        const words = tilesOf(answer).map((t) => t.toLowerCase());
+        for (const x of extras) expect(words.includes(x) && !own.includes(x), `${answer} + ${x}`).toBe(false);
+        expect(markedWords(answer).length).toBeGreaterThan(0);
+      }
+    }
+    expect(shown).toBeGreaterThan(600);
+  }, 20_000);
 
   it("every published sentence can be built and is then right", () => {
     for (const s of askableSentences(all, names)) {

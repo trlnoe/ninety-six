@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { BattleGame } from "@/components/battle/BattleGame";
-import { askableWords } from "@/lib/balloon/engine";
+import { type GameWord, askableWords } from "@/lib/balloon/engine";
 import { gameWords } from "@/lib/balloon/words";
 import { MIN_MET_WORDS, MIN_SENTENCES, STAGES, type Sentence, askableSentences, openStages } from "@/lib/battle/engine";
 import { getAllWordProgress, getBattleStars, getBelongings, getGameWordIds, getMissedWords } from "@/lib/db";
@@ -17,6 +17,7 @@ interface Setup {
   key: number;
   number: number;
   sentences: Sentence[];
+  words: GameWord[];
   /** Met Words the Games may use. */
   metWords: number;
 }
@@ -61,6 +62,7 @@ function SentenceBattle() {
         key: (last?.key ?? 0) + 1,
         number: Number.isInteger(wanted) && wanted >= 1 && wanted <= open ? wanted : open,
         sentences: askableSentences(words, names),
+        words,
         metWords: askableWords(words).length,
       }));
     } catch {
@@ -100,6 +102,7 @@ function SentenceBattle() {
       key={setup.key}
       number={setup.number}
       sentences={setup.sentences}
+      words={setup.words}
       outfit={outfit}
       setOutfit={setOutfit}
       muted={muted}

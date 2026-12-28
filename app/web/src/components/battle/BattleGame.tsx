@@ -7,6 +7,7 @@ import { Baloo_2 } from "next/font/google";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Volume2, VolumeX } from "lucide-react";
 import { stopAudio } from "@/lib/audio";
+import type { GameWord } from "@/lib/balloon/engine";
 import { hush, sounds } from "@/lib/balloon/sounds";
 import {
   type Battle,
@@ -16,6 +17,9 @@ import {
   MONSTER_HEALTH,
   type Sentence,
   allPlaced,
+  monsterOf,
+  walkSeconds,
+  walks,
   createBattle,
   step,
 } from "@/lib/battle/engine";
@@ -26,7 +30,7 @@ import type { Hero, Outfit } from "@/lib/shop";
 import { Heart } from "../balloon/art";
 import { HeroArt } from "../balloon/HeroArt";
 import { Overlay, PausedPanel } from "../balloon/panels";
-import { Worm } from "./art";
+import { Worm, Zombie } from "./art";
 import { EndPanel, IntroPanel } from "./panels";
 
 const font = Baloo_2({
@@ -40,6 +44,11 @@ const RIGHT_MS = 2200;
 
 const PRAISE: Record<number, string> = { 3: "Hay quá!", 5: "Tuyệt vời!" };
 
+/** A slow frame must not make the Monster leap. */
+const LONGEST_FRAME = 0.05;
+/** Room the Hero takes at the left of the fight, in pixels. */
+const HERO_ROOM = 96;
+
 /** The learner asked their device for less motion. */
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -48,6 +57,8 @@ export interface BattleGameProps {
   number: number;
   /** The sentences it may ask (see the engine). */
   sentences: Sentence[];
+  /** All the learner's words, for distractor Tiles. */
+  words: GameWord[];
   /** The Hero, dressed as the learner left it. */
   outfit: Outfit;
   setOutfit: (outfit: Outfit) => void;
@@ -66,8 +77,8 @@ interface Said {
 }
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
-export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMuted, playAgain, playNext }: BattleGameProps) {
-  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, random: Math.random }));
+export function BattleGame({ number, sentences, words, outfit, setOutfit, muted, setMuted, playAgain, playNext }: BattleGameProps) {
+  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, random: Math.random }));
   const live = useRef(battle);
   const [said, setSaid] = useState<Said | null>(null);
   const [hurt, setHurt] = useState(0);
@@ -77,6 +88,8 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
   mute.current = muted;
   const hero = useRef<HTMLDivElement>(null);
   const monster = useRef<HTMLDivElement>(null);
+  const arena = useRef<HTMLDivElement>(null);
+  const walker = useRef<HTMLDivElement>(null);
   const answer = useRef<HTMLDivElement>(null);
 
   const save = useCallback((write: () => Promise<unknown>) => {
@@ -162,11 +175,35 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
     (event: BattleEvent) => {
       const { battle: next, happened } = step(live.current, event);
       live.current = next;
-      setBattle(next);
+      // While the Monster only walks, moving it is enough: the loop below does that.
+      if (event.type !== "tick" || happened.length) setBattle(next);
       react(happened);
     },
     [react],
   );
+
+  // The game loop: the Monster walks while the learner builds, and steps back after reaching the Hero.
+  useEffect(() => {
+    let frame = 0;
+    let last = performance.now();
+    let shown = 0;
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      const seconds = Math.min(LONGEST_FRAME, (now - last) / 1000);
+      last = now;
+      const b = live.current;
+      if (!walks(b)) return;
+      if (b.phase === "play" && !b.miss) send({ type: "tick", seconds });
+      if (!arena.current || !walker.current) return;
+      const room = arena.current.clientWidth - HERO_ROOM - walker.current.offsetWidth;
+      const target = (live.current.walked / walkSeconds(live.current)) * Math.max(0, room);
+      // Forwards in step with the clock; back again in a quick hop.
+      shown = target >= shown ? target : shown + (target - shown) * Math.min(1, seconds * 8);
+      walker.current.style.transform = `translateX(${-shown}px)`;
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [send]);
 
   // Leaving the tab pauses, so that nothing happens while the learner is away.
   useEffect(() => {
@@ -256,7 +293,7 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
         </div>
 
         {/* The fight: the Hero on the left, the Monster and its health on the right. */}
-        <div className="relative mt-1 flex h-36 items-end justify-between px-1 max-[380px]:h-32">
+        <div ref={arena} className="relative mt-1 flex h-36 items-end justify-between px-1 max-[380px]:h-32">
           <div ref={hero} className="relative z-10">
             <HeroArt outfit={outfit} />
           </div>
@@ -269,7 +306,7 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
               {said.praise}
             </div>
           )}
-          <div className="relative flex flex-col items-center">
+          <div ref={walker} className="relative flex flex-col items-center">
             <div
               className="mb-1 flex gap-0.5 rounded-full bg-emerald-950/45 p-1"
               role="progressbar"
@@ -286,7 +323,11 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
             </div>
             <div ref={monster}>
               <div className={`h-24 w-40 ${hit ? "" : "btl-idle"}`} style={{ transform: "scaleX(-1)" }}>
-                <Worm hit={hit > 0} className="h-full w-full" />
+                {monsterOf(number) === "zombie" ? (
+                  <Zombie hit={hit > 0} className="h-full w-full" />
+                ) : (
+                  <Worm hit={hit > 0} className="h-full w-full" />
+                )}
               </div>
             </div>
             {hit > 0 && (
@@ -346,7 +387,9 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
 
         {miss ? (
           <div role="alert" className="mt-3 rounded-2xl bg-white p-3 text-center shadow-lg">
-            <p className="text-sm font-bold text-rose-600">{miss.costHeart ? "Chưa đúng, −1 mạng" : "Chưa đúng"}. Câu mẫu:</p>
+            <p className="text-sm font-bold text-rose-600">
+              {miss.reached ? "Quái vật tới nơi rồi!" : "Chưa đúng."} {miss.costHeart && "−1 mạng."} Câu mẫu:
+            </p>
             <button
               type="button"
               onClick={() => speakEnglish(sentence.accepted[0])}
@@ -356,13 +399,15 @@ export function BattleGame({ number, sentences, outfit, setOutfit, muted, setMut
               {sentence.accepted[0]}
             </button>
             <div className="mt-3 flex gap-2">
-              <button
-                type="button"
-                onClick={() => send({ type: "mineWasRight" })}
-                className="bln-button flex-1 bg-amber-200 px-2 py-3 text-amber-950"
-              >
-                Câu của tui cũng đúng
-              </button>
+              {!miss.reached && (
+                <button
+                  type="button"
+                  onClick={() => send({ type: "mineWasRight" })}
+                  className="bln-button flex-1 bg-amber-200 px-2 py-3 text-amber-950"
+                >
+                  Câu của tui cũng đúng
+                </button>
+              )}
               <button
                 type="button"
                 autoFocus

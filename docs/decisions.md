@@ -111,3 +111,9 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - A Stage also needs 2 sentences, not only 10 Met Words: Met Words of lessons still to be written have no Model Sentence to ask.
   - On a computer, Backspace takes back the last Tile and Enter checks or goes on, besides Tab and Enter on the Tiles themselves.
   - Until ticket 04, only Stages 1–3 (up to 5 words, no distractors) exist.
+- **Settled while building Stages 2–9** (ticket 04):
+  - **No other tense as a distractor.** Vietnamese seldom marks tense, so "Đường bị đóng vì tuyết" is both "the road is closed" and "the road was closed". A distractor of the other tense of a verb in the sentence (is/was, go/went, can/could, will/would) would make a second right answer the Accepted Answers do not list, so it is never given. Forms wrong in either tense stay (were for was, been, going, goes for go).
+  - **No guessed spellings.** `pipeline/lib/inflect.py` over-generates on purpose, which is safe for the vocabulary checks but not on screen: it gives every adjective and adverb -er and -est ("tooer", "femaler"), and both spellings where stress decides doubling ("visited" and "visitted"). Distractors take an adjective's or adverb's -er/-est only if it is a word in the list of its own (better, further), and neither spelling of a doubled pair.
+  - Singular and plural swaps (dog/dogs) stay as distractors; when one is also right, "Câu của tui cũng đúng" covers it.
+  - When the Monster arrives, the Model Sentence is shown as after a wrong check, but without "Câu của tui cũng đúng": nothing was checked.
+  - Stage 10 (typing) comes with ticket 05; until then there are 9 Stages.

@@ -5,7 +5,7 @@
 
 import type { GameWord } from "../balloon/engine";
 import { shuffle } from "../games";
-import { acceptedAnswers, endMark, tilesAreRight, tilesOf, wordsOf } from "./marking";
+import { acceptedAnswers, endMark, markedWords, tilesAreRight, tilesOf, wordsOf } from "./marking";
 
 /** A Model Sentence, ready to be asked. */
 export interface Sentence {
@@ -24,6 +24,8 @@ export interface Tile {
   /** Its place among the Tiles shown, which never changes during a sentence. */
   id: number;
   text: string;
+  /** A distractor: no right answer uses it. */
+  extra: boolean;
 }
 
 export type Phase = "intro" | "play" | "paused" | "lost" | "won";
@@ -32,6 +34,7 @@ export type BattleEvent =
   | { type: "start" }
   | { type: "pause" }
   | { type: "resume" }
+  | { type: "tick"; seconds: number }
   | { type: "place"; tile: number }
   | { type: "remove"; tile: number }
   | { type: "check" }
@@ -46,18 +49,20 @@ export type Happening =
    * XP is paid once per sentence: never for a repeat or a replay.
    */
   | { type: "right"; sentence: Sentence; firstTry: boolean; xp: number }
-  /** A wrong check. Costs a heart unless `free`. */
-  | { type: "missed"; sentence: Sentence; free: boolean }
+  /** A wrong check, or the Monster reached the Hero. Costs a heart unless `free`. */
+  | { type: "missed"; sentence: Sentence; free: boolean; reached: boolean }
   /** The learner's own wording counted after all: the heart comes back and the Hero attacks, for nothing. */
   | { type: "mineWasRight"; sentence: Sentence }
   | { type: "lost" }
   /** Stars are the hearts left. */
   | { type: "won"; stars: number };
 
-/** After a wrong check, until the learner goes on. */
+/** After a wrong check or the Monster's arrival, until the learner goes on. */
 export interface Miss {
   /** What the learner built. */
   built: string[];
+  /** The Monster got there first: nothing was checked, so "Câu của tui cũng đúng" is not offered. */
+  reached: boolean;
   /** It cost a heart, which "Câu của tui cũng đúng" gives back. */
   costHeart: boolean;
 }
@@ -73,6 +78,8 @@ export interface Battle {
   tiles: Tile[];
   placed: number[];
   miss: Miss | null;
+  /** Seconds the Monster has walked towards the Hero during this sentence. */
+  walked: number;
   hearts: number;
   /** The Monster's. Each right sentence takes one. */
   health: number;
@@ -86,6 +93,8 @@ export interface Battle {
   xp: number;
   combo: number;
   bestCombo: number;
+  /** The learner's words, to draw distractors from. */
+  lexicon: Lexicon;
   random: () => number;
 }
 
@@ -105,9 +114,26 @@ const BANDS: Band[] = [
   { least: 6, most: 7 },
   { least: 8, most: Infinity },
 ];
-/** Which length band each Stage asks. */
-const STAGE_BANDS = [0, 0, 0];
-export const STAGES = STAGE_BANDS.length;
+/** What each Stage asks: its length band, how many distractor Tiles (least, most), and whether the Monster walks. */
+interface StageRule {
+  band: number;
+  extras: [number, number];
+  walks: boolean;
+}
+const SHORT: StageRule = { band: 0, extras: [0, 0], walks: false };
+const MIDDLE: StageRule = { band: 1, extras: [2, 2], walks: false };
+const LONG: StageRule = { band: 2, extras: [3, 4], walks: true };
+const RULES: StageRule[] = [SHORT, SHORT, SHORT, MIDDLE, MIDDLE, MIDDLE, LONG, LONG, LONG];
+export const STAGES = RULES.length;
+const rule = (number: number) => RULES[number - 1];
+/** The Monster walks towards the Hero in this Stage. */
+export const walks = (s: Pick<Battle, "number">): boolean => rule(s.number).walks;
+/** The worm, and from Stage 6 the zombie. */
+export const monsterOf = (number: number): "worm" | "zombie" => (number >= 6 ? "zombie" : "worm");
+const WALK_SECONDS = 4;
+const WALK_SECONDS_PER_WORD = 1.5;
+/** Seconds the Monster takes to reach the Hero with the current sentence. */
+export const walkSeconds = (s: Pick<Battle, "sentence">): number => WALK_SECONDS + WALK_SECONDS_PER_WORD * s.sentence.tiles.length;
 /** How many Stages the learner may start, given the best stars of each one won. Winning opens the next. */
 export const openStages = (stars: number[]): number => Math.min(STAGES, stars.length + 1);
 
@@ -117,20 +143,73 @@ export const MIN_SENTENCES = 2;
 
 const lower = (s: string) => s.toLowerCase();
 
+/** Words that stand in for each other, besides a word's own forms. */
+const PAIRS = [
+  ["a", "an"],
+  ["is", "are", "am"],
+  ["was", "were"],
+  ["this", "these"],
+  ["that", "those"],
+  ["has", "have"],
+  ["do", "does"],
+];
+
+/**
+ * A verb's forms by tense. Vietnamese rarely marks tense, so "Đường bị đóng" is both "the road is closed" and
+ * "the road was closed": a form of the other tense would make a second right answer, and is never a distractor.
+ * Other forms (were for was, been, going) are wrong in either tense.
+ */
+function tenses(w: GameWord): { present: Set<string>; past: Set<string> } {
+  const base = lower(w.lemma);
+  if (base === "be") return { present: new Set(["am", "is", "are"]), past: new Set(["was", "were"]) };
+  const present = new Set([base]);
+  const past = new Set<string>();
+  for (const f of spellings(w)) {
+    if (f === base || f.endsWith("ing") || f.includes("'") || f.endsWith("not")) continue;
+    const third = [`${base}s`, `${base}es`, `${base.slice(0, -1)}ies`].includes(f) || (base === "have" && f === "has");
+    (third ? present : past).add(f);
+  }
+  return { present, past };
+}
+
+/** Parts of speech whose forms are -er and -est. */
+const COMPARED = new Set(["j", "r"]);
+
+const spellings = (w: GameWord): string[] => [...new Set([w.lemma, ...w.inflections].map(lower))];
+
+/** May appear in front of the learner: never offensive, and sensitive or slang only once met. */
+const allowed = (w: GameWord) =>
+  !w.flags.includes("offensive") && (w.standing === "met" || !w.flags.some((f) => f === "sensitive" || f === "slang"));
+
+/** The learner's words, as distractors are drawn from them. */
+export interface Lexicon {
+  /** Every word a sentence may be using, by each of its spellings. */
+  bySpelling: Map<string, GameWord[]>;
+  /** Met Words that may be shown, by part of speech. */
+  metByPos: Map<string, GameWord[]>;
+}
+
+export function lexiconOf(words: GameWord[]): Lexicon {
+  const bySpelling = new Map<string, GameWord[]>();
+  const metByPos = new Map<string, GameWord[]>();
+  const add = (map: Map<string, GameWord[]>, key: string, w: GameWord) => {
+    const list = map.get(key);
+    if (list) list.push(w);
+    else map.set(key, [w]);
+  };
+  for (const w of words) {
+    for (const spelling of spellings(w)) add(bySpelling, spelling, w);
+    if (w.standing === "met" && allowed(w)) add(metByPos, w.pos, w);
+  }
+  return { bySpelling, metByPos };
+}
+
 /**
  * The Model Sentences a Stage may ask: those of Met Words, never with an offensive word anywhere in them,
  * and with a sensitive or slang word only if the learner has met that word.
  */
 export function askableSentences(words: GameWord[], names: Record<string, string[]> = {}): Sentence[] {
-  // Every word a sentence may be using, by each of its spellings.
-  const bySpelling = new Map<string, GameWord[]>();
-  for (const w of words) {
-    for (const spelling of new Set([w.lemma, ...w.inflections].map(lower))) {
-      bySpelling.set(spelling, [...(bySpelling.get(spelling) ?? []), w]);
-    }
-  }
-  const allowed = (w: GameWord) =>
-    !w.flags.includes("offensive") && (w.standing === "met" || !w.flags.some((f) => f === "sensitive" || f === "slang"));
+  const { bySpelling } = lexiconOf(words);
   const out: Sentence[] = [];
   for (const word of words) {
     if (word.standing !== "met" || !word.example || !word.example_vi) continue;
@@ -147,6 +226,8 @@ export interface BattleSetup {
   number: number;
   /** As `askableSentences` gives them. */
   sentences: Sentence[];
+  /** All the learner's words, with their standing, for distractors. */
+  words?: GameWord[];
   random: () => number;
 }
 
@@ -155,7 +236,7 @@ export interface BattleSetup {
  * (shorter first) when short, then repeating, never the same one twice in a row.
  */
 export function chooseSentences(number: number, sentences: Sentence[], random: () => number): Sentence[] {
-  const home = STAGE_BANDS[number - 1];
+  const home = rule(number).band;
   const order = BANDS.map((_, i) => i).sort((a, b) => Math.abs(a - home) - Math.abs(b - home) || a - b);
   const inBand = (b: Band) => (s: Sentence) => s.tiles.length >= b.least && s.tiles.length <= b.most;
   const chosen = order.flatMap((b) => shuffle(sentences.filter(inBand(BANDS[b])), random)).slice(0, MONSTER_HEALTH);
@@ -168,7 +249,7 @@ export function chooseSentences(number: number, sentences: Sentence[], random: (
   return out;
 }
 
-export function createBattle({ number, sentences, random }: BattleSetup): Battle {
+export function createBattle({ number, sentences, words = [], random }: BattleSetup): Battle {
   const [first, ...upcoming] = chooseSentences(number, sentences, random);
   const s: Battle = {
     number,
@@ -178,6 +259,7 @@ export function createBattle({ number, sentences, random }: BattleSetup): Battle
     tiles: [],
     placed: [],
     miss: null,
+    walked: 0,
     hearts: MAX_HEARTS,
     health: MONSTER_HEALTH,
     upcoming,
@@ -187,6 +269,7 @@ export function createBattle({ number, sentences, random }: BattleSetup): Battle
     xp: 0,
     combo: 0,
     bestCombo: 0,
+    lexicon: lexiconOf(words),
     random,
   };
   s.tiles = layTiles(s);
@@ -208,6 +291,9 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
     case "resume":
       if (s.phase === "paused") s.phase = "play";
       break;
+    case "tick":
+      if (playing && !s.miss && walks(s)) walk(s, event.seconds, happened);
+      break;
     case "place":
       if (playing && !s.miss && s.tiles.some((t) => t.id === event.tile) && !s.placed.includes(event.tile)) {
         s.placed = [...s.placed, event.tile];
@@ -220,7 +306,7 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
       if (playing && !s.miss && s.placed.length) check(s, happened);
       break;
     case "mineWasRight":
-      if (playing && s.miss) mineWasRight(s, happened);
+      if (playing && s.miss && !s.miss.reached) mineWasRight(s, happened);
       break;
     case "next":
       if (playing && s.miss) {
@@ -243,15 +329,24 @@ export const allPlaced = (s: Battle): boolean => s.placed.length === s.tiles.len
 
 function check(s: Battle, happened: Happening[]) {
   const built = builtWords(s);
-  if (tilesAreRight(built, s.sentence.accepted)) return right(s, happened);
+  if (tilesAreRight(built, s.sentence.accepted)) right(s, happened);
+  else miss(s, false, happened);
+}
 
+/** The Monster comes closer. Reaching the Hero counts as a miss; then it steps back. */
+function walk(s: Battle, seconds: number, happened: Happening[]) {
+  s.walked = Math.min(walkSeconds(s), s.walked + seconds);
+  if (s.walked >= walkSeconds(s)) miss(s, true, happened);
+}
+
+function miss(s: Battle, reached: boolean, happened: Happening[]) {
   const free = s.kind === "replay";
   if (!free) s.hearts--;
   s.combo = 0;
-  s.miss = { built, costHeart: !free };
+  s.miss = { built: builtWords(s), reached, costHeart: !free };
   if (!s.missed.includes(s.sentence)) s.missed = [...s.missed, s.sentence];
   s.replays = [...s.replays, s.sentence];
-  happened.push({ type: "missed", sentence: s.sentence, free });
+  happened.push({ type: "missed", sentence: s.sentence, free, reached });
 }
 
 function right(s: Battle, happened: Happening[]) {
@@ -298,21 +393,118 @@ function ask(s: Battle) {
     s.sentence = next;
     s.kind = s.asked.includes(next) ? "repeat" : "fresh";
   } else {
-    const i = Math.max(0, s.replays.findIndex((x) => x !== last));
+    const i = Math.max(
+      0,
+      s.replays.findIndex((x) => x !== last),
+    );
     s.sentence = s.replays[i];
     s.replays = s.replays.filter((_, j) => j !== i);
     s.kind = "replay";
   }
   s.placed = [];
+  s.walked = 0;
   s.tiles = layTiles(s);
 }
 
-/** The Tiles of the sentence, shuffled, and not in the right order if any other order exists. */
+/**
+ * The Tiles of the sentence and the Stage's distractors, shuffled, and not in the right order if any
+ * other order exists.
+ */
 function layTiles(s: Battle): Tile[] {
-  const words = s.sentence.tiles;
-  let order = shuffle(words, s.random);
-  for (let tries = 0; tries < 10 && tilesAreRight(order, s.sentence.accepted) && new Set(words.map(lower)).size > 1; tries++) {
-    order = shuffle(words, s.random);
+  const { tiles, accepted } = s.sentence;
+  const [least, most] = rule(s.number).extras;
+  const count = least + Math.floor(s.random() * (most - least + 1));
+  const extras = distractors(s.sentence, count, s.lexicon, s.random);
+  const all = [...tiles.map((text) => ({ text, extra: false })), ...extras.map((text) => ({ text, extra: true }))];
+  let order = shuffle(all, s.random);
+  const inOrder = () =>
+    tilesAreRight(
+      order.slice(0, tiles.length).map((t) => t.text),
+      accepted,
+    );
+  for (let tries = 0; tries < 10 && inOrder() && new Set(tiles.map(lower)).size > 1; tries++) order = shuffle(all, s.random);
+  return order.map((t, id) => ({ id, ...t }));
+}
+
+/**
+ * Up to `count` wrong Tiles for a sentence: other forms of its words first (went for go, is for are),
+ * then Met Words of the same part of speech as one of its words. A Tile that would let the learner build
+ * any Accepted Answer in a new way is never given: no distractor makes a second right answer.
+ */
+export function distractors(sentence: Sentence, count: number, lexicon: Lexicon, random: () => number): string[] {
+  if (count <= 0) return [];
+  const own = sentence.tiles.map(lower);
+  const used = own.flatMap((t) => lexicon.bySpelling.get(t) ?? []);
+  // Our rules give every adjective and adverb -er and -est ("tooer"): those count only if they are words of their own.
+  const isLemma = (x: string) => (lexicon.bySpelling.get(x) ?? []).some((w) => lower(w.lemma) === x);
+  const formsOf = (w: GameWord) => {
+    const all = spellings(w);
+    const unsure = guessedSpellings(all);
+    return all.filter((x) => !unsure.has(x) && (!COMPARED.has(w.pos) || x === lower(w.lemma) || isLemma(x)));
+  };
+  const forms = [...own.flatMap((t) => PAIRS.filter((p) => p.includes(t)).flat()), ...used.filter(allowed).flatMap(formsOf)];
+  const parts = new Set(used.map((w) => w.pos));
+  const kin = [...parts].flatMap((pos) => lexicon.metByPos.get(pos) ?? []).map((w) => lower(w.lemma));
+  const otherTense = new Set<string>();
+  for (const t of own) {
+    for (const w of (lexicon.bySpelling.get(t) ?? []).filter((x) => x.pos === "v")) {
+      const { present, past } = tenses(w);
+      if (present.has(t)) past.forEach((f) => otherTense.add(f));
+      if (past.has(t)) present.forEach((f) => otherTense.add(f));
+    }
   }
-  return order.map((text, id) => ({ id, text }));
+  const shown = (x: string) => {
+    // One plain word, never one the learner must not see, nor another tense of a verb in the sentence.
+    if (wordsOf(x).join(" ") !== x || own.includes(x) || otherTense.has(x)) return false;
+    return (lexicon.bySpelling.get(x) ?? []).every(allowed);
+  };
+  const chosen: string[] = [];
+  const tried = new Set<string>();
+  for (const x of [...shuffle(forms, random), ...shuffle(kin, random)]) {
+    if (chosen.length >= count) break;
+    if (tried.has(x)) continue;
+    tried.add(x);
+    if (shown(x) && !buildsAnswer(sentence, [...sentence.tiles, ...chosen], x)) chosen.push(x);
+  }
+  return chosen;
+}
+
+/**
+ * Forms our rules could not be sure of, so they give two spellings ("visited" and "visitted",
+ * "panicked" and "paniced"): one of each pair is misspelled, so neither is shown as a distractor.
+ */
+function guessedSpellings(forms: string[]): Set<string> {
+  const out = new Set<string>();
+  for (const long of forms) {
+    for (const short of forms) {
+      if (long.length !== short.length + 1) continue;
+      const i = [...short].findIndex((c, j) => c !== long[j]);
+      const at = i < 0 ? short.length : i;
+      const added = long[at];
+      const doubled = added === long[at - 1] || added === long[at + 1] || (added === "k" && long[at - 1] === "c");
+      if (doubled && long.slice(0, at) + long.slice(at + 1) === short) out.add(long).add(short);
+    }
+  }
+  return out;
+}
+
+/** Counts of each word. */
+const bag = (words: string[]): Map<string, number> => {
+  const counts = new Map<string, number>();
+  for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
+  return counts;
+};
+const holds = (have: Map<string, number>, need: Map<string, number>) => [...need].every(([w, n]) => (have.get(w) ?? 0) >= n);
+
+/**
+ * True if adding `extra` to `tiles` lets some Accepted Answer be built that could not be before.
+ * Compared as marked words ("don't" = "do not"), which can only find more such answers, never fewer.
+ */
+function buildsAnswer(sentence: Sentence, tiles: string[], extra: string): boolean {
+  const before = bag(tiles.flatMap(markedWords));
+  const after = bag([...tiles, extra].flatMap(markedWords));
+  return sentence.accepted.some((a) => {
+    const need = bag(markedWords(a));
+    return holds(after, need) && !holds(before, need);
+  });
 }
