@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { Volume2 } from "lucide-react";
 import { shownMeaning } from "@/lib/balloon/engine";
-import { type Battle, MAX_STARS, MONSTER_HEALTH, isTyped, monsterOf } from "@/lib/battle/engine";
+import { type Battle, FREEZE_SECONDS, MAX_STARS, MONSTER_HEALTH, PRICES, canBuy, isTyped, monsterOf } from "@/lib/battle/engine";
 import { HEROES } from "@/lib/shop";
 import { speakEnglish } from "@/lib/speech";
 import type { Hero } from "@/lib/shop";
-import { Star } from "../balloon/art";
+import { Coin, Diamond, Star } from "../balloon/art";
 import { HeroPicker } from "../balloon/HeroArt";
 import { MainButton, Score } from "../balloon/panels";
 
@@ -101,6 +101,14 @@ export function IntroPanel({ battle, trial, newWordsOn, setNewWordsOn, hero, set
           )}
           <li>Mỗi câu đúng đánh quái vật mất một máu. Sai thì mất một mạng, và câu đó được hỏi lại ở cuối màn, không mất mạng.</li>
           <li>Lần sai đầu tiên ở câu có từ mới được tha. Câu bạn sai sẽ được hỏi nhiều hơn ở màn sau.</li>
+          <li>Mỗi câu đúng ngay lần đầu được 1 xu; đúng 4 câu liền được 1 kim cương.</li>
+          <li>
+            {typed
+              ? `Gợi ý (${PRICES.hint.coins} xu) cho biết chữ cái đầu của từ tiếp theo.`
+              : `Gợi ý (${PRICES.hint.coins} xu) đặt giúp ô đúng tiếp theo.`}{" "}
+            Đóng băng ({PRICES.freeze.coins} xu) giữ quái vật đứng yên {FREEZE_SECONDS} giây. Hết mạng thì {PRICES.revive.diamonds} kim
+            cương mua thêm một mạng.
+          </li>
           <li>Nếu câu bạn ghép cũng đúng, bấm &quot;Câu của tui cũng đúng&quot; để lấy lại mạng. Khi đó không được XP.</li>
           <li>
             Quái vật đi tới từ đầu mỗi câu: câu càng dài, nó đi càng lâu. Nếu nó tới nơi, nó ăn {name.toLowerCase()} (rồi nhả ra), bạn mất
@@ -122,12 +130,13 @@ interface EndProps {
   battle: Battle;
   trial: boolean;
   saveFailed: boolean;
+  revive: () => void;
   playAgain: () => void;
   /** Null after the last Stage. */
   playNext: (() => void) | null;
 }
 
-export function EndPanel({ battle, trial, saveFailed, playAgain, playNext }: EndProps) {
+export function EndPanel({ battle, trial, saveFailed, revive, playAgain, playNext }: EndProps) {
   const won = battle.phase === "won";
   const done = MONSTER_HEALTH - battle.health;
   return (
@@ -146,10 +155,12 @@ export function EndPanel({ battle, trial, saveFailed, playAgain, playNext }: End
             ? "Bạn đã đánh bại quái vật."
             : "Bạn đã qua màn cuối cùng!"
           : `Bạn đã ghép đúng ${done} trên ${MONSTER_HEALTH} câu.`}{" "}
-        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP vẫn được giữ."}
+        {trial ? "Đây là chơi thử nên không lưu gì." : !won && "XP, xu và kim cương vẫn được giữ."}
       </p>
       <dl className="my-4 flex flex-wrap justify-center gap-x-7 gap-y-2">
         {!trial && <Score name="XP" value={`+${battle.xp}`} />}
+        {!trial && <Score name={<Coin size={26} />} label="Xu" value={`+${battle.earned.coins}`} />}
+        {!trial && <Score name={<Diamond size={26} />} label="Kim cương" value={`+${battle.earned.diamonds}`} />}
         <Score name="Combo" value={battle.bestCombo} />
       </dl>
       {battle.missed.length > 0 && (
@@ -175,6 +186,16 @@ export function EndPanel({ battle, trial, saveFailed, playAgain, playNext }: End
         <p role="alert" className="mb-3 text-sm font-bold text-red-600">
           Trình duyệt không lưu được một phần tiến độ của màn này.
         </p>
+      )}
+      {!won && !trial && (
+        <button
+          type="button"
+          disabled={!canBuy(battle, "revive")}
+          onClick={revive}
+          className="bln-button mb-3 flex w-full items-center justify-center gap-1.5 bg-sky-200 py-3 text-lg text-sky-950"
+        >
+          Hồi sinh {PRICES.revive.diamonds} <Diamond /> <span className="text-sm">(bạn có {battle.money.diamonds})</span>
+        </button>
       )}
       {/* Not focused: a last press of Enter must not skip this screen. */}
       {won && !trial && playNext ? (

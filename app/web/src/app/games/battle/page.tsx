@@ -17,8 +17,9 @@ import {
   getGameWordIds,
   saveGameSettings,
 } from "@/lib/db";
+import { NO_MONEY } from "@/lib/money";
 import { FIRST_OUTFIT } from "@/lib/shop";
-import type { MapWord, UnitSummary } from "@/lib/types";
+import type { MapWord, Money, UnitSummary } from "@/lib/types";
 
 /** What the next Stage is made from. */
 interface Setup {
@@ -33,6 +34,7 @@ interface Setup {
   newWordsOn: boolean;
   /** Lesson 1's sentences, saving nothing. */
   trial: boolean;
+  money: Money;
   /** Met Words the Games may use. */
   metWords: number;
   /** Sentences lesson 1 gives a trial. */
@@ -90,6 +92,7 @@ function SentenceBattle() {
         names,
         newWordsOn: newWords,
         trial,
+        money: trial ? NO_MONEY : has.money,
         metWords: askableWords(mine).length,
         trialSentences: askableSentences(lesson1, names).length,
       }));
@@ -146,6 +149,7 @@ function SentenceBattle() {
       newFrom={setup.newFrom}
       names={setup.names}
       trial={setup.trial}
+      money={setup.money}
       newWordsOn={setup.newWordsOn}
       setNewWordsOn={(newWords) =>
         saveGameSettings({ newWords })

@@ -5,6 +5,8 @@
 
 import type { GameWord } from "../balloon/engine";
 import { shuffle } from "../games";
+import { NO_MONEY, canPay } from "../money";
+import type { Money } from "../types";
 import { acceptedAnswers, endMark, isRight, markedWords, tilesAreRight, tilesOf, wordsOf } from "./marking";
 
 /** A Model Sentence, ready to be asked. */
@@ -32,6 +34,9 @@ export interface Tile {
 
 export type Phase = "intro" | "play" | "paused" | "lost" | "won";
 
+/** What Coins and Diamonds buy during a Stage. */
+export type Help = "hint" | "freeze" | "revive";
+
 export type BattleEvent =
   /** The intro card, with the New Word if there is one, has been read. */
   | { type: "start" }
@@ -46,7 +51,14 @@ export type BattleEvent =
   /** "Câu của tui cũng đúng": the learner says the sentence they built was right too. */
   | { type: "mineWasRight" }
   /** Go on after seeing the Model Sentence of a miss. */
-  | { type: "next" };
+  | { type: "next" }
+  /** Buy the next right Tile; in Stage 10, the first letter of the next word of `text`, what is typed so far. */
+  | { type: "hint"; text?: string }
+  | { type: "freeze" }
+  /** After the last heart: go on with one. */
+  | { type: "revive" }
+  /** The learner's money changed elsewhere, such as in the Shop in another tab. */
+  | { type: "recount"; money: Money };
 
 export type Happening =
   /** The Stage started, and the learner has seen the New Word's card. */
@@ -55,12 +67,15 @@ export type Happening =
    * The sentence was right and the Hero attacked. `firstTry`: not a replay of a miss.
    * XP is paid once per sentence: never for a repeat or a replay.
    */
-  | { type: "right"; sentence: Sentence; firstTry: boolean; xp: number }
+  | { type: "right"; sentence: Sentence; firstTry: boolean; xp: number; coins: number }
   /** A wrong check, or the Monster reached the Hero. Costs a heart unless `free`. */
   | { type: "missed"; sentence: Sentence; free: boolean; reached: boolean }
   /** The learner's own wording counted after all: the heart comes back and the Hero attacks, for nothing. */
   | { type: "mineWasRight"; sentence: Sentence }
   | { type: "lost" }
+  | { type: "bought"; help: Help }
+  /** Follows everything earned or paid: what to add to the learner's money. */
+  | { type: "money"; change: Money }
   /** Stars are the hearts left. */
   | { type: "won"; stars: number };
 
@@ -103,6 +118,13 @@ export interface Battle {
   /** Each sentence missed, once, for the learner to review. */
   missed: Sentence[];
   xp: number;
+  /** What the learner has, and what this Stage has earned (never less for what was spent). */
+  money: Money;
+  earned: Money;
+  /** Seconds the Monster stays frozen. */
+  frozenFor: number;
+  /** Stage 10: the hint bought for this sentence, the first letter of word number `at` (from 0). */
+  clue: { at: number; letter: string } | null;
   combo: number;
   bestCombo: number;
   /** The learner's words, to draw distractors from. */
@@ -116,6 +138,15 @@ export const MAX_STARS = MAX_HEARTS;
 export const MONSTER_HEALTH = 6;
 const XP_MET_SENTENCE = 3;
 const XP_NEW_SENTENCE = 8;
+const COINS_PER_SENTENCE = 1;
+/** This many right in a row give a Diamond. */
+const COMBO_FOR_DIAMOND = 4;
+export const PRICES: Record<Help, Money> = {
+  hint: { coins: 15, diamonds: 0 },
+  freeze: { coins: 10, diamonds: 0 },
+  revive: { coins: 0, diamonds: 2 },
+};
+export const FREEZE_SECONDS = 6;
 /** The New Word's sentence comes among the first of the Stage, while its card is fresh in mind. */
 const NEW_WORD_WITHIN = 3;
 
@@ -286,6 +317,8 @@ export interface BattleSetup {
   newFrom?: string[];
   /** Each lesson's declared names, which keep their capitals on the Tiles. */
   names?: Record<string, string[]>;
+  /** What the learner has before the Stage. */
+  money?: Money;
   random: () => number;
 }
 
@@ -317,7 +350,7 @@ export function chooseSentences(number: number, sentences: Sentence[], random: (
   return out;
 }
 
-export function createBattle({ number, sentences, words = [], newFrom = [], names = {}, random }: BattleSetup): Battle {
+export function createBattle({ number, sentences, words = [], newFrom = [], names = {}, money = NO_MONEY, random }: BattleSetup): Battle {
   const lexicon = lexiconOf(words);
   const newWord = chooseNewWord(number, words, newFrom, names, random, lexicon);
   const plan = chooseSentences(number, sentences, random, MONSTER_HEALTH - (newWord ? 1 : 0));
@@ -340,6 +373,10 @@ export function createBattle({ number, sentences, words = [], newFrom = [], name
     replays: [],
     missed: [],
     xp: 0,
+    money,
+    earned: NO_MONEY,
+    frozenFor: 0,
+    clue: null,
     combo: 0,
     bestCombo: 0,
     lexicon,
@@ -396,8 +433,53 @@ export function step(battle: Battle, event: BattleEvent): { battle: Battle; happ
         } else ask(s);
       }
       break;
+    case "recount":
+      s.money = event.money;
+      break;
+    case "hint":
+      if (canBuy(s, "hint", event.text)) hint(s, event.text ?? "", happened);
+      break;
+    case "freeze":
+    case "revive":
+      if (canBuy(s, event.type)) buy(s, event.type, happened);
+      break;
   }
   return { battle: s, happened };
+}
+
+/**
+ * Enough money, and the help would help: a hint only while there is a right word still to give (in Stage 10,
+ * after `text`, what is typed so far, and not the one already shown), a freeze only when none is running,
+ * one more life only after the last heart.
+ */
+export function canBuy(s: Battle, help: Help, text = ""): boolean {
+  if (!canPay(s.money, PRICES[help])) return false;
+  if (help === "revive") return s.phase === "lost";
+  if (s.phase !== "play" || s.miss) return false;
+  if (help === "freeze") return s.frozenFor <= 0;
+  if (isTyped(s)) {
+    const at = typedRight(s, text);
+    return at < s.sentence.tiles.length && s.clue?.at !== at;
+  }
+  return placedRight(s) < s.sentence.tiles.length;
+}
+
+/** How many of the Tiles placed, from the first, begin the Model Sentence. */
+function placedRight(s: Battle): number {
+  const built = builtWords(s).map(lower);
+  const model = s.sentence.tiles.map(lower);
+  let n = 0;
+  while (n < built.length && built[n] === model[n]) n++;
+  return n;
+}
+
+/** How many of the typed words, from the first, begin the Model Sentence. */
+function typedRight(s: Battle, text: string): number {
+  const typed = wordsOf(text).map(lower);
+  const model = s.sentence.tiles.map(lower);
+  let n = 0;
+  while (n < typed.length && typed[n] === model[n]) n++;
+  return n;
 }
 
 /** The words of the Tiles placed, in order. */
@@ -418,8 +500,13 @@ function typed(s: Battle, text: string, happened: Happening[]) {
   else miss(s, false, happened, [text]);
 }
 
-/** The Monster comes closer. Reaching the Hero counts as a miss; then it steps back. */
+/** The Monster comes closer, unless frozen. Reaching the Hero counts as a miss; then it steps back. */
 function walk(s: Battle, seconds: number, happened: Happening[]) {
+  const frozen = Math.min(s.frozenFor, seconds);
+  // Frames do not add up to 6 seconds exactly.
+  s.frozenFor = s.frozenFor - frozen < 1e-6 ? 0 : s.frozenFor - frozen;
+  seconds -= frozen;
+  if (seconds <= 0) return;
   s.walked = Math.min(walkSeconds(s), s.walked + seconds);
   if (s.walked >= walkSeconds(s)) miss(s, true, happened);
 }
@@ -438,13 +525,17 @@ function miss(s: Battle, reached: boolean, happened: Happening[], built = builtW
 function right(s: Battle, happened: Happening[]) {
   const firstTry = s.kind !== "replay";
   const xp = s.kind === "new" ? XP_NEW_SENTENCE : s.kind === "fresh" ? XP_MET_SENTENCE : 0;
+  // As XP: once per sentence, never for a repeat or a replay.
+  const coins = xp ? COINS_PER_SENTENCE : 0;
   s.xp += xp;
   s.health--;
   if (firstTry) {
     s.combo++;
     s.bestCombo = Math.max(s.bestCombo, s.combo);
   }
-  happened.push({ type: "right", sentence: s.sentence, firstTry, xp });
+  happened.push({ type: "right", sentence: s.sentence, firstTry, xp, coins });
+  const diamonds = firstTry && s.combo % COMBO_FOR_DIAMOND === 0 ? 1 : 0;
+  if (coins || diamonds) pay(s, { coins, diamonds }, happened);
   if (!won(s, happened)) ask(s);
 }
 
@@ -489,7 +580,45 @@ function ask(s: Battle) {
   }
   s.placed = [];
   s.walked = 0;
+  s.clue = null;
   s.tiles = layTiles(s);
+}
+
+function pay(s: Battle, change: Money, happened: Happening[]) {
+  s.money = { coins: s.money.coins + change.coins, diamonds: s.money.diamonds + change.diamonds };
+  s.earned = {
+    coins: s.earned.coins + Math.max(0, change.coins),
+    diamonds: s.earned.diamonds + Math.max(0, change.diamonds),
+  };
+  happened.push({ type: "money", change });
+}
+
+function buy(s: Battle, help: Help, happened: Happening[]) {
+  happened.push({ type: "bought", help });
+  pay(s, { coins: 0 - PRICES[help].coins, diamonds: 0 - PRICES[help].diamonds }, happened);
+  if (help === "freeze") s.frozenFor = FREEZE_SECONDS;
+  else if (help === "revive") {
+    s.hearts = 1;
+    s.phase = "play";
+    ask(s);
+  }
+}
+
+/**
+ * Tiles: takes back any Tile placed after the right beginning, and places the next right one (any of identical
+ * ones). Stage 10: shows the first letter of the word after the right beginning of what is typed.
+ */
+function hint(s: Battle, text: string, happened: Happening[]) {
+  buy(s, "hint", happened);
+  if (isTyped(s)) {
+    const at = typedRight(s, text);
+    s.clue = { at, letter: s.sentence.tiles[at][0] };
+    return;
+  }
+  const keep = s.placed.slice(0, placedRight(s));
+  const want = lower(s.sentence.tiles[keep.length]);
+  const tile = s.tiles.find((t) => !keep.includes(t.id) && !t.extra && lower(t.text) === want)!;
+  s.placed = [...keep, tile.id];
 }
 
 /**

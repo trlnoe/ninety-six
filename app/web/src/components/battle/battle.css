@@ -10,6 +10,9 @@
 @keyframes btl-walk { from { transform: scaleX(-1) scaleY(1) rotate(0deg); } to { transform: scaleX(-1.1) scaleY(.9) rotate(-3deg); } }
 .btl-hurry .btl-walk { animation-duration: .16s; }
 .btl-hurry { filter: drop-shadow(0 0 6px #f43f5e); }
+/* Frozen: it stands still, blue with cold. */
+.btl-frozen .btl-walk { animation: none; }
+.btl-frozen { filter: hue-rotate(150deg) saturate(.6) brightness(1.15) drop-shadow(0 0 6px #7dd3fc); }
 @keyframes btl-idle { from { transform: scaleX(-1) scaleY(1); } to { transform: scaleX(-1.04) scaleY(.94); } }
 .btl-float { position: absolute; animation: btl-float 1s ease-out forwards; white-space: nowrap; pointer-events: none; }
 @keyframes btl-float { 0% { transform: translate(-50%, 0) scale(.6); } 25% { transform: translate(-50%, -20px) scale(1.2); } 100% { transform: translate(-50%, -70px); opacity: 0; } }

@@ -126,6 +126,13 @@ Agreed with the maintainer in a design interview. Spec and tickets: `.scratch/se
   - **Its card shows the word, IPA and meaning, but not its sentence**, unlike the Balloon Game's card: the sentence is what the learner is about to build. While its sentence is asked, a "Từ mới: <word>" label reminds the learner which word is new.
   - **Missed sentences are favoured within their length band**, never in place of a sentence of the Stage's length. They are kept apart from the Balloon Game's missed words: missing a meaning says nothing about building a sentence, and the other way round. A sentence leaves the list once built right first time; "Câu của tui cũng đúng" does not take it off, since it moves nothing.
   - **The trial** is offered both below 10 Met Words and when the Met Words have too few sentences. It is Stage 1 with lesson 1's plain words; it saves nothing, not even the Hero chosen, and shows no XP or stars.
+- **Settled while building Coins, help and one more life** (ticket 07):
+  - A sentence pays its Coin with its XP: once, right first time, never for a repeat or a replay. A Diamond comes straight away for every 4 right in a row (no Diamond to catch, unlike the Balloon Game); repeats count towards the row.
+  - **A sentence built with hints still pays**, as a word found with a hint does in the Balloon Game: each hint costs 15 Coins and the sentence gives 1.
+  - **A hint follows the Model Sentence:** it keeps the Tiles placed so far that begin it, takes back any after them, and places the next one. A learner building another Accepted Answer loses those Tiles to a hint. In Stage 10 it shows the first letter of the word after the part of the typed text that begins the Model Sentence; the same letter is not sold twice.
+  - **The freeze keeps running into the next sentence** if a sentence is answered while it lasts; it holds while paused and while a Model Sentence is shown. A frozen Monster turns blue and stands still, and does not tremble or tick.
+  - One more life goes on with the next sentence, the missed one waiting at the end as usual.
+  - There is no help in a trial, which has no money.
 
 ## 2026-12-28 — Sentence Battle: the Monster walks in every Stage
 The maintainer asked for more suspense: a countdown on every sentence, shown by the Monster coming to eat the Hero. This replaces "the Monster walks in Stages 7–10".

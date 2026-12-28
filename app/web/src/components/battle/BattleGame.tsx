@@ -15,6 +15,8 @@ import {
   type Happening,
   MAX_HEARTS,
   MONSTER_HEALTH,
+  PRICES,
+  canBuy,
   type Sentence,
   allPlaced,
   isTyped,
@@ -25,10 +27,11 @@ import {
   step,
 } from "@/lib/battle/engine";
 import { answerLine } from "@/lib/battle/marking";
-import { chooseHero, markWordState, recordBattleAnswer, recordBattleMiss, recordBattleStars } from "@/lib/db";
+import { changeMoney, chooseHero, getBelongings, markWordState, recordBattleAnswer, recordBattleMiss, recordBattleStars } from "@/lib/db";
 import { speakEnglish } from "@/lib/speech";
 import type { Hero, Outfit } from "@/lib/shop";
-import { Heart } from "../balloon/art";
+import type { Money } from "@/lib/types";
+import { Coin, Diamond, Heart } from "../balloon/art";
 import { HeroArt } from "../balloon/HeroArt";
 import { Overlay, PausedPanel } from "../balloon/panels";
 import { Worm, Zombie } from "./art";
@@ -70,6 +73,8 @@ export interface BattleGameProps {
   names: Record<string, string[]>;
   /** Lesson 1's sentences: nothing is saved. */
   trial: boolean;
+  /** What the learner has before the Stage. */
+  money: Money;
   newWordsOn: boolean;
   setNewWordsOn: (on: boolean) => void;
   /** The Hero, dressed as the learner left it. */
@@ -82,6 +87,11 @@ export interface BattleGameProps {
   playNext: (() => void) | null;
 }
 
+const HELP = [
+  { help: "hint", name: "Gợi ý", look: "bg-amber-200 text-amber-950" },
+  { help: "freeze", name: "Đóng băng", look: "bg-sky-200 text-sky-950" },
+] as const;
+
 /** What was just answered, shown for a moment. */
 interface Said {
   id: number;
@@ -91,8 +101,8 @@ interface Said {
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BattleGame(props: BattleGameProps) {
-  const { number, sentences, words, newFrom, names, trial, outfit, setOutfit, muted, setMuted, playAgain, playNext } = props;
-  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, newFrom, names, random: Math.random }));
+  const { number, sentences, words, newFrom, names, trial, money, outfit, setOutfit, muted, setMuted, playAgain, playNext } = props;
+  const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, newFrom, names, money, random: Math.random }));
   const live = useRef(battle);
   const [said, setSaid] = useState<Said | null>(null);
   const [hurt, setHurt] = useState(0);
@@ -100,6 +110,8 @@ export function BattleGame(props: BattleGameProps) {
   /** The Monster has reached the Hero and is eating it, for a moment. */
   const [eating, setEating] = useState(0);
   const [saveFailed, setSaveFailed] = useState(false);
+  /** A Diamond was just won for a row of right sentences. */
+  const [gift, setGift] = useState(0);
   const mute = useRef(muted);
   mute.current = muted;
   const hero = useRef<HTMLDivElement>(null);
@@ -210,6 +222,18 @@ export function BattleGame(props: BattleGameProps) {
               );
             if (!h.reached) play(sounds.missed);
             break;
+          case "money":
+            save(() => changeMoney(h.change));
+            if (h.change.diamonds > 0) {
+              const id = Date.now() + 1;
+              setGift(id);
+              setTimeout(() => setGift((g) => (g === id ? 0 : g)), 1200);
+              play(sounds.diamond);
+            }
+            break;
+          case "bought":
+            play(h.help === "revive" ? sounds.heart : sounds.bought);
+            break;
           case "won":
             save(() => recordBattleStars(live.current.number, h.stars));
             play(sounds.won);
@@ -241,6 +265,7 @@ export function BattleGame(props: BattleGameProps) {
     let shown = 0;
     /** The whole seconds left when the clock last ticked aloud. */
     let ticked = 0;
+    let wasFrozen = false;
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const seconds = Math.min(LONGEST_FRAME, (now - last) / 1000);
@@ -251,8 +276,13 @@ export function BattleGame(props: BattleGameProps) {
       if (!arena.current || !walker.current) return;
       // The last seconds: the Monster trembles and the clock ticks.
       const left = timeLeft(live.current);
-      const hurry = walking && !live.current.miss && left <= HURRY_SECONDS;
+      const frozen = walking && live.current.frozenFor > 0;
+      const hurry = walking && !frozen && !live.current.miss && left <= HURRY_SECONDS;
       walker.current.classList.toggle("btl-hurry", hurry);
+      walker.current.classList.toggle("btl-frozen", frozen);
+      // The freeze is sold again once it is over.
+      if (wasFrozen && !frozen) setBattle(live.current);
+      wasFrozen = frozen;
       if (hurry && Math.ceil(left) !== ticked) {
         ticked = Math.ceil(left);
         if (!mute.current) sounds.tick();
@@ -267,18 +297,24 @@ export function BattleGame(props: BattleGameProps) {
     return () => cancelAnimationFrame(frame);
   }, [send]);
 
-  // Leaving the tab pauses, so that nothing happens while the learner is away.
+  // Leaving the tab pauses, so that nothing happens while the learner is away. The Shop may have been visited meanwhile.
   useEffect(() => {
-    const left = () => {
+    const leftOrBack = () => {
       if (document.hidden) send({ type: "pause" });
+      else
+        save(async () => {
+          const has = await getBelongings();
+          send({ type: "recount", money: has.money });
+          setOutfit(has.outfit);
+        });
     };
-    document.addEventListener("visibilitychange", left);
+    document.addEventListener("visibilitychange", leftOrBack);
     return () => {
-      document.removeEventListener("visibilitychange", left);
+      document.removeEventListener("visibilitychange", leftOrBack);
       stopAudio();
       hush();
     };
-  }, [send]);
+  }, [send, save, setOutfit]);
 
   // Escape pauses, Backspace takes the last Tile back, Enter checks or goes on.
   useEffect(() => {
@@ -338,6 +374,24 @@ export function BattleGame(props: BattleGameProps) {
     if (!muted) sounds[h]();
   };
   const pill = "flex items-center gap-1 rounded-full bg-emerald-950/45 px-2.5 py-1 text-base font-bold text-white";
+  /** Help to buy with Coins; none in a trial, which has no money. */
+  const helpRow = !trial && (
+    <div className="mt-3 flex gap-2 text-sm">
+      {HELP.map(({ help, name, look }) => (
+        <button
+          key={help}
+          type="button"
+          aria-label={`${name}, ${PRICES[help].coins} xu`}
+          disabled={!canBuy(battle, help, text)}
+          onClick={() => send(help === "hint" ? { type: "hint", text } : { type: help })}
+          className={`bln-button flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap ${look}`}
+        >
+          {name} {PRICES[help].coins}
+          <Coin size={16} />
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div
@@ -357,6 +411,17 @@ export function BattleGame(props: BattleGameProps) {
           </div>
           <div className="flex items-center gap-1.5">
             <span className={pill}>{trial ? "Chơi thử" : `${battle.xp} XP`}</span>
+            {!trial && (
+              // One above the other on a phone, where savings of any size must not push the buttons off the screen.
+              <div className="flex gap-1.5 max-[480px]:flex-col max-[480px]:gap-0.5">
+                <div className={`${pill} py-0.5 text-sm`} role="img" aria-label={`${battle.money.coins} xu`}>
+                  <Coin size={18} /> {battle.money.coins}
+                </div>
+                <div className={`${pill} py-0.5 text-sm`} role="img" aria-label={`${battle.money.diamonds} kim cương`}>
+                  <Diamond size={18} /> {battle.money.diamonds}
+                </div>
+              </div>
+            )}
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}
@@ -390,6 +455,15 @@ export function BattleGame(props: BattleGameProps) {
           {eating > 0 && (
             <span className="bln-prompt pointer-events-none absolute left-20 top-12 z-20 text-3xl font-bold text-rose-600" style={{ textShadow: "0 2px 0 #fff" }}>
               Ăm!
+            </span>
+          )}
+          {gift > 0 && (
+            <span
+              key={gift}
+              className="btl-float left-1/2 top-10 flex items-center gap-1 text-2xl font-bold text-sky-700"
+              style={{ textShadow: "0 2px 0 #fff" }}
+            >
+              +1 <Diamond size={30} />
             </span>
           )}
           {said?.praise && (
@@ -559,7 +633,16 @@ export function BattleGame(props: BattleGameProps) {
               </button>
             </div>
           </div>
-        ) : typed ? null : (
+        ) : typed ? (
+          <>
+            {battle.clue && (
+              <p className="mt-2 text-center font-bold text-emerald-950" aria-live="polite">
+                Gợi ý: từ thứ {battle.clue.at + 1} bắt đầu bằng &quot;{battle.clue.letter}&quot;
+              </p>
+            )}
+            {helpRow}
+          </>
+        ) : (
           <>
             {/* The Tiles to choose from. A placed one leaves its gap, so nothing jumps around. */}
             <div role="group" aria-label="Các ô chữ" className="mt-3 flex flex-wrap justify-center gap-2">
@@ -575,6 +658,7 @@ export function BattleGame(props: BattleGameProps) {
                 ),
               )}
             </div>
+            {helpRow}
             <div className="mt-auto pt-4">
               <button
                 type="button"
@@ -607,7 +691,14 @@ export function BattleGame(props: BattleGameProps) {
               )}
               {phase === "paused" && <PausedPanel resume={() => send({ type: "resume" })} />}
               {(phase === "won" || phase === "lost") && (
-                <EndPanel battle={battle} trial={trial} saveFailed={saveFailed} playAgain={playAgain} playNext={playNext} />
+                <EndPanel
+                  battle={battle}
+                  trial={trial}
+                  saveFailed={saveFailed}
+                  revive={() => send({ type: "revive" })}
+                  playAgain={playAgain}
+                  playNext={playNext}
+                />
               )}
               <div className="mt-3 flex justify-center gap-2 font-bold text-emerald-700">
                 <Link href="/games" className="px-3 py-2">

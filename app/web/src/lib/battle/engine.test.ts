@@ -11,7 +11,9 @@ import {
   STAGES,
   type Sentence,
   askableSentences,
+  FREEZE_SECONDS,
   builtWords,
+  canBuy,
   chooseSentences,
   createBattle,
   distractors,
@@ -389,6 +391,167 @@ describe("sentences missed in an earlier Stage", () => {
   });
 });
 
+describe("Coins and Diamonds", () => {
+  it("give 1 Coin for each sentence right first time and a Diamond for every 4 in a row", () => {
+    const play = new Play(sentencesOf(4, 10)).begin();
+    while (play.battle.phase === "play") play.answerRight();
+    expect(play.battle.earned).toEqual({ coins: 6, diamonds: 1 });
+    expect(play.battle.money).toEqual({ coins: 6, diamonds: 1 });
+    const paid = play.log.flatMap((h) => (h.type === "money" ? [h.change] : []));
+    expect(paid.reduce((a, c) => ({ coins: a.coins + c.coins, diamonds: a.diamonds + c.diamonds }))).toEqual({ coins: 6, diamonds: 1 });
+  });
+
+  it("give nothing after a miss, in a replay, for a repeat or with 'Câu của tui cũng đúng'", () => {
+    const play = new Play(sentencesOf(4, 10)).begin();
+    play.answerWrong();
+    play.send({ type: "mineWasRight" });
+    play.answerWrong();
+    play.send({ type: "next" });
+    while (play.battle.phase === "play") play.answerRight();
+    // The four sentences after the misses pay, and make a row of 4; the replay pays nothing.
+    expect(play.battle.earned.coins).toBe(4);
+    expect(play.battle.earned.diamonds).toBe(1);
+
+    const repeats = new Play(sentencesOf(3, 2)).begin();
+    while (repeats.battle.phase === "play") repeats.answerRight();
+    expect(repeats.battle.earned.coins).toBe(2);
+  });
+
+  it("follow money changed elsewhere", () => {
+    const play = new Play(sentencesOf(4, 10)).begin();
+    play.send({ type: "recount", money: { coins: 40, diamonds: 3 } });
+    play.answerRight();
+    expect(play.battle.money).toEqual({ coins: 41, diamonds: 3 });
+    expect(play.battle.earned).toEqual({ coins: 1, diamonds: 0 });
+  });
+});
+
+describe("help", () => {
+  const rich = (number = 1, sentences = sentencesOf(4, 10), words: GameWord[] = []) => {
+    const play = new Play(sentences, 1, number, words).begin();
+    play.send({ type: "recount", money: { coins: 100, diamonds: 4 } });
+    return play;
+  };
+
+  it("is never sold without enough money, and never takes money without helping", () => {
+    const play = new Play(sentencesOf(4, 10)).begin();
+    for (const help of ["hint", "freeze", "revive"] as const) {
+      expect(canBuy(play.battle, help)).toBe(false);
+      expect(play.send({ type: help })).toEqual([]);
+    }
+    play.send({ type: "recount", money: { coins: 14, diamonds: 1 } });
+    expect(canBuy(play.battle, "hint")).toBe(false);
+    expect(canBuy(play.battle, "freeze")).toBe(true);
+    // Not before the start, nor while the Model Sentence is shown.
+    const waiting = new Play(sentencesOf(4, 10));
+    waiting.send({ type: "recount", money: { coins: 100, diamonds: 0 } });
+    expect(waiting.send({ type: "hint" })).toEqual([]);
+    const missed = rich();
+    missed.answerWrong();
+    expect(missed.send({ type: "hint" })).toEqual([]);
+    expect(missed.send({ type: "freeze" })).toEqual([]);
+    expect(missed.battle.money.coins).toBe(100);
+  });
+
+  it("a hint places the next right Tile for 15 Coins, taking back wrong ones, and is not sold once all are right", () => {
+    const play = rich();
+    const { tiles } = play.battle.sentence;
+    play.build([tiles[0], tiles[2]]);
+    expect(play.send({ type: "hint" })).toEqual([
+      { type: "bought", help: "hint" },
+      { type: "money", change: { coins: -15, diamonds: 0 } },
+    ]);
+    expect(builtWords(play.battle)).toEqual(tiles.slice(0, 2));
+    for (let i = 2; i < tiles.length; i++) play.send({ type: "hint" });
+    expect(builtWords(play.battle)).toEqual(tiles);
+    expect(canBuy(play.battle, "hint")).toBe(false);
+    expect(play.battle.money.coins).toBe(100 - 15 * (tiles.length - 1));
+    expect(play.send({ type: "check" })[0]).toMatchObject({ type: "right" });
+  });
+
+  it("a hint never places a wrong Tile, with identical Tiles or distractors", () => {
+    const words = [word("the dog and the cat."), ...Array.from({ length: 8 }, (_, i) => word(`h${i} is a big dog here now.`))];
+    for (let seed = 1; seed <= 30; seed++) {
+      for (const number of [1, 5, 8]) {
+        const play = new Play(askableSentences(words), seed, number, words).begin();
+        play.send({ type: "recount", money: { coins: 1000, diamonds: 0 } });
+        while (canBuy(play.battle, "hint")) play.send({ type: "hint" });
+        expect(builtWords(play.battle).map((w) => w.toLowerCase())).toEqual(play.battle.sentence.tiles.map((w) => w.toLowerCase()));
+        expect(play.battle.placed.every((id) => !play.battle.tiles[id].extra)).toBe(true);
+      }
+    }
+  });
+
+  it("in Stage 10 a hint shows the first letter of the next word after what is typed right", () => {
+    const play = rich(10, askableSentences([word("I like the dog."), word("You like the cat.")]));
+    const { tiles } = play.battle.sentence;
+    play.send({ type: "hint", text: "" });
+    expect(play.battle.clue).toEqual({ at: 0, letter: tiles[0][0] });
+    // The same letter is not sold twice.
+    expect(canBuy(play.battle, "hint", "")).toBe(false);
+    expect(play.send({ type: "hint", text: "" })).toEqual([]);
+    play.send({ type: "hint", text: `${tiles[0]} ${tiles[1]} xyz` });
+    expect(play.battle.clue).toEqual({ at: 2, letter: "t" });
+    expect(canBuy(play.battle, "hint", tiles.join(" "))).toBe(false);
+    expect(play.battle.money.coins).toBe(70);
+    play.send({ type: "type", text: tiles.join(" ") });
+    expect(play.battle.clue).toBeNull();
+  });
+
+  it("a freeze stops the Monster for 6 seconds for 10 Coins, and is not sold while one runs", () => {
+    const play = rich();
+    play.wait(2);
+    play.send({ type: "freeze" });
+    expect(canBuy(play.battle, "freeze")).toBe(false);
+    play.wait(6);
+    expect(play.battle.walked).toBeCloseTo(2);
+    expect(canBuy(play.battle, "freeze")).toBe(true);
+    play.wait(1);
+    expect(play.battle.walked).toBeCloseTo(3);
+    expect(play.battle.money.coins).toBe(90);
+    // It holds still while paused.
+    play.send({ type: "freeze" });
+    play.send({ type: "pause" });
+    play.send({ type: "resume" });
+    expect(play.battle.frozenFor).toBe(FREEZE_SECONDS);
+  });
+
+  it("one more life costs 2 Diamonds after the last heart, and the Stage goes on with 1", () => {
+    const play = rich();
+    for (let i = 0; i < MAX_HEARTS; i++) {
+      play.answerWrong();
+      play.send({ type: "next" });
+    }
+    expect(play.battle.phase).toBe("lost");
+    expect(play.send({ type: "revive" })).toEqual([
+      { type: "bought", help: "revive" },
+      { type: "money", change: { coins: 0, diamonds: -2 } },
+    ]);
+    expect(play.battle).toMatchObject({ phase: "play", hearts: 1, miss: null });
+    play.answerWrong();
+    play.send({ type: "next" });
+    play.send({ type: "revive" });
+    expect(play.battle.money.diamonds).toBe(0);
+    play.answerWrong();
+    play.send({ type: "next" });
+    expect(canBuy(play.battle, "revive")).toBe(false);
+    expect(play.battle.phase).toBe("lost");
+    // Not sold while playing.
+    expect(canBuy(rich().battle, "revive")).toBe(false);
+  });
+
+  it("can still win after a revive, with the missed sentences asked again", () => {
+    const play = rich();
+    for (let i = 0; i < MAX_HEARTS; i++) {
+      play.answerWrong();
+      play.send({ type: "next" });
+    }
+    play.send({ type: "revive" });
+    while (play.battle.phase === "play") play.answerRight();
+    expect(play.log.at(-1)).toEqual({ type: "won", stars: 1 });
+  });
+});
+
 describe("Stages", () => {
   it("opens the next one once a Stage is won", () => {
     expect(openStages([])).toBe(1);
@@ -550,7 +713,7 @@ describe("Stage 10, typed", () => {
     while (play.battle.sentence.word !== know) {
       expect(type(play, play.battle.sentence.accepted[0].toUpperCase())[0].type).toBe("right");
     }
-    expect(type(play, "  i   DON’T know  ")).toEqual([expect.objectContaining({ type: "right", firstTry: true, xp: 3 })]);
+    expect(type(play, "  i   DON’T know  ")[0]).toMatchObject({ type: "right", firstTry: true, xp: 3 });
   });
 
   it("costs a heart for a wrong sentence, shows what was typed, and lets the learner call it right", () => {
