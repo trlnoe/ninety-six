@@ -134,6 +134,8 @@ export interface Money {
 export interface GameSettings {
   /** Mix a few New Words into each Stage. */
   newWords: boolean;
+  /** Background music in the Games; missing in files from before it existed means on. */
+  music?: boolean;
 }
 
 export interface LearnerStats {

@@ -159,7 +159,9 @@ const isGames = (v: unknown) =>
   isListOf(v.items, isItem) &&
   (v.outfit === null || isOutfit(v.outfit, v.items as unknown[])) &&
   (v.lastGiftDay === null || isDay(v.lastGiftDay)) &&
-  (v.settings === null || (isObject(v.settings) && typeof v.settings.newWords === "boolean"));
+  (v.settings === null || (isObject(v.settings) &&
+      typeof v.settings.newWords === "boolean" &&
+      (v.settings.music === undefined || typeof v.settings.music === "boolean")));
 
 const isStats = (v: unknown) =>
   isObject(v) && isCount(v.xp) && isCount(v.streak) && (v.lastDay === null || isDay(v.lastDay));

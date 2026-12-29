@@ -102,6 +102,25 @@ describe("the New Words switch", () => {
   });
 });
 
+describe("the music switch", () => {
+  it("is kept beside the New Words switch, each changing alone", async () => {
+    await store.saveGameSettings({ music: false });
+    expect(await store.getGameSettings()).toEqual({ newWords: true, music: false });
+    await store.saveGameSettings({ newWords: false });
+    expect(await store.getGameSettings()).toEqual({ newWords: false, music: false });
+    await store.saveGameSettings({ music: true });
+    expect(await store.getGameSettings()).toEqual({ newWords: false, music: true });
+  });
+
+  it("travels in the progress file", async () => {
+    await store.saveGameSettings({ music: false });
+    const file = await store.exportProgressJson();
+    await openNewComputer();
+    await store.importProgressJson(file);
+    expect((await store.getGameSettings()).music).toBe(false);
+  });
+});
+
 describe("stars of the Balloon Game", () => {
   it("keep the best result of each Stage", async () => {
     expect(await store.getBalloonStars()).toEqual([]);
@@ -715,6 +734,7 @@ describe("importing a progress file", () => {
       ["has broken finished tasks", file({ doneResources: [{ unitId: LESSON, urls: [1] }] })],
       ["has broken unticked words", file({ games: { untickedWords: "fix|v" } })],
       ["has broken game settings", file({ games: { untickedWords: [], settings: { newWords: "yes" } } })],
+      ["has a broken music switch", file({ games: { untickedWords: [], settings: { newWords: true, music: "off" } } })],
       ["has more stars than a Stage can give", file({ games: { untickedWords: [], balloonStars: [4] } })],
       ["has stars for a Stage never won", file({ games: { untickedWords: [], balloonStars: [3, 0, 2] } })],
       ["has too many Stages", file({ games: { untickedWords: [], balloonStars: Array(11).fill(1) } })],

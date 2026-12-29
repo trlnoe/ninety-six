@@ -4,7 +4,7 @@ import "./balloon.css";
 import Link from "next/link";
 import { Baloo_2 } from "next/font/google";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Volume2, VolumeX } from "lucide-react";
+import { Music, Pause, Volume2, VolumeX } from "lucide-react";
 import {
   type GameWord,
   type Happening,
@@ -78,6 +78,9 @@ export interface BalloonGameProps {
   setNewWordsOn: (on: boolean) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
+  /** Background music; the sound button silences it too. */
+  musicOn: boolean;
+  setMusicOn: (on: boolean) => void;
   playAgain: () => void;
   /** Play the Stage this one opens. Null after the last. */
   playNext: (() => void) | null;
@@ -90,7 +93,7 @@ const HELP = [
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BalloonGame(props: BalloonGameProps) {
-  const { number, words, newFrom, money, outfit, setOutfit, trial, muted, setMuted, playAgain, playNext } = props;
+  const { number, words, newFrom, money, outfit, setOutfit, trial, muted, setMuted, musicOn, setMusicOn, playAgain, playNext } = props;
   const [first] = useState(() => createStage({ number, words, newFrom, money, sky: { width: 375, height: 560 }, random: Math.random }));
   // The engine runs every frame, far more often than React needs to draw, so the live Stage is a ref.
   const live = useRef<Stage>(first);
@@ -316,12 +319,12 @@ export function BalloonGame(props: BalloonGameProps) {
 
   const { phase, prompt } = stage;
 
-  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too.
+  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too, the music button only it.
   useEffect(() => {
-    if (phase === "play" && !muted) playMusic("balloon");
-    else if (phase === "paused" || phase === "intro" || muted) pauseMusic();
+    if (phase === "play" && !muted && musicOn) playMusic("balloon");
+    else if (phase === "paused" || phase === "intro" || muted || !musicOn) pauseMusic();
     else stopMusic();
-  }, [phase, muted]);
+  }, [phase, muted, musicOn]);
   useEffect(() => stopMusic, []);
   const listening = isListening(stage);
   // Without sound, the English word is shown instead.
@@ -492,6 +495,21 @@ export function BalloonGame(props: BalloonGameProps) {
                 <Diamond size={20} /> {stage.money.diamonds}
               </div>
             </div>
+            <button
+              type="button"
+              aria-label={musicOn ? "Tắt nhạc" : "Bật nhạc"}
+              aria-pressed={!musicOn}
+              onClick={(e) => {
+                setMusicOn(!musicOn);
+                e.currentTarget.blur();
+              }}
+              className={`${pill} pointer-events-auto h-11 w-11 justify-center`}
+            >
+              <span className="relative flex">
+                <Music className="h-5 w-5" />
+                {!musicOn && <span className="absolute left-1/2 top-1/2 h-0.5 w-7 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded bg-current" />}
+              </span>
+            </button>
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}

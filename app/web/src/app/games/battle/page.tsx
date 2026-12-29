@@ -60,6 +60,12 @@ function SentenceBattle() {
   const [outfit, setOutfit] = useState(FIRST_OUTFIT);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [musicOn, setMusicOn] = useState(true);
+  useEffect(() => {
+    getGameSettings()
+      .then((s) => setMusicOn(s.music ?? true))
+      .catch(() => {});
+  }, []);
 
   /** Get a Stage ready. Progress is read again each time: the last Stage changed it. */
   const prepare = useCallback(async (trial: boolean, wanted: number) => {
@@ -160,6 +166,12 @@ function SentenceBattle() {
       setOutfit={setOutfit}
       muted={muted}
       setMuted={setMuted}
+      musicOn={musicOn}
+      setMusicOn={(on) => {
+        setMusicOn(on);
+        // A choice, not progress: kept in a trial too. Music goes on either way if it cannot be saved.
+        saveGameSettings({ music: on }).catch(() => {});
+      }}
       playAgain={() => prepare(setup.trial, setup.number)}
       playNext={setup.number < STAGES ? () => playNext(setup.number + 1) : null}
     />

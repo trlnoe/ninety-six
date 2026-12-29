@@ -5,7 +5,7 @@ import "./battle.css";
 import Link from "next/link";
 import { Baloo_2 } from "next/font/google";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Volume2, VolumeX } from "lucide-react";
+import { Music, Pause, Volume2, VolumeX } from "lucide-react";
 import { stopAudio } from "@/lib/audio";
 import type { GameWord } from "@/lib/balloon/engine";
 import { hush, sounds } from "@/lib/balloon/sounds";
@@ -83,6 +83,9 @@ export interface BattleGameProps {
   setOutfit: (outfit: Outfit) => void;
   muted: boolean;
   setMuted: (muted: boolean) => void;
+  /** Background music; the sound button silences it too. */
+  musicOn: boolean;
+  setMusicOn: (on: boolean) => void;
   playAgain: () => void;
   /** Play the Stage this one opens. Null after the last. */
   playNext: (() => void) | null;
@@ -102,7 +105,7 @@ interface Said {
 
 /** One Stage. The rules live in the engine; this draws them, plays them aloud and saves what was earned. */
 export function BattleGame(props: BattleGameProps) {
-  const { number, sentences, words, newFrom, names, trial, money, outfit, setOutfit, muted, setMuted, playAgain, playNext } = props;
+  const { number, sentences, words, newFrom, names, trial, money, outfit, setOutfit, muted, setMuted, musicOn, setMusicOn, playAgain, playNext } = props;
   const [battle, setBattle] = useState<Battle>(() => createBattle({ number, sentences, words, newFrom, names, money, random: Math.random }));
   const live = useRef(battle);
   const [said, setSaid] = useState<Said | null>(null);
@@ -347,12 +350,12 @@ export function BattleGame(props: BattleGameProps) {
 
   const { phase, sentence, tiles, placed, miss } = battle;
 
-  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too.
+  // Music while playing; it holds during a pause and stops at the end. The sound button silences it too, the music button only it.
   useEffect(() => {
-    if (phase === "play" && !muted) playMusic(monsterOf(number));
-    else if (phase === "paused" || phase === "intro" || muted) pauseMusic();
+    if (phase === "play" && !muted && musicOn) playMusic(monsterOf(number));
+    else if (phase === "paused" || phase === "intro" || muted || !musicOn) pauseMusic();
     else stopMusic();
-  }, [phase, muted, number]);
+  }, [phase, muted, musicOn, number]);
   useEffect(() => stopMusic, []);
   const typed = isTyped(battle);
 
@@ -438,6 +441,18 @@ export function BattleGame(props: BattleGameProps) {
                 </div>
               </div>
             )}
+            <button
+              type="button"
+              aria-label={musicOn ? "Tắt nhạc" : "Bật nhạc"}
+              aria-pressed={!musicOn}
+              onClick={() => setMusicOn(!musicOn)}
+              className={`${pill} h-11 w-11 justify-center`}
+            >
+              <span className="relative flex">
+                <Music className="h-5 w-5" />
+                {!musicOn && <span className="absolute left-1/2 top-1/2 h-0.5 w-7 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded bg-current" />}
+              </span>
+            </button>
             <button
               type="button"
               aria-label={muted ? "Bật âm thanh" : "Tắt âm thanh"}

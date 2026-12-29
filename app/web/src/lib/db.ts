@@ -223,7 +223,9 @@ export async function getGameSettings(): Promise<GameSettings> {
   return (row?.value as GameSettings | undefined) ?? { newWords: true };
 }
 
-export async function saveGameSettings(settings: GameSettings): Promise<void> {
+/** Changes only the settings given and keeps the others. */
+export async function saveGameSettings(change: Partial<GameSettings>): Promise<void> {
+  const settings = { ...(await getGameSettings()), ...change };
   await (await getDB()).put("meta", { key: SETTINGS, value: settings });
 }
 
